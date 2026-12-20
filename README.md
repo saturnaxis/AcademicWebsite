@@ -42,7 +42,7 @@ node --check js/site.js
 
 See `Design/VERIFICATION.md` for test scope.
 
-For browser checks, install `requirements-browser.txt` with pip and run `python -m playwright install chromium`. After building, run `python tests/responsive_injected.py`, `python tests/dialog_injected.py` and `python tests/privacy_browser.py`. Set `CHROMIUM_PATH` only to use an existing Chromium executable.
+For browser checks, install `requirements-browser.txt` with pip and run `python -m playwright install chromium`. After building, run `python tests/responsive_injected.py`, `python tests/dialog_injected.py` and `python tests/privacy_browser.py`. Set `CHROMIUM_PATH` only to use an existing Chromium executable. CI uses Ubuntu 24.04; browser failure screenshots and traces are available in the workflow artifacts for seven days.
 
 ## Assets
 

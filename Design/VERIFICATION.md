@@ -56,3 +56,8 @@ Local v0.0.04.05: 24 offline Chromium page/viewport checks (1440, 768, 390, 320 
 
 ## v0.0.05 — Hosted browser compatibility
 Hosted logs showed Ubuntu 26.04 unsupported by Playwright 1.57.0; after owner runner correction, browser checks reached an immediate Escape focus assertion. Pin all workflow jobs to Ubuntu 24.04 and wait for dialog dismissal and opener focus with contextual diagnostics. The existing close handler already restores focus; no JavaScript change was necessary in local tests. The timing hypothesis remains unconfirmed on hosted Chromium. Local results: 15 Python tests, JS syntax, static build, 24 responsive combinations, 22 project dialogs and mock privacy checks passed with installed Chromium. Hosted rerun and canonical repository reconciliation remain pending. No remote changes.
+
+## v0.0.06 — Dialog reliability
+Hosted screenshot shows privacy dialog hidden after keyboard activation. Explicit trigger tracking and guarded close handling implemented; focus containment now requires focus inside the modal in both directions. Browser failure screenshots and traces are retained for seven days in both CI workflows. Managed Chromium 143 download failed DNS; local Chromium 144 on Debian is not identical to hosted Ubuntu 24.04. Hosted root cause and deployment remain unconfirmed.
+
+Local checks: 15 Python tests, static build, JS syntax, 22 catalog dialogs and mock privacy passed. See responsive test output for repeated keyboard checks.

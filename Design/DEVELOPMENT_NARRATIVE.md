@@ -45,3 +45,6 @@ Replayed all five subrelease archives in order over the available local tree. Fi
 
 ### v0.0.05 — CI compatibility hotfix
 Pin Ubuntu 24.04 and use retry-aware dialog dismissal/focus checks with page, viewport or project diagnostics. Keep all regression gates and manual milestone publication. Local checks passed; hosted confirmation pending.
+
+### v0.0.06 — Dialog reliability hotfix
+Hosted v0.0.05 failed opening the privacy dialog after earlier interactions. Explicit opener tracking, synchronous close restoration and guarded native close events address a plausible race, not a reproduced hosted root cause. Expanded keyboard sequences and failure artifacts retain regression gates. Managed Chromium download failed DNS; local system Chromium remains the available test environment.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.06 — Dialog reliability
+- Track explicit dialog triggers and synchronize cancellation, closure and focus restoration.
+- Verify keyboard activation, bidirectional focus containment and repeated dialog interactions.
+- Capture browser failure screenshots and traces in CI while retaining all deployment gates.
+
 ## v0.0.05 — Hosted browser compatibility
 - Pin CI runners to Ubuntu 24.04 for Playwright 1.57.0.
 - Wait for dialog dismissal and focus restoration with contextual failure diagnostics.

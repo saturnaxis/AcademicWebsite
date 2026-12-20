@@ -65,10 +65,37 @@ $$('.category[data-category]').forEach(b=>b.addEventListener('click',()=>choose(
 $$('[data-go-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.goCategory)));
 $('#search')?.addEventListener('input',()=>filter(active));
 const dialogOpeners=new WeakMap();
-function openDialog(dialog){if(!dialog.open){dialogOpeners.set(dialog,document.activeElement);dialog.showModal();}}
-$$('dialog').forEach(d=>d.addEventListener('close',()=>{const opener=dialogOpeners.get(d);if(opener?.isConnected)opener.focus();}));
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
+function restoreDialogFocus(dialog){
+  const opener=dialogOpeners.get(dialog);
+  dialogOpeners.delete(dialog);
+  if(!dialog.open && !document.querySelector('dialog[open]') && opener?.isConnected)opener.focus({preventScroll:true});
+}
+function closeDialog(dialog){
+  if(!dialog.open)return;
+  dialog.close();
+  restoreDialogFocus(dialog);
+}
+function openDialog(dialog, opener=document.activeElement){
+  if(dialog.open || document.querySelector('dialog[open]'))return;
+  dialogOpeners.set(dialog,opener);
+  dialog.showModal();
+  dialog.querySelector('[data-close]').focus({preventScroll:true});
+}
+$$('dialog').forEach(d=>{
+  d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d);});
+  // Native close events are queued; never let an old event steal focus from a new modal.
+  d.addEventListener('close',()=>{if(!d.open)restoreDialogFocus(d);});
+  d.addEventListener('keydown',e=>{
+    if(e.key!=='Tab')return;
+    const controls=[...d.querySelectorAll('button, a[href], input, select, textarea, [tabindex]')].filter(x=>x.tabIndex>=0 && !x.matches(':disabled') && x.getClientRects().length && getComputedStyle(x).visibility==='visible');
+    if(!controls.length)return;
+    const first=controls[0],last=controls[controls.length-1];
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d);}});
+});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
 $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const p=projects.find(x=>x.id===b.dataset.projectDetail);if(!p)return;
   const dialog=$('#project-dialog'), root=dialog.dataset.root;
@@ -95,14 +122,14 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-repo').hidden=!p.homepage;
   $('#project-repo').setAttribute('aria-label','GitHub repository: '+p.title+' (opens in new tab)');
   $('#project-repo').dataset.launch=p.id;
-  openDialog($('#project-dialog'));event('project_detail_view',{project_id:p.id,project_category:p.category});
+  openDialog($('#project-dialog'),b);event('project_detail_view',{project_id:p.id,project_category:p.category});
 }));
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-launch]');
   if(link){const p=projects.find(x=>x.id===link.dataset.launch);if(p)event('project_click',{project_id:p.id,project_category:p.category});}
 });
-$$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'));event('contact_open');}));
-$$('[data-privacy]').forEach(b=>b.addEventListener('click',()=>openDialog($('#privacy-dialog'))));
+$$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));
+$$('[data-privacy]').forEach(b=>b.addEventListener('click',()=>openDialog($('#privacy-dialog'),b)));
 if(endpointValid){$('#contact-note').textContent='Send a message using our contact form. Your details will be submitted to the form provider for delivery.';$('#send-button').textContent='Send message';}
 $('#contact-form').addEventListener('submit',async e=>{
   e.preventDefault();const form=e.currentTarget;const status=$('#form-status');const submit=$('#send-button');

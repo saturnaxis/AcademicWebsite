@@ -15,3 +15,32 @@ def verify_closed(page, dialog, opener, context):
     except AssertionError as exc:
         active = page.evaluate("() => document.activeElement?.outerHTML.slice(0, 400)")
         raise AssertionError(f"{context}: active={active}; open dialogs={page.locator('dialog[open]').count()}") from exc
+
+
+def verify_open(page, dialog, opener, context):
+    from playwright.sync_api import expect
+    opener.focus()
+    expect(opener, context).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(dialog, context).to_be_visible()
+    expect(dialog.locator('[data-close]'), context).to_be_focused()
+
+
+def start_trace(page):
+    page.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+
+
+def finish_trace(page, label, failed=False):
+    from pathlib import Path
+    import re
+    folder = Path('test-results')
+    if failed:
+        folder.mkdir(exist_ok=True)
+        name = re.sub(r'[^a-zA-Z0-9_-]', '-', label)
+        try:
+            page.screenshot(path=str(folder / (name + '.png')), full_page=True)
+            print('FAIL', label, page.evaluate('document.activeElement?.outerHTML'), flush=True)
+        finally:
+            page.context.tracing.stop(path=str(folder / (name + '.zip')))
+    else:
+        page.context.tracing.stop()

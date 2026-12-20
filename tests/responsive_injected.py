@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64,re,mimetypes
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options, verify_closed
+from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 def uri(path):
@@ -24,32 +24,40 @@ with sync_playwright() as p:
   css=(ROOT/'css/site.css').read_text().replace('../assets/images/carina.jpg',uri(ROOT/'assets/images/carina.jpg'))
   for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
    page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   page.route('**/*',lambda route:route.abort());page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
-   description=page.locator('meta[name=description]').get_attribute('content');assert description
-   if width==1440: assert description not in descriptions;descriptions.add(description)
-   assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, follow'
-   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
-   page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
-   page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
-   for selector in ('[data-contact]','[data-privacy]','[data-project-detail]'):
-    opener=page.locator(selector).first
-    if not opener.count():continue
-    opener.focus();page.keyboard.press('Enter');d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog"}[selector]);expect(d).to_be_visible();r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
-    assert d.locator('.close').bounding_box()['height']>=44
-    for _ in range(8):
-     page.keyboard.press('Tab');assert page.evaluate('document.querySelector("dialog[open]").contains(document.activeElement) || document.activeElement===document.body')
-    page.keyboard.press('Escape')
-    verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
-   if name in ('education','research','games'):
-    links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
-    assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
-    assert page.locator('.catalog-group h2').count()>0
-    page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
-    page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0
-    img=page.locator('img[data-fallback]').first
-    img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
-    page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")
-   assert not errors,errors
+   start_trace(page)
+   try:
+    page.route('**/*',lambda route:route.abort());page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+    description=page.locator('meta[name=description]').get_attribute('content');assert description
+    if width==1440: assert description not in descriptions;descriptions.add(description)
+    assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, follow'
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
+    page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
+    page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
+    for order in (("[data-contact]",), ("[data-privacy]",), ("[data-project-detail]",), ("[data-contact]","[data-privacy]","[data-project-detail]"), ("[data-project-detail]","[data-privacy]","[data-contact]")):
+     for selector in order:
+      opener=page.locator(selector).first
+      if not opener.count():continue
+      d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog"}[selector]);verify_open(page,d,opener,f"{name} {width}x{height} {selector}");r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
+      assert d.locator('.close').bounding_box()['height']>=44
+      for key in ("Tab", "Shift+Tab"):
+       for _ in range(8):
+        page.keyboard.press(key);assert d.evaluate("x=>x.contains(document.activeElement)"),(name,width,selector,key)
+      page.keyboard.press('Escape')
+      verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
+    if name in ('education','research','games'):
+     links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
+     assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
+     assert page.locator('.catalog-group h2').count()>0
+     page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
+     page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0
+     img=page.locator('img[data-fallback]').first
+     img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
+     page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")
+    assert not errors,errors
+   except BaseException:
+    finish_trace(page,f"responsive-{name}-{width}-{height}",True);raise
+   else:
+    finish_trace(page,f"responsive-{name}-{width}-{height}")
    page.close()
   print('PASS',name,'4 viewports',flush=True)
  b.close()
