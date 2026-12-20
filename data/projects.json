@@ -4,88 +4,136 @@
     "category": "education",
     "title": "Introductory Physics",
     "kind": "University Physics I · PHYS 2425",
-    "description": "Mechanics, worked examples and computational practice for calculus-based introductory physics.",
+    "description": "Mechanics through calculus-based models, worked problems and Python verification.",
     "repo": "https://github.com/saturnaxis/IntroPhysics",
     "homepage": "https://saturnaxis.github.io/IntroPhysics/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Current course resources",
+    "artwork": {
+      "path": "assets/images/tile-edu-introphysics.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "ModernPhysics",
     "category": "education",
     "title": "Modern Physics",
     "kind": "PHYS 321",
-    "description": "Lecture notes covering relativity, quantum mechanics and modern atomic physics.",
+    "description": "Relativity, quantum physics and atomic phenomena in a modern physics course.",
     "repo": "https://github.com/saturnaxis/ModernPhysics",
     "homepage": "https://saturnaxis.github.io/ModernPhysics/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Current course resources",
+    "artwork": {
+      "path": "assets/images/tile-edu-modernphysics.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "CalculusGuide",
     "category": "education",
     "title": "A Physicist’s Guide to Calculus",
     "kind": "Mathematics companion",
-    "description": "A physics-oriented mathematical reference connecting calculus to physical applications.",
+    "description": "A mathematical reference connecting limits, calculus and physical applications.",
     "repo": "https://github.com/saturnaxis/CalculusGuide",
     "homepage": "https://saturnaxis.github.io/CalculusGuide/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Companion references",
+    "artwork": {
+      "path": "assets/images/tile-edu-calculusguide.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "CollegePhysics",
     "category": "education",
     "title": "College Physics I",
     "kind": "PHYS 1401",
-    "description": "Course notes and reader for introductory college physics.",
+    "description": "Introductory algebra-based mechanics and worked physics problems.",
     "repo": "https://github.com/saturnaxis/CollegePhysics",
     "homepage": "https://saturnaxis.github.io/CollegePhysics/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Current course resources",
+    "artwork": {
+      "path": "assets/images/tile-edu-collegephysics.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "LifeInTheUniverse",
     "category": "education",
     "title": "Life in the Universe",
     "kind": "ASTR 120",
-    "description": "Astrobiology, habitable worlds, exoplanets and the search for life.",
+    "description": "Explore astrobiology, exoplanets, habitable environments and the search for life.",
     "repo": "https://github.com/saturnaxis/LifeInTheUniverse",
     "homepage": "https://saturnaxis.github.io/LifeInTheUniverse/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Current course resources",
+    "artwork": {
+      "path": "assets/images/tile-edu-lifeintheuniverse.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "CompPhysics",
     "category": "education",
     "title": "Computational Physics",
     "kind": "Course archive",
-    "description": "Computational methods and numerical approaches to physics problems.",
+    "description": "Numerical methods and computational approaches to physical models.",
     "repo": "https://github.com/saturnaxis/CompPhysics",
     "homepage": "https://saturnaxis.github.io/CompPhysics/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Course archives",
+    "artwork": {
+      "path": "assets/images/tile-edu-compphysics.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "Astrobio",
     "category": "education",
     "title": "Astrobiology",
     "kind": "Course archive",
-    "description": "Lecture notes on the scientific study of life beyond Earth.",
+    "description": "Scientific perspectives on the origin, evolution and possibility of life beyond Earth.",
     "repo": "https://github.com/saturnaxis/Astrobio",
     "homepage": "https://saturnaxis.github.io/Astrobio/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Course archives",
+    "artwork": {
+      "path": "assets/images/tile-edu-astrobio.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "IntroAstro",
     "category": "education",
     "title": "Introductory Astronomy",
     "kind": "Course archive",
-    "description": "Selected worked problems and explanations for introductory astronomy.",
+    "description": "Worked problems and explanations introducing astronomical observations and concepts.",
     "repo": "https://github.com/saturnaxis/IntroAstro",
     "homepage": "https://saturnaxis.github.io/IntroAstro/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Course archives",
+    "artwork": {
+      "path": "assets/images/tile-edu-introastro.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "ModernAstro",
@@ -96,149 +144,233 @@
     "repo": "https://github.com/saturnaxis/ModernAstro",
     "homepage": "https://saturnaxis.github.io/ModernAstro/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Course archives",
+    "artwork": {
+      "path": "assets/images/tile-edu-modernastro.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "Cosmology",
     "category": "education",
     "title": "Cosmology",
     "kind": "Course archive",
-    "description": "Lecture notes exploring the physical evolution of the universe.",
+    "description": "Lecture notes on the physical evolution of the universe.",
     "repo": "https://github.com/saturnaxis/Cosmology",
     "homepage": "https://saturnaxis.github.io/Cosmology",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Course archives",
+    "artwork": {
+      "path": "assets/images/tile-edu-cosmology.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "ETAMU-Thesis",
     "category": "education",
     "title": "ETAMU Thesis Templates",
     "kind": "Academic resource",
-    "description": "Thesis templates for the Department of Physics and Astronomy.",
+    "description": "Departmental thesis templates for preparing physics and astronomy manuscripts.",
     "repo": "https://github.com/saturnaxis/ETAMU-Thesis",
     "homepage": null,
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Companion references",
+    "artwork": {
+      "path": "assets/images/tile-edu-etamu-thesis.svg",
+      "alt": "",
+      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+    }
   },
   {
     "id": "ThreeBody_Stability",
     "category": "research",
     "title": "Circumstellar Planet Stability",
     "kind": "Research software",
-    "description": "Determine stability limits for planets orbiting either component of a binary star system.",
+    "description": "Explore the stability boundaries of planets orbiting one star in a binary, with the companion star acting as a gravitational perturber.",
     "repo": "https://github.com/saturnaxis/ThreeBody_Stability",
     "homepage": null,
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Planetary orbital stability",
+    "artwork": {
+      "path": "assets/images/tile-research-threebody-stability.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "CBP_stability",
     "category": "research",
     "title": "Circumbinary Planet Stability",
     "kind": "Research software",
-    "description": "Tools and data for studying planets orbiting both stars in binary systems.",
+    "description": "Investigate the orbital stability of planets that circle both members of a binary star system.",
     "repo": "https://github.com/saturnaxis/CBP_stability",
     "homepage": null,
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Planetary orbital stability",
+    "artwork": {
+      "path": "assets/images/tile-research-cbp-stability.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "exomoon-in-binaries",
     "category": "research",
     "title": "Exomoons in Binary Systems",
     "kind": "Research data & code",
-    "description": "Orbital and tidal stability of moons around planets in binary-star habitable zones.",
+    "description": "Study orbital and tidal stability of moons around planets in the habitable zones of binary stars.",
     "repo": "https://github.com/saturnaxis/exomoon-in-binaries",
     "homepage": null,
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Exomoons and tides",
+    "artwork": {
+      "path": "assets/images/tile-research-exomoon-in-binaries.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "exomoons-in-Mdwarfs",
     "category": "research",
     "title": "Exomoons around M Dwarfs",
     "kind": "Research data & code",
-    "description": "Data and scripts exploring the tidal survival of moons around M-dwarf planets.",
+    "description": "Explore the tidal survival of satellites around planets orbiting M dwarfs using research scripts and data.",
     "repo": "https://github.com/saturnaxis/exomoons-in-Mdwarfs",
     "homepage": null,
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Exomoons and tides",
+    "artwork": {
+      "path": "assets/images/tile-research-exomoons-in-mdwarfs.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "Ice-ages-in-AlphaCen",
     "category": "research",
     "title": "Ice Ages in Alpha Centauri",
     "kind": "Research data & code",
-    "description": "Climate models for Milankovitch cycles on planets in Alpha Centauri AB.",
+    "description": "Explore climate forcing and Milankovitch cycles on planets in Alpha Centauri AB.",
     "repo": "https://github.com/saturnaxis/Ice-ages-in-AlphaCen",
     "homepage": null,
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Climate and habitability",
+    "artwork": {
+      "path": "assets/images/tile-research-ice-ages-in-alphacen.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "Trojans-in-Alpha-Cen",
     "category": "research",
     "title": "Co-orbital Planets in Alpha Centauri",
     "kind": "Research data & code",
-    "description": "Reproducible figures for planet packing with co-orbital Earth-mass planets.",
+    "description": "Explore planet packing and co-orbital Earth-mass configurations in Alpha Centauri through reproducible research figures.",
     "repo": "https://github.com/saturnaxis/Trojans-in-Alpha-Cen",
     "homepage": null,
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Planetary orbital stability",
+    "artwork": {
+      "path": "assets/images/tile-research-trojans-in-alpha-cen.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "exoplanet-binary",
     "category": "research",
     "title": "Exoplanets in Binary Systems",
     "kind": "Research guide",
-    "description": "A computational guide to research methods for planetary systems in binaries.",
+    "description": "A computational guide to research methods for exoplanets in binary star systems.",
     "repo": "https://github.com/saturnaxis/exoplanet-binary",
     "homepage": "https://saturnaxis.github.io/exoplanet-binary/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Research guides and tutorials",
+    "artwork": {
+      "path": "assets/images/tile-research-exoplanet-binary.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "spock-tutorial",
     "category": "research",
     "title": "SPOCK Tutorial",
     "kind": "Research tutorial",
-    "description": "A tutorial resource for studying orbital stability with SPOCK.",
+    "description": "Learn computational approaches to planetary orbital stability using the SPOCK tool.",
     "repo": "https://github.com/saturnaxis/spock-tutorial",
     "homepage": "https://saturnaxis.github.io/spock-tutorial/",
     "public": true,
-    "featured": false
+    "featured": false,
+    "group": "Research guides and tutorials",
+    "artwork": {
+      "path": "assets/images/tile-research-spock-tutorial.svg",
+      "alt": "",
+      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+    }
   },
   {
     "id": "PhysicsQuest",
     "category": "games",
     "title": "Physics Quest: Research Run",
-    "kind": "Browser game",
-    "description": "Explore research-inspired worlds, collect data and scan for scientific discoveries.",
+    "kind": "Side-scrolling platformer",
+    "description": "Run, jump and use a research scanner through science-inspired levels, collecting discoveries while navigating hazards.",
     "repo": "https://github.com/saturnaxis/PhysicsQuest",
     "homepage": "https://saturnaxis.github.io/PhysicsQuest/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Research-inspired action",
+    "artwork": {
+      "path": "assets/images/tile-game-run.svg",
+      "alt": "",
+      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+    }
   },
   {
     "id": "PhysicsQuest_LostLab",
     "category": "games",
     "title": "Physics Quest: The Lost Laboratory",
-    "kind": "Puzzle adventure",
-    "description": "Explore a mysterious laboratory and use physics principles to solve apparatus-based puzzles.",
+    "kind": "Point-and-click puzzle adventure",
+    "description": "Explore mysterious rooms, inspect scientific instruments and solve apparatus-based puzzles using physics principles.",
     "repo": "https://github.com/saturnaxis/PhysicsQuest_LostLab",
     "homepage": "https://saturnaxis.github.io/PhysicsQuest_LostLab/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Physics puzzles and exploration",
+    "artwork": {
+      "path": "assets/images/tile-game-lab.svg",
+      "alt": "",
+      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+    }
   },
   {
     "id": "PhysicsQuestRPG",
     "category": "games",
     "title": "Physics Quest RPG",
-    "kind": "Role-playing game",
-    "description": "An original educational role-playing adventure exploring physics and astronomy.",
+    "kind": "Role-playing adventure",
+    "description": "Explore a science-inspired role-playing world, encounter characters and investigate physics and astronomy through an original adventure.",
     "repo": "https://github.com/saturnaxis/PhysicsQuestRPG",
     "homepage": "https://saturnaxis.github.io/PhysicsQuestRPG/",
     "public": true,
-    "featured": true
+    "featured": true,
+    "group": "Science fiction and exploration",
+    "artwork": {
+      "path": "assets/images/tile-game-rpg.svg",
+      "alt": "",
+      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+    }
   }
 ]

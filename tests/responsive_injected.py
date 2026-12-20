@@ -1,0 +1,42 @@
+"""Offline Chromium layout and interaction checks with local artwork embedded."""
+from pathlib import Path
+import base64,re,mimetypes
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+SITE=ROOT/'_site'
+def uri(path):
+ return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
+def contrast(a,b):
+ def lum(h):
+  c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+  return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),c))
+ x,y=sorted((lum(a),lum(b)));return (y+.05)/(x+.05)
+for color in ('285d91','17695e','65458b','245b8d','4b5d6c','43566c','182c40'):
+ assert contrast(color,'ffffff')>=4.5,color
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ for name in ('home','education','research','games','publications','about'):
+  path=SITE/'index.html' if name=='home' else SITE/name/'index.html'
+  html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
+  html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
+  css=(ROOT/'css/site.css').read_text().replace('../assets/images/carina.jpg',uri(ROOT/'assets/images/carina.jpg'))
+  for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+   page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
+   page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
+   page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
+   for selector in ('[data-contact]','[data-privacy]','[data-project-detail]'):
+    opener=page.locator(selector).first
+    if not opener.count():continue
+    opener.click();d=page.locator('dialog[open]');r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
+    assert d.locator('.close').bounding_box()['height']>=44
+    page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement')
+   if name in ('education','research','games'):
+    img=page.locator('img[data-fallback]').first
+    img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
+    page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")
+   assert not errors,errors
+   page.close()
+  print('PASS',name,'4 viewports',flush=True)
+ b.close()

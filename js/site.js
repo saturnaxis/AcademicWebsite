@@ -57,16 +57,31 @@ $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.f
 $$('.category[data-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.category)));
 $$('[data-go-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.goCategory)));
 $('#search')?.addEventListener('input',()=>filter(active));
-function openDialog(dialog){if(!dialog.open)dialog.showModal();}
+const dialogOpeners=new WeakMap();
+function openDialog(dialog){if(!dialog.open){dialogOpeners.set(dialog,document.activeElement);dialog.showModal();}}
+$$('dialog').forEach(d=>d.addEventListener('close',()=>{const opener=dialogOpeners.get(d);if(opener?.isConnected)opener.focus();}));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const p=projects.find(x=>x.id===b.dataset.projectDetail);if(!p)return;
-  $('#project-kind').textContent=p.kind;
+  const dialog=$('#project-dialog'), root=dialog.dataset.root;
+  const category=p.category[0].toUpperCase()+p.category.slice(1);
+  dialog.dataset.category=p.category;
+  $('#project-kind').textContent=category+' · '+p.kind;
+  $('#project-group').textContent=p.group||'';
+  $('#project-group').hidden=!p.group;
+  const image=$('#project-image'), fallback=root+'assets/images/tile-'+p.category+'.svg';
+  image.onerror=()=>{image.onerror=null;image.alt='';image.src=fallback;};
+  image.alt=p.artwork?.alt||'';
+  image.src=p.artwork?root+p.artwork.path:fallback;
+  image.hidden=false;
+  $('#project-category-link').href=root+p.category+'/';
+  $('#project-category-link').textContent='Browse '+category;
+
   $('#project-title').textContent=p.title;
   $('#project-description').textContent=p.description;
   $('#project-launch').href=p.homepage||p.repo;
-  $('#project-launch').textContent=p.homepage?'Open project':'Open repository';
+  $('#project-launch').textContent=p.homepage?'Open project ↗':'Open repository ↗';
   $('#project-launch').dataset.launch=p.id;
   $('#project-repo').href=p.repo;
   $('#project-repo').hidden=!p.homepage;
@@ -96,3 +111,9 @@ filter('all');
 function openContactFromHash(){if(location.hash==='#contact')openDialog($('#contact-dialog'));}
 window.addEventListener('hashchange',openContactFromHash);
 openContactFromHash();
+// Optional project artwork falls back to the local category illustration on failure.
+$$('img[data-fallback]').forEach(img=>{
+  const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt='';delete img.dataset.fallback;}};
+  img.addEventListener('error',fallback,{once:true});
+  if(img.complete && !img.naturalWidth)fallback();
+});

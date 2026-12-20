@@ -9,7 +9,7 @@ with sync_playwright() as p:
   for cat,count in [('education',11),('research',8),('games',3)]:
    page.goto(base);page.locator('.category.'+cat).click();assert page.locator('.project-card:visible').count()==count
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   page.locator('.project-card h3 button').first.click();assert page.locator('#project-dialog').evaluate('(x)=>x.open');assert page.locator('#project-launch').get_attribute('target')=='_blank';page.keyboard.press('Escape')
+   opener=page.locator('.project-card h3 button').first;opener.click();assert page.locator('#project-dialog').evaluate('(x)=>x.open');assert page.locator('#project-launch').get_attribute('target')=='_blank';assert page.locator('#project-image').is_visible();assert page.locator('#project-category-link').get_attribute('href')=='../'+cat+'/';page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement')
    page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible()
   for route in ('','about/','publications/'):
    page.goto(base+route);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.locator('nav [data-contact]').click();assert page.locator('#contact-dialog').evaluate('(x)=>x.open');page.keyboard.press('Escape')

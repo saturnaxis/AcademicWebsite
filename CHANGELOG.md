@@ -1,15 +1,21 @@
 # Changelog
 
-## 0.0.02
-- Dedicated Education, Research, Games, Publications and About pages.
-- Shared navigation, modal contact and project details; external launches in new tabs.
-- Preview noindex, milestone release workflow and verification-only pushes.
-- Added roadmap, migration checklist and privacy rules.
+## v0.0.03 — Visual Identity
+- Formalized the incremental development workflow.
+- Refined homepage typography, portrait placement and category hierarchy.
+- Established reusable project tiles and local artwork fallbacks.
+- Organized education, research and game resources with individual schematic artwork.
+- Refined project detail dialogs and shared category navigation.
+- Improved responsive layouts, keyboard access, touch targets and artwork fallback verification.
 
-## 0.0.01 — 2026-12-20
+## v0.0.02 — Website Architecture
+- Converted the prototype into a multipage website.
+- Added shared navigation, contact and project dialogs.
+- Established milestone release automation and preview indexing controls.
+- Added development and migration documentation.
 
-- 0.0.01.01: Created standalone project structure, design principles, content inventory and delivery plan.
-- 0.0.01.02: Implemented professional hero, navigation, research/about/publication sections and reusable styling.
-- 0.0.01.03: Curated 22 public repositories (11 education, 8 research, 3 games); added filters, search, direct links and detail dialogs.
-- 0.0.01.04: Added responsive CSS, non-sending contact preview, optional analytics and form configuration, legacy page paths, validation, build and GitHub Actions deployment workflow.
-- No repository, DNS, Wix, Squarespace, analytics account or form service has been modified.
+## v0.0.01 — Initial Prototype
+- Created the academic homepage and professional profile.
+- Integrated 22 public GitHub projects across three categories.
+- Added search, project details and responsive layouts.
+- Introduced contact and analytics configuration previews.

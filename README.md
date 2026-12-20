@@ -2,7 +2,7 @@
 
 A personal academic portfolio connecting publicly available education resources, research repositories and science games in one place.
 
-Version **0.0.02** is a multipage prototype. It is independent of the currently hosted Wix website.
+Browse Education, Research and Games for course materials, scientific software and interactive adventures. Project details include descriptions and links to public repositories. Publications and About provide academic context. This preview is independent of the currently hosted Wix website.
 
 ## Preview
 
@@ -44,4 +44,4 @@ See `Design/VERIFICATION.md` for test scope.
 
 ## Assets
 
-The prototype uses the portrait and Carina Nebula image displayed on the current Wix homepage. Asset origins are recorded in `Design/CONTENT_INVENTORY.md`. Confirm original asset rights and preferred credit before production. All other text is a new concise summary; no credentials or email address are included.
+The website uses the portrait and Carina Nebula image displayed on the current Wix homepage. The preview copies these images from the existing homepage; original credits and rights still require confirmation. Confirm original asset rights and preferred credit before production. All other text is a new concise summary; no credentials or email address are included.
