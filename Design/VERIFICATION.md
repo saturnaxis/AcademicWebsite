@@ -1,5 +1,6 @@
-# Verification — 0.0.02
+# Verification history
 
+## 0.0.02
 Static build and Python regression tests passed for all six pages, 22 preserved catalog entries, relative links, heading structure, noindex and email checks. JavaScript syntax check passed. Browser smoke test was updated but local HTTP navigation was blocked by the browser environment; interactive and responsive regression tests remain pending. GitHub workflows have not been run remotely.
 
 ## 0.0.03.01
@@ -30,3 +31,25 @@ Fresh static build, six regression tests, JS syntax, all 22 offline dialog check
 Main pushes deploy after regression gates; milestone publishing remains manual and main-only. Local baseline is consolidated 0.0.03; prior browser inspection confirms matching workflow contents and version, but GitHub clone failed (DNS), so byte-level reconciliation is pending. Remove obsolete PATCH-INSTRUCTIONS.txt manually if present. No remote changes.
 
 Local results: six Python tests, JS syntax, static build, stale output removal, unrecognized directory protection, version/noindex and YAML structure checks passed. Hosted Actions execution pending.
+
+### 0.0.04.02
+Local build, JavaScript syntax, eight Python tests (including seven invalid milestone cases), and YAML parsing passed. Canonical GitHub access failed DNS resolution; baseline is local 0.0.04.01. Hosted execution, upstream action compatibility and immutable SHA pinning remain pending. No deployment or release was triggered.
+
+### 0.0.04.03
+Eleven Python tests passed; three privacy tests also passed under python -O. Static build, JS syntax, all 22 offline project dialogs and mock browser privacy checks passed. Browser navigation to a synthetic origin was blocked by administrator, so the privacy test injects the page and simulates storage and transport; no real analytics or contact requests. Actual cross-tab storage events, provider cookie behavior, real delivery, canonical source reconciliation and hosted Actions remain outstanding. Both integrations default to disabled.
+
+
+## 0.0.04.04
+Local inventory validation and dynamic count regression checks; GitHub API DNS unavailable. Five indexed public repository records, no live launch checks. See PROJECT_ELIGIBILITY.md and PROJECT_ARTWORK.md.
+
+
+Local v0.0.04.05: 24 offline Chromium page/viewport checks (1440, 768, 390, 320 widths), 22 project dialogs, selected contrast pairs, keyboard/focus, card fallback, group search, unique launch labels and mock privacy passed. Actual hosted navigation, CI installation and execution, real touch devices and comprehensive accessibility remain pending.
+
+## 0.0.04.06 — Consolidated 0.0.04
+15 Python tests, three optimized-mode privacy tests, static build, JS syntax, all catalog dialogs, mock privacy and 24 responsive combinations passed. YAML parsed and trigger/job dependencies checked. Playwright 1.57.0 with system Chromium 144.0.7559.96 passed; managed browser installation and hosted execution not tested. GitHub ls-remote failed DNS. No remote changes.
+
+### Architecture findings
+- H01: locally corrected for revised continuous deployment policy; hosted gate pending. H02: native form and mock POST verified; provider delivery pending. H03: canonical reconciliation blocked by DNS. H04: five indexed public records previously corroborated; all live eligibility/fork and launch checks pending. H05: current deployed version unverified.
+- M01/M02: local hygiene and clean build implementation retained; canonical cleanup pending. M03/M04: portable CI gates and local override verified; managed installation/hosted run pending. M05/M06/M07: local accessible names, dynamic counts and explicit validation passed. M08/M11: scoped permissions and newer checkout/setup actions; upstream compatibility, Pages action runtime and SHA pinning pending. M09: asset inventory complete, rights pending. M10: mock consent passed; actual storage synchronization and provider behavior pending.
+- L01/L02: heading and UTC build-year corrected. L03: version-specific notes passed. L04/L05: group behavior and distinct metadata passed locally. L06: substantive About/Publications content deferred. L07: obsolete patch instructions removed locally; delete manually on application.
+- Acceptance requires canonical source comparison, hosted deployment and navigation checks, eligibility and rights review, and owner approval. Physical devices, screen readers and comprehensive accessibility remain unverified.

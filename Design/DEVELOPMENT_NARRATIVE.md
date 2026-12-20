@@ -27,3 +27,18 @@ Replayed subrelease patches 01–08 over the available v0.0.02 patch and preview
 
 ## 0.0.04.01
 Main pushes deploy after regression gates; milestone publishing remains manual and main-only. Local baseline is consolidated 0.0.03; prior browser inspection confirms matching workflow contents and version, but GitHub clone failed (DNS), so byte-level reconciliation is pending. Remove obsolete PATCH-INSTRUCTIONS.txt manually if present. No remote changes.
+
+### 0.0.04.02 — Milestone publishing hardening
+Separated read-only verification from release publication; disabled persisted checkout credentials; added milestone/version/changelog validation, existing-tag guard and focused tests. Updated checkout and Python setup to Node 24-generation major versions. Pages-specific actions and immutable SHA pinning remain pending upstream verification. Continuous main deployment remains independent.
+
+### 0.0.04.03 — Security and privacy
+H02: native dialog form and initially disabled controls prevent network fallback; explicit POST uses no credentials or redirects. M07: explicit metadata/configuration errors survive optimized Python; public fields are allowlisted. M10: stored consent applied before tracking, disable flag and storage listener handle withdrawal. Mock-only browser checks passed; real provider and cross-tab verification pending. No remote changes.
+
+
+0.0.04.04: Preserved curated inventory; validated classifications and same-repository launch paths; replaced fixed test counts; recorded indexed evidence and asset-level provenance. Live verification and rights confirmation remain pending.
+
+
+v0.0.04.05: Added portable Playwright launcher, CI browser gates, semantic catalog groups with search-aware visibility, distinct launch labels and per-page descriptions. Offline browser tests passed; hosted verification remains pending.
+
+### 0.0.04.06 — Consolidation
+Replayed all five subrelease archives in order over the available local tree. Finalized VERSION 0.0.04, updated the verification heading, generated copyright year in UTC at build time, and aligned the Playwright pin with the installed 1.57.0 client. Removed obsolete patch instructions locally; ZIP recipients must delete them manually. Canonical checkout and hosted acceptance remain pending.

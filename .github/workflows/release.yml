@@ -3,32 +3,60 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Accepted milestone version (X.Y.00)
+        description: Explicitly accepted milestone version (X.Y.00)
         required: true
         type: string
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: academicwebsite-milestone-release
+  cancel-in-progress: false
 jobs:
-  release:
+  verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify accepted version and source
         env:
           VERSION_INPUT: ${{ inputs.version }}
         run: |
-          [[ "$VERSION_INPUT" =~ ^[0-9]+\.[0-9]+\.00$ ]]
-          test "$VERSION_INPUT" = "$(cat VERSION)"
+          python scripts/release_notes.py "$VERSION_INPUT" "$RUNNER_TEMP/release-notes.md"
           python -m unittest discover -s tests -v
           node --check js/site.js
           python scripts/build.py
-          git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
-      - name: Publish release
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Browser regression gate
+        run: |
+          python tests/responsive_injected.py
+          python tests/dialog_injected.py
+          python tests/privacy_browser.py
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Package and publish verified milestone
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION_INPUT: ${{ inputs.version }}
-        run: gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$GITHUB_SHA" --title "v$VERSION_INPUT" --notes-file CHANGELOG.md
+        run: |
+          python3 scripts/release_notes.py "$VERSION_INPUT" "$RUNNER_TEMP/release-notes.md"
+          # Refuse existing tags, including tags without a release. API errors fail closed.
+          tags=$(git ls-remote --tags origin "refs/tags/v$VERSION_INPUT")
+          test -z "$tags"
+          git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
+          gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$GITHUB_SHA" --title "v$VERSION_INPUT" --notes-file "$RUNNER_TEMP/release-notes.md"

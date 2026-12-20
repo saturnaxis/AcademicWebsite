@@ -2,6 +2,7 @@
 from pathlib import Path
 import base64,re,mimetypes
 from playwright.sync_api import sync_playwright
+from browser_support import chromium_options
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 def uri(path):
@@ -14,7 +15,8 @@ def contrast(a,b):
 for color in ('285d91','17695e','65458b','245b8d','4b5d6c','43566c','182c40'):
  assert contrast(color,'ffffff')>=4.5,color
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(**chromium_options())
+ descriptions=set()
  for name in ('home','education','research','games','publications','about'):
   path=SITE/'index.html' if name=='home' else SITE/name/'index.html'
   html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
@@ -22,17 +24,27 @@ with sync_playwright() as p:
   css=(ROOT/'css/site.css').read_text().replace('../assets/images/carina.jpg',uri(ROOT/'assets/images/carina.jpg'))
   for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
    page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   page.route('**/*',lambda route:route.abort());page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   description=page.locator('meta[name=description]').get_attribute('content');assert description
+   if width==1440: assert description not in descriptions;descriptions.add(description)
+   assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, follow'
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
    page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
    page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
    for selector in ('[data-contact]','[data-privacy]','[data-project-detail]'):
     opener=page.locator(selector).first
     if not opener.count():continue
-    opener.click();d=page.locator('dialog[open]');r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
+    opener.focus();page.keyboard.press('Enter');d=page.locator('dialog[open]');r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
     assert d.locator('.close').bounding_box()['height']>=44
+    for _ in range(8):
+     page.keyboard.press('Tab');assert page.evaluate('document.querySelector("dialog[open]").contains(document.activeElement) || document.activeElement===document.body')
     page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement')
    if name in ('education','research','games'):
+    links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
+    assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
+    assert page.locator('.catalog-group h2').count()>0
+    page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
+    page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0
     img=page.locator('img[data-fallback]').first
     img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
     page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")

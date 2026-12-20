@@ -118,3 +118,5 @@ dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
 :focus-visible{outline:3px solid #a65d00;outline-offset:3px}
 .header :focus-visible,footer :focus-visible,.hero :focus-visible{outline-color:#f8cc78}
 @media(max-width:600px){.dialog-inner{padding:24px 16px}.dialog-inner .actions>*{max-width:100%}.brand{white-space:normal}.hero-copy h1{overflow-wrap:anywhere}.category-nav a{min-width:44px}.search input{font-size:16px}}
+
+.catalog-groups{display:grid;gap:28px}.catalog-group>h2{font-size:1.3rem;letter-spacing:-.015em;margin-bottom:12px;color:var(--ink)}

@@ -4,11 +4,14 @@
 Baseline first release: data-driven dashboard, profile, research summary, publication links, contact preview, deployment workflow.
 
 ## v0.0.02 — multipage architecture (implemented)
-Six pages, shared navigation and dialogs, verification-only pushes and milestone release workflow.
+Six pages, shared navigation and dialogs, original verification-only pushes and milestone release workflow (superseded by v0.0.04).
 
 ## v0.0.03 — visual identity and project presentation
 - Review homepage hierarchy with owner; improve project tile visual treatments using project-specific approved covers/screenshots.
 - Confirm each project's public title, intended audience, release/development status and featured ordering.
+
+## v0.0.04 — architecture corrections
+Continuous deployment on successful main builds, manual milestone publishing, privacy safeguards, curated inventory validation and CI browser gates. External acceptance pending.
 
 ## v0.2.00–v0.5.00 — content milestones
 - Integrate current teaching and prior teaching archive, service and mentorship where appropriate.
@@ -19,7 +22,7 @@ Six pages, shared navigation and dialogs, verification-only pushes and milestone
 - Set up Formspree (or approved equivalent), configure spam/rate limits, validate real delivery privately.
 - Set up GA4, test consent and events without personal data.
 - Check SEO metadata, accessibility, legacy URLs, and mobile/tablet layouts.
-- Add automated browser tests to CI after establishing dependencies.
+- Expand existing CI browser tests and verify hosted navigation and accessibility.
 
 ## v0.8.00–v1.0.00 — pre-launch and transition
 Target May 15, 2027; Wix Light plan expires June 20, 2027.

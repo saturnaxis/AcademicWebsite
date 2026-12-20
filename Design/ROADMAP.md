@@ -22,8 +22,8 @@ The v0.1.00 milestone requires a separate audit and owner acceptance.
 | Subrelease | Scope | Status |
 |---|---|---|
 | 0.0.04.01 | Source reconciliation, continuous deployment, clean builds | Implemented locally; reconciliation pending |
-| 0.0.04.02 | Release automation and workflow hardening | Planned |
-| 0.0.04.03 | Security and privacy | Planned |
-| 0.0.04.04 | Inventory and asset provenance | Planned |
-| 0.0.04.05 | Accessibility and responsive verification | Planned |
-| 0.0.04.06 | Consolidation and acceptance | Planned |
+| 0.0.04.02 | Release automation and workflow hardening | Implemented locally; external acceptance pending |
+| 0.0.04.03 | Security and privacy | Implemented locally; external acceptance pending |
+| 0.0.04.04 | Inventory and asset provenance | Implemented locally; external acceptance pending |
+| 0.0.04.05 | Accessibility and responsive verification | Implemented locally; external acceptance pending |
+| 0.0.04.06 | Consolidation and acceptance | Implemented locally; external acceptance pending |

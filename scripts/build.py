@@ -1,20 +1,49 @@
 #!/usr/bin/env python3
 """Build the static portfolio, with relative links for project Pages hosting."""
-import argparse, html, json, shutil
+import argparse, html, json, shutil, re
 from pathlib import Path
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=('home','education','research','games','publications','about')
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def esc(value):return html.escape(str(value),quote=True)
 def safe_json(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+GROUPS = {'education': ('Current course resources','Companion references','Course archives'), 'research': ('Planetary orbital stability','Exomoons and tides','Climate and habitability','Research guides and tutorials'), 'games': ('Research-inspired action','Physics puzzles and exploration','Science fiction and exploration')}
+def require(condition, message):
+    if not condition: raise ValueError(message)
+def validate_config(config):
+    require(isinstance(config, dict) and set(config)=={'analyticsMeasurementId','contactEndpoint'}, 'Configuration must contain only the two public integration identifiers')
+    for key, pattern in [('analyticsMeasurementId',r'G-[A-Z0-9]+'),('contactEndpoint',r'https://formspree\.io/f/[A-Za-z0-9]+')]:
+        value=config[key]
+        require(isinstance(value,str) and (not value or re.fullmatch(pattern,value)), f'Invalid public configuration: {key}')
+def validate_projects(projects):
+    require(isinstance(projects,list), 'Projects must be a list')
+    seen=set()
+    for p in projects:
+        require(isinstance(p,dict), 'Project must be an object')
+        require(set(p)<= {'id','category','title','kind','description','repo','homepage','public','featured','group','artwork'}, 'Unexpected project metadata field')
+        for key in ('id','category','title','kind','description','repo','group'):
+            require(isinstance(p.get(key),str) and p[key].strip(), f'Missing or invalid project field: {key}')
+        ident=p['id']; category=p['category']
+        require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',ident) and ident.lower() not in seen, 'Invalid or duplicate project identifier')
+        seen.add(ident.lower())
+        require(p.get('public') is True and p['repo']==f'https://github.com/saturnaxis/{ident}', f'Invalid public repository: {ident}')
+        require(category in ('education','research','games'), f'Invalid category: {ident}')
+        require(p['group'] in GROUPS[category], f'Invalid group: {ident}')
+        require('homepage' in p, f'Missing homepage: {ident}')
+        homepage=p['homepage']
+        require(homepage is None or isinstance(homepage,str), f'Invalid homepage: {ident}')
+        if homepage:
+            require(re.fullmatch(r'https://saturnaxis\.github\.io/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/?',homepage) and all(x not in ('.','..') for x in urlparse(homepage).path.split('/')) and urlparse(homepage).path.split('/')[1].lower()==ident.lower(), f'Invalid homepage: {ident}')
+        if 'featured' in p: require(isinstance(p['featured'],bool), f'Invalid featured flag: {ident}')
+        if 'artwork' in p:
+            art=p['artwork']; require(isinstance(art,dict) and set(art)=={'path','alt','credit'} and all(isinstance(v,str) for v in art.values()), f'Invalid artwork metadata: {ident}')
+            path=art['path']; asset=(ROOT/path).resolve()
+            require(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+',path) and asset.is_relative_to((ROOT/'assets/images').resolve()) and asset.is_file() and art['credit'].strip(), f'Invalid artwork: {ident}')
 def load():
     projects=json.loads(read('data/projects.json'));config=json.loads(read('data/config.json'))
-    assert len({p['id'] for p in projects})==len(projects)
-    for p in projects:
-        assert p['public'] is True and p['repo']==f"https://github.com/saturnaxis/{p['id']}"
-        assert p['category'] in ('education','research','games')
-        if p['homepage']:assert urlparse(p['homepage']).scheme=='https' and urlparse(p['homepage']).hostname=='saturnaxis.github.io'
+    validate_config(config);validate_projects(projects)
     return projects,config
 def section(name):return read(f'sections/{name}.html')
 def project_art(p,root):
@@ -22,38 +51,39 @@ def project_art(p,root):
     fallback=f'{root}assets/images/tile-{category}.svg'
     if artwork:
         path=artwork['path']
-        assert path.startswith('assets/images/') and '..' not in Path(path).parts
-        assert (ROOT/path).is_file() and artwork.get('credit')
         alt=artwork.get('alt','')
         return f'<div class="project-art"><img src="{esc(root+path)}" data-fallback="{esc(fallback)}" alt="{esc(alt)}" width="640" height="360" loading="lazy" decoding="async"></div>'
     return f'<div class="project-art"><img src="{esc(fallback)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>'
 def render(page='home'):
     projects,config=load();root='' if page=='home' else '../';cards=[]
     selected=[p for p in projects if p['category']==page]
-    if page=='education':
-        order=('Current course resources','Companion references','Course archives')
-        selected.sort(key=lambda p:order.index(p['group']))
-    if page=='research':
-        order=('Planetary orbital stability','Exomoons and tides','Climate and habitability','Research guides and tutorials')
-        selected.sort(key=lambda p:order.index(p['group']))
+    if page in GROUPS:
+        selected.sort(key=lambda p:GROUPS[page].index(p['group']))
+    previous_group=None
     for p in selected:
         link=p['homepage'] or p['repo'];words=' '.join(str(p.get(k,'')) for k in ('title','kind','description','id','category','group')).lower()
-        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
+        if p['group'] != previous_group:
+            if previous_group is not None: cards.append('</div></section>')
+            cards.append(f'<section class="catalog-group"><h2>{esc(p["group"])}</h2><div class="project-grid">')
+            previous_group=p['group']
+        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
+    if previous_group is not None: cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')
     elif page in ('education','research','games'):
         intro=section('research') if page=='research' else ''
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         category_nav='<nav class="category-nav" aria-label="Project categories"><a href="../index.html#projects">Dashboard</a>'+''.join(f'<a href="../{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in ("education","research","games"))+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{page.title()}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if page=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore three Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{page.title()}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if page=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
-    subs={'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'education':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
+    subs={'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(descriptions[page]),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
     result=result.replace('id="project-launch"','id="project-launch" target="_blank" rel="noopener noreferrer"').replace('id="project-repo"','id="project-repo" target="_blank" rel="noopener noreferrer"')
     current=root+('index.html' if page=='home' else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
-    assert '@@' not in result
+    require('@@' not in result, 'Unresolved template token')
     return result
 def build(out):
     out = Path(out)

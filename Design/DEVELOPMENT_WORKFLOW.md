@@ -15,3 +15,8 @@
 
 ## Verification gates
 Run the static build, Python regression tests and JavaScript syntax check for each subrelease. Add focused checks for the changed scope. Visual or interaction changes require browser checks on desktop, tablet and mobile before acceptance. Record unavailable checks as pending. Review privacy, asset rights, public repository status and legacy routes at milestones.
+
+Milestone publishing is manually dispatched on main after owner acceptance. Verification uses read-only permissions; publication alone receives contents write. The exact verified commit is archived, existing tags are rejected, and only the matching completed changelog section is published. Main-branch deployment is independent of release publication.
+
+
+Browser gates run before Pages upload and milestone publication. Install with `python -m pip install -r requirements-browser.txt` and `python -m playwright install chromium` (Linux CI uses `--with-deps`). Optional CHROMIUM_PATH selects an installed browser. Run responsive_injected.py, dialog_injected.py and privacy_browser.py from tests/ after building.

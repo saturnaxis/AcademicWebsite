@@ -11,6 +11,12 @@ const analyticsValid = /^G-[A-Z0-9]+$/.test(config.analyticsMeasurementId || '')
 const endpointValid = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(config.contactEndpoint || '');
 function getConsent(){try{return localStorage.getItem('bq-analytics');}catch{return null;}}
 function setConsent(value){try{localStorage.setItem('bq-analytics',value);}catch{}}
+function applyConsent(allowed){
+  analyticsConsent=analyticsValid && allowed;
+  if(analyticsValid)window['ga-disable-'+config.analyticsMeasurementId]=!analyticsConsent;
+  if(analyticsConsent)enableAnalytics();
+  analyticsStatus();
+}
 function event(name, params = {}){
   if(analyticsLoaded && analyticsConsent && typeof window.gtag === 'function') window.gtag('event',name,params);
 }
@@ -29,10 +35,10 @@ function analyticsStatus(){
   $('#allow-analytics').disabled=!analyticsValid;
   $('#deny-analytics').disabled=!analyticsValid;
 }
-if(getConsent()==='allow'){analyticsConsent=true;enableAnalytics();}
-$('#allow-analytics').addEventListener('click',()=>{analyticsConsent=true;setConsent('allow');window['ga-disable-'+config.analyticsMeasurementId]=false;enableAnalytics();analyticsStatus();});
-$('#deny-analytics').addEventListener('click',()=>{analyticsConsent=false;setConsent('deny');if(analyticsValid)window['ga-disable-'+config.analyticsMeasurementId]=true;analyticsStatus();});
-analyticsStatus();
+$('#allow-analytics').addEventListener('click',()=>{if(analyticsValid){setConsent('allow');applyConsent(true);}});
+$('#deny-analytics').addEventListener('click',()=>{setConsent('deny');applyConsent(false);});
+window.addEventListener('storage',e=>{if(e.key==='bq-analytics'||e.key===null)applyConsent(getConsent()==='allow');});
+applyConsent(getConsent()==='allow');
 
 function filter(category){
   active=categories.includes(category)?category:'all';
@@ -45,6 +51,7 @@ function filter(category){
     card.hidden=!(same&&matches);
     count+=Number(!card.hidden);
   });
+  $$('.catalog-group').forEach(group=>{group.hidden=!group.querySelector('.project-card:not([hidden])');});
   $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
   $$('.category[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===active)));
   $('#result-count').textContent=count+' project'+(count===1?'':'s');
@@ -82,9 +89,11 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-description').textContent=p.description;
   $('#project-launch').href=p.homepage||p.repo;
   $('#project-launch').textContent=p.homepage?'Open project ↗':'Open repository ↗';
+  $('#project-launch').setAttribute('aria-label',(p.homepage?'Open project: ':'Open repository: ')+p.title+' (opens in new tab)');
   $('#project-launch').dataset.launch=p.id;
   $('#project-repo').href=p.repo;
   $('#project-repo').hidden=!p.homepage;
+  $('#project-repo').setAttribute('aria-label','GitHub repository: '+p.title+' (opens in new tab)');
   $('#project-repo').dataset.launch=p.id;
   openDialog($('#project-dialog'));event('project_detail_view',{project_id:p.id,project_category:p.category});
 }));
@@ -98,14 +107,18 @@ if(endpointValid){$('#contact-note').textContent='Send a message using our conta
 $('#contact-form').addEventListener('submit',async e=>{
   e.preventDefault();const form=e.currentTarget;const status=$('#form-status');const submit=$('#send-button');
   if(!form.reportValidity())return;
-  if(!endpointValid){status.textContent='Preview complete. No message was sent or stored.';return;}
+  if(!endpointValid){form.reset();status.textContent='Preview complete. No message was sent or stored.';return;}
+  if(form.elements._gotcha.value){form.reset();status.textContent='Unable to send. Please try again later.';return;}
   submit.disabled=true;status.textContent='Sending…';
   try{
-    const response=await fetch(config.contactEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    const response=await fetch(config.contactEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
     if(!response.ok)throw new Error('Delivery failed');
     status.textContent='Message sent. Thank you.';form.reset();event('contact_submit');
   }catch{status.textContent='Unable to send. Please try again later.';}finally{submit.disabled=false;}
 });
+// Enable controls only after the safe submit handler is installed.
+$('#contact-fields').disabled=false;
+$('#send-button').disabled=false;
 filter('all');
 // Legacy contact URL redirects to this hash.
 function openContactFromHash(){if(location.hash==='#contact')openDialog($('#contact-dialog'));}

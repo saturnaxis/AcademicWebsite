@@ -1,8 +1,12 @@
 # Changelog
 
-## v0.0.04 — Architecture corrections (in development)
+## v0.0.04 — Architecture corrections
 - Deploy verified main-branch updates continuously; reserve official releases for accepted milestones.
 - Clean generated output and strengthen repository hygiene.
+- Validate accepted milestone versions and publish only their changelog entry with restricted workflow permissions.
+- Prevent native contact submission and validate public metadata; enforce analytics opt-in and withdrawal.
+- Validate project classifications and destination paths, derive regression counts from the catalog, and record eligibility and artwork evidence.
+- Gate deployment and milestone publication on portable browser checks; improve accessible launch labels, catalog headings and page metadata.
 
 ## v0.0.03 — Visual Identity
 - Formalized the incremental development workflow.

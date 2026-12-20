@@ -1,4 +1,5 @@
 import tempfile, unittest, sys, re
+from datetime import datetime, timezone
 from pathlib import Path
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'));import build
@@ -12,14 +13,17 @@ class Parser(HTMLParser):
   if tag=='img':self.images.append(a)
   if tag=='h1':self.h1+=1
 class TestBuild(unittest.TestCase):
+ def test_footer(self):
+  for page in build.PAGES:
+   source=build.render(page); self.assertIn(f"© {datetime.now(timezone.utc).year} Billy Quarles",source); self.assertIn("v"+build.read("VERSION").strip(),source)
  def test_catalog(self):
-  projects,config=build.load();self.assertEqual(len(projects),22);self.assertEqual(config,{'analyticsMeasurementId':'','contactEndpoint':''})
+  projects,config=build.load();self.assertTrue(projects);self.assertEqual(config,{'analyticsMeasurementId':'','contactEndpoint':''})
  def test_education(self):
-  projects,_=build.load(); edu=[p for p in projects if p["category"]=="education"]; self.assertEqual(len({p["artwork"]["path"] for p in edu}),11); self.assertEqual({p["group"] for p in edu},{"Current course resources","Companion references","Course archives"}); self.assertIn("course archives",build.render("education"))
+  projects,_=build.load(); edu=[p for p in projects if p["category"]=="education"]; self.assertEqual(len({p["artwork"]["path"] for p in edu}),len(edu)); self.assertEqual({p["group"] for p in edu},{"Current course resources","Companion references","Course archives"}); self.assertIn("course archives",build.render("education"))
  def test_research(self):
-  projects,_=build.load(); research=[p for p in projects if p["category"]=="research"]; self.assertEqual(len(research),8); self.assertEqual(len({p["artwork"]["path"] for p in research}),8); self.assertEqual({p["group"] for p in research},{"Planetary orbital stability","Exomoons and tides","Climate and habitability","Research guides and tutorials"}); source=build.render("research"); parser=Parser(); parser.feed(source); self.assertEqual(len(parser.cards),8); self.assertTrue(any("exomoons and tides" in a["data-search"] for a in parser.cards)); self.assertEqual(sum(bool(p["homepage"]) for p in research),2)
+  projects,_=build.load(); research=[p for p in projects if p["category"]=="research"];  self.assertEqual(len({p["artwork"]["path"] for p in research}),len(research)); self.assertEqual({p["group"] for p in research},{"Planetary orbital stability","Exomoons and tides","Climate and habitability","Research guides and tutorials"}); source=build.render("research"); parser=Parser(); parser.feed(source); self.assertEqual(len(parser.cards),len(research)); self.assertTrue(any("exomoons and tides" in a["data-search"] for a in parser.cards))
  def test_games(self):
-  projects,_=build.load(); games=[p for p in projects if p["category"]=="games"]; self.assertEqual(len(games),3); self.assertEqual(len({p["artwork"]["path"] for p in games}),3); self.assertTrue(all(p["homepage"] and p["group"] for p in games)); parser=Parser(); parser.feed(build.render("games")); self.assertEqual(len(parser.cards),3); self.assertTrue(any("platformer" in a["data-search"] for a in parser.cards)); self.assertTrue(any("point-and-click" in a["data-search"] for a in parser.cards)); self.assertTrue(any("role-playing" in a["data-search"] for a in parser.cards))
+  projects,_=build.load(); games=[p for p in projects if p["category"]=="games"];  self.assertEqual(len({p["artwork"]["path"] for p in games}),len(games)); self.assertTrue(all(p["homepage"] and p["group"] for p in games)); parser=Parser(); parser.feed(build.render("games")); self.assertEqual(len(parser.cards),len(games)); self.assertTrue(any("platformer" in a["data-search"] for a in parser.cards)); self.assertTrue(any("point-and-click" in a["data-search"] for a in parser.cards)); self.assertTrue(any("role-playing" in a["data-search"] for a in parser.cards))
  def test_navigation_dialog(self):
   for page in build.PAGES:
    source=build.render(page);self.assertIn('id="project-image"',source);self.assertIn('aria-describedby="project-description"',source);self.assertIn('id="project-launch" target="_blank" rel="noopener noreferrer"',source)
@@ -28,7 +32,9 @@ class TestBuild(unittest.TestCase):
  def test_pages(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);build.build(root)
-   for page,count in zip(build.PAGES,[0,11,8,3,0,0]):
+   projects,_=build.load()
+   for page in build.PAGES:
+    count=sum(p["category"]==page for p in projects)
     path=root/'index.html' if page=='home' else root/page/'index.html';source=path.read_text();p=Parser();p.feed(source)
     self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
     if count:

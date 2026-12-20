@@ -1,12 +1,16 @@
 """Optional local browser smoke test; requires playwright and Chromium."""
-import os
+import os, json
+from pathlib import Path
+projects=json.loads((Path(__file__).resolve().parents[1]/"data/projects.json").read_text())
 from playwright.sync_api import sync_playwright
+from browser_support import chromium_options
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ b=p.chromium.launch(**chromium_options());page=b.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  base=os.getenv('TEST_URL','http://127.0.0.1:8089/')
  for width in (1440,768,390):
   page.set_viewport_size({'width':width,'height':900});page.goto(base)
-  for cat,count in [('education',11),('research',8),('games',3)]:
+  for cat in ('education','research','games'):
+   count=sum(p['category']==cat for p in projects)
    page.goto(base);page.locator('.category.'+cat).click();assert page.locator('.project-card:visible').count()==count
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    opener=page.locator('.project-card h3 button').first;opener.click();assert page.locator('#project-dialog').evaluate('(x)=>x.open');assert page.locator('#project-launch').get_attribute('target')=='_blank';assert page.locator('#project-image').is_visible();assert page.locator('#project-category-link').get_attribute('href')=='../'+cat+'/';page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement')
