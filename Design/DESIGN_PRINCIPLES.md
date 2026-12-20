@@ -10,3 +10,6 @@
 8. Optional GA4 opt-in only with explicit privacy preferences. No trackers load when configuration is empty or consent is absent. Confirm analytics settings and privacy disclosures before launch.
 9. Preserve existing production URLs and keep GitHub project websites independent. Use an independent Pages project repository and add the custom domain only when migration is approved.
 10. Version each release; maintain CHANGELOG, README and Design documentation. Use manageable subreleases and ask before any agentic handoff. Full source ZIP at the prototype baseline; later updates can be changed-files ZIPs unless a milestone calls for full source.
+11. Public repository; no private email, secrets, or unpublished personal information in any commit. Review assets and documents before committing.
+12. Category tiles navigate to dedicated pages; project titles and Details open modal summaries; external launches open new tabs. Shared navigation and contact on every page.
+13. X.Y.ZZ versioning; accepted X.Y.00 milestones create GitHub releases. Pushes verify only; deploy accepted releases or explicitly approved previews. Development pages use noindex, follow until launch.

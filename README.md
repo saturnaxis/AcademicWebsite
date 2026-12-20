@@ -2,7 +2,7 @@
 
 A personal academic portfolio connecting publicly available education resources, research repositories and science games in one place.
 
-Version **0.0.01** is an initial prototype. It is independent of the currently hosted Wix website.
+Version **0.0.02** is a multipage prototype. It is independent of the currently hosted Wix website.
 
 ## Preview
 
@@ -13,7 +13,7 @@ python scripts/build.py
 python -m http.server 8080 --directory _site
 ```
 
-Open http://localhost:8080. The build also supports an offline single-file preview: `python scripts/build.py --preview preview.html`.
+Open http://localhost:8080. The generated site contains separate category pages.
 
 ## Update project listings
 
@@ -24,7 +24,7 @@ Edit `data/projects.json` and rebuild. The list contains public, non-fork reposi
 1. Create a dedicated public repository named `AcademicWebsite` (or choose another name).
 2. Commit the source contents, including the hidden `.github` directory.
 3. In repository **Settings → Pages**, select **GitHub Actions** as the source.
-4. Push to `main` or run the build/deploy workflow manually.
+4. Push to `main` to verify; run the Pages workflow manually for an approved preview. For an accepted X.Y.00 milestone, run Publish accepted milestone with the matching VERSION, which explicitly dispatches the Pages workflow from the resulting tag (releases created with GITHUB_TOKEN do not trigger ordinary release events).
 5. Test the resulting project Pages URL before changing a custom domain.
 
 No domain configuration is included. The prototype intentionally does not migrate or replace the Wix site.
@@ -40,7 +40,7 @@ python -m unittest discover -s tests -v
 node --check js/site.js
 ```
 
-An additional Playwright smoke-test script is included. Install Playwright and Chromium locally, start the server on port 8089, generate the standalone preview one directory above the repository, and run `node tests/browser.cjs`. See `Design/VERIFICATION.md` for this release's actual test results.
+See `Design/VERIFICATION.md` for test scope.
 
 ## Assets
 

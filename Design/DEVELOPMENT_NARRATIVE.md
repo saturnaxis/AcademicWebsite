@@ -1,0 +1,2 @@
+# Development narrative
+0.0.02: Split the prototype into six pages using shared template and section fragments. Retained all 22 catalog entries and existing imagery. Added public repository privacy rules, noindex, release and verification workflows. No external services configured or DNS changed. Incremental releases use changed-files ZIPs; accepted milestones use full source and changed-files ZIPs.

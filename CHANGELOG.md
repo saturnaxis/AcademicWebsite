@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.02
+- Dedicated Education, Research, Games, Publications and About pages.
+- Shared navigation, modal contact and project details; external launches in new tabs.
+- Preview noindex, milestone release workflow and verification-only pushes.
+- Added roadmap, migration checklist and privacy rules.
+
 ## 0.0.01 — 2026-12-20
 
 - 0.0.01.01: Created standalone project structure, design principles, content inventory and delivery plan.

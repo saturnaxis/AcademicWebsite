@@ -36,6 +36,7 @@ analyticsStatus();
 
 function filter(category){
   active=categories.includes(category)?category:'all';
+  if(!$('#search'))return;
   const query=$('#search').value.trim().toLowerCase();
   let count=0;
   $$('.project-card').forEach(card=>{
@@ -55,7 +56,7 @@ function choose(category){
 $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.filter)));
 $$('.category[data-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.category)));
 $$('[data-go-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.goCategory)));
-$('#search').addEventListener('input',()=>filter(active));
+$('#search')?.addEventListener('input',()=>filter(active));
 function openDialog(dialog){if(!dialog.open)dialog.showModal();}
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));

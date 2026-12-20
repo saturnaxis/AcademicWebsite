@@ -1,0 +1,38 @@
+name: Publish accepted milestone
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Accepted milestone version (X.Y.00)
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify accepted version and source
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION_INPUT" =~ ^[0-9]+\.[0-9]+\.00$ ]]
+          test "$VERSION_INPUT" = "$(cat VERSION)"
+          python -m unittest discover -s tests -v
+          node --check js/site.js
+          git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_INPUT: ${{ inputs.version }}
+        run: gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$GITHUB_SHA" --title "v$VERSION_INPUT" --notes-file CHANGELOG.md
+      - name: Deploy accepted tag explicitly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_INPUT: ${{ inputs.version }}
+        run: gh workflow run pages.yml --ref "v$VERSION_INPUT"
