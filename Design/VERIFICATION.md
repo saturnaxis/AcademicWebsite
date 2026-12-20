@@ -25,3 +25,8 @@ Six static regression tests, JS syntax and build passed. Offline Chromium checks
 
 ### v0.0.03.09 — Consolidated v0.0.03
 Fresh static build, six regression tests, JS syntax, all 22 offline dialog checks and 24 offline responsive combinations passed. Responsive suite also checks seven selected contrast pairs and 12 forced card fallback cases. Reconstructed baseline uses the v0.0.02 patch and preview assets/config, not a verified full original source checkout. Live navigation, deployed asset delivery, physical devices, screen readers, comprehensive WCAG review, remote Actions, repository visibility and original image rights remain pending. Contact and analytics remain disabled. No deployment or milestone advancement.
+
+## 0.0.04.01
+Main pushes deploy after regression gates; milestone publishing remains manual and main-only. Local baseline is consolidated 0.0.03; prior browser inspection confirms matching workflow contents and version, but GitHub clone failed (DNS), so byte-level reconciliation is pending. Remove obsolete PATCH-INSTRUCTIONS.txt manually if present. No remote changes.
+
+Local results: six Python tests, JS syntax, static build, stale output removal, unrecognized directory protection, version/noindex and YAML structure checks passed. Hosted Actions execution pending.

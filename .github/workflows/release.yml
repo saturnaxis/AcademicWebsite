@@ -8,9 +8,9 @@ on:
         type: string
 permissions:
   contents: write
-  actions: write
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,14 +25,10 @@ jobs:
           test "$VERSION_INPUT" = "$(cat VERSION)"
           python -m unittest discover -s tests -v
           node --check js/site.js
+          python scripts/build.py
           git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION_INPUT: ${{ inputs.version }}
         run: gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$GITHUB_SHA" --title "v$VERSION_INPUT" --notes-file CHANGELOG.md
-      - name: Deploy accepted tag explicitly
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION_INPUT: ${{ inputs.version }}
-        run: gh workflow run pages.yml --ref "v$VERSION_INPUT"

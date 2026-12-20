@@ -56,6 +56,16 @@ def render(page='home'):
     assert '@@' not in result
     return result
 def build(out):
+    out = Path(out)
+    if out.is_symlink():
+        raise ValueError("Build output must not be a symlink")
+    out = out.resolve()
+    if out == ROOT or out in ROOT.parents or any(out == ROOT/d or ROOT/d in out.parents or out in (ROOT/d).parents for d in ('assets','css','js','data','sections','scripts','tests','Design','.github')):
+        raise ValueError("Build output overlaps source directories")
+    if out.exists() and any(out.iterdir()):
+        if not (out/'.nojekyll').is_file() or not (out/'index.html').is_file():
+            raise ValueError("Refusing to clean an unrecognized output directory")
+        shutil.rmtree(out)
     out.mkdir(parents=True,exist_ok=True)
     for page in PAGES:
         directory=out if page=='home' else out/page;directory.mkdir(exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')

@@ -12,7 +12,7 @@
 10. Follow the Instant-first development procedure in DEVELOPMENT_WORKFLOW.md. Maintain VERSION, CHANGELOG and Design documentation; keep README user-facing. Obtain explicit permission before any agentic handoff.
 11. Public repository; no private email, secrets, or unpublished personal information in any commit. Review assets and documents before committing.
 12. Category tiles navigate to dedicated pages; project titles and Details open modal summaries; external launches open new tabs. Shared navigation and contact on every page.
-13. X.Y.ZZ versioning; accepted X.Y.00 milestones create GitHub releases. Pushes verify only; deploy accepted releases or explicitly approved previews. Development pages use noindex, follow until launch.
+13. X.Y.ZZ versioning; accepted X.Y.00 milestones create GitHub releases. Successful main-branch pushes deploy the preview; official releases require explicit milestone approval. Development pages use noindex, follow until launch.
 
 14. Keep the changelog concise and cumulative at parent-release level; detailed subrelease decisions belong in the development narrative.
 15. Prioritize a compact academic homepage, readable affiliation, and prominent category entry points. Preserve original imagery and avoid unnecessary decorative dependencies.

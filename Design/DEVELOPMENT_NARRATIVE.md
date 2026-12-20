@@ -24,3 +24,6 @@ Expanded touch targets and focus visibility, made skip target focusable, strengt
 
 ### v0.0.03.09 — Consolidation
 Replayed subrelease patches 01–08 over the available v0.0.02 patch and preview assets/configuration. Finalized VERSION 0.0.03 and the six-bullet parent changelog; refreshed README and removed transient patch instructions from the working tree. No milestone advancement or deployment. Awaiting owner acceptance.
+
+## 0.0.04.01
+Main pushes deploy after regression gates; milestone publishing remains manual and main-only. Local baseline is consolidated 0.0.03; prior browser inspection confirms matching workflow contents and version, but GitHub clone failed (DNS), so byte-level reconciliation is pending. Remove obsolete PATCH-INSTRUCTIONS.txt manually if present. No remote changes.

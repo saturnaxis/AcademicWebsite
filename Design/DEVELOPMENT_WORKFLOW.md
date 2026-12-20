@@ -11,7 +11,7 @@
 - Deliver changed-files ZIPs for incremental work, with paths relative to the repository root and explicit baseline/overlay instructions. Do not package generated build output, caches or secrets.
 - At consolidation, verify the complete release, remove the subrelease suffix, and provide the cumulative changed-files ZIP relative to the preceding consolidated release.
 - At accepted X.Y.00 milestones, audit the repository, obtain owner acceptance, and provide full source and changed-files ZIPs. The release workflow must reject subrelease versions and only publish the accepted matching milestone.
-- Ordinary pushes verify only. Deploy accepted milestones or explicitly approved previews; never change production DNS without approval.
+- Every successful main-branch push deploys the development preview; official tags and releases require explicit milestone approval. Never change production DNS without approval.
 
 ## Verification gates
 Run the static build, Python regression tests and JavaScript syntax check for each subrelease. Add focused checks for the changed scope. Visual or interaction changes require browser checks on desktop, tablet and mobile before acceptance. Record unavailable checks as pending. Review privacy, asset rights, public repository status and legacy routes at milestones.

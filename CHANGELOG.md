@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.04 — Architecture corrections (in development)
+- Deploy verified main-branch updates continuously; reserve official releases for accepted milestones.
+- Clean generated output and strengthen repository hygiene.
+
 ## v0.0.03 — Visual Identity
 - Formalized the incremental development workflow.
 - Refined homepage typography, portrait placement and category hierarchy.
