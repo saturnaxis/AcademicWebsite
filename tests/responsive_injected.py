@@ -1,8 +1,8 @@
 """Offline Chromium layout and interaction checks with local artwork embedded."""
 from pathlib import Path
 import base64,re,mimetypes
-from playwright.sync_api import sync_playwright
-from browser_support import chromium_options
+from playwright.sync_api import sync_playwright, expect
+from browser_support import chromium_options, verify_closed
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 def uri(path):
@@ -34,11 +34,12 @@ with sync_playwright() as p:
    for selector in ('[data-contact]','[data-privacy]','[data-project-detail]'):
     opener=page.locator(selector).first
     if not opener.count():continue
-    opener.focus();page.keyboard.press('Enter');d=page.locator('dialog[open]');r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
+    opener.focus();page.keyboard.press('Enter');d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog"}[selector]);expect(d).to_be_visible();r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
     assert d.locator('.close').bounding_box()['height']>=44
     for _ in range(8):
      page.keyboard.press('Tab');assert page.evaluate('document.querySelector("dialog[open]").contains(document.activeElement) || document.activeElement===document.body')
-    page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement')
+    page.keyboard.press('Escape')
+    verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
    if name in ('education','research','games'):
     links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
     assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])

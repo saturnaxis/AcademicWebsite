@@ -20,3 +20,5 @@ Milestone publishing is manually dispatched on main after owner acceptance. Veri
 
 
 Browser gates run before Pages upload and milestone publication. Install with `python -m pip install -r requirements-browser.txt` and `python -m playwright install chromium` (Linux CI uses `--with-deps`). Optional CHROMIUM_PATH selects an installed browser. Run responsive_injected.py, dialog_injected.py and privacy_browser.py from tests/ after building.
+
+CI browser jobs use Ubuntu 24.04 with Playwright 1.57.0. Review runner and browser compatibility together before changing either pin. Dialog checks wait for dismissal and restored focus; do not bypass failures.

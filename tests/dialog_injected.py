@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
-from browser_support import chromium_options
+from browser_support import chromium_options, verify_closed
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -19,7 +19,8 @@ with sync_playwright() as p:
    assert page.locator('#project-launch').get_attribute('aria-label')!=page.locator('#project-repo').get_attribute('aria-label')
    assert page.locator('#project-repo').is_visible()==bool(proj['homepage']),proj['id']
    assert page.locator('#project-category-link').get_attribute('href')=='../'+cat+'/',proj['id']
-   page.keyboard.press('Escape');assert opener.evaluate('(x)=>x===document.activeElement'),proj['id']
+   page.keyboard.press('Escape')
+   verify_closed(page, page.locator("#project-dialog"), opener, f"{cat} {proj['id']}")
   assert not errors,errors
   page.close()
  b.close();print('PASS: all catalog dialogs, launch URLs, repository visibility, category links, Escape and focus restoration')

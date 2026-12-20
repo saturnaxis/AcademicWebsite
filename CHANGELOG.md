@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.05 — Hosted browser compatibility
+- Pin CI runners to Ubuntu 24.04 for Playwright 1.57.0.
+- Wait for dialog dismissal and focus restoration with contextual failure diagnostics.
+- Preserve browser regression gates and milestone-only release publication.
+
 ## v0.0.04 — Architecture corrections
 - Deploy verified main-branch updates continuously; reserve official releases for accepted milestones.
 - Clean generated output and strengthen repository hygiene.

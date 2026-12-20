@@ -42,3 +42,6 @@ v0.0.04.05: Added portable Playwright launcher, CI browser gates, semantic catal
 
 ### 0.0.04.06 — Consolidation
 Replayed all five subrelease archives in order over the available local tree. Finalized VERSION 0.0.04, updated the verification heading, generated copyright year in UTC at build time, and aligned the Playwright pin with the installed 1.57.0 client. Removed obsolete patch instructions locally; ZIP recipients must delete them manually. Canonical checkout and hosted acceptance remain pending.
+
+### v0.0.05 — CI compatibility hotfix
+Pin Ubuntu 24.04 and use retry-aware dialog dismissal/focus checks with page, viewport or project diagnostics. Keep all regression gates and manual milestone publication. Local checks passed; hosted confirmation pending.

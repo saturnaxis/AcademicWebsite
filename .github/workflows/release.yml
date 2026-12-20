@@ -41,7 +41,7 @@ jobs:
           python tests/privacy_browser.py
   release:
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
