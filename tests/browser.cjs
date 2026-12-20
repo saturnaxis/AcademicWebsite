@@ -1,0 +1,41 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+(async()=>{
+ const b=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
+ const page=await b.newPage({viewport:{width:1440,height:1000}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const base=process.env.TEST_URL||'http://127.0.0.1:8089/';
+ await page.goto(base);await page.waitForLoadState('load');
+ assert.equal(await page.locator('.project-card:visible').count(),22);
+ assert.equal(await page.locator('.portrait img').evaluate(x=>x.naturalWidth),480);
+ await page.screenshot({path:'/tmp/academic-desktop.png'});
+ await page.locator('.category[data-category=games]').click();
+ assert.equal(await page.locator('.project-card:visible').count(),3);
+ await page.getByRole('button',{name:'About Physics Quest: Research Run'}).click();
+ assert.equal(await page.locator('#project-dialog').evaluate(x=>x.open),true);
+ assert.equal(await page.locator('#project-launch').getAttribute('href'),'https://saturnaxis.github.io/PhysicsQuest/');
+ await page.keyboard.press('Escape');assert.equal(await page.locator('#project-dialog').evaluate(x=>x.open),false);
+ await page.getByRole('button',{name:'All',exact:true}).click();
+ await page.locator('#search').fill('physicist');assert.equal(await page.locator('.project-card:visible').count(),1);
+ await page.locator('#search').fill('zz-no-results');assert.equal(await page.locator('#empty').isVisible(),true);
+ await page.locator('#search').fill('');
+ await page.locator('nav').getByRole('button',{name:'Contact'}).click();
+ await page.locator('[name=name]').fill('Test User');await page.locator('[name=email]').fill('test@example.invalid');await page.locator('[name=subject]').selectOption('Other');await page.locator('[name=message]').fill('Testing preview');
+ await page.getByRole('button',{name:'Preview submission'}).click();
+ assert.match(await page.locator('#form-status').textContent(),/No message was sent/);
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'Privacy'}).click();assert.equal(await page.locator('#allow-analytics').isDisabled(),true);
+ await page.keyboard.press('Escape');
+ for(const width of [768,390]){
+  await page.setViewportSize({width,height:900});await page.goto(base);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:'/tmp/academic-'+width+'.png'});
+ }
+ await page.goto(base+'contact-me/');await page.waitForURL(/#contact$/);assert.equal(await page.locator('#contact-dialog').evaluate(x=>x.open),true);
+ await page.goto('file://'+path.resolve('../AcademicWebsite-0.0.01-preview.html'));assert.equal(await page.locator('.project-card:visible').count(),22);
+ await page.locator('.category[data-category=games]').click();assert.equal(await page.locator('.project-card:visible').count(),3);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: desktop, tablet, mobile, filters, search, dialogs, contact preview, privacy, legacy route and offline preview.');
+ await b.close();
+})().catch(e=>{console.error(e);process.exit(1)});

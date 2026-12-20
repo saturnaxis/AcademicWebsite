@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Billy Quarles, planetary dynamicist and Assistant Professor of Physics & Astronomy. Explore open educational resources, research software, and science games.">
+<meta name="theme-color" content="#12243a">
+<title>Billy Quarles, PhD | Physics & Astronomy</title>
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">Billy Quarles<span>Planetary Dynamicist</span></a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About</a><button class="nav-contact" data-contact>Contact</button></nav>
+  </div>
+</header>
+<main id="main">
+<section id="home" class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy"><p class="eyebrow">Physics & Astronomy</p><h1>Billy Quarles, PhD</h1><p class="hero-role">Planetary Dynamicist · Educator</p><p class="affiliation">Assistant Professor at East Texas A&amp;M University</p><p class="hero-intro">I explore the dynamics and habitability of planetary systems and develop open resources that connect physics, computation, and scientific discovery.</p><div class="actions"><a class="button primary" href="#projects">Explore projects</a><a class="button outline" href="https://github.com/saturnaxis">GitHub</a></div></div>
+    <figure class="portrait"><img src="assets/images/portrait.jpg" alt="Professional portrait of Billy Quarles" width="480" height="610"></figure>
+  </div>
+</section>
+<section id="projects" class="wrap section">
+  <div class="section-heading"><div><p class="eyebrow dark">Project dashboard</p><h2>Explore my work</h2></div><p>Open textbooks, research code, and educational games from my public GitHub repositories.</p></div>
+  <div class="category-grid" aria-label="Project categories">
+    <button type="button" class="category education" data-category="education" aria-pressed="false"><span class="cat-mark" aria-hidden="true">∫</span><strong>Education</strong><span>Textbooks & course resources</span><small>@@EDUCATION_COUNT@@ projects →</small></button>
+    <button type="button" class="category research" data-category="research" aria-pressed="false"><span class="cat-mark" aria-hidden="true">⊙</span><strong>Research</strong><span>Software, models & data</span><small>@@RESEARCH_COUNT@@ projects →</small></button>
+    <button type="button" class="category games" data-category="games" aria-pressed="false"><span class="cat-mark" aria-hidden="true">✦</span><strong>Games</strong><span>Learning through exploration</span><small>@@GAMES_COUNT@@ projects →</small></button>
+  </div>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter projects">
+       <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="education" aria-pressed="false">Education</button><button type="button" data-filter="research" aria-pressed="false">Research</button><button type="button" data-filter="games" aria-pressed="false">Games</button>
+    </div>
+    <label class="search"><span class="sr-only">Search projects</span><input id="search" type="search" placeholder="Search projects…"></label>
+  </div>
+  <p id="result-count" class="result-count" role="status">@@TOTAL_COUNT@@ projects</p>
+  <div id="project-grid" class="project-grid">@@CARDS@@</div>
+  <p id="empty" hidden>No matching projects. Try another search or category.</p>
+</section>
+<section id="research" class="section research-section">
+ <div class="wrap"><p class="eyebrow dark">Research</p><h2>Planetary systems & their evolution</h2><p class="lead">Numerical experiments help reveal where planets and moons may survive and how their orbits shape potentially habitable environments.</p>
+ <div class="research-grid">
+ <article><h3>Planets in binary systems</h3><p>Orbital stability, planetary packing, and long-term dynamics in circumstellar and circumbinary configurations.</p></article>
+ <article><h3>Exomoons & tides</h3><p>The dynamical and tidal evolution of satellites orbiting extrasolar planets, including environments around M dwarfs.</p></article>
+ <article><h3>Habitability & climate</h3><p>How stellar companions, orbital forcing, and axial tilt influence climate on Earth-like worlds.</p></article>
+ <article><h3>Solar system dynamics</h3><p>The evolution of planetary systems, including early instabilities and the dynamical histories of their small bodies.</p></article>
+ </div><a class="text-link" href="#projects" data-go-category="research">Browse research repositories →</a>
+ </div>
+</section>
+<section id="publications" class="section wrap split"><div><p class="eyebrow dark">Scholarship</p><h2>Publications</h2><p class="lead">Find journal articles and research outputs through academic indexes.</p><p>A refreshed, searchable publication bibliography will be added during the migration.</p></div><div class="resource-list"><a href="https://ui.adsabs.harvard.edu/public-libraries/pCTwi4oETLGtJZyPpo3nMw"><span>NASA ADS publication library</span><span aria-hidden="true">↗</span></a><a href="https://app.dimensions.ai/discover/publication?or_facet_publication_type=article&amp;and_facet_researcher=ur.014631672246.00&amp;order=times_cited"><span>Dimensions research profile</span><span aria-hidden="true">↗</span></a></div></section>
+<section id="about" class="section about-section"><div class="wrap split"><div><p class="eyebrow dark">About</p><h2>Scientist & educator</h2><p>My research brings together celestial mechanics, numerical methods and the study of extrasolar worlds. In the classroom, I combine active learning, computational tools and interactive experiences.</p><p>I currently teach physics and astronomy at East Texas A&amp;M University. My previous teaching and research experiences include Valdosta State University, the University of Nebraska at Kearney and NASA.</p><button class="button primary dark-primary" data-contact>Contact me</button></div><div class="timeline"><h3>Academic background</h3><p><strong>PhD, Physics</strong><br>University of Texas at Arlington · 2012</p><p><strong>MS, Physics</strong><br>Stephen F. Austin State University · 2008</p><p><strong>BS, Physics &amp; Astronomy</strong><br>Texas Christian University · 2006</p></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div>© 2026 Billy Quarles <span>· v@@VERSION@@</span></div><div><a href="https://github.com/saturnaxis">GitHub</a><button data-privacy>Privacy</button><button data-contact>Contact</button><a href="#home">Back to top ↑</a></div></div></footer>
+<dialog id="project-dialog" aria-labelledby="project-title"><div class="dialog-inner"><button class="close" aria-label="Close project details" data-close>×</button><p id="project-kind" class="eyebrow dark"></p><h2 id="project-title"></h2><p id="project-description"></p><p id="project-developed" class="muted">Public GitHub repository. See its README and release history for the latest development information.</p><div class="actions"><a id="project-launch" class="button primary dark-primary">Open project</a><a id="project-repo" class="button light-outline">GitHub repository</a></div></div></dialog>
+<dialog id="contact-dialog" aria-labelledby="contact-title"><div class="dialog-inner"><button class="close" aria-label="Close contact form" data-close>×</button><h2 id="contact-title">Contact Billy Quarles</h2><p id="contact-note">Prototype: delivery is not connected. Please do not enter real personal information.</p><form id="contact-form"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label><label>Subject<select name="subject" required><option value="">Select a topic</option><option>Research collaboration</option><option>Educational resources</option><option>Game feedback</option><option>Technical issue</option><option>Other</option></select></label><label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><div class="honeypot" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button id="send-button" class="button primary dark-primary" type="submit">Preview submission</button><p role="status" id="form-status"></p></form></div></dialog>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-inner"><button class="close" aria-label="Close privacy settings" data-close>×</button><h2 id="privacy-title">Privacy & analytics</h2><p>Optional analytics can measure page visits, project selections and successful contact submissions. Contact information and message text are never sent to analytics.</p><p id="analytics-status">Analytics is not configured in this prototype.</p><div class="actions"><button id="allow-analytics" class="button primary dark-primary">Allow analytics</button><button id="deny-analytics" class="button light-outline">Decline analytics</button></div><p class="muted">Contact delivery, once enabled, uses a separate form service.</p></div></dialog>
+<script type="application/json" id="project-data">@@JSON@@</script>
+<script type="application/json" id="site-config">@@CONFIG@@</script>
+</body></html>
