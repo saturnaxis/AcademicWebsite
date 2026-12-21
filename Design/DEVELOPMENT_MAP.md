@@ -13,6 +13,9 @@ Six pages, shared navigation and dialogs, original verification-only pushes and 
 ## v0.0.04 — architecture corrections
 Continuous deployment on successful main builds, manual milestone publishing, privacy safeguards, curated inventory validation and CI browser gates. External acceptance pending.
 
+## v0.1.00 — architecture accepted
+Owner accepted the architecture after the v0.0.11 hosted audit. Packaging local; official release and deployment remain pending owner action.
+
 ## v0.2.00–v0.5.00 — content milestones
 - Integrate current teaching and prior teaching archive, service and mentorship where appropriate.
 - Confirm image credits and review public CV for email exposure.

@@ -1,5 +1,5 @@
 # Roadmap
-0.0.01 prototype; 0.0.02 multipage architecture; 0.0.03 artwork; 0.0.04 architecture corrections; 0.1.00 architecture acceptance; 0.2.00 education; 0.3.00 research; 0.4.00 games; 0.5.00 publications and CV; 0.6.00 contact and analytics; 0.7.00 SEO/accessibility/performance; 0.8.00 migration audit; 0.9.00 beta; 1.0.00 launch. Target May 15, 2027; Wix expires June 20, 2027.
+0.0.01 prototype; 0.0.02 multipage architecture; 0.0.03 artwork; 0.0.04 architecture corrections; 0.1.00 architecture acceptance; 0.2.00 Teaching; 0.3.00 research; 0.4.00 games; 0.5.00 publications and CV; 0.6.00 contact and analytics; 0.7.00 SEO/accessibility/performance; 0.8.00 migration audit; 0.9.00 beta; 1.0.00 launch. Target May 15, 2027; Wix expires June 20, 2027.
 
 ## v0.0.03 — visual identity and project presentation
 
@@ -15,7 +15,7 @@
 | 0.0.03.08 | Responsive, accessibility and regression checks | Complete |
 | 0.0.03.09 | Consolidation, cleanup and packaging | Complete |
 
-The v0.1.00 milestone requires a separate audit and owner acceptance.
+The v0.1.00 milestone was explicitly accepted by the owner on December 20, 2026; official publication remains a separate manual step.
 
 ## v0.0.04 — Architecture corrections
 
@@ -42,7 +42,7 @@ The v0.1.00 milestone requires a separate audit and owner acceptance.
 | 0.0.07.08 | Real HTTP browser tests and shared components | Implemented; hosted verification pending |
 | 0.0.07.09 | Consolidation and comprehensive regression audit | Consolidated; acceptance pending |
 
-Later milestones: 0.1.00 architecture acceptance (hosted verification required); 0.2.00 Teaching action bar, thematic dashboard and institutional history; 0.3.00 dedicated research themes, scientific postcards, students, talks, grants and opportunities; 0.4.00 Games portfolio; 0.5.00 searchable scholarly publications and About/CV; 0.6.00 reviewed bibliographic synchronization, dated citation metrics, contact and analytics; 0.7.00 accessibility/SEO/performance; 0.8.00 Wix migration audit; 0.9.00 beta; 1.0.00 launch. No DNS changes before approval.
+Later milestones: 0.1.00 architecture accepted (publication pending); 0.2.00 Teaching action bar, thematic dashboard and institutional history; 0.3.00 dedicated research themes, scientific postcards, students, talks, grants and opportunities; 0.4.00 Games portfolio; 0.5.00 searchable scholarly publications and About/CV; 0.6.00 reviewed bibliographic synchronization, dated citation metrics, contact and analytics; 0.7.00 accessibility/SEO/performance; 0.8.00 Wix migration audit; 0.9.00 beta; 1.0.00 launch. No DNS changes before approval.
 
 
 ### v0.0.07.03 — Coordinated themes
@@ -54,3 +54,6 @@ System preference is the default; explicit light/dark choices persist locally in
 ## v0.0.07.06 — Structured content
 
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
+
+## Current milestone status
+Architecture accepted; next milestone v0.2.00 Teaching. Begin with a scoped Instant-first subrelease plan. Keep the original Wix site and domain unchanged until later approved migration.

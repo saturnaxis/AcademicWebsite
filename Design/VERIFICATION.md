@@ -108,3 +108,8 @@ Compared against local v0.0.09; retained .01 portrait, original caricature, hero
 
 ## v0.0.11 — Integrated hero verification
 31 Python tests passed; static build and JS syntax passed. Shared offline browser assertions passed all 48 combinations in four separate viewport runs. Local Chromium screenshots at 1440, 768, 390 and 320 pixels in both themes were captured. Minimum sampled contrast across the eyebrow, heading, role, affiliation and introduction bounding boxes, with text hidden for background sampling, was respectively light/dark 5.83/10.10, 7.69/10.24, 7.42/10.34 and 7.42/10.34. This is not exhaustive WCAG testing. Separate legacy suites and real HTTP were not rerun; hosted CI and upgraded action compatibility remain pending.
+
+## v0.1.00 — Accepted architecture milestone
+Fresh local milestone checks: 31 Python tests passed; JavaScript syntax and clean static build passed. Six page renders contain the accepted version and preview noindex. Contact and analytics remain unconfigured. Release-note extraction succeeds for 0.1.00 and rejects subrelease, non-milestone and mismatched milestone versions. All eight browser gate commands and Ubuntu 24.04 runners unchanged. Production CSS/JS, assets, data, sections, build scripts and tests unchanged from reconstructed v0.0.11.
+ 
+Browser rerun not feasible: Playwright-managed Chromium is absent and system Chromium fails to launch in this execution environment. Retain the prior v0.0.11 local 48-case results and hosted run #15 (build/deployment passed), not a claim of new v0.1.00 hosted testing. See CONSOLIDATION_AUDIT.md for final evidence and accepted limitations.
