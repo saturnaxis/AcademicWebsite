@@ -101,3 +101,6 @@ Compared against local v0.0.09; retained .01 portrait, original caricature, hero
 
 ## v0.0.11 — Integrated hero composition
 Owner rejected the separate artwork panel. Restored the continuous hero background, centered the desktop portrait vertically, and used a vertical fade on narrow screens. Retained both original artworks and attribution. Updated the superseded panel-specific browser assertion to require an integrated gradient and image, with no separate pseudo-element panel.
+
+## v0.1.00 — Architecture acceptance
+Owner approved the milestone on December 20, 2026 following the successful hosted v0.0.11 audit. Update VERSION and concise changelog, correct README provenance, preserve runtime and workflows unchanged, and package full source and changes. No official release or deployment performed; proceed to Teaching planning after owner-controlled publication. See CONSOLIDATION_AUDIT.md for evidence and limitations.

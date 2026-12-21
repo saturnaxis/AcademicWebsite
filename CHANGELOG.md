@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.00 — Architecture acceptance
+- Accept the six-page academic portfolio architecture, shared navigation, themes, privacy safeguards and project catalog.
+- Record successful hosted verification of v0.0.11 and retain continuous deployment with milestone-only official releases.
+- Correct portrait provenance and establish the accepted baseline for Teaching development.
+
 ## v0.0.11 — Integrated hero composition
 - Restore continuous astronomical backgrounds in both themes with localized contrast gradients.
 - Center the updated portrait on desktop and retain responsive readability.
