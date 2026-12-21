@@ -53,7 +53,21 @@ class HTTPSelectors(unittest.TestCase):
     def test_http_runner_dispatches_research_without_script_injection(self):
         # Execute the real orchestration with a mocked browser, not a network.
         from unittest.mock import MagicMock, patch, call
-        import http_browser as http
+        # Load a private module instance with a scoped dependency stub. The
+        # real browser runner still imports real Playwright in its own process.
+        import importlib.util
+        import sys
+        from types import ModuleType
+        package = ModuleType('playwright')
+        package.__path__ = []
+        api = ModuleType('playwright.sync_api')
+        api.sync_playwright = MagicMock()
+        api.expect = MagicMock()
+        package.sync_api = api
+        spec = importlib.util.spec_from_file_location('_http_runner_contract', ROOT/'tests/http_browser.py')
+        http = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {'playwright': package, 'playwright.sync_api': api}):
+            spec.loader.exec_module(http)
         base = 'http://127.0.0.1:12345/AcademicWebsite/'
         with patch.object(http, 'sync_playwright') as playwright, \
              patch.object(http, 'choose_theme'), patch.object(http, 'start_trace'), \

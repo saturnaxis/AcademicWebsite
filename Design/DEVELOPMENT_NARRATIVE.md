@@ -213,3 +213,6 @@ v0.3.02.06: screenshot-driven copy, typography, selection lifecycle, responsive 
 
 ## v0.3.02.07 — HTTP regression hotfix
 Removed duplicated offline script injection from HTTP startup before the route variable was bound. HTTP pages load their own scripts; offline injection remains. Explicitly reset the year filter before asserting full network membership because offline theme checks reuse the document. Added mocked runner dispatch regression covering 28 base-page and 12 leaf-page checks, 42 navigations including setup, and no HTTP script injection. No runtime or CI workflow changes.
+
+## v0.3.02.08 — Dependency isolation
+Hosted unit tests failed because the new mocked HTTP runner test imported Playwright before CI installed browser dependencies. Load a private runner module with scoped import stubs; retain all dispatch assertions and real browser imports in the actual browser suite. No workflow or website changes.

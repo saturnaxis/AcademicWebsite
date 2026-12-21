@@ -111,3 +111,6 @@ Use right-facing Leo and Regulus as the stable astronomical framework for the ev
 
 
 Public interactive language explains the research and how to explore it, not implementation details. Scope disclosures remain plain and accurate.
+
+## CI dependency isolation
+Standard-library unit tests must run before optional browser dependencies are installed. Mocked browser orchestration tests must isolate dependency stubs and never replace real browser execution. Verify changes in a clean environment matching the CI dependency stage as well as the browser-enabled environment; preserve strict gates and bounded parallelism.
