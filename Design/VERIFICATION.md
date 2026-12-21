@@ -234,3 +234,8 @@ Removed duplicated offline script injection from HTTP startup before the route v
 Hosted v0.3.02.07 failed during standard-library unit tests before browser dependency installation. Verify the complete unit suite in a clean environment and in the browser-enabled environment. Hosted browser acceptance remains required.
 Local Python 3.13.5: fresh venv without pip or Playwright, confirmed find_spec('playwright') is None; static build and prebuilt-mode unit suite passed (61/61, 0.901 s). Browser-enabled Python unit suite passed (61/61, 0.753 s). JavaScript syntax and HTTP runner compilation passed. CI uses Python 3.12; exact interpreter parity was not available. Playwright-managed Chromium was absent locally; system Chromium override attempted, with results recorded below.
 System Chromium offline desktop run reached the 90-second execution limit; 13/14 cases reported PASS before interruption. Full hosted regression remains pending.
+
+## v0.3.02.09 — Performance instrumentation
+Hosted baseline (run 137577181611, v0.3.02.08): 668 s build, approximately 430 s preparation, 224.94 s regression, nine suites passed. Longest-first two-worker model: 212.51 s, not a measured result. New dependency stages retain mandatory installation and strict failure propagation. Hosted timing and browser verification of this patch remain pending.
+
+Local Python 3.13.5: static build, 63 unit tests in a clean venv without Playwright and 63 in the Playwright 1.57.0 environment passed. Scheduler and dependency stage safeguards included. YAML parsing and JavaScript syntax passed. Installation command options checked against local Playwright CLI; actual Ubuntu installation and real browser suite execution not performed.

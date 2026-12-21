@@ -7,6 +7,16 @@ from pathlib import Path
 FULL = ('responsive_injected','unk_browser','theme_browser','header_browser','footer_browser','activity_browser','http_browser','dialog_injected','privacy_browser')
 CORE = ('http_browser','privacy_browser','unk_browser')
 
+# Successful hosted run 137577181611 (v0.3.02.08), seconds per full suite.
+SUITE_SECONDS = {'footer_browser':122.74, 'http_browser':116.24,
+                 'responsive_injected':96.27, 'header_browser':27.83,
+                 'theme_browser':19.99, 'activity_browser':12.42,
+                 'unk_browser':4.89, 'dialog_injected':4.12, 'privacy_browser':1.54}
+
+def schedule(tasks):
+    """Longest measured suite first; stable name tie-break, unknowns last."""
+    return sorted(tasks, key=lambda task: (-SUITE_SECONDS.get(task[0], 0), task[0]))
+
 def plan(paths, full=False):
     if full or paths is None:
         return [(name, []) for name in FULL]
@@ -44,7 +54,7 @@ def execute(tasks, workers=2):
         return name, result.returncode, round(monotonic()-start,2), result.stdout
     results = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for name, code, seconds, output in pool.map(run, tasks):
+        for name, code, seconds, output in pool.map(run, schedule(tasks)):
             print(f'::group::{name} ({seconds}s, exit {code})', flush=True)
             print(output, flush=True)
             print('::endgroup::', flush=True)
@@ -66,5 +76,5 @@ if __name__=='__main__':
     args = parser.parse_args()
     full=args.full or bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
     tasks=plan(changed_paths(),full)
-    print('Browser plan:', tasks, flush=True)
+    print('Browser plan:', schedule(tasks), flush=True)
     sys.exit(execute(tasks,args.workers))

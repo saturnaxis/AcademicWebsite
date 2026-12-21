@@ -40,3 +40,25 @@ class WorkflowIntegrity(unittest.TestCase):
                 self.assertEqual(execute([(n,[]) for n in FULL],workers),1)
                 self.assertEqual(run.call_count,len(FULL))
                 self.assertIn('wall_seconds',output.getvalue())
+
+    def test_longest_first_preserves_tasks(self):
+        from ci_browser import schedule, SUITE_SECONDS
+        self.assertEqual(set(SUITE_SECONDS), set(FULL))
+        tasks=plan(None)
+        ordered=schedule(tasks)
+        self.assertCountEqual(ordered,tasks)
+        self.assertEqual([n for n,a in ordered], ['footer_browser','http_browser','responsive_injected','header_browser','theme_browser','activity_browser','unk_browser','dialog_injected','privacy_browser'])
+        self.assertEqual(schedule(list(reversed(tasks))),ordered)
+        for paths in (['VERSION'], ['data/courses.json']):
+            self.assertCountEqual(schedule(plan(paths)),plan(paths))
+        self.assertEqual(schedule([('z',[]),('a',[])]), [('a',[]),('z',[])])
+
+    def test_dependency_stages(self):
+        pages=(ROOT/'.github/workflows/pages.yml').read_text()
+        stages=['python -m unittest discover', 'name: Runner diagnostics',
+                'python -m pip install -r requirements-browser.txt',
+                'python -m playwright install-deps chromium',
+                'python -m playwright install chromium', 'run: python tests/ci_browser.py']
+        offsets=[pages.index(stage) for stage in stages]
+        self.assertEqual(offsets,sorted(offsets))
+        self.assertNotIn('continue-on-error',pages)

@@ -114,3 +114,6 @@ Public interactive language explains the research and how to explore it, not imp
 
 ## CI dependency isolation
 Standard-library unit tests must run before optional browser dependencies are installed. Mocked browser orchestration tests must isolate dependency stubs and never replace real browser execution. Verify changes in a clean environment matching the CI dependency stage as well as the browser-enabled environment; preserve strict gates and bounded parallelism.
+
+## CI performance measurement
+Measure dependency preparation separately from regression execution. Record runner image and tool versions; use successful hosted suite timings to prioritize longer workloads deterministically without changing coverage, worker limits or isolation. Distinguish modeled improvements from measured results. Evaluate caching and dependency changes against comparable cold/warm runs before adoption. Never bypass required dependencies or failure gates.
