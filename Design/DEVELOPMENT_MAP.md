@@ -48,3 +48,7 @@ v0.2.00.05: institutional teaching history complete locally; next .06 course res
 
 
 v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; desktop utilities follow primary navigation, narrow layouts retain upper-right controls with responsive DOM order. Remove redundant category navigation globally; contextual filters and dashboard access remain. Course data and workflows unchanged.
+
+
+## v0.2.00 — Accepted Teaching milestone
+Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.

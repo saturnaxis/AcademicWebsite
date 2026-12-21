@@ -1,0 +1,14 @@
+# Research milestone continuity — v0.3.00
+
+Baseline: accepted Teaching v0.2.00, reconstructed from v0.2.12. Confirm hosted deployment, matching tag, official release and custom archive before implementation. Preserve Teaching, shared navigation, themes, privacy, media and regression coverage.
+
+Read DESIGN_PRINCIPLES.md, DEVELOPMENT_WORKFLOW.md, ROADMAP.md, CONTENT_SCHEMA.md, RESEARCH_HIGHLIGHTS.md, MEDIA.md and TEACHING_ACCEPTANCE.md. Inspect existing research data, sections and renderers before proposing changes. Use the owner-approved CV and original paper metadata; do not distribute private CV or syllabi. Verify public repository eligibility and scientific figure permissions individually. Existing four recent research cards are a starting point, not a complete bibliography. Owner-supplied Tatooine portrait is creative artwork, not a scientific visualization; obtain it separately if needed.
+
+## Proposed sequence (subject to owner review)
+- v0.3.01: inventory, research theme taxonomy, content schema and route plan.
+- v0.3.02: dedicated theme pages and reusable project/postcard presentation.
+- v0.3.03: verified scientific highlights, figures and approved software associations.
+- v0.3.04: students, talks, grants and research opportunities; privacy review.
+- v0.3.05: integration, responsive accessibility, regression and acceptance audit.
+
+Divide each minor release into approximately four or more independently verifiable subreleases (e.g. 0.3.01.01). Use Instant only; ask explicit permission before any agentic handoff. Keep complete scholarly bibliography and citation metrics on Publications, professional service on About, and do not enable external integrations or migrate DNS without approval. Retain two-worker browser gate, exact-commit milestone publication and manual recovery. Provide changed-files ZIPs, user-facing README, matching VERSION/CHANGELOG and explicit deletion instructions if needed. Formal v0.3.00 acceptance requires owner approval.

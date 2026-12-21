@@ -188,3 +188,9 @@ Run selected independent browser suites with two isolated processes sharing the 
 ### v0.2.12 — Hosted performance and version correction
 Uploaded logs_137518885994.zip report 51 Python tests, two workers, 161.91 s wall time and nine successful suite exit codes. Previous hosted baseline: 312 s. Savings: 150.09 s (48.1%). This is a comparison of hosted runs, not a controlled benchmark.
 Local reconstructed source: 51 Python tests passed; static build and JavaScript syntax passed; milestone classifier returned empty for 0.2.12. Canonical checkout and new hosted run not verified. Browser suites not rerun locally for this metadata correction.
+
+
+## v0.2.00 — Accepted Teaching milestone
+Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.
+
+Local milestone checks: 51/51 Python tests passed both source-only and prebuilt with original video; JS syntax, static build, required media manifest and byte comparison passed. Milestone classifier and release-note extraction passed. Full browser suite not rerun locally; hosted milestone verification remains required.

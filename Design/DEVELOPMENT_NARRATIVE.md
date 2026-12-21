@@ -170,3 +170,7 @@ Run selected independent browser suites with two isolated processes sharing the 
 
 ### v0.2.12 — Version correction
 The deployed v0.2.00.12 is corrected prospectively to v0.2.12. Historical records and Git history remain intact. Teaching acceptance remains pending. Hosted logs show 161.91 s with two workers versus 312 s previously.
+
+
+## v0.2.00 — Accepted Teaching milestone
+Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.

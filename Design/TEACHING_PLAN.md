@@ -51,3 +51,7 @@ See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revis
 
 
 v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 ETAMU links retained; 21 courses unchanged). UNK video heading, player and caption share a course-style bordered card with existing centered responsive layout.
+
+
+## v0.2.00 — Accepted Teaching milestone
+Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.

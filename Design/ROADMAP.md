@@ -56,4 +56,4 @@ System preference is the default; explicit light/dark choices persist locally in
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
 
 ## Current milestone status
-Architecture accepted; next milestone v0.2.00 Teaching. Begin with a scoped Instant-first subrelease plan. Keep the original Wix site and domain unchanged until later approved migration.
+Teaching v0.2.00 accepted by owner December 21, 2026; hosted publication pending. Next milestone v0.3.00 Research; see RESEARCH_HANDOFF.md. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.

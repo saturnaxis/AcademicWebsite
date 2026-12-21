@@ -1,7 +1,14 @@
 # Changelog
 
+## v0.2.00 — Teaching milestone acceptance
+- Accept the institutional portfolio of 21 courses, accessible details dialogs and ETAMU-only resource associations.
+- Deliver the curated Teaching action bar and thematic dashboard, with responsive layouts and coordinated themes.
+- Integrate the UNK laboratory video with persistent media management and privacy safeguards.
+- Retain comprehensive deployment gates and two-worker browser verification, measured at 161.91 seconds versus 312 seconds sequentially.
+- Consolidate acceptance and Research continuity documentation; publish automatically only after successful milestone verification and Pages deployment.
+
 ## v0.2.12 — Browser regression performance and Teaching progress
-- Correct the deployed v0.2.00.12 version label without rewriting history; Teaching milestone acceptance remains pending.
+- Correct the deployed v0.2.00.12 version label without rewriting history; Teaching milestone acceptance was pending at that release.
 - Hosted browser verification improved from 312 s to 161.91 s with two workers (48.1% reduction).
 - Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, typed canonical resource relationships and distinct planned offerings; expand historical descriptions and teaching methods from private syllabi, separate UNK physics courses and add VSU Directed Studies.
 - Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
