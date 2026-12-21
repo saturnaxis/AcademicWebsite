@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options
+from browser_support import choose_theme, chromium_options
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -12,7 +12,7 @@ with sync_playwright() as p:
   page.set_content(re.sub(r'<script defer src="[^"]+"></script>','',(ROOT/'_site/index.html').read_text()))
   page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
   for theme in ('light','dark'):
-   page.locator('#theme-select').select_option(theme)
+   choose_theme(page,theme)
    expect(page.locator('html')).to_have_attribute('data-theme',theme)
    cards=page.locator('#recent-activity article');expect(cards).to_have_count(6)
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

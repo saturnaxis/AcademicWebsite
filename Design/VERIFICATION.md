@@ -133,3 +133,6 @@ Static build, Node syntax and 35 Python tests passed. Shared offline HTTP assert
 
 
 v0.2.00.04: 40 Python tests passed; static build and JS syntax passed. Offline shared browser run timed out after 22 passing combinations (all desktop and eight tablet combinations, including Teaching in both themes); remaining combinations not verified. Added course card count, planned label, responsive columns and link touch target checks to existing shared gate. Hosted CI and real HTTP not run.
+
+### v0.2.00.04 theme fixture synchronization
+Reconstructed retained patches; no retired theme selector found. Added static guard against stale selectors and repackaged current browser fixtures and shared theme implementation for synchronization. 41 Python tests, static build and JS syntax passed locally. Canonical GitHub checkout unavailable (DNS failure); hosted browser rerun required.

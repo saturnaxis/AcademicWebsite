@@ -44,3 +44,13 @@ def finish_trace(page, label, failed=False):
             page.context.tracing.stop(path=str(folder / (name + '.zip')))
     else:
         page.context.tracing.stop()
+
+
+def choose_theme(page, theme):
+    from playwright.sync_api import expect
+    button=page.locator('#theme-toggle')
+    for _ in range(3):
+        if button.get_attribute('data-preference')==theme: break
+        button.click()
+    expect(button).to_have_attribute('data-preference',theme)
+    expect(button).to_have_accessible_name(__import__('re').compile('Color theme: '+theme.capitalize()))

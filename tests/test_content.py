@@ -31,3 +31,11 @@ class ContentTests(unittest.TestCase):
   self.assertIn('Physics Quest: The Lost Laboratory',h)
   self.assertNotIn('fixture',h.lower())
   self.assertNotIn('Audio overview',h)
+
+ def test_teaching_schema(self):
+  p=next(p for p in self.projects if p['category']=='games')
+  self.data['resources']=[dict(id='game-resource',project=p['id'],group='Interactive learning')]
+  self.data['courses']=[dict(id='fixture-course',title='Fixture',institution='Fixture',code='TEST 101',description='Fixture',methods='Fixture',resources=['game-resource'])]
+  validate(self.data,self.projects)
+  self.data['courses'][0]['methods']=''
+  with self.assertRaises(ValueError): validate(self.data,self.projects)

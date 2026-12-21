@@ -20,7 +20,7 @@ class HTTPSelectors(unittest.TestCase):
         build(ROOT/'_site')
         base='https://example.test/AcademicWebsite/'
         targets=['index.html','teaching/','research/','publications/','games/','about/']
-        for route in ('',*targets[1:]):
+        for route in ('',*targets[1:],'teaching/dashboard/'):
             with self.subTest(route=route):
                 nav=Navigation((ROOT/'_site'/route/'index.html').read_text())
                 self.assertEqual(nav.main,1)
