@@ -1,1 +1,0 @@
-Extract over v0.0.01. Delete tests/browser.cjs (replaced by tests/browser.py). Run python scripts/build.py.
