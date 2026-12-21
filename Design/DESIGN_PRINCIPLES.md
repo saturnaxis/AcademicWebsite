@@ -14,7 +14,7 @@
 12. Category tiles navigate to dedicated pages; project titles and Details open modal summaries; external launches open new tabs. Shared navigation and contact on every page.
 13. X.Y.ZZ versioning; accepted X.Y.00 milestones create GitHub releases. Successful main-branch pushes deploy the preview; official releases require explicit milestone approval. Development pages use noindex, follow until launch.
 
-14. Keep the changelog concise and cumulative at parent-release level; detailed subrelease decisions belong in the development narrative.
+14. Keep the changelog concise and cumulative at parent-release level; the newest heading must match VERSION exactly, including any subrelease suffix. Detailed subrelease decisions belong in the development narrative.
 15. Prioritize a compact academic homepage, readable affiliation, and prominent category entry points. Preserve original imagery and avoid unnecessary decorative dependencies.
 
 16. Use shared 16:9 project artwork, local category fallbacks, readable HTML titles and aligned launch/details actions; follow PROJECT_ARTWORK.md.
@@ -69,3 +69,6 @@ Use compact shared header controls, preserve DOM focus order and 44px targets; d
 Resolve featured actions from stable public project identifiers, not duplicated metadata. Keep curated actions independent of catalog filters; use compact responsive artwork and a distinct internal dashboard action.
 
 - Teaching resources use a validated thematic directory; cross-listed games retain their primary project identity. Accepted milestone pushes automatically publish only X.Y.00 versions after verification and deployment.
+
+
+Institutional course portfolios distinguish taught courses from planned offerings. Integrate instructional methods in course descriptions and resolve public resource links through canonical project records. Do not imply current-semester enrollment or expose private course records.

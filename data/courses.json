@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "etamu-phys-1401",
+    "title": "College Physics I",
+    "institution": "East Texas A&M University",
+    "code": "PHYS 1401",
+    "description": "Algebra-based mechanics, connecting physical concepts with quantitative problem solving.",
+    "resources": [
+      "college-physics"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-phys-2425",
+    "title": "University Physics I",
+    "institution": "East Texas A&M University",
+    "code": "PHYS 2425",
+    "description": "Calculus-based mechanics with collaborative modeling, symbolic reasoning, laboratory investigations and computational verification.",
+    "resources": [
+      "intro-physics"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-phys-401",
+    "title": "Current Topics in Astronomy & Physics",
+    "institution": "East Texas A&M University",
+    "code": "PHYS 401",
+    "description": "Research seminar emphasizing scientific reading, questions, digital note-taking and communication of research results.",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-phys-321",
+    "title": "Modern Physics",
+    "institution": "East Texas A&M University",
+    "code": "PHYS 321",
+    "description": "Explores the development of modern physics through experimental evidence, mathematical models and historical context.",
+    "resources": [
+      "modern-physics"
+    ],
+    "status": "planned"
+  },
+  {
+    "id": "etamu-astr-120",
+    "title": "Life in the Universe",
+    "institution": "East Texas A&M University",
+    "code": "ASTR 120",
+    "description": "Examines astrobiology, planetary environments and the conditions relevant to habitability.",
+    "resources": [
+      "life-in-universe"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-astr-1303",
+    "title": "Stars and the Universe",
+    "institution": "East Texas A&M University",
+    "code": "ASTR 1303",
+    "description": "Astronomy of stars and the wider universe.",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-astr-1304",
+    "title": "Solar System Astronomy",
+    "institution": "East Texas A&M University",
+    "code": "ASTR 1304",
+    "description": "Astronomy of the Solar System and its planetary environments.",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "etamu-phys-501",
+    "title": "Graduate Seminar",
+    "institution": "East Texas A&M University",
+    "code": "PHYS 501",
+    "description": "Graduate-level seminar in physics and astronomy.",
+    "resources": [],
+    "status": "taught"
+  }
+]

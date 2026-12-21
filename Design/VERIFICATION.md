@@ -127,3 +127,9 @@ Static build, Node syntax and 35 Python tests passed. Shared offline HTTP assert
 - v0.2.00.03: 37 Python tests passed, static build and JavaScript syntax passed. Hosted workflow execution remains pending.
 
 - v0.2.00.03: all 56 offline HTTP browser combinations passed (seven pages, four widths, both themes); real HTTP and hosted publication not verified.
+
+### v0.2.00.03 changelog correction
+38 Python tests passed, including exact VERSION/changelog heading agreement; static build and JavaScript syntax passed. No browser or hosted checks rerun for this metadata-only correction.
+
+
+v0.2.00.04: 40 Python tests passed; static build and JS syntax passed. Offline shared browser run timed out after 22 passing combinations (all desktop and eight tablet combinations, including Teaching in both themes); remaining combinations not verified. Added course card count, planned label, responsive columns and link touch target checks to existing shared gate. Hosted CI and real HTTP not run.

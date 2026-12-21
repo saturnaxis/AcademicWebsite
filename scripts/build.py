@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.content import load as load_content, recent_activity
+from scripts.content import load as load_content, recent_activity, teaching_portfolio
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
@@ -131,7 +131,7 @@ def render(page='home'):
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
         category_nav='<nav class="category-nav" aria-label="Project categories"><a href="'+root+'index.html#projects">Dashboard</a>'+''.join(f'<a href="{root}{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root) if page=='teaching' else '')}{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}

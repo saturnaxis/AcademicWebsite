@@ -7,7 +7,7 @@
 
 ## Versioning and delivery
 - Use X.Y.ZZ for consolidated releases and X.Y.ZZ.NN for in-progress subreleases. VERSION records the actual current source state, including the subrelease suffix until consolidation.
-- Keep CHANGELOG.md concise: reverse chronological parent releases with descriptive titles and three to six short bullets when complete. Mark unfinished parent releases as in development; consolidate subrelease changes there. Record detailed subrelease history in the development narrative and tests in verification. Use the completed changelog entry for release notes. Keep README user-facing.
+- Keep CHANGELOG.md concise: reverse chronological parent releases with descriptive titles and three to six short bullets when complete. The newest heading must match VERSION exactly, including the subrelease suffix. Update that same cumulative heading on each subrelease and mark it as in development; at consolidation remove the suffix and development marker. Record detailed subrelease history in the development narrative and tests in verification. Use the completed changelog entry for release notes. Keep README user-facing.
 - Deliver changed-files ZIPs for incremental work, with paths relative to the repository root and explicit baseline/overlay instructions. Do not package generated build output, caches or secrets.
 - At consolidation, verify the complete release, remove the subrelease suffix, and provide the cumulative changed-files ZIP relative to the preceding consolidated release.
 - At accepted X.Y.00 milestones, audit the repository, obtain owner acceptance, and provide full source and changed-files ZIPs. The release workflow must reject subrelease versions and only publish the accepted matching milestone.

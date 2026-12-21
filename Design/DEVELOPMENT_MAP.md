@@ -39,3 +39,6 @@ Target May 15, 2027; Wix Light plan expires June 20, 2027.
 
 ## v0.2.00.01
 Teaching milestone plan: see TEACHING_PLAN.md. v0.2.00.01 implemented locally; featured action bar next.
+
+
+v0.2.00.04: ETAMU institutional portfolio rendered from data/courses.json and data/resources.json by scripts/content.py; next .05 VSU and UNK history.

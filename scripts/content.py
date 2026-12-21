@@ -27,17 +27,18 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(r)==set(fields),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status'} if group=='courses' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed):
         check(isinstance(values,list) and all(isinstance(v,str) and v in allowed for v in values) and len(set(values))==len(values),'Invalid or duplicate reference')
     for r in data['research']: check(text(r['title']) and text(r['overview']),'Invalid research theme')
     for r in data['resources']:
-        check(r['project'] in project_ids and text(r['group']),'Invalid teaching resource')
-        check(any(p['id']==r['project'] and p['category']=='education' for p in projects),'Resource must be teaching project')
+        check(isinstance(r['project'],str) and r['project'] in project_ids and text(r['group']),'Invalid teaching resource')
+        check(any(p['id']==r['project'] and p['category'] in ('education','games') and p['public'] for p in projects),'Resource must be public teaching or educational game project')
     for r in data['courses']:
-        check(text(r['title']) and text(r['institution']),'Invalid course'); refs(r['resources'],ids['resources'])
+        check(text(r['title']) and text(r['institution']) and all(text(r[k]) for k in ('code','description','methods') if k in r),'Invalid course'); refs(r['resources'],ids['resources'])
+        check('status' not in r or r['status'] in ('taught','planned'),'Invalid course status')
     for r in data['publications']:
         check(text(r['title']) and type(r['year']) is int and 1800<=r['year']<=2100 and text(r['type']),'Invalid publication metadata')
         check(isinstance(r['authors'],list) and bool(r['authors']) and all(text(a) for a in r['authors']),'Invalid authors')
@@ -86,3 +87,28 @@ def recent_activity(data, projects, root=''):
     if not papers and not other: return ''
     # A section heading is followed directly by article headings (h3).
     return '<section id="recent-activity" class="wrap section"><h2>Recent activity</h2><p class="lead">Selected research and educational projects.</p><div class="activity-grid">'+''.join(papers+other)+'</div></section>'
+
+
+def teaching_portfolio(data, projects):
+    """Render institutional course records; resource destinations remain canonical."""
+    resources={r['id']:r for r in data['resources']}
+    catalog={p['id']:p for p in projects}
+    parts=[]
+    for institution in dict.fromkeys(c['institution'] for c in data['courses']):
+        courses=[c for c in data['courses'] if c['institution']==institution]
+        section_id='institution-'+courses[0]['id']
+        parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}"><h2 id="{escape(section_id)}">{escape(institution)}</h2>')
+        if institution=='East Texas A&M University':
+            parts.append('<p class="lead">Assistant Professor · August 2024–present. Courses taught and planned; this is not a current-semester schedule.</p>')
+        parts.append('<div class="course-grid">')
+        for c in courses:
+            parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3>{escape(c.get("code", ""))} · {escape(c["title"])}</h3>')
+            if c.get('status')=='planned': parts.append('<p class="course-status">Planned offering · Spring 2027</p>')
+            for key in ('description','methods'):
+                if c.get(key): parts.append(f'<p>{escape(c[key])}</p>')
+            for ref in c['resources']:
+                p=catalog[resources[ref]['project']]
+                parts.append(f'<a class="course-resource" href="{escape(p["homepage"] or p["repo"],quote=True)}" target="_blank" rel="noopener noreferrer">{escape(p["title"])} ↗<span class="sr-only"> (opens in new tab)</span></a>')
+            parts.append('</article>')
+        parts.append('</div></section>')
+    return ''.join(parts)

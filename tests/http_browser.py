@@ -58,6 +58,13 @@ def check_page(page,base,name,width,theme,offline=False):
             expect(dialog.locator('#project-launch')).to_have_attribute('data-launch',opener.get_attribute('data-project-detail'))
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,'featured teaching')
         expect(page.locator('#search')).to_have_count(0)
+        courses=page.locator('.course-grid')
+        expect(courses.locator('.course-card')).to_have_count(8)
+        expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
+        assert courses.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (2 if width>600 else 1)
+        for target in courses.locator('a').all():
+            r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+
     if name=='teaching/dashboard/':
         cards=page.locator('.project-card');expect(cards).to_have_count(14)
         filters=page.locator('[data-filter]');expect(filters).to_have_count(6)

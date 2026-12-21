@@ -19,3 +19,16 @@ class ReleaseNotesTests(unittest.TestCase):
             self.assertEqual(milestone(version),version)
         for version in ('0.0.11','0.2.00.03','0.2.01','00.2.00','0.2.00\nother',''):
             self.assertEqual(milestone(version),'')
+
+    def test_current_changelog_heading_matches_version(self):
+        import re
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        version = (root / 'VERSION').read_text().strip()
+        headings = re.findall(r'^## v([0-9.]+) — (.+)$', (root / 'CHANGELOG.md').read_text(), re.M)
+        self.assertTrue(headings, 'Missing changelog version headings')
+        self.assertEqual(headings[0][0], version)
+        if len(version.split('.')) == 4:
+            self.assertIn('(in development)', headings[0][1])
+        else:
+            self.assertNotIn('(in development)', headings[0][1])

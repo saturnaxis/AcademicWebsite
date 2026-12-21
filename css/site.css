@@ -230,3 +230,12 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .dashboard-mark{font-size:2rem;line-height:1}
 @media(max-width:1000px){.teaching-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teaching-dashboard-tile{grid-column:1/-1}}
 @media(max-width:480px){.teaching-action-grid{grid-template-columns:1fr}.teaching-feature-link{flex-direction:row;align-items:center}.teaching-feature-link .project-art{width:38%;flex:none;border-radius:11px 0 0 0}.teaching-feature-link span{flex:1}.teaching-feature button{margin-top:8px}}
+
+/* Institutional teaching portfolio, independent of the resource catalog. */
+.teaching-institution{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.course-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}
+.course-card p{margin-top:10px;color:var(--muted)}
+.course-card .course-status{font-size:.9rem;font-weight:650}
+.course-resource{display:flex;align-items:center;min-height:44px;min-width:44px;width:fit-content;max-width:100%;margin-top:8px;color:var(--accent-text);font-weight:650}
+@media(max-width:600px){.course-grid{grid-template-columns:1fr}}

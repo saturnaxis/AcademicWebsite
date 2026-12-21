@@ -23,3 +23,6 @@ Owner requested removal of the short-lived Education route. The build no longer 
 Four featured project IDs are curated in `data/teaching-featured.json`; rendering resolves titles, artwork and destinations from the public project inventory. The five-tile action bar uses five desktop columns, two tablet columns with a spanning dashboard action, and compact horizontal artwork on single-column phones. Featured actions are independent of catalog search. The existing catalog remains until .03.
 
 - v0.2.00.03: dedicated thematic catalog, five groups, three cross-listed educational games, and automatic milestone publication.
+
+
+v0.2.00.04: ETAMU portfolio includes seven CV-listed courses and PHYS 321 as planned Spring 2027 (owner syllabus planning). Four canonical course resource relationships; other resource integration deferred to .06.

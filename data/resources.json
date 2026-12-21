@@ -3,5 +3,25 @@
     "id": "calculus-guide",
     "project": "CalculusGuide",
     "group": "Companion resources"
+  },
+  {
+    "id": "college-physics",
+    "project": "CollegePhysics",
+    "group": "Course materials"
+  },
+  {
+    "id": "intro-physics",
+    "project": "IntroPhysics",
+    "group": "Course materials"
+  },
+  {
+    "id": "modern-physics",
+    "project": "ModernPhysics",
+    "group": "Course materials"
+  },
+  {
+    "id": "life-in-universe",
+    "project": "LifeInTheUniverse",
+    "group": "Course materials"
   }
 ]

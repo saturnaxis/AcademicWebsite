@@ -116,3 +116,9 @@ Owner requested removal of the short-lived Education route. The build no longer 
 Added a validated four-ID selection and reusable static action renderer with direct launch and existing detail dialogs. Dashboard action is internal. Existing header, project inventory, privacy and CI remain unchanged; Education route remains retired. Updated build image counts and shared browser checks for the new tiles.
 
 - v0.2.00.03: separated the Teaching landing page and dashboard; added theme filters and automatic milestone publishing with historical SHA recovery.
+
+### v0.2.00.03 changelog correction
+Keep cumulative parent summaries but advance the newest heading to the exact VERSION at every subrelease. Add regression enforcement; milestone publication rules remain unchanged.
+
+
+v0.2.00.04: Reconstructed baseline from retained patches through .03 and changelog correction. Reviewed supplied Modern_CV.pdf, teaching experience page 1; used owner course planning for PHYS 321 and instructional descriptions. Added eight structured course records, status validation, institutional rendering and responsive course cards. No current-semester assignments inferred.
