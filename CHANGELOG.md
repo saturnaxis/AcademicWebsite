@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.08 — HTTP regression reliability
+- Scope primary navigation checks to the named landmark and verify all six labels and destinations.
+- Trigger lazy image loading before decoding; verify header/footer controls and dialog focus restoration.
+- Add shared offline DOM regression checks, static navigation coverage and page/theme/viewport failure diagnostics.
+
 ## v0.0.07 — Academic architecture refinement
 - Establish Teaching as the canonical route with a legacy Education redirect.
 - Add Publications to the homepage without adding a repository category.

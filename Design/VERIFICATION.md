@@ -85,3 +85,7 @@ Real loopback server mounts generated output under /AcademicWebsite/; CI runs th
 
 ## v0.0.07.09 — Consolidation
 28 Python tests, static build, JS syntax and both YAML parses passed. Added workflow gate integrity regression. Actual postcard, theme, catalog dialog and mock privacy suites passed locally. HTTP suite attempted and blocked on first loopback navigation. See CONSOLIDATION_AUDIT.md for acceptance blockers. No assertions weakened.
+
+
+## v0.0.08 HTTP hotfix
+Hosted failure: broad `nav a` matched ten links. Named main navigation now checks six exact labels and resolved destinations. Offline testing also exposed premature lazy-image checks; scroll each visible image into view and require successful decoding. Shared assertions cover all 48 page/theme/viewport combinations using injected generated HTML and local assets (`python tests/http_browser.py --offline`); initial theme observation, redirect, actual HTTP responses and cross-navigation persistence remain exclusive to the unchanged default HTTP mode. All 48 offline combinations passed across two runs (first run stopped after 41 cases due to execution budget; 320px rerun passed all 12). Static suite: 29 passed. Real HTTP remains blocked locally by Chromium administrator policy; hosted rerun required. No workflow changes. Scientific figures, full contrast, canonical reconciliation and repository eligibility remain open.

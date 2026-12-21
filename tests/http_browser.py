@@ -1,28 +1,67 @@
-"""Real loopback HTTP checks, under a GitHub Pages project prefix."""
+"""Real HTTP regression and offline DOM checks using shared assertions."""
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from tempfile import TemporaryDirectory
 from threading import Thread
-
+from urllib.parse import urljoin
+import argparse
+import mimetypes
+import re
+import base64
+import time
 from playwright.sync_api import sync_playwright, expect
 from browser_support import chromium_options, verify_open, verify_closed, start_trace, finish_trace
-import time
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=('','teaching/','research/','games/','publications/','about/')
+PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/')
+NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
+VIEWPORTS=((1440,900),(768,1024),(390,844),(320,568))
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+
+def check_page(page,base,name,width,theme,offline=False):
+    expect(page.locator('html')).to_have_attribute('data-theme',theme)
+    expect(page.locator('#theme-select')).to_have_value(theme)
+    if not offline: assert page.evaluate('window.initialTheme')==theme
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    expect(nav).to_have_count(1)
+    links=nav.get_by_role('link')
+    expect(links).to_have_count(6)
+    expect(links).to_have_text([label for label,_ in NAV])
+    for link,(_,target) in zip(links.all(),NAV):
+        assert urljoin(base+name,link.get_attribute('href'))==urljoin(base,target)
+    footer=page.locator('footer')
+    expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
+    expect(footer.get_by_role('link',name='GitHub',exact=True)).to_have_attribute('href','https://github.com/saturnaxis')
+    for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-select'),*footer.locator('a,button').all()]:
+        r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+    # Explicitly trigger lazy loading before requiring successful decoding.
+    for img in page.locator('img:visible').all():
+        img.scroll_into_view_if_needed()
+        expect(img).to_be_visible()
+        img.evaluate("async i=>{await i.decode();if(!i.complete || !i.naturalWidth) throw Error('Image failed: '+i.src)}")
+    page.evaluate('window.scrollTo(0,0)')
+    for selector,dialog in (('.header [data-contact]','#contact-dialog'),('footer [data-privacy]','#privacy-dialog'),('footer [data-contact]','#contact-dialog')):
+        opener=page.locator(selector);d=page.locator(dialog)
+        expect(opener).to_have_count(1)
+        verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
+    if not name:
+        expect(page.locator('#recent-activity article')).to_have_count(6)
+        expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
+        expect(page.locator('[data-art-'+theme+']')).to_be_visible()
+        expect(page.locator('[data-art-'+('dark' if theme=='light' else 'light')+']')).not_to_be_visible()
 
 def run(base):
     with sync_playwright() as p:
         browser=p.chromium.launch(**chromium_options())
-        for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+        for width,height in VIEWPORTS:
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
-            page=context.new_page(); failures=[]; external=[]
+            page=context.new_page();failures=[];external=[];label=f'http-{width}-redirect'
             def route(r):
-                if r.request.url.startswith(base): r.continue_()
-                else: external.append(r.request.url);r.abort()
+                if not r.request.url.startswith(base): external.append(r.request.url);r.abort();return
+                r.continue_()
             context.route('**/*',route)
             page.on('pageerror',lambda e: failures.append(str(e)))
             page.on('response',lambda r: failures.append(f'{r.status} {r.url}') if r.status>=400 else None)
@@ -32,33 +71,49 @@ def run(base):
                 for theme in ('light','dark'):
                     page.locator('#theme-select').select_option(theme)
                     for name in PAGES:
-                        # Observe the theme before the deferred application script executes.
-                        page.goto(base+name,wait_until='load')
-                        assert page.evaluate('window.initialTheme')==theme
-                        expect(page.locator('html')).to_have_attribute('data-theme',theme)
-                        expect(page.locator('#theme-select')).to_have_value(theme)
-                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
-                        expect(page.locator('nav a')).to_have_count(6)
-                        expect(page.locator('footer')).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
-                        assert page.evaluate("Array.from(document.images).filter(i=>!i.hidden && i.getClientRects().length).every(i=>i.complete && i.naturalWidth>0)")
-                        for selector,dialog in (('[data-contact]','#contact-dialog'),('[data-privacy]','#privacy-dialog')):
-                            opener=page.locator(selector).first; d=page.locator(dialog)
-                            verify_open(page,d,opener,name);page.keyboard.press('Escape');verify_closed(page,d,opener,name)
-                        if not name: expect(page.locator('#recent-activity article')).to_have_count(6)
+                        label=f'http-{width}x{height}-{theme}-{name or "home"}'
+                        response=page.goto(base+name,wait_until='load')
+                        assert response and response.ok
+                        check_page(page,base,name,width,theme)
                         assert not failures,failures
                         assert not external,external
-                        print('PASS',name or 'home',width,theme,flush=True)
+                        print('PASS',label,flush=True)
             except BaseException:
-                finish_trace(page,f'http-{width}',True);raise
-            else: finish_trace(page,f'http-{width}')
-            finally: context.close()
+                print('FAIL',label,'url=',page.url,'errors=',failures,'external=',external,flush=True)
+                finish_trace(page,label,True);raise
+            else:finish_trace(page,label)
+            finally:context.close()
         browser.close()
+def offline_run(viewports=VIEWPORTS):
+    def uri(path):
+        return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
+    css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
+    with sync_playwright() as p:
+        browser=p.chromium.launch(**chromium_options())
+        for width,height in viewports:
+            for name in PAGES:
+                path=ROOT/'_site'/name/'index.html'
+                html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
+                html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
+                page=browser.new_page(viewport={'width':width,'height':height},color_scheme='dark')
+                page.route('**/*',lambda r:r.abort())
+                page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+                for theme in ('light','dark'):
+                    page.locator('#theme-select').select_option(theme)
+                    check_page(page,'https://academicwebsite.test/AcademicWebsite/',name,width,theme,offline=True)
+                    print('PASS offline',name or 'home',width,theme,flush=True)
+                page.close()
+        browser.close()
+
 if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);args=parser.parse_args()
     started=time.monotonic()
-    with TemporaryDirectory() as tmp:
-        (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
-        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
-        thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-        try: run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/')
-        finally: server.shutdown();server.server_close();thread.join()
-    print(f'HTTP suite: {time.monotonic()-started:.1f}s')
+    if args.offline:offline_run(tuple(v for v in VIEWPORTS if args.width is None or v[0]==args.width))
+    else:
+        with TemporaryDirectory() as tmp:
+            (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
+            server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+            thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/')
+            finally:server.shutdown();server.server_close();thread.join()
+    print(f'Suite: {time.monotonic()-started:.1f}s')
