@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.11 — Integrated hero composition
+- Restore continuous astronomical backgrounds in both themes with localized contrast gradients.
+- Center the updated portrait on desktop and retain responsive readability.
+- Replace the obsolete separate-panel assertion with integrated-background regression checks.
+
 ## v0.0.10 — Architecture acceptance corrections
 - Replace the professional portrait and retain the supplied caricature for future use.
 - Separate light hero artwork from the text area and correct search placeholder contrast.

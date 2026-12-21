@@ -57,3 +57,6 @@ Recent activity uses reviewed publication records and curated project references
 - Use available horizontal space before adding rows; align actions within each card row.
 - Use category labels instead of separate sparse sections when grouping does not aid discovery.
 - Keep containers content-sized and use continuous theme-aware scrims instead of large opaque artwork overlays. Readability takes priority over artwork visibility on narrow screens.
+
+## Integrated decorative backgrounds
+Keep hero artwork integrated into the page rather than isolating it in a rectangular panel. Use gradual theme-aware scrims, responsive focal positioning and measured text contrast. On narrow screens the artwork may fade vertically into the content; avoid abrupt image edges. Prioritize readability over showing every feature at every width.

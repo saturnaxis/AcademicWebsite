@@ -69,8 +69,11 @@ def check_page(page,base,name,width,theme,offline=False):
     if not name:
         portrait=page.locator('.portrait img')
         assert portrait.evaluate('e=>e.naturalWidth===e.naturalHeight && Math.abs(e.clientWidth-e.clientHeight)<=1')
-        if theme=='light':
-            assert page.locator('.hero-inner').evaluate("e=>getComputedStyle(e,'::before').backgroundImage!=='none'")
+        # The artwork must be a continuous hero background, not a separate panel.
+        assert page.locator('.hero').evaluate("e=>{const s=getComputedStyle(e);return s.backgroundImage.includes('linear-gradient') && s.backgroundImage.includes('url(') && s.backgroundRepeat==='no-repeat, no-repeat'}")
+        assert page.locator('.hero-inner').evaluate("e=>getComputedStyle(e,'::before').backgroundImage==='none'")
+        if width>900:
+            assert page.locator('.portrait').evaluate("e=>getComputedStyle(e).alignSelf==='center'")
         assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
