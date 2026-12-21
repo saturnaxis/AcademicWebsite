@@ -216,3 +216,9 @@ Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, n
 
 ## v0.3.02.04
 59 Python tests passed; static build and JavaScript syntax checks passed. Integrated HTTP assertions extended without a new suite. Local offline Chromium smoke checks passed for both renderers at 1440 and 390 pixels in both themes, and D3 at 320 pixels in light mode; the remaining smoke cases were interrupted by the execution timeout. Full hosted browser verification remains pending.
+
+
+## v0.3.02.05
+Optional network and categorical publication-year views use canonical paper IDs, explicit leaf memberships and recorded years. Stable full-catalog positions survive filtering; no inferred citation edges, continuous animation or career trends. Default constellation and static links remain. Shared SVG attribute helper supports D3 and native rendering.
+
+60 Python tests passed; static build, JavaScript syntax and HTTP test compilation passed. Browser execution deferred; new integrated assertions cover mode switching, year filtering and unchanged anchors.

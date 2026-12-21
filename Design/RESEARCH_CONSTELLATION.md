@@ -43,3 +43,7 @@ Owner-supplied D3 7.9.0 minified distribution and ISC license from supplied d3-7
 
 ## v0.3.02.04
 Selected themes expand inline into canonical projects, guides, selected papers and related leaf themes. Related themes are derived only from explicit sibling membership or shared selected papers. Related-theme buttons return focus to the new selector; Regulus clears expansion. No new astronomical nodes or timeline. Resource links open in a new tab with explicit accessible labels.
+
+
+## v0.3.02.05
+Optional network and categorical publication-year views use canonical paper IDs, explicit leaf memberships and recorded years. Stable full-catalog positions survive filtering; no inferred citation edges, continuous animation or career trends. Default constellation and static links remain. Shared SVG attribute helper supports D3 and native rendering.

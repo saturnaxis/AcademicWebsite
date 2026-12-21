@@ -203,3 +203,7 @@ Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, n
 
 ## v0.3.02.04
 Added inline contextual expansion using build-derived canonical records; retained both renderers and existing artwork placements. Related themes use explicit sibling membership or shared selected papers. Network and timeline remain deferred.
+
+
+## v0.3.02.05
+Optional network and categorical publication-year views use canonical paper IDs, explicit leaf memberships and recorded years. Stable full-catalog positions survive filtering; no inferred citation edges, continuous animation or career trends. Default constellation and static links remain. Shared SVG attribute helper supports D3 and native rendering.

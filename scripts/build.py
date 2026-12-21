@@ -127,6 +127,8 @@ def leo_graph(projects):
             'references':[resource(i) for i in r.get('references',[])],
             'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':p['links'].get('publication')} for p in papers if p['id'] in memberships[t]],
             'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
+    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':p['links'].get('publication'),'themes':sorted(set(p['themes']) & themes)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
+    data['years']=sorted({p['year'] for p in data['papers']})
     return data
 
 def leo_preview():

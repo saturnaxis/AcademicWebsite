@@ -59,3 +59,19 @@ class LeoTests(unittest.TestCase):
         self.assertEqual(graph['details']['solar-system-dynamics']['related'],[])
         self.assertEqual({p['id'] for p in graph['details']['circumstellar-planets']['related']},{'circumbinary-planets','exomoons'})
         self.assertIn('id="leo-topic-content" hidden',build.render('research'))
+
+    def test_optional_modes(self):
+        projects=build.load()[0]
+        graph=build.leo_graph(projects)
+        papers=build.load_content(projects)['publications']
+        self.assertEqual(graph['years'],sorted({p['year'] for p in papers}))
+        self.assertEqual(len(graph['papers']),len(papers))
+        for p in papers:
+            node=next(n for n in graph['papers'] if n['id']==p['id'])
+            self.assertEqual(node['themes'],sorted(set(p['themes']) & set(graph['counts'])))
+            self.assertEqual(node['year'],p['year'])
+            self.assertEqual(node['href'],p['links'].get('publication'))
+        html=build.render('research')
+        self.assertIn('id="leo-modes" hidden',html)
+        self.assertIn('id="leo-alternative" hidden',html)
+        self.assertIn('data-mode="constellation" aria-pressed="true"',html)

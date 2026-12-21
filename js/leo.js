@@ -105,4 +105,63 @@
   }
   select(items.find(s => s.role === 'center'));
   controls.hidden = false;
+  const modes = document.getElementById('leo-modes');
+  const alternative = document.getElementById('leo-alternative');
+  const year = document.getElementById('leo-year');
+  const graph = document.getElementById('leo-mode-graph');
+  const list = document.getElementById('leo-mode-list');
+  let mode = 'constellation';
+  for (const y of data.years) { const option = document.createElement('option'); option.value = String(y); option.textContent = String(y); year.append(option); }
+  function element(tag, attrs, label) {
+    const node = document.createElementNS(ns, tag); attributes(node, attrs);
+    if (label) node.textContent = label;
+    return node;
+  }
+  function renderMode() {
+    const overview = mode === 'constellation';
+    root.hidden = overview === false; controls.hidden = !overview; alternative.hidden = overview;
+    for (const button of modes.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    if (overview) return;
+    const papers = data.papers.filter(p => year.value === 'all' || String(p.year) === year.value);
+    document.getElementById('leo-mode-title').textContent = mode === 'network' ? 'Publication network' : 'Research evolution by publication year';
+    document.getElementById('leo-mode-status').textContent = `${papers.length} of ${data.publication_total} selected papers shown.`;
+    graph.replaceChildren(); list.replaceChildren();
+    if (!papers.length) { list.textContent = 'No selected papers for this year.'; return; }
+    const themes = items.filter(i => i.theme);
+    // Use the full catalog for positions and numbering, so filtering never moves nodes.
+    const height = Math.max(220, 48 * Math.max(data.papers.length, themes.length) + 32);
+    const drawing = element('svg', {viewBox:`0 0 360 ${height}`, 'aria-hidden':'true'});
+    const themeY = new Map(themes.map((t,i)=>[t.theme,32+i*48]));
+    const paperY = new Map(data.papers.map((p,i)=>[p.id,32+i*48]));
+    if (mode === 'network') {
+      for (const p of papers) for (const t of p.themes) drawing.append(element('line',{x1:70,y1:paperY.get(p.id),x2:280,y2:themeY.get(t),class:'leo-mode-edge'}));
+      for (const [i,t] of themes.entries()) {
+        drawing.append(element('circle',{cx:280,cy:themeY.get(t.theme),r:9,class:'leo-mode-node'}),element('text',{x:295,y:themeY.get(t.theme)+5},`T${i+1}`));
+      }
+      for (const p of papers) drawing.append(element('circle',{cx:70,cy:paperY.get(p.id),r:9,class:'leo-mode-node'}),element('text',{x:12,y:paperY.get(p.id)+5},`P${data.papers.indexOf(p)+1}`));
+    } else {
+      // Categorical year rows, not a continuous time axis or trend line.
+      for (const p of papers) {
+        const y=paperY.get(p.id);
+        drawing.append(element('text',{x:12,y:y+5},String(p.year)),element('circle',{cx:110,cy:y,r:8,class:'leo-mode-node'}),element('text',{x:130,y:y+5},`P${data.papers.indexOf(p)+1}`));
+      }
+    }
+    graph.append(drawing);
+    const legend = document.createElement('p'); legend.textContent = mode === 'network' ? 'P = paper; T = research theme. Lines indicate explicit theme membership, not citations.' : 'Each marker is one selected paper; years are categorical, not a continuous timeline.'; list.append(legend);
+    if (mode === 'network') {
+      const ul=document.createElement('ul');
+      for (const [i,t] of themes.entries()) { const li=document.createElement('li'); addLink(li,`T${i+1}: ${t.label}`,t.href); ul.append(li); }
+      list.append(ul);
+    }
+    const ul=document.createElement('ul');
+    for (const p of papers) {
+      const li=document.createElement('li');
+      addLink(li,`P${data.papers.indexOf(p)+1}: ${p.title}`,p.href,` (${p.year})`);
+      const detail=document.createElement('p'); detail.textContent=p.themes.length ? p.themes.map(t=>data.details[t].title).join(' · ') : 'No explicit leaf theme assigned.'; li.append(detail); ul.append(li);
+    }
+    list.append(ul);
+  }
+  for (const button of modes.querySelectorAll('button')) button.addEventListener('click',()=>{ mode=button.dataset.mode; renderMode(); });
+  year.addEventListener('change',renderMode);
+  modes.hidden=false;
 })();

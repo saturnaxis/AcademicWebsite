@@ -332,3 +332,12 @@ footer{padding-block:14px}
 #leo-topic-content button{font:inherit;text-align:left;color:var(--accent-text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 #leo-topic-content>a{grid-column:1/-1}
 @media(max-width:600px){#leo-topic-content{grid-template-columns:1fr}}
+
+/* Optional research views: stable categorical positions and equivalent text. */
+#leo-modes:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:12px auto}
+#leo-modes button,#leo-year{font:inherit;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+#leo-modes button[aria-pressed=true]{border:2px solid var(--accent-text);text-decoration:underline;font-weight:700}
+#leo-alternative{max-width:760px;margin:16px auto;padding:14px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+#leo-mode-graph svg{display:block;width:100%;max-width:480px;height:auto;margin:auto;color:var(--ink)}
+#leo-mode-graph text{fill:currentColor;font-size:14px}.leo-mode-edge{stroke:currentColor;stroke-opacity:.6;stroke-dasharray:4 3}.leo-mode-node{fill:var(--surface);stroke:currentColor;stroke-width:2}
+#leo-mode-list a{display:inline-block;padding-block:10px;min-height:44px}
