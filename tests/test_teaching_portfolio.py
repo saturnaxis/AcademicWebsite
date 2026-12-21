@@ -11,8 +11,8 @@ class TeachingPortfolioTests(unittest.TestCase):
         for c in courses.values(): self.assertIn('id="'+c['id']+'"',html)
         self.assertIn('Planned offering · Spring 2027',html)
         self.assertNotIn('class="course-grid"',build.render('teaching/dashboard'))
-        self.assertEqual(html.count('class="course-resource"'),11)
-        self.assertEqual(sum(len(c['resources']) for c in courses.values()),4)
+        self.assertEqual(html.count('class="course-resource"'),12)
+        self.assertEqual(sum(len(c['resources']) for c in courses.values()),11)
     def test_invalid_status(self):
         projects,_=build.load(); data=content.load(projects);data['courses'][0]['status']='current'
         with self.assertRaises(ValueError):content.validate(data,projects)
@@ -26,9 +26,34 @@ class TeachingPortfolioTests(unittest.TestCase):
         self.assertEqual([c['code'] for c in vsu],['ASTR 1000','ASTR 1010K','ASTR 1020K','PHYS 2700','ASTR 3800','PHYS 3820','ASTR 4410','ASTR 3220'])
         self.assertEqual([c['title'] for c in unk],['Introductory Physics I & II for Health Science majors','Conceptual Physical Science','Introductory Astronomy'])
         self.assertTrue(all(c['status']=='taught' for c in vsu+unk))
+        self.assertTrue(all(not c['resources'] and not c.get('resource_roles') for c in vsu))
+        self.assertTrue(all('intro-astro' not in c['resources'] for c in vsu+unk))
         self.assertTrue(all('code' not in c for c in unk))
         self.assertIn('Assistant Professor · August 2021–May 2024',html)
         self.assertIn('Visiting Assistant Professor · August 2015–May 2016',html)
         self.assertEqual(html.count('Planned offering · Spring 2027'),1)
         self.assertNotIn('<h3> · ',html)
         for c in vsu+unk: self.assertIn('id="'+c['id']+'"',html)
+
+    def test_resource_roles(self):
+        projects,_=build.load(); data=content.load(projects)
+        html=build.render('teaching')
+        for label in content.RESOURCE_ROLES.values(): self.assertIn(label,html)
+        self.assertIn('not a record of historical textbook adoption',html)
+        for c in data['courses']:
+            self.assertEqual(set(c['resources']),set(c.get('resource_roles',{})))
+            if not c['id'].startswith('etamu-'): self.assertNotIn('primary',c.get('resource_roles',{}).values())
+        for roles in ({'college-physics':'unknown','lost-laboratory':'game'}, {'college-physics':'primary'}, {'college-physics':'game','lost-laboratory':'game'}):
+            data['courses'][0]['resource_roles']=roles
+            with self.assertRaises(ValueError): content.validate(data,projects)
+
+    def test_reference_diagnostics(self):
+        projects,_=build.load()
+        for refs, message in [(['missing-resource'], "unknown reference 'missing-resource'"), (['college-physics','college-physics'], "duplicate reference 'college-physics'"), ([{'id':'college-physics'}], 'reference must be a string')]:
+            data=content.load(projects)
+            course=data['courses'][0]
+            course['resources']=refs
+            with self.subTest(refs=refs), self.assertRaises(ValueError) as err:
+                content.validate(data,projects)
+            self.assertIn(course['id'],str(err.exception))
+            self.assertIn(message,str(err.exception))

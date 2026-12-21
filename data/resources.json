@@ -48,5 +48,10 @@
     "id": "cosmology",
     "project": "Cosmology",
     "group": "Course materials"
+  },
+  {
+    "id": "lost-laboratory",
+    "project": "PhysicsQuest_LostLab",
+    "group": "Interactive learning"
   }
 ]

@@ -12,3 +12,6 @@ The postcard renderer accepts a validated publication and relative asset prefix;
 
 ## Public CV privacy
 Never copy the private source CV into public assets or Git history. Prepare a separate reviewed PDF and HTML summary, removing personal contact details, private addresses, sensitive student information, hidden metadata and annotations. Verify the redacted PDF text and metadata and obtain explicit approval before adding it to the public repository. Use the shared contact dialog instead of publishing an email address. Review student names and media permissions independently.
+
+
+Optional course resource_roles maps every referenced resource ID to primary, related, companion, computation or game. When present, coverage must be complete; legacy records without roles render as related. Game roles must match game projects; historical institutions cannot claim primary adoption without a future evidence-backed schema revision.

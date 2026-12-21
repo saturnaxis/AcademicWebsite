@@ -30,14 +30,20 @@ def validate(data, projects, root=ROOT):
             check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles'} if group=='courses' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
-    def refs(values, allowed):
-        check(isinstance(values,list) and all(isinstance(v,str) and v in allowed for v in values) and len(set(values))==len(values),'Invalid or duplicate reference')
+    def refs(values, allowed, context):
+        check(isinstance(values,list), f'{context}: references must be a list')
+        seen=set()
+        for v in values:
+            check(isinstance(v,str), f'{context}: reference must be a string: {v!r}')
+            check(v in allowed, f'{context}: unknown reference {v!r}; allowed IDs: {sorted(allowed)}')
+            check(v not in seen, f'{context}: duplicate reference {v!r}')
+            seen.add(v)
     for r in data['research']: check(text(r['title']) and text(r['overview']),'Invalid research theme')
     for r in data['resources']:
         check(isinstance(r['project'],str) and r['project'] in project_ids and text(r['group']),'Invalid teaching resource')
         check(any(p['id']==r['project'] and p['category'] in ('education','games') and p['public'] for p in projects),'Resource must be public teaching or educational game project')
     for r in data['courses']:
-        check(text(r['title']) and text(r['institution']) and all(text(r[k]) for k in ('code','description','methods') if k in r),'Invalid course'); refs(r['resources'],ids['resources'])
+        check(text(r['title']) and text(r['institution']) and all(text(r[k]) for k in ('code','description','methods') if k in r),'Invalid course'); refs(r['resources'],ids['resources'],f"Course {r['id']} ({r['title']}) resources")
         check('status' not in r or r['status'] in ('taught','planned'),'Invalid course status')
         roles=r.get('resource_roles',{})
         check(isinstance(roles,dict) and (not roles or set(roles)==set(r['resources'])),'Invalid resource role coverage')
@@ -49,7 +55,7 @@ def validate(data, projects, root=ROOT):
     for r in data['publications']:
         check(text(r['title']) and type(r['year']) is int and 1800<=r['year']<=2100 and text(r['type']),'Invalid publication metadata')
         check(isinstance(r['authors'],list) and bool(r['authors']) and all(text(a) for a in r['authors']),'Invalid authors')
-        refs(r['themes'],ids['research']); refs(r['projects'],project_ids)
+        refs(r['themes'],ids['research'],f"Publication {r['id']} themes"); refs(r['projects'],project_ids,f"Publication {r['id']} projects")
         s=r['summary']; check(isinstance(s,dict) and set(s)=={'about','importance','relevance'} and all(text(v) for v in s.values()),'Invalid summary')
         check(text(r['result']),'Missing result')
         f=r['figure']

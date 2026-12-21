@@ -155,3 +155,7 @@ v0.2.00.06: 43 Python tests, static build and Node syntax passed. All 56 distinc
 
 ## v0.2.00.08
 45 Python tests passed with and without the original video installed; required checksum and output byte comparison passed. Static build and JS syntax passed. Focused offline layout/theme matrix: 56/56 (overflow, theme, media bounds in source-only state). Full shared browser suite: 13/56 passed before timeout; remaining full assertions, actual video playback, comprehensive contrast/keyboard audit, real HTTP and hosted CI pending. No acceptance claim. Poster frame reviewed; full video privacy review pending.
+
+
+## v0.2.00.08.01 — Canonical baseline synchronization
+Before issuing an incremental patch, obtain the exact canonical GitHub commit or an owner-supplied checkout and verify its SHA and VERSION. Compare the entire tracked source inventory, apply the patch to a clean copy of that baseline, and run the unchanged regression gates. If canonical access is unavailable, explicitly mark the comparison unverified; do not claim hosted parity. Synchronize dependent data, validators, renderers and tests atomically. Preserve manually managed media and exclude payloads from custom packages. The failed commit a4bae18f36c045326983de88ccdffc2ee54714f0 could not be downloaded in this environment. The supplied logs show 25 shared reference-validation errors; exact hosted IDs are not known.
