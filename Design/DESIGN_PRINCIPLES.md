@@ -100,3 +100,7 @@ Use concise 15–25 word summaries with full details in keyboard-accessible dial
 
 ## Visual polish — v0.2.00.11
 Interactive tiles use theme-aware tinted surfaces, subtle elevation and visible keyboard focus. Decorative icons are omitted when labels suffice. Overview postcards abbreviate authors to four in canonical order; full metadata remains authoritative. Align actions at row bottoms without stretching text.
+
+
+### Browser performance (v0.2.00.12)
+Run selected independent browser suites with two isolated processes sharing the existing static build and installed dependencies. Preserve all tier selections and fail deployment if any suite fails. Report per-suite elapsed times and total wall time in the Actions summary; use `python tests/ci_browser.py --full --workers 1` for sequential comparison. Retain historical manual release verification unchanged. Do not remove overlapping navigation, theme or dialog assertions until equivalent coverage is demonstrated. Matrix jobs may increase runner usage and repeat setup; benchmark before adopting them. Hosted speedup is not yet measured.

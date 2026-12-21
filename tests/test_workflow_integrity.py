@@ -28,3 +28,15 @@ class WorkflowIntegrity(unittest.TestCase):
         self.assertEqual(set(re.findall(r'python tests/(\w+)\.py',gate)),expected)
         for text in (pages,release):
             self.assertTrue(all(x=='ubuntu-24.04' for x in re.findall(r'runs-on: (\S+)',text)))
+
+    def test_parallel_gate_preserves_failures(self):
+        from ci_browser import execute
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        import io
+        from contextlib import redirect_stdout
+        for workers in (1,2):
+            with patch('ci_browser.subprocess.run', side_effect=lambda cmd, **kw: CompletedProcess(cmd, int(cmd[1].endswith('privacy_browser.py')), 'diagnostic')) as run, redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(execute([(n,[]) for n in FULL],workers),1)
+                self.assertEqual(run.call_count,len(FULL))
+                self.assertIn('wall_seconds',output.getvalue())

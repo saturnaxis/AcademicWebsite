@@ -163,3 +163,7 @@ Compact course cards and reusable course dialogs; retain all prior course metada
 
 ## Visual polish — v0.2.00.11
 v0.2.00.11: presentation-only teaching tile depth, removal of homepage decorative marks, display-only postcard author abbreviation and aligned actions. Existing category typography, descriptions and breakpoints retained.
+
+
+### Browser performance (v0.2.00.12)
+Run selected independent browser suites with two isolated processes sharing the existing static build and installed dependencies. Preserve all tier selections and fail deployment if any suite fails. Report per-suite elapsed times and total wall time in the Actions summary; use `python tests/ci_browser.py --full --workers 1` for sequential comparison. Retain historical manual release verification unchanged. Do not remove overlapping navigation, theme or dialog assertions until equivalent coverage is demonstrated. Matrix jobs may increase runner usage and repeat setup; benchmark before adopting them. Hosted speedup is not yet measured.

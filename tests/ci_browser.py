@@ -31,8 +31,40 @@ def changed_paths():
     except (subprocess.CalledProcessError,UnicodeError):
         return None
 
+def execute(tasks, workers=2):
+    from concurrent.futures import ThreadPoolExecutor
+    from time import monotonic
+    import json
+    root = Path(__file__).resolve().parents[1]
+    started = monotonic()
+    def run(task):
+        name, args = task
+        start = monotonic()
+        result = subprocess.run([sys.executable, str(root/'tests'/(name+'.py')), *args], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+        return name, result.returncode, round(monotonic()-start,2), result.stdout
+    results = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for name, code, seconds, output in pool.map(run, tasks):
+            print(f'::group::{name} ({seconds}s, exit {code})', flush=True)
+            print(output, flush=True)
+            print('::endgroup::', flush=True)
+            results.append(dict(suite=name, seconds=seconds, exit_code=code))
+    report = dict(workers=workers, wall_seconds=round(monotonic()-started,2), suites=results)
+    print(json.dumps(report, indent=2), flush=True)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+            out.write(f"\n### Browser verification ({workers} workers, {report['wall_seconds']}s wall time)\n\n| Suite | Seconds | Exit |\n|---|---:|---:|\n")
+            for r in results:
+                out.write(f"| {r['suite']} | {r['seconds']} | {r['exit_code']} |\n")
+    return int(any(r['exit_code'] != 0 for r in results))
+
 if __name__=='__main__':
-    full=bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
-    for name,args in plan(changed_paths(),full):
-        print('Browser gate:',name,*args,flush=True)
-        subprocess.run([sys.executable,str(Path(__file__).parent/(name+'.py')),*args],check=True)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--full', action='store_true')
+    parser.add_argument('--workers', type=int, choices=(1,2,3,4), default=2)
+    args = parser.parse_args()
+    full=args.full or bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
+    tasks=plan(changed_paths(),full)
+    print('Browser plan:', tasks, flush=True)
+    sys.exit(execute(tasks,args.workers))

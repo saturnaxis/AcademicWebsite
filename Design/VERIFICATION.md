@@ -180,3 +180,7 @@ v0.2.00.09.03: Reconstructed baseline from cumulative .09 ZIP plus .09.01 and .0
 
 ## v0.2.00.11
 Reconstructed from cumulative v0.2.00.09 plus patches through .10. Static build, required media checksum, JS syntax and 50 Python tests passed. Focused activity and UNK Chromium suites passed all eight viewport/theme combinations each. Full HTTP and hosted CI not run. Author formatting assumes current given-name-first strings or explicit comma-separated surname; future complex surnames require structured names. Publications currently links to external indexes; no full bibliography or citation exporter is implemented in this baseline.
+
+
+### Browser performance (v0.2.00.12)
+Run selected independent browser suites with two isolated processes sharing the existing static build and installed dependencies. Preserve all tier selections and fail deployment if any suite fails. Report per-suite elapsed times and total wall time in the Actions summary; use `python tests/ci_browser.py --full --workers 1` for sequential comparison. Retain historical manual release verification unchanged. Do not remove overlapping navigation, theme or dialog assertions until equivalent coverage is demonstrated. Matrix jobs may increase runner usage and repeat setup; benchmark before adopting them. Hosted speedup is not yet measured.
