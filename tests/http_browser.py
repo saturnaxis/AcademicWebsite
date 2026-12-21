@@ -11,9 +11,9 @@ import re
 import base64
 import time
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options, verify_open, verify_closed, start_trace, finish_trace
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/')
+PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
 VIEWPORTS=((1440,900),(768,1024),(390,844),(320,568))
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,7 +21,7 @@ class Quiet(SimpleHTTPRequestHandler):
 
 def check_page(page,base,name,width,theme,offline=False):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
-    expect(page.locator('#theme-select')).to_have_value(theme)
+    expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
     if not offline: assert page.evaluate('window.initialTheme')==theme
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     nav=page.get_by_role('navigation',name='Main navigation',exact=True)
@@ -34,7 +34,7 @@ def check_page(page,base,name,width,theme,offline=False):
     footer=page.locator('footer')
     expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
     expect(footer.get_by_role('link',name='GitHub',exact=True)).to_have_attribute('href','https://github.com/saturnaxis')
-    for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-select'),*footer.locator('a,button').all()]:
+    for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-toggle'),*footer.locator('a,button').all()]:
         r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
     # Explicitly trigger lazy loading before requiring successful decoding.
     for img in page.locator('img:visible').all():
@@ -86,7 +86,7 @@ def run(base):
         for width,height in VIEWPORTS:
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
-            page=context.new_page();failures=[];external=[];label=f'http-{width}-redirect'
+            page=context.new_page();failures=[];external=[];label=f'http-{width}-teaching'
             def route(r):
                 if not r.request.url.startswith(base): external.append(r.request.url);r.abort();return
                 r.continue_()
@@ -95,9 +95,9 @@ def run(base):
             page.on('response',lambda r: failures.append(f'{r.status} {r.url}') if r.status>=400 else None)
             start_trace(page)
             try:
-                page.goto(base+'education/');page.wait_for_url(base+'teaching/')
+                response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
                 for theme in ('light','dark'):
-                    page.locator('#theme-select').select_option(theme)
+                    choose_theme(page,theme)
                     for name in PAGES:
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
@@ -127,7 +127,7 @@ def offline_run(viewports=VIEWPORTS):
                 page.route('**/*',lambda r:r.abort())
                 page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
                 for theme in ('light','dark'):
-                    page.locator('#theme-select').select_option(theme)
+                    choose_theme(page,theme)
                     check_page(page,'https://academicwebsite.test/AcademicWebsite/',name,width,theme,offline=True)
                     print('PASS offline',name or 'home',width,theme,flush=True)
                 page.close()

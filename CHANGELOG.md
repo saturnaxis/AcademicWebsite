@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.00 — Teaching portfolio (in development)
+- Retire the short-lived Education route; retain stable internal project classifications.
+- Establish the dedicated Teaching Dashboard route and extend validated course and resource relationships.
+- Compact the shared header and replace the theme dropdown with an accessible three-state icon button.
+
 ## v0.1.00 — Architecture acceptance
 - Accept the six-page academic portfolio architecture, shared navigation, themes, privacy safeguards and project catalog.
 - Record successful hosted verification of v0.0.11 and retain continuous deployment with milestone-only official releases.

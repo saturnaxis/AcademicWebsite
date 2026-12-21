@@ -113,3 +113,10 @@ Compared against local v0.0.09; retained .01 portrait, original caricature, hero
 Fresh local milestone checks: 31 Python tests passed; JavaScript syntax and clean static build passed. Six page renders contain the accepted version and preview noindex. Contact and analytics remain unconfigured. Release-note extraction succeeds for 0.1.00 and rejects subrelease, non-milestone and mismatched milestone versions. All eight browser gate commands and Ubuntu 24.04 runners unchanged. Production CSS/JS, assets, data, sections, build scripts and tests unchanged from reconstructed v0.0.11.
  
 Browser rerun not feasible: Playwright-managed Chromium is absent and system Chromium fails to launch in this execution environment. Retain the prior v0.0.11 local 48-case results and hosted run #15 (build/deployment passed), not a claim of new v0.1.00 hosted testing. See CONSOLIDATION_AUDIT.md for final evidence and accepted limitations.
+
+
+## v0.2.00.01
+33 Python tests passed; header browser suite passed seven routes at four viewport sizes in both themes (56 cases); offline HTTP assertions passed seven routes at 320px in both themes (14 cases). Real HTTP and hosted CI not verified in this subrelease. Baseline is retained reconstructed milestone archive, not freshly cloned canonical source.
+
+### v0.2.00.01 route cleanup
+Owner requested removal of the short-lived Education route. The build no longer generates it; tests require its absence and navigate directly to Teaching. Internal education category and stable identifiers remain unchanged. Other redirects are unaffected.

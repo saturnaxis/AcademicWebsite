@@ -35,13 +35,15 @@ class TestBuild(unittest.TestCase):
   home=build.render("home");self.assertEqual(home.count('class="category '),4)
   self.assertIn('href="teaching/"',home);self.assertNotIn('href="education/"',home)
   with tempfile.TemporaryDirectory() as d:
-   build.build(d);legacy=(Path(d)/"education/index.html").read_text();self.assertIn('content="0;url=../teaching/"',legacy);self.assertIn('href="../teaching/"',legacy)
+   build.build(d);self.assertFalse((Path(d)/"education").exists());self.assertTrue((Path(d)/"teaching/index.html").is_file())
+ def test_dashboard(self):
+  source=build.render("teaching/dashboard");self.assertIn("<h1>Teaching Dashboard</h1>",source);self.assertIn('data-root="../../"',source);self.assertIn('href="dashboard/"',build.render("teaching"));self.assertEqual(source.count('class="project-card"'),build.render("teaching").count('class="project-card"'))
  def test_pages(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);build.build(root)
    projects,_=build.load()
    for page in build.PAGES:
-    count=sum(p["category"]==build.PAGE_CATEGORIES.get(page) for p in projects)
+    count=sum(p["category"]==build.PAGE_CATEGORIES.get("teaching" if page=="teaching/dashboard" else page) for p in projects)
     path=root/'index.html' if page=='home' else root/page/'index.html';source=path.read_text();p=Parser();p.feed(source)
     self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
     if count:
@@ -52,6 +54,6 @@ class TestBuild(unittest.TestCase):
     for link in p.links:
      if link.startswith('#'):self.assertIn(link[1:],p.ids)
      elif not link.startswith('https://'):self.assertTrue((path.parent/link.split("#",1)[0]).exists(),link)
-   for page in ('education','latest-research','about-me','contact-me'):self.assertTrue((root/page/'index.html').exists())
+   for page in ('latest-research','about-me','contact-me'):self.assertTrue((root/page/'index.html').exists())
    self.assertFalse((root/'CNAME').exists())
 if __name__=='__main__':unittest.main()

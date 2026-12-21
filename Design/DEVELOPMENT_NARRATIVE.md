@@ -104,3 +104,10 @@ Owner rejected the separate artwork panel. Restored the continuous hero backgrou
 
 ## v0.1.00 — Architecture acceptance
 Owner approved the milestone on December 20, 2026 following the successful hosted v0.0.11 audit. Update VERSION and concise changelog, correct README provenance, preserve runtime and workflows unchanged, and package full source and changes. No official release or deployment performed; proceed to Teaching planning after owner-controlled publication. See CONSOLIDATION_AUDIT.md for evidence and limitations.
+
+
+## v0.2.00.01
+Established nested dashboard route, retained existing catalog during transition, extended content validation and replaced theme select with System → Light → Dark button. Desktop header single row above 1100px.
+
+### v0.2.00.01 route cleanup
+Owner requested removal of the short-lived Education route. The build no longer generates it; tests require its absence and navigate directly to Teaching. Internal education category and stable identifiers remain unchanged. Other redirects are unaffected.

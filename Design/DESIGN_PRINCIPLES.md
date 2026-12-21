@@ -31,7 +31,7 @@ Responsive acceptance: check all primary pages at desktop, tablet and narrow pho
 - Publications contains scholarly records only, with JS search, sorting, type/topic/year filters, citation export and a top metrics summary (source and date). ORCID and SciX/ADS metadata synchronization requires manual review before publication. Deduplicate preprints and published versions; preserve curated classifications. Core content remains readable without JS.
 - About contains biography, qualifications, awards, professional experience, service and public-facing CV PDF plus HTML summary; review privacy before publishing.
 - Dark theme uses credited NASA/JPL Kepler-16b artwork; light theme uses a coordinated original cartoon interpretation. Respect system preference, allow persistent explicit selection, and verify contrast in both themes. Keep Contact reserved in top header on mobile; shared footer includes verified X, LinkedIn and GitHub links.
-- Stable identifiers connect research, publications, teaching resources and highlights without duplicating records. Public route names are independent of internal repository classifications; retain education as a stable internal category and redirect its former route to Teaching. Publications is not a repository category.
+- Stable identifiers connect research, publications, teaching resources and highlights without duplicating records. Public route names are independent of internal repository classifications; retain education as a stable internal category; publish only the Teaching route. Publications is not a repository category.
 
 ### Coordinated astronomical artwork
 Use locally hosted Kepler-16 imagery, with original NASA credit and distinct attribution for the generated light-theme adaptation. Keep text on a contrast-protected surface and preserve the central transit composition. Theme selection is deferred to 0.0.07.03.
@@ -60,3 +60,7 @@ Recent activity uses reviewed publication records and curated project references
 
 ## Integrated decorative backgrounds
 Keep hero artwork integrated into the page rather than isolating it in a rectangular panel. Use gradual theme-aware scrims, responsive focal positioning and measured text contrast. On narrow screens the artwork may fade vertically into the content; avoid abrupt image edges. Prioritize readability over showing every feature at every width.
+
+
+## v0.2.00.01
+Use compact shared header controls, preserve DOM focus order and 44px targets; default appearance to system and expose current and next theme through accessible button labels.

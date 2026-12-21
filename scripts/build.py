@@ -10,7 +10,7 @@ from scripts.content import load as load_content, recent_activity
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
-PAGES=('home','teaching','research','publications','games','about')
+PAGES=('home','teaching','research','publications','games','about','teaching/dashboard')
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def esc(value):return html.escape(str(value),quote=True)
 def safe_json(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
@@ -80,8 +80,8 @@ def project_art(p,root):
         return f'<div class="project-art"><img src="{esc(root+path)}" data-fallback="{esc(fallback)}" alt="{esc(alt)}" width="640" height="360" loading="lazy" decoding="async"></div>'
     return f'<div class="project-art"><img src="{esc(fallback)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>'
 def render(page='home'):
-    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../';cards=[]
-    category=PAGE_CATEGORIES.get(page)
+    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' else '../';cards=[]
+    category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
     selected=[p for p in projects if p['category']==category]
     if category in GROUPS:
         selected.sort(key=lambda p:GROUPS[category].index(p['group']))
@@ -97,20 +97,21 @@ def render(page='home'):
         cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
-    elif page in PAGE_CATEGORIES:
+    elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
         intro=section('research') if page=='research' else ''
+        if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
-        category_nav='<nav class="category-nav" aria-label="Project categories"><a href="../index.html#projects">Dashboard</a>'+''.join(f'<a href="../{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{page.title()}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if page=="teaching" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{catalog}</section>'+intro
+        category_nav='<nav class="category-nav" aria-label="Project categories"><a href="'+root+'index.html#projects">Dashboard</a>'+''.join(f'<a href="{root}{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{('<p><a class="button light-outline" href="dashboard/">Open Teaching Dashboard</a></p>' if page=='teaching' else '')}{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
-    subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(descriptions[page]),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse the thematic teaching resource directory and public course projects.' if page=='teaching/dashboard' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
     result=result.replace('id="project-launch"','id="project-launch" target="_blank" rel="noopener noreferrer"').replace('id="project-repo"','id="project-repo" target="_blank" rel="noopener noreferrer"')
-    current=root+('index.html' if page=='home' else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
+    current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
     require('@@' not in result, 'Unresolved template token')
     return result
 def build(out):
@@ -126,10 +127,10 @@ def build(out):
         shutil.rmtree(out)
     out.mkdir(parents=True,exist_ok=True)
     for page in PAGES:
-        directory=out if page=='home' else out/page;directory.mkdir(exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
+        directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)
     (out/'.nojekyll').touch()
-    for page,target in {'education':'../teaching/','latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():
-        directory=out/page;directory.mkdir(exist_ok=True);(directory/'index.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Page moved | Billy Quarles</title><meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Open the new page</a></body></html>')
+    for page,target in {'latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():
+        directory=out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Page moved | Billy Quarles</title><meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Open the new page</a></body></html>')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args();build(a.output)
