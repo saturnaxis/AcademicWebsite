@@ -37,7 +37,7 @@ class TestBuild(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    build.build(d);self.assertFalse((Path(d)/"education").exists());self.assertTrue((Path(d)/"teaching/index.html").is_file())
  def test_dashboard(self):
-  source=build.render("teaching/dashboard");self.assertIn("<h1>Teaching Dashboard</h1>",source);self.assertIn('data-root="../../"',source);self.assertIn('href="dashboard/"',build.render("teaching"));self.assertEqual(source.count('class="project-card"'),build.render("teaching").count('class="project-card"'))
+  source=build.render("teaching/dashboard");self.assertIn("<h1>Teaching Dashboard</h1>",source);self.assertIn('data-root="../../"',source);self.assertIn('href="../teaching/dashboard/"',build.render("teaching"));self.assertEqual(source.count('class="project-card"'),build.render("teaching").count('class="project-card"'))
  def test_pages(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);build.build(root)
@@ -48,7 +48,7 @@ class TestBuild(unittest.TestCase):
     self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
     if count:
      tiles=[a for a in p.images if 'tile-' in a.get('src','')]
-     self.assertEqual(len(tiles),count)
+     self.assertEqual(len(tiles),count+(4 if page=="teaching" else 0))
      for a in tiles:
       self.assertEqual(a['alt'],'');self.assertEqual(a['width'],'640');self.assertEqual(a['height'],'360');self.assertTrue((path.parent/a['src']).is_file())
     for link in p.links:

@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.2.00 — Teaching portfolio (in development)
+- Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.
 - Retire the short-lived Education route; retain stable internal project classifications.
 - Establish the dedicated Teaching Dashboard route and extend validated course and resource relationships.
 - Compact the shared header and replace the theme dropdown with an accessible three-state icon button.

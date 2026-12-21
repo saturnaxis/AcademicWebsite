@@ -79,6 +79,18 @@ def project_art(p,root):
         alt=artwork.get('alt','')
         return f'<div class="project-art"><img src="{esc(root+path)}" data-fallback="{esc(fallback)}" alt="{esc(alt)}" width="640" height="360" loading="lazy" decoding="async"></div>'
     return f'<div class="project-art"><img src="{esc(fallback)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>'
+def featured_teaching(projects, root):
+    """Curated action tiles referencing the canonical public project inventory."""
+    ids=json.loads(read('data/teaching-featured.json'))
+    catalog={p['id']:p for p in projects if p['public'] and p['category'] in ('education','games')}
+    require(isinstance(ids,list) and len(ids)==4 and all(isinstance(i,str) and i in catalog for i in ids) and len(set(ids))==4, 'Invalid featured teaching selection')
+    tiles=[]
+    for ident in ids:
+        p=catalog[ident]; title=esc(p['title']); link=esc(p['homepage'] or p['repo'])
+        tiles.append(f'<article class="teaching-feature"><a class="teaching-feature-link" href="{link}" target="_blank" rel="noopener noreferrer" data-launch="{esc(ident)}" aria-label="Open {title} (opens in new tab)">{project_art(p,root)}<span>{title} ↗</span></a><button type="button" data-project-detail="{esc(ident)}" aria-label="Featured project details: {title}">Details</button></article>')
+    tiles.append(f'<a class="teaching-dashboard-tile" href="{root}teaching/dashboard/"><span aria-hidden="true" class="dashboard-mark">▦</span><strong>Open Teaching Dashboard</strong><span>Browse all resources →</span></a>')
+    return '<section class="teaching-featured" aria-labelledby="teaching-featured-title"><h2 id="teaching-featured-title">Featured teaching projects</h2><div class="teaching-action-grid">'+''.join(tiles)+'</div></section>'
+
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' else '../';cards=[]
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
@@ -102,7 +114,7 @@ def render(page='home'):
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         category_nav='<nav class="category-nav" aria-label="Project categories"><a href="'+root+'index.html#projects">Dashboard</a>'+''.join(f'<a href="{root}{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{('<p><a class="button light-outline" href="dashboard/">Open Teaching Dashboard</a></p>' if page=='teaching' else '')}{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root) if page=='teaching' else '')}{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}

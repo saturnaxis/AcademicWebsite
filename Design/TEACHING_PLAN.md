@@ -18,3 +18,6 @@ Use changed-files archives, continuous main deployment and explicit milestone ac
 
 ### v0.2.00.01 route cleanup
 Owner requested removal of the short-lived Education route. The build no longer generates it; tests require its absence and navigate directly to Teaching. Internal education category and stable identifiers remain unchanged. Other redirects are unaffected.
+
+### v0.2.00.02 implementation
+Four featured project IDs are curated in `data/teaching-featured.json`; rendering resolves titles, artwork and destinations from the public project inventory. The five-tile action bar uses five desktop columns, two tablet columns with a spanning dashboard action, and compact horizontal artwork on single-column phones. Featured actions are independent of catalog search. The existing catalog remains until .03.

@@ -120,3 +120,6 @@ Browser rerun not feasible: Playwright-managed Chromium is absent and system Chr
 
 ### v0.2.00.01 route cleanup
 Owner requested removal of the short-lived Education route. The build no longer generates it; tests require its absence and navigate directly to Teaching. Internal education category and stable identifiers remain unchanged. Other redirects are unaffected.
+
+### v0.2.00.02 local verification
+Static build, Node syntax and 35 Python tests passed. Shared offline HTTP assertions passed for all 56 page/theme/viewport combinations (14 per width: 320, 390, 768, 1440), including eight featured-grid combinations with four keyboard dialog open/close and focus restoration checks each, touch targets, column counts and search independence. Existing eight hosted gates unchanged. Real HTTP and individual browser suites not rerun; hosted CI and independent visual review pending. No deployment performed.

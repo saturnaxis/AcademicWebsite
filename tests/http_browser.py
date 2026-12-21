@@ -46,6 +46,18 @@ def check_page(page,base,name,width,theme,offline=False):
         opener=page.locator(selector);d=page.locator(dialog)
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
+    if name=='teaching/':
+        grid=page.locator('.teaching-action-grid')
+        expect(grid.locator('.teaching-feature')).to_have_count(4)
+        expect(grid.locator('.teaching-dashboard-tile')).to_have_attribute('href','../teaching/dashboard/')
+        assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (5 if width>1000 else 2 if width>480 else 1)
+        for target in grid.locator('a,button').all():
+            r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+        for opener in grid.locator('[data-project-detail]').all():
+            dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'featured teaching')
+            expect(dialog.locator('#project-launch')).to_have_attribute('data-launch',opener.get_attribute('data-project-detail'))
+            page.keyboard.press('Escape');verify_closed(page,dialog,opener,'featured teaching')
+        page.locator('#search').fill('zz-no-results');expect(grid).to_be_visible();page.locator('#search').fill('')
     if name=='games/':
         grid=page.locator('.games-catalog .project-grid')
         expect(grid).to_have_count(1)

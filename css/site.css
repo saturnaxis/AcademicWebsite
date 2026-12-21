@@ -206,3 +206,27 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 @media(min-width:901px){.hero-inner{grid-template-columns:minmax(0,min(500px,50%)) minmax(150px,220px);align-items:center}.portrait{align-self:center;justify-self:end}}
 @media(min-width:601px) and (max-width:900px){:root[data-theme] .hero{background-image:linear-gradient(180deg,var(--scrim-clear) 0px,var(--scrim-clear) 125px,var(--scrim-solid) 225px,var(--scrim) 320px),var(--hero-art);background-size:100% 100%,100% auto;background-position:center,center top}.hero-inner{grid-template-columns:minmax(0,65%) minmax(120px,180px);padding-top:240px}}
 @media(max-width:600px){:root[data-theme] .hero{background-image:linear-gradient(180deg,var(--scrim-clear) 0px,var(--scrim-clear) 90px,var(--scrim-solid) 175px,var(--scrim) 260px),var(--hero-art);background-size:100% 100%,auto 360px;background-position:center,center top}.hero-inner{padding-top:190px}.hero-copy{grid-row:1}}
+
+/* Compact shared header; DOM and visual order remain identical. */
+.header .brand{font-size:1.75rem}.header .brand span{font-size:.95rem}
+.header #theme-toggle{min-width:44px;min-height:44px;justify-content:center;border:1px solid #a0b5c9;border-radius:7px;background:transparent;color:white;padding:0}
+.header #theme-toggle[hidden]{display:none}
+@media(min-width:1101px){.header-inner{display:flex;flex-direction:row;align-items:center;gap:24px}.header-top{display:contents}.header-controls{margin-left:auto}.header nav{flex-wrap:nowrap;gap:18px}.header nav a{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1100px){.header nav{justify-content:space-between}}
+@media(max-width:600px){.header .brand{font-size:1.2rem}.header .brand span{font-size:.72rem}}
+
+/* Curated teaching actions are independent of catalog search and grouping. */
+.teaching-featured{margin:24px 0 32px}
+.teaching-featured h2{font-size:1.35rem;margin-bottom:12px}
+.teaching-action-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.teaching-feature{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.teaching-feature-link{display:flex;flex:1;flex-direction:column;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.teaching-feature-link .project-art{border-radius:11px 11px 0 0;background:var(--education)}
+.teaching-feature-link span{padding:10px 12px;line-height:1.35}
+.teaching-feature-link:hover span{text-decoration:underline}
+.teaching-feature button{margin:0 10px 10px;min-height:44px;min-width:44px;border:1px solid var(--control-border);border-radius:7px;background:var(--surface);color:var(--accent-text);font-weight:650}
+.teaching-dashboard-tile{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:44px;padding:16px;border-radius:12px;background:#245b8d;color:#fff;text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.teaching-dashboard-tile:hover{background:#19466f;text-decoration:underline}
+.dashboard-mark{font-size:2rem;line-height:1}
+@media(max-width:1000px){.teaching-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teaching-dashboard-tile{grid-column:1/-1}}
+@media(max-width:480px){.teaching-action-grid{grid-template-columns:1fr}.teaching-feature-link{flex-direction:row;align-items:center}.teaching-feature-link .project-art{width:38%;flex:none;border-radius:11px 0 0 0}.teaching-feature-link span{flex:1}.teaching-feature button{margin-top:8px}}

@@ -111,3 +111,6 @@ Established nested dashboard route, retained existing catalog during transition,
 
 ### v0.2.00.01 route cleanup
 Owner requested removal of the short-lived Education route. The build no longer generates it; tests require its absence and navigate directly to Teaching. Internal education category and stable identifiers remain unchanged. Other redirects are unaffected.
+
+### v0.2.00.02 — Featured teaching action bar
+Added a validated four-ID selection and reusable static action renderer with direct launch and existing detail dialogs. Dashboard action is internal. Existing header, project inventory, privacy and CI remain unchanged; Education route remains retired. Updated build image counts and shared browser checks for the new tiles.

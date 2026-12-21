@@ -64,3 +64,6 @@ Keep hero artwork integrated into the page rather than isolating it in a rectang
 
 ## v0.2.00.01
 Use compact shared header controls, preserve DOM focus order and 44px targets; default appearance to system and expose current and next theme through accessible button labels.
+
+### Curated action bars
+Resolve featured actions from stable public project identifiers, not duplicated metadata. Keep curated actions independent of catalog filters; use compact responsive artwork and a distinct internal dashboard action.
