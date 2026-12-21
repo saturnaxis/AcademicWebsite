@@ -15,7 +15,7 @@ Existing schematic credits are recorded as supplied, not independent proof of ow
 | Asset | Use / recorded provenance | Rights status |
 |---|---|---|
 | `carina.jpg` | Hero background; original source and license not documented | Pending owner confirmation |
-| `portrait.jpg` | Professional portrait; photographer and permission not documented | Pending owner confirmation |
+| `portrait.jpg` | Updated professional portrait supplied by Billy Quarles; owner confirms it is his | Owner-confirmed; photographer not separately identified |
 | `tile-edu-astrobio.svg` | Astrobio — Original schematic illustration for AcademicWebsite; not a project screenshot. | Pending owner confirmation |
 | `tile-edu-calculusguide.svg` | CalculusGuide — Original schematic illustration for AcademicWebsite; not a project screenshot. | Pending owner confirmation |
 | `tile-edu-collegephysics.svg` | CollegePhysics — Original schematic illustration for AcademicWebsite; not a project screenshot. | Pending owner confirmation |
@@ -50,3 +50,8 @@ Existing schematic credits are recorded as supplied, not independent proof of ow
 
 ### v0.0.07.03 — Coordinated themes
 System preference is the default; explicit light/dark choices persist locally independently of analytics. The light header replaces the earlier space illustration with an AI-generated hypothetical rocky circumbinary landscape, not the surface of gaseous Kepler-16b. Scientific connection: Yadavalli, Quarles, Li & Haghighipour (2020), Effects of flux variation on the surface temperatures of Earth-analog circumbinary planets, MNRAS 499, 1506, ADS 2020MNRAS.499.1506Y. `kepler16-light.webp` is illustrative, not a simulation or NASA artwork. Dark artwork retains NASA credit. Mobile Contact placement remains deferred to .04.
+
+The owner-supplied caricature is retained at `Design/FutureAssets/portrait-caricature.webp` for future Teaching/About use; not copied to the generated site. Original creator/license not independently verified.
+
+## v0.0.10.02 — Current provenance status (supersedes historical pending entries)
+Updated portrait supplied by Billy Quarles with ownership confirmation; photographer not independently identified. Caricature supplied by owner, retained under Design/FutureAssets, not published by the build; creator/license unverified. Dark hero: NASA/JPL-Caltech PIA14724, https://www.jpl.nasa.gov/images/pia14724-where-the-sun-sets-twice-artist-concept/; derivative not byte-matched. Light hero: AI-generated hypothetical terrestrial circumbinary landscape, not a scientific simulation. Unused carina.jpg has unknown rights; remove manually from assets/images after applying patch (no runtime references). Original conceptual SVG credits remain recorded; no independent rights certification.

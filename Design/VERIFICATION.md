@@ -93,3 +93,15 @@ Hosted failure: broad `nav a` matched ten links. Named main navigation now check
 ## v0.0.09 layout checks
 - 31 Python tests passed; shared offline HTTP assertions passed across all 48 page/theme/viewport combinations (320px completed in a separate run). New checks cover grid columns, equal row heights, action alignment, search and project dialog restoration, and transparent hero copy.
 - Full hosted HTTP, legacy suite, pixel-level contrast and both-star visibility remain unverified. No CI gates changed.
+
+## 0.0.10.01
+Static build, 31 Python tests and JavaScript syntax passed. Placeholder token contrast: light 6.81:1, dark 9.21:1. Shared browser assertions now test computed placeholder contrast, portrait dimensions and light artwork layer. Independent pixel-level hero contrast and both-sun visibility remain pending. Hosted CI not run for this patch.
+Offline browser cases observed passing: 48/48 at packaging time. Real HTTP navigation blocked by ERR_BLOCKED_BY_ADMINISTRATOR.
+
+## v0.0.10.02 — CI dependency and evidence review
+Upstream release references: https://github.com/actions/upload-artifact/releases (v6 Node 24, runner >=2.327.1); https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0 (nested upload v7); https://github.com/actions/deploy-pages/releases/tag/v5.0.1 (v5 Node 24). Hosted compatibility and warning elimination require a new run. Historical v0.0.09 run #12 succeeded; all 22 repository destinations verified. See CONSOLIDATION_AUDIT.md for current acceptance status. No new live audit in this subrelease.
+
+Local results: 31 Python tests passed, JS syntax and static build passed; both workflow YAML files parsed and exact dependency-only changes checked. Offline browser assertions reported all 48 unique combinations passing across two runs; first process timed out after 36 cases, separate 320px run exited successfully. Full separate browser suites and real HTTP not rerun. Carina absent from generated output.
+
+## v0.0.10.03 — Parent consolidation (VERSION 0.0.10)
+Compared against local v0.0.09; retained .01 portrait, original caricature, hero and placeholder changes and .02 dependency upgrades and audit records. 31 Python tests, static build, JS syntax and both YAML parses passed. All 48 shared offline browser cases passed with successful exits for each viewport; separate theme, header, footer, activity, catalog dialog and privacy suites exited successfully. Legacy responsive suite incomplete (home four viewports reported passed before execution timeout). Real HTTP attempted and blocked at legacy Education navigation by ERR_BLOCKED_BY_ADMINISTRATOR. No assertions weakened. Both workflows retain eight gates, Ubuntu 24.04, existing permissions and triggers. New hosted CI compatibility, runtime warnings, both-sun visibility, pixel-level hero contrast and independent narrow-viewport visual review remain pending. Prior live audit evidence applies to v0.0.09 only. No remote operations or milestone approval. Manually delete PATCH-INSTRUCTIONS.txt and assets/images/carina.jpg if present.

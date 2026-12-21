@@ -46,7 +46,7 @@ jobs:
           python tests/privacy_browser.py
       - name: Upload browser failure diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: browser-failure-${{ github.job }}
           path: test-results/

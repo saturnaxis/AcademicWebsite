@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.10 — Architecture acceptance corrections
+- Replace the professional portrait and retain the supplied caricature for future use.
+- Separate light hero artwork from the text area and correct search placeholder contrast.
+- Update Node 24-compatible CI dependencies and reconcile live audit evidence, provenance and cleanup requirements.
+
 ## v0.0.09 — Visual layout refinement
 - Unify Games into a responsive grid while retaining searchable gameplay labels and project actions.
 - Replace the opaque hero panel with theme-aware gradient scrims and a narrower introduction.

@@ -63,7 +63,14 @@ def check_page(page,base,name,width,theme,offline=False):
         search=page.locator('#search');search.fill('zz-no-results');expect(grid).not_to_be_visible();search.fill('');expect(grid).to_be_visible()
         opener=grid.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog')
         verify_open(page,dialog,opener,'games layout');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'games layout')
+    for search in page.locator('.search input').all():
+        ratio=search.evaluate(r'''e=>{const lum=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x=Number(x)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const a=lum(getComputedStyle(e,'::placeholder').color),b=lum(getComputedStyle(e).backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}''')
+        assert ratio>=4.5,ratio
     if not name:
+        portrait=page.locator('.portrait img')
+        assert portrait.evaluate('e=>e.naturalWidth===e.naturalHeight && Math.abs(e.clientWidth-e.clientHeight)<=1')
+        if theme=='light':
+            assert page.locator('.hero-inner').evaluate("e=>getComputedStyle(e,'::before').backgroundImage!=='none'")
         assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)

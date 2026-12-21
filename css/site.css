@@ -198,3 +198,12 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .games-catalog .project-grid{align-items:stretch}
 .games-catalog .project-group{margin-top:0}
 .games-catalog .card-actions{padding-top:4px}
+/* Acceptance polish: square portrait, explicit placeholder contrast, unobscured light artwork. */
+.portrait img{aspect-ratio:1;object-fit:cover;object-position:center}
+.search input::placeholder{color:var(--muted);opacity:1}
+:root[data-theme=light] .hero{background:#fffef5;position:relative}
+:root[data-theme=light] .hero-inner{position:relative;isolation:isolate}
+:root[data-theme=light] .hero-inner::before{content:"";position:absolute;z-index:-1;inset:0 0 0 48%;background:var(--hero-art-light) center top/contain no-repeat;pointer-events:none}
+:root[data-theme=light] .hero-copy{max-width: min(100%, 540px)}
+@media(min-width:901px){:root[data-theme=light] .hero-inner{grid-template-columns:minmax(0,46%) minmax(150px,190px);min-height:410px}:root[data-theme=light] .portrait{align-self:end}}
+@media(max-width:900px){:root[data-theme=light] .hero-inner{padding-top:calc(clamp(150px,45vw,320px) + 24px)}:root[data-theme=light] .hero-inner::before{inset:0 0 auto;height:clamp(150px,45vw,320px);background:var(--hero-art-light) center top/contain no-repeat}}
