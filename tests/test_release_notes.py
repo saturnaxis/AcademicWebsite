@@ -17,7 +17,7 @@ class ReleaseNotesTests(unittest.TestCase):
         from scripts.milestone import milestone
         for version in ('0.1.00','0.2.00','1.0.00'):
             self.assertEqual(milestone(version),version)
-        for version in ('0.0.11','0.2.00.03','0.2.00.08.01','0.2.01','00.2.00','0.2.00\nother',''):
+        for version in ('0.0.11','0.2.00.03','0.2.00.08.01','0.2.01','0.2.12','0.2.13.01','00.2.00','0.2.00\nother',''):
             self.assertEqual(milestone(version),'')
 
     def test_current_changelog_heading_matches_version(self):
@@ -26,6 +26,7 @@ class ReleaseNotesTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         version = (root / 'VERSION').read_text().strip()
         headings = re.findall(r'^## v([0-9.]+) — (.+)$', (root / 'CHANGELOG.md').read_text(), re.M)
+        self.assertRegex(version, r'^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.[0-9]{2}(?:\.[0-9]{2})?$', 'Current VERSION must have three or four components')
         self.assertTrue(headings, 'Missing changelog version headings')
         self.assertEqual(headings[0][0], version)
         if len(version.split('.')) >= 4:

@@ -184,3 +184,7 @@ Reconstructed from cumulative v0.2.00.09 plus patches through .10. Static build,
 
 ### Browser performance (v0.2.00.12)
 Run selected independent browser suites with two isolated processes sharing the existing static build and installed dependencies. Preserve all tier selections and fail deployment if any suite fails. Report per-suite elapsed times and total wall time in the Actions summary; use `python tests/ci_browser.py --full --workers 1` for sequential comparison. Retain historical manual release verification unchanged. Do not remove overlapping navigation, theme or dialog assertions until equivalent coverage is demonstrated. Matrix jobs may increase runner usage and repeat setup; benchmark before adopting them. Hosted speedup is not yet measured.
+
+### v0.2.12 — Hosted performance and version correction
+Uploaded logs_137518885994.zip report 51 Python tests, two workers, 161.91 s wall time and nine successful suite exit codes. Previous hosted baseline: 312 s. Savings: 150.09 s (48.1%). This is a comparison of hosted runs, not a controlled benchmark.
+Local reconstructed source: 51 Python tests passed; static build and JavaScript syntax passed; milestone classifier returned empty for 0.2.12. Canonical checkout and new hosted run not verified. Browser suites not rerun locally for this metadata correction.

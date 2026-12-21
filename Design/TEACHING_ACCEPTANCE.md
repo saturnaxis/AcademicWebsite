@@ -14,3 +14,6 @@ Professional Service remains deferred to About v0.5.00. No deployment or tag per
 
 
 v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 ETAMU links retained; 21 courses unchanged). UNK video heading, player and caption share a course-style bordered card with existing centered responsive layout.
+
+### Current continuity — v0.2.12
+The historical checklist above records earlier states. Current policy is zero VSU and UNK project associations; 21 compact course tiles and dialogs are retained. The latest hosted browser run passed all nine suites with two workers. Formal milestone acceptance, actual video playback and canonical source comparison remain separate checks. Next minor release, if needed: v0.2.13.
