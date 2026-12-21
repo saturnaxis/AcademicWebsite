@@ -25,3 +25,6 @@ CI browser jobs use Ubuntu 24.04 with Playwright 1.57.0. Review runner and brows
 
 ### Recover a missed milestone
 On main, locate the exact accepted commit using `git log --all -- VERSION` and confirm `git show SHA:VERSION` and its completed CHANGELOG entry. In Actions, run Publish accepted milestone with version `0.1.00` and the full 40-character commit SHA. The workflow checks ancestry, version, notes and all eight browser gates on that historical source, then archives and tags that SHA, not current main. Existing matching releases are skipped; conflicting or orphan tags require manual investigation. Recovery does not deploy Pages.
+
+
+Before beginning the next milestone, confirm the accepted milestone commit on main has successfully deployed and its official GitHub release, matching tag and source archive exist. Do not advance to the next milestone subrelease until confirmed.

@@ -136,3 +136,6 @@ v0.2.00.04: 40 Python tests passed; static build and JS syntax passed. Offline s
 
 ### v0.2.00.04 theme fixture synchronization
 Reconstructed retained patches; no retired theme selector found. Added static guard against stale selectors and repackaged current browser fixtures and shared theme implementation for synchronization. 41 Python tests, static build and JS syntax passed locally. Canonical GitHub checkout unavailable (DNS failure); hosted browser rerun required.
+
+
+v0.2.00.05: 42 Python tests passed, static build and JS syntax passed. Offline shared browser checks: 52/56 passed (13 per width, including Teaching in both themes at all four widths); parallel run timed out before the four dark dashboard checks completed. No assertion failures observed. Real HTTP and hosted CI not run.

@@ -26,3 +26,6 @@ Four featured project IDs are curated in `data/teaching-featured.json`; renderin
 
 
 v0.2.00.04: ETAMU portfolio includes seven CV-listed courses and PHYS 321 as planned Spring 2027 (owner syllabus planning). Four canonical course resource relationships; other resource integration deferred to .06.
+
+
+v0.2.00.05: VSU (8 courses) and UNK (3 CV entries) added in reverse chronological institutional order. Historical course codes omitted where not documented. Seven relevant canonical resource links; no unsupported historical methods.

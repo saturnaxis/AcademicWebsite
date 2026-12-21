@@ -78,5 +78,104 @@
     "description": "Graduate-level seminar in physics and astronomy.",
     "resources": [],
     "status": "taught"
+  },
+  {
+    "id": "vsu-astr-1000",
+    "title": "Introduction to the Universe",
+    "institution": "Valdosta State University",
+    "code": "ASTR 1000",
+    "resources": [
+      "intro-astro"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-astr-1010k",
+    "title": "Astronomy of the Solar System",
+    "institution": "Valdosta State University",
+    "code": "ASTR 1010K",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-astr-1020k",
+    "title": "Stellar and Galactic Astronomy",
+    "institution": "Valdosta State University",
+    "code": "ASTR 1020K",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-phys-2700",
+    "title": "Modern Physics",
+    "institution": "Valdosta State University",
+    "code": "PHYS 2700",
+    "resources": [
+      "modern-physics"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-astr-3800",
+    "title": "Astrobiology",
+    "institution": "Valdosta State University",
+    "code": "ASTR 3800",
+    "resources": [
+      "astrobiology"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-phys-3820",
+    "title": "Computational Physics",
+    "institution": "Valdosta State University",
+    "code": "PHYS 3820",
+    "resources": [
+      "computational-physics"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-astr-4410",
+    "title": "Modern Astrophysics",
+    "institution": "Valdosta State University",
+    "code": "ASTR 4410",
+    "resources": [
+      "modern-astrophysics"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "vsu-astr-3220",
+    "title": "Cosmology",
+    "institution": "Valdosta State University",
+    "code": "ASTR 3220",
+    "resources": [
+      "cosmology"
+    ],
+    "status": "taught"
+  },
+  {
+    "id": "unk-intro-physics",
+    "title": "Introductory Physics I & II for Health Science majors",
+    "institution": "University of Nebraska at Kearney",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "unk-conceptual-physical-science",
+    "title": "Conceptual Physical Science",
+    "institution": "University of Nebraska at Kearney",
+    "resources": [],
+    "status": "taught"
+  },
+  {
+    "id": "unk-intro-astronomy",
+    "title": "Introductory Astronomy",
+    "institution": "University of Nebraska at Kearney",
+    "resources": [
+      "intro-astro"
+    ],
+    "status": "taught"
   }
 ]

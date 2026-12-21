@@ -122,3 +122,6 @@ Keep cumulative parent summaries but advance the newest heading to the exact VER
 
 
 v0.2.00.04: Reconstructed baseline from retained patches through .03 and changelog correction. Reviewed supplied Modern_CV.pdf, teaching experience page 1; used owner course planning for PHYS 321 and instructional descriptions. Added eight structured course records, status validation, institutional rendering and responsive course cards. No current-semester assignments inferred.
+
+
+v0.2.00.05: verified historical teaching appointments and course titles against Modern_CV.pdf, Teaching Experience (pp. 1–2). Added VSU and UNK sections, reused resource records, and handled missing course codes without punctuation artifacts.

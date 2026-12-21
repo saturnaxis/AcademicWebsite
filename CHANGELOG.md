@@ -1,7 +1,7 @@
 # Changelog
 
-## v0.2.00.04 — Teaching portfolio (in development)
-- Add the ETAMU course portfolio with integrated instructional methods and distinguish planned Modern Physics from courses taught.
+## v0.2.00.05 — Teaching portfolio (in development)
+- Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, canonical resources and distinct planned offerings.
 - Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
 - Automatically publish accepted milestone releases after successful main deployment; support exact-commit recovery.
 - Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.

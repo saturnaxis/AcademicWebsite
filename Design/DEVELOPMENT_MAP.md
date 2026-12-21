@@ -42,3 +42,6 @@ Teaching milestone plan: see TEACHING_PLAN.md. v0.2.00.01 implemented locally; f
 
 
 v0.2.00.04: ETAMU institutional portfolio rendered from data/courses.json and data/resources.json by scripts/content.py; next .05 VSU and UNK history.
+
+
+v0.2.00.05: institutional teaching history complete locally; next .06 course resource relationships.

@@ -59,9 +59,11 @@ def check_page(page,base,name,width,theme,offline=False):
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,'featured teaching')
         expect(page.locator('#search')).to_have_count(0)
         courses=page.locator('.course-grid')
-        expect(courses.locator('.course-card')).to_have_count(8)
+        expect(courses).to_have_count(3)
+        for grid, count in zip(courses.all(), (8, 8, 3)):
+            expect(grid.locator('.course-card')).to_have_count(count)
+            assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (2 if width>600 else 1)
         expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
-        assert courses.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (2 if width>600 else 1)
         for target in courses.locator('a').all():
             r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
 

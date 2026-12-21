@@ -23,5 +23,30 @@
     "id": "life-in-universe",
     "project": "LifeInTheUniverse",
     "group": "Course materials"
+  },
+  {
+    "id": "intro-astro",
+    "project": "IntroAstro",
+    "group": "Course materials"
+  },
+  {
+    "id": "astrobiology",
+    "project": "Astrobio",
+    "group": "Course materials"
+  },
+  {
+    "id": "computational-physics",
+    "project": "CompPhysics",
+    "group": "Course materials"
+  },
+  {
+    "id": "modern-astrophysics",
+    "project": "ModernAstro",
+    "group": "Course materials"
+  },
+  {
+    "id": "cosmology",
+    "project": "Cosmology",
+    "group": "Course materials"
   }
 ]

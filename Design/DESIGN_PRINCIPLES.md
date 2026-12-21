@@ -72,3 +72,6 @@ Resolve featured actions from stable public project identifiers, not duplicated 
 
 
 Institutional course portfolios distinguish taught courses from planned offerings. Integrate instructional methods in course descriptions and resolve public resource links through canonical project records. Do not imply current-semester enrollment or expose private course records.
+
+
+Historical teaching records use documented titles, appointment dates and positions; omit undocumented codes and methods. Related current public resources do not imply historical adoption.

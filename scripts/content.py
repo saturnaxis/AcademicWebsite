@@ -100,9 +100,14 @@ def teaching_portfolio(data, projects):
         parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}"><h2 id="{escape(section_id)}">{escape(institution)}</h2>')
         if institution=='East Texas A&M University':
             parts.append('<p class="lead">Assistant Professor · August 2024–present. Courses taught and planned; this is not a current-semester schedule.</p>')
+        elif institution=='Valdosta State University':
+            parts.append('<p class="lead">Assistant Professor · August 2021–May 2024. Previously taught courses.</p>')
+        elif institution=='University of Nebraska at Kearney':
+            parts.append('<p class="lead">Visiting Assistant Professor · August 2015–May 2016. Previously taught courses.</p>')
         parts.append('<div class="course-grid">')
         for c in courses:
-            parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3>{escape(c.get("code", ""))} · {escape(c["title"])}</h3>')
+            heading = (c["code"] + " · " if c.get("code") else "") + c["title"]
+            parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3>{escape(heading)}</h3>')
             if c.get('status')=='planned': parts.append('<p class="course-status">Planned offering · Spring 2027</p>')
             for key in ('description','methods'):
                 if c.get(key): parts.append(f'<p>{escape(c[key])}</p>')
