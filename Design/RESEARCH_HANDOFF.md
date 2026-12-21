@@ -6,7 +6,7 @@ Read DESIGN_PRINCIPLES.md, DEVELOPMENT_WORKFLOW.md, ROADMAP.md, CONTENT_SCHEMA.m
 
 ## Proposed sequence (subject to owner review)
 - v0.3.01: inventory, research theme taxonomy, content schema and route plan.
-- v0.3.02: dedicated theme pages and reusable project/postcard presentation.
+- v0.3.02: Heart of the Lion research constellation, with dedicated theme navigation and accessible alternatives; see RESEARCH_CONSTELLATION.md.
 - v0.3.03: verified scientific highlights, figures and approved software associations.
 - v0.3.04: students, talks, grants and research opportunities; privacy review.
 - v0.3.05: integration, responsive accessibility, regression and acceptance audit.
@@ -16,3 +16,5 @@ Divide each minor release into approximately four or more independently verifiab
 Current development: v0.3.01.02 establishes six leaf themes and a stable stellar-binaries umbrella. See RESEARCH_PLAN.md for evidence and pending project relationship/route work.
 
 Current development: v0.3.01.03 adds validated project/reference relationships and six generated leaf routes. Next: audit and consolidate v0.3.01; richer theme presentation remains v0.3.02.
+
+Current development: v0.3.01 consolidated locally from .01–.04; hosted acceptance pending. Next: v0.3.02.01, following the owner-approved six-subrelease constellation plan.

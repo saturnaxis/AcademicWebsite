@@ -104,3 +104,7 @@ Interactive tiles use theme-aware tinted surfaces, subtle elevation and visible 
 
 ### Browser performance (v0.2.00.12)
 Run selected independent browser suites with two isolated processes sharing the existing static build and installed dependencies. Preserve all tier selections and fail deployment if any suite fails. Report per-suite elapsed times and total wall time in the Actions summary; use `python tests/ci_browser.py --full --workers 1` for sequential comparison. Retain historical manual release verification unchanged. Do not remove overlapping navigation, theme or dialog assertions until equivalent coverage is demonstrated. Matrix jobs may increase runner usage and repeat setup; benchmark before adopting them. Hosted verification measured 312 s sequential versus 161.91 s with two workers (48.1% reduction).
+
+
+## Research constellation
+Use right-facing Leo and Regulus as the stable astronomical framework for the evolving research network. Verify coordinates and distinguish astronomical, conceptual and publication-derived relationships. Derive graph data from canonical records, disclose incomplete coverage, prefer local pinned D3 with native JS/SVG fallback and static accessible links. Preserve both themes, reduced motion, privacy and keyboard/touch access. See RESEARCH_CONSTELLATION.md.

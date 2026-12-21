@@ -186,3 +186,7 @@ Reconciled the four recent papers against private CV entries 2, 5, 6 and 7 and m
 
 ### v0.3.01.04
 Extend existing HTTP suite with complementary desktop/mobile Research leaf checks, exact canonical link lists, explicit empty states, active navigation and keyboard focus. Extend static navigation and privacy markup coverage. Retain existing verification tiers and parallel runner. Hosted verification pending; no milestone publication.
+
+
+## v0.3.01
+Consolidate .01–.04 without changing runtime or data. Owner approved the Heart of the Lion concept, right-facing Leo orientation, Regulus as conceptual center and D3-first/native SVG fallback. Record the six-subrelease plan; implementation deferred to v0.3.02. Hosted verification pending.

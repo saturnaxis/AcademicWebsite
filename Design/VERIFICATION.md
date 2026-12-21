@@ -200,3 +200,6 @@ Local static build, 55 Python tests (including all generated local destinations 
 
 ## v0.3.01.04
 Reconstructed accepted source plus three Research patches. Static build, JavaScript syntax and 55 Python tests passed. HTTP browser attempt blocked at initial localhost navigation by ERR_BLOCKED_BY_ADMINISTRATOR. Targeted offline Chromium attempt passed the first desktop light circumstellar case but timed out before completing the remaining cases. No hosted timing claim. Existing browser coverage remains intact; 12 focused route cases are added to the integrated HTTP suite. No changes to Teaching, CSS, media, privacy runtime or workflows.
+
+## v0.3.01 — Minor release consolidation
+Reconstructed accepted v0.2.00 plus all four Research patches. Static build, node syntax and 55 Python tests passed locally. Milestone classifier returns empty for 0.3.01. No runtime or metadata changes relative to .04 except VERSION; documentation records the approved constellation plan. No new hosted logs supplied; complete browser verification and timing remain pending.

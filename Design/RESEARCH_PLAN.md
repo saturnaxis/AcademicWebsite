@@ -1,4 +1,4 @@
-# Research inventory and architecture — v0.3.01.02
+# Research inventory and architecture — v0.3.01
 Baseline: accepted v0.2.00 source archive. Hosted official release and tag not independently confirmed.
 
 Existing inventory: eight research projects, two stable research theme IDs (exomoons, stellar-binaries), four recent publication records. Existing catalog groups remain unchanged. Proposed theme taxonomy: circumstellar planets, circumbinary planets, exomoons and tides, habitability and climate, co-orbital dynamics, solar system dynamics. Preserve existing IDs and publication associations; refine them only with evidence. Solar system dynamics has no dedicated project in the current research catalog. Research guides and tutorials are resource types rather than scientific themes.
@@ -43,3 +43,6 @@ The eight existing project IDs are now referenced by role in research.json. The 
 
 ## Architecture audit (.04)
 All six leaf routes retain canonical project/reference roles and explicit publication membership. Empty catalog sections describe the current selection, not absence of scholarly work. Integrated HTTP coverage adds 12 targeted visits (each leaf in both themes, complementary 1440/390 widths), preserving the existing 56 comprehensive cases and two-worker gate. Static navigation and fail-closed contact markup tests now include all leaf routes. No extra browser suite or build. Hosted timing and complete browser verification remain pending. Consolidate v0.3.01 after hosted verification; v0.3.02 should develop landing-page hierarchy, accessible theme cards and richer theme presentation before importing figures.
+
+## Consolidated v0.3.01
+All four architecture subreleases are consolidated locally. Historical notes above remain as development evidence; current canonical relationships are those in research.json and publications.json. Hosted verification remains pending. The approved next deliverable is the right-facing Leo constellation centered conceptually on Regulus; see [RESEARCH_CONSTELLATION.md](RESEARCH_CONSTELLATION.md) for the authoritative six-subrelease plan, superseding earlier presentation proposals.

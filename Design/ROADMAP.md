@@ -59,3 +59,7 @@ Validated content collections and reusable static Scientific Postcards establish
 Teaching v0.2.00 accepted by owner December 21, 2026; hosted publication pending. Next milestone v0.3.00 Research; see RESEARCH_HANDOFF.md. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
 
 Research development initiated at v0.3.01.01; see RESEARCH_PLAN.md for scoped subreleases.
+
+
+## Research presentation — v0.3.02
+v0.3.01 architecture consolidated locally; hosted verification pending. The owner-approved Heart of the Lion constellation supersedes the earlier theme-card presentation plan. See RESEARCH_CONSTELLATION.md for six subreleases and acceptance gates. Later Research and Publications milestones remain unchanged.
