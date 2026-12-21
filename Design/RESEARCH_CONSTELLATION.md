@@ -50,3 +50,8 @@ Optional network and categorical publication-year views use canonical paper IDs,
 
 
 v0.3.02.06: shared-paper edges are visible only for the selected endpoint; Regulus and mode changes reset selection. Contextual star names and full topic tooltips, gold selection and compact controls preserve fixed geometry. Wizard on Research; Tatooine on Circumbinary planets.
+
+
+## v0.3.02.10
+
+v0.3.02.10: labeled native HTML publication and topic controls, SVG membership edges, thematic year lanes, shared canonical details and filter-stable slots. Both renderers share the same controls.

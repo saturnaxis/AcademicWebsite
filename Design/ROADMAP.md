@@ -63,3 +63,8 @@ Research development initiated at v0.3.01.01; see RESEARCH_PLAN.md for scoped su
 
 ## Research presentation — v0.3.02
 v0.3.01 architecture consolidated locally; hosted verification pending. The owner-approved Heart of the Lion constellation supersedes the earlier theme-card presentation plan. See RESEARCH_CONSTELLATION.md for six subreleases and acceptance gates. Later Research and Publications milestones remain unchanged.
+
+
+## v0.3.02.10
+
+v0.5.00 development: expand the network and thematic timeline with the complete reviewed bibliography, clustering, zoom and year-range filters. v0.6.00 development: synchronize reviewed bibliographic records and introduce citation edges only from verified relationships.

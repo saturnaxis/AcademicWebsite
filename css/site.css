@@ -358,3 +358,25 @@ footer{padding-block:14px}
 .leo-marker:hover .leo-context-label,.leo-marker.leo-focused .leo-context-label,.leo-marker.leo-selected .leo-context-label{visibility:visible!important}
 @media(max-width:900px){#leo-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#leo-selectors{grid-template-columns:1fr}}
+
+/* Theme-aware content hierarchy; component titles retain their own styling. */
+:root{--heading-major:#174b88;--heading-minor:#89600c}
+:root[data-theme=dark]{--heading-major:#91bfff;--heading-minor:#edc66d}
+main h2:not(:is(article *,dialog *,nav *,.hero *)){color:var(--heading-major)}
+main h3:not(:is(article *,dialog *,nav *,.hero *,.timeline *)){color:var(--heading-minor)}
+main .catalog-group>h2{color:var(--heading-major)}
+#leo-mode-graph.leo-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(20px,.22fr) minmax(0,1fr);gap:4px;align-items:stretch}
+.leo-network-column{display:grid;grid-template-rows:auto repeat(6,minmax(78px,auto));gap:5px;min-width:0}
+.leo-network-slot{display:flex;align-items:center;min-height:78px}
+#leo-mode-graph .leo-network-lines{width:100%;height:100%;max-width:none;overflow:visible}
+#leo-mode-graph .leo-mode-edge{stroke:var(--muted);stroke-opacity:.85;vector-effect:non-scaling-stroke}
+#leo-mode-graph .leo-mode-edge.leo-related{stroke:var(--heading-minor);stroke-width:3;stroke-dasharray:none}
+#leo-mode-graph button,#leo-clear-selection{font:inherit;font-size:.88rem;line-height:1.35;min-height:44px;width:100%;padding:8px;overflow-wrap:anywhere;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink);text-align:left}
+#leo-mode-graph button[aria-pressed=true],#leo-mode-graph button.leo-related{outline:2px solid var(--heading-minor);outline-offset:-2px;font-weight:700}
+#leo-mode-graph button[aria-pressed=true]{text-decoration:underline}
+#leo-mode-graph button:focus-visible{outline:3px solid var(--heading-major);outline-offset:2px}
+.leo-time-lane{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:start}
+.leo-time-years{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.leo-time-years button{margin-top:4px}.leo-time-years>div{min-width:0}.leo-time-years>div>div{min-height:44px}
+#leo-publication-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#leo-clear-selection{width:auto;margin-top:8px}
+@media(max-width:480px){.leo-time-lane{grid-template-columns:1fr}.leo-network-column{grid-template-rows:auto repeat(6,minmax(100px,auto))}.leo-network-slot{min-height:100px}#leo-mode-graph button{padding:5px;font-size:.82rem}}

@@ -219,3 +219,8 @@ Hosted unit tests failed because the new mocked HTTP runner test imported Playwr
 
 ## v0.3.02.09 — Performance instrumentation
 Successful hosted run 137577181611 passed all nine suites and Pages deployment. Its 668 s build included approximately 430 s dependency preparation and 224.94 s browser verification. Slow Ubuntu downloads dominated preparation. Split pip, install-deps chromium and install chromium into timed Actions steps, add runner diagnostics, and order selected suites by measured duration with deterministic tie-breaking. Preserve all tier selections and two workers. Defer caching, conditional OS installation and fixture optimization.
+
+
+## v0.3.02.10
+
+v0.3.02.10: alternative visualization usability and site-wide heading hierarchy; no CI workflow or canonical record changes.

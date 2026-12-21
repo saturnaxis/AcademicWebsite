@@ -117,3 +117,8 @@ Standard-library unit tests must run before optional browser dependencies are in
 
 ## CI performance measurement
 Measure dependency preparation separately from regression execution. Record runner image and tool versions; use successful hosted suite timings to prioritize longer workloads deterministically without changing coverage, worker limits or isolation. Distinguish modeled improvements from measured results. Evaluate caching and dependency changes against comparable cold/warm runs before adoption. Never bypass required dependencies or failure gates.
+
+
+## v0.3.02.10
+
+Content H2 headings use theme-aware blue and H3 headings gold; semantic hierarchy and contextual component styling remain independent of color. Self-explanatory visualizations use direct labels, native accessible controls and contextual details; legends explain encodings only.
