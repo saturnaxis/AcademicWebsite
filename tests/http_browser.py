@@ -89,6 +89,31 @@ def check_page(page,base,name,width,theme,offline=False):
         opener=page.locator(selector);d=page.locator(dialog)
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
+    if name=='research/':
+        controls=page.locator('#leo-controls'); expect(controls).to_be_visible()
+        expect(controls.locator('#leo-selectors button')).to_have_count(7)
+        anchors=page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
+        data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)')
+        for star in data['stars']:
+            if not star['theme']: continue
+            t=star['theme']; record=RESEARCH[t]
+            button=controls.locator('[data-leo-select="'+star['id']+'"]')
+            button.focus(); page.keyboard.press('Enter')
+            expect(button).to_have_attribute('aria-pressed','true')
+            expect(controls.locator('#leo-detail-title')).to_have_text(record['title'])
+            expect(controls.locator('#leo-detail-link')).to_have_attribute('href',t+'/')
+            expect(controls.locator('#leo-detail-text')).to_contain_text('Selected papers: '+str(sum(t in p['themes'] for p in PAPERS)))
+            detail=controls.locator('#leo-topic-content'); expect(detail).to_be_visible()
+            for key,index in [('projects',0),('references',1)]:
+                expected=[PROJECTS[i]['title'] for i in record.get(key,[])]
+                expect(detail.locator('section').nth(index).locator('li a')).to_have_text(expected)
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        controls.locator('[data-leo-select="algieba"]').click()
+        related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
+        related.click(); expect(controls.locator('[data-leo-select="adhafera"]')).to_be_focused()
+        controls.locator('[data-leo-select="regulus"]').click()
+        expect(controls.locator('#leo-topic-content')).not_to_be_visible()
+        assert anchors==page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
     if name=='teaching/':
         expect(page.locator('.teaching-intro img')).to_be_visible()
         media=page.locator('.unk-media')
@@ -197,6 +222,8 @@ def run(base,viewports=VIEWPORTS):
             start_trace(page)
             try:
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
+                if name=='research/':
+                    for script in ('js/vendor/d3.min.js','js/leo.js'): page.add_script_tag(content=(ROOT/script).read_text())
                 for theme in ('light','dark'):
                     choose_theme(page,theme)
                     for name in (*PAGES,*research_cases(width,theme)):
@@ -229,6 +256,8 @@ def offline_run(viewports=VIEWPORTS):
                 page=browser.new_page(viewport={'width':width,'height':height},color_scheme='dark')
                 page.route('**/*',lambda r:r.abort())
                 page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+                if name=='research/':
+                    for script in ('js/vendor/d3.min.js','js/leo.js'): page.add_script_tag(content=(ROOT/script).read_text())
                 for theme in ('light','dark'):
                     choose_theme(page,theme)
                     check_page(page,'https://academicwebsite.test/AcademicWebsite/',name,width,theme,offline=True)

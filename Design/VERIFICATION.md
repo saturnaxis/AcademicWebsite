@@ -212,3 +212,7 @@ Native SVG interaction implemented as the approved fallback; D3 distribution and
 
 ## v0.3.02.03
 Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, native fallback and wizard artwork. Existing Tatooine Research artwork retained. Browser visual acceptance remains pending; no hosted deployment or release performed.
+
+
+## v0.3.02.04
+59 Python tests passed; static build and JavaScript syntax checks passed. Integrated HTTP assertions extended without a new suite. Local offline Chromium smoke checks passed for both renderers at 1440 and 390 pixels in both themes, and D3 at 320 pixels in light mode; the remaining smoke cases were interrupted by the execution timeout. Full hosted browser verification remains pending.

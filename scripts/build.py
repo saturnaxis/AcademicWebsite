@@ -110,6 +110,23 @@ def leo_graph(projects):
     data['publication_total']=len({p['id'] for p in papers})
     data['counts']={t:len(ids) for t,ids in memberships.items()}
     data['shared']=[{'source':a,'target':b,'count':len(memberships[a]&memberships[b])} for a in memberships for b in memberships if a<b and memberships[a]&memberships[b]]
+    catalog={p['id']:p for p in projects}
+    records={r['id']:r for r in content['research']}
+    def resource(ident):
+        p=catalog[ident]
+        return {k:p[k] for k in ('id','title','description')} | {'href':p['homepage'] or p['repo']}
+    data['details']={}
+    for t in sorted(themes):
+        r=records[t]
+        related={other for other in themes if other!=t and memberships[t]&memberships[other]}
+        for parent in records.values():
+            if t in parent.get('children',[]):
+                related.update(set(parent['children']) & themes - {t})
+        data['details'][t]={'title':r['title'],'overview':r['overview'],
+            'projects':[resource(i) for i in r.get('projects',[])],
+            'references':[resource(i) for i in r.get('references',[])],
+            'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':p['links'].get('publication')} for p in papers if p['id'] in memberships[t]],
+            'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
     return data
 
 def leo_preview():

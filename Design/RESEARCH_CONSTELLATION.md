@@ -39,3 +39,7 @@ Native SVG progressive enhancement implemented first because npm registry DNS ac
 
 ## v0.3.02.03
 Owner-supplied D3 7.9.0 minified distribution and ISC license from supplied d3-7.9.0 source archive are vendored under js/vendor. Research only loads the library, locally, before leo.js. D3 square-root scaling and SVG attribute selection have native equivalents. Fixed anchors are unchanged. Canonical unique paper counts and pairwise intersections drive bounded halos and dashed shared-paper edges; no implicit umbrella inheritance, animation or invented connections. The current selection is incomplete. Network and timeline views remain deferred. No independent upstream checksum verification.
+
+
+## v0.3.02.04
+Selected themes expand inline into canonical projects, guides, selected papers and related leaf themes. Related themes are derived only from explicit sibling membership or shared selected papers. Related-theme buttons return focus to the new selector; Regulus clears expansion. No new astronomical nodes or timeline. Resource links open in a new tab with explicit accessible labels.

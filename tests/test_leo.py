@@ -40,3 +40,22 @@ class LeoTests(unittest.TestCase):
         self.assertIn('Permission to use',build.read('js/vendor/d3-LICENSE.txt'))
         self.assertNotIn('d3.min.js',build.render('games'))
         self.assertIn('wizard-portrait.webp',build.render('games'))
+
+    def test_contextual_details(self):
+        projects=build.load()[0]
+        graph=build.leo_graph(projects)
+        content=build.load_content(projects)
+        catalog={p['id']:p for p in projects}
+        for r in content['research']:
+            if 'children' in r: continue
+            t=r['id']; detail=graph['details'][t]
+            self.assertEqual(detail['overview'],r['overview'])
+            for key in ('projects','references'):
+                self.assertEqual([p['id'] for p in detail[key]],r.get(key,[]))
+                for p in detail[key]: self.assertEqual(p['href'],catalog[p['id']]['homepage'] or catalog[p['id']]['repo'])
+            self.assertEqual({p['id'] for p in detail['papers']},{p['id'] for p in content['publications'] if t in p['themes']})
+            self.assertEqual(len(detail['papers']),graph['counts'][t])
+            self.assertNotIn(t,[p['id'] for p in detail['related']])
+        self.assertEqual(graph['details']['solar-system-dynamics']['related'],[])
+        self.assertEqual({p['id'] for p in graph['details']['circumstellar-planets']['related']},{'circumbinary-planets','exomoons'})
+        self.assertIn('id="leo-topic-content" hidden',build.render('research'))

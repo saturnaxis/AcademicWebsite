@@ -321,3 +321,14 @@ footer{padding-block:14px}
 @media(max-width:480px){#leo-selectors{grid-template-columns:1fr}}
 
 .leo-shared{stroke:currentColor;stroke-width:2;stroke-dasharray:5 4;opacity:.65}.leo-halo{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.5}.leo-publication-layer{pointer-events:none}
+
+/* Contextual research navigation: inline expansion, no moving anchors. */
+#leo-topic-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;overflow-wrap:anywhere}
+#leo-topic-content section{min-width:0;border-top:1px solid var(--line);padding-top:10px}
+#leo-topic-content h4{margin:0 0 6px;font-size:1rem}
+#leo-topic-content ul{padding-inline-start:20px;margin:0}
+#leo-topic-content li{margin-bottom:8px}
+#leo-topic-content a,#leo-topic-content button{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#leo-topic-content button{font:inherit;text-align:left;color:var(--accent-text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+#leo-topic-content>a{grid-column:1/-1}
+@media(max-width:600px){#leo-topic-content{grid-template-columns:1fr}}
