@@ -26,3 +26,10 @@ Owner-approved concept: use Leo to connect astronomy, research and East Texas A&
 | 0.3.02 | Consolidation | Regression evidence, matching VERSION/CHANGELOG and cumulative patch |
 
 Use Instant only; ask explicit permission before agentic handoff. Preserve two-worker verification, existing coverage, Teaching, privacy, media packaging and milestone-only official publication. Reuse the existing browser gate; measure additional cost rather than promise zero overhead. No constellation implementation in v0.3.01.
+
+## v0.3.02.01 anchor specification
+Coordinates in `data/leo-anchors.json` are decimal degrees transcribed from the IAU WGSN Bulletin 2 (seven named stars) and the SIMBAD J2000 positions reproduced by Arcosmos (epsilon and eta). The IAU table does not explicitly specify epoch in the retrieved excerpt; treat its values as fixed catalog reference positions, not epoch-of-date astrometry. Cross-check against Heavens-Above rounded positions and the IAU OAE Leo chart. Local equirectangular projection: x = 320 − 15 cos(19°)(RA − 162°), y = 150 − 15(Dec − 19°), north up, east left. No proper motion or independent astrometric reduction. The static SVG is a framework, not a live sky chart. Edges are a selected conventional figure, not official IAU boundaries.
+
+Provisional theme assignments retain adjacent binary themes at Algieba and Adhafera, exomoons at Rasalas adjacent to habitability at Algenubi, multiplanet dynamics at Zosma near solar-system dynamics at Denebola. Regulus is the central question; Chertan and eta Leonis are structural. These are spatial metaphors, not claims about planets orbiting these stars.
+
+Sources: https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf ; https://arcosmos.space/constellations/leo ; https://www.astro4edu.org/media/diagrams/pdf/leo-constellation-map_en.pdf .

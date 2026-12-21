@@ -18,3 +18,5 @@ Current development: v0.3.01.02 establishes six leaf themes and a stable stellar
 Current development: v0.3.01.03 adds validated project/reference relationships and six generated leaf routes. Next: audit and consolidate v0.3.01; richer theme presentation remains v0.3.02.
 
 Current development: v0.3.01 consolidated locally from .01–.04; hosted acceptance pending. Next: v0.3.02.01, following the owner-approved six-subrelease constellation plan.
+
+Current development: v0.3.02.01 adds the introduction, owner-supplied creative portrait and static coordinate-derived Leo framework. Next: .02 local D3 prototype; retain accessible canonical links and fixed anchors.

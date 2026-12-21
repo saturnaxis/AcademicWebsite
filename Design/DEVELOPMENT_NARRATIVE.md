@@ -190,3 +190,6 @@ Extend existing HTTP suite with complementary desktop/mobile Research leaf check
 
 ## v0.3.01
 Consolidate .01–.04 without changing runtime or data. Owner approved the Heart of the Lion concept, right-facing Leo orientation, Regulus as conceptual center and D3-first/native SVG fallback. Record the six-subrelease plan; implementation deferred to v0.3.02. Hosted verification pending.
+
+## v0.3.02.01
+Introduce Heart of the Lion, optimized creative portrait, fixed coordinate data and static SVG preview. Preserve canonical content and existing browser gates; defer interactive D3 to .02.

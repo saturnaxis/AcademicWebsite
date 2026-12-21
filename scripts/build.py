@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the static portfolio, with relative links for project Pages hosting."""
-import argparse, html, json, shutil, re
+import argparse, html, json, shutil, re, math
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -101,6 +101,19 @@ def teaching_groups(projects):
     require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
     return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
 
+def leo_preview():
+    data=json.loads(read('data/leo-anchors.json'))
+    stars={s['id']:s for s in data['stars']}
+    def xy(ident):
+        s=stars[ident]; return (320-(s['ra_deg']-162)*math.cos(math.radians(19))*15, 150-(s['dec_deg']-19)*15)
+    parts=['<svg viewBox="0 0 640 300" role="img" aria-labelledby="leo-title leo-desc"><title id="leo-title">Leo, the Lion</title><desc id="leo-desc">North is up and east is left. Denebola is at the left, the Sickle at the right, and Regulus marks the central research question.</desc>']
+    for a,b in data['edges']:
+        x,y=xy(a); u,v=xy(b); parts.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{u:.2f}" y2="{v:.2f}" class="leo-line"/>')
+    for ident,s in stars.items():
+        x,y=xy(ident); center=s['role']=='center'; parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{7 if center else 4}" class="leo-star{ " leo-heart" if center else ""}"/>')
+        if center or ident=='denebola': parts.append(f'<text x="{x:.2f}" y="{y+22:.2f}" text-anchor="middle">{esc(s["name"])}</text>')
+    return ''.join(parts)+'</svg>'
+
 def research_routes(projects):
     return tuple('research/'+r['id'] for r in load_content(projects)['research'] if 'children' not in r)
 
@@ -125,7 +138,7 @@ def render(page='home'):
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
-        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))) if page=='research' else ''
+        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))).replace('@@LEO_PREVIEW@@',leo_preview()) if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         if page=='teaching/dashboard':
@@ -133,7 +146,7 @@ def render(page='home'):
             filters='<div class="filters" role="group" aria-label="Filter teaching themes">'+''.join(f'<button type="button" data-filter="{esc(t)}" aria-pressed="{str(t=="all").lower()}">{esc("All" if t=="all" else t)}</button>' for t in ('all',*TEACHING_THEMES))+'</div>'
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
-        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
+        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore the scientific questions that connect my research, publications and computational resources." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
         if page=="teaching":

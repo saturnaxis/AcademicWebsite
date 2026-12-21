@@ -298,3 +298,10 @@ footer{padding-block:14px}
 .footer-inner .footer-social{grid-column:3;grid-row:1;justify-self:end;justify-content:flex-end}
 .footer-inner .footer-meta{grid-column:1/-1;text-align:left}
 @media(max-width:900px){.footer-inner{grid-template-columns:1fr}.footer-inner .footer-utilities,.footer-inner .footer-social{grid-column:1;grid-row:auto;justify-self:center;justify-content:center}.footer-inner .footer-meta{grid-column:1}}
+
+/* Research introduction and static Leo framework; no runtime library. */
+.research-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;align-items:center;margin:24px 0}
+.research-intro figure{margin:0}.research-intro img{display:block;width:100%;height:auto;border-radius:12px}.research-intro figcaption,.constellation-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.research-question{font-weight:650;margin:12px 0}.research-overview #leo-visualization{background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:760px;margin:16px auto;color:var(--ink)}
+#leo-visualization svg{display:block;width:100%;height:auto}#leo-visualization text{fill:currentColor;font-size:15px}.leo-line{stroke:currentColor;stroke-opacity:.55;stroke-width:1.5}.leo-star{fill:currentColor}.leo-heart{fill:#a57516;stroke:currentColor;stroke-width:1.5}
+@media(max-width:600px){.research-intro{grid-template-columns:1fr;gap:12px}.research-intro figure{max-width:180px;margin-inline:auto}}

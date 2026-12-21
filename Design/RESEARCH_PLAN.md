@@ -46,3 +46,6 @@ All six leaf routes retain canonical project/reference roles and explicit public
 
 ## Consolidated v0.3.01
 All four architecture subreleases are consolidated locally. Historical notes above remain as development evidence; current canonical relationships are those in research.json and publications.json. Hosted verification remains pending. The approved next deliverable is the right-facing Leo constellation centered conceptually on Regulus; see [RESEARCH_CONSTELLATION.md](RESEARCH_CONSTELLATION.md) for the authoritative six-subrelease plan, superseding earlier presentation proposals.
+
+## v0.3.02.01
+Research introduction and static right-facing Leo framework now precede the existing canonical theme links and software catalog. See RESEARCH_CONSTELLATION.md for coordinate sources and provisional assignments. No publication weights or D3 runtime yet.

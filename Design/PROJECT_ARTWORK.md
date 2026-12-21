@@ -60,3 +60,5 @@ Updated portrait supplied by Billy Quarles with ownership confirmation; photogra
 `teaching-caricature.webp`: 384 × 480 WebP derivative of owner-supplied `Design/FutureAssets/portrait-caricature.webp`; original retained, creator/license not independently verified.
 
 `unk-lab-poster.webp`: frame at 10 seconds from owner-supplied UNK_lab_video_web.mp4, optimized WebP; publication permission and privacy review remain owner responsibilities.
+
+Research portrait: `research-portrait.webp`, 480 × 480 derivative of owner-supplied `ChatGPT_Tatooine_Me.webp` (1024 × 1024). Creative Tatooine-inspired twin-sunset portrait, not a scientific visualization or documentary photograph. Creator/license not independently verified; original retained by owner. Public caption and image credits identify creative provenance.

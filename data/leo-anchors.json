@@ -1,0 +1,147 @@
+{
+  "projection": {
+    "type": "local equirectangular",
+    "ra_center_deg": 162,
+    "dec_center_deg": 19,
+    "east": "left",
+    "north": "up"
+  },
+  "sources": [
+    "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf",
+    "https://arcosmos.space/constellations/leo"
+  ],
+  "stars": [
+    {
+      "id": "regulus",
+      "name": "Regulus",
+      "bayer": "alpha",
+      "ra_deg": 152.092962,
+      "dec_deg": 11.967209,
+      "theme": null,
+      "role": "center",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "algieba",
+      "name": "Algieba",
+      "bayer": "gamma1",
+      "ra_deg": 154.993144,
+      "dec_deg": 19.841489,
+      "theme": "circumstellar-planets",
+      "role": "theme",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "adhafera",
+      "name": "Adhafera",
+      "bayer": "zeta",
+      "ra_deg": 154.172567,
+      "dec_deg": 23.417312,
+      "theme": "circumbinary-planets",
+      "role": "theme",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "rasalas",
+      "name": "Rasalas",
+      "bayer": "mu",
+      "ra_deg": 148.190903,
+      "dec_deg": 26.006953,
+      "theme": "exomoons",
+      "role": "theme",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "algenubi",
+      "name": "Algenubi",
+      "bayer": "epsilon",
+      "ra_deg": 146.462807,
+      "dec_deg": 23.774254,
+      "theme": "habitability-climate",
+      "role": "theme",
+      "source": "https://arcosmos.space/constellations/leo"
+    },
+    {
+      "id": "zosma",
+      "name": "Zosma",
+      "bayer": "delta",
+      "ra_deg": 168.527089,
+      "dec_deg": 20.523718,
+      "theme": "multiplanet-dynamics",
+      "role": "theme",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "denebola",
+      "name": "Denebola",
+      "bayer": "beta",
+      "ra_deg": 177.26491,
+      "dec_deg": 14.572058,
+      "theme": "solar-system-dynamics",
+      "role": "theme",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "chertan",
+      "name": "Chertan",
+      "bayer": "theta",
+      "ra_deg": 168.560019,
+      "dec_deg": 15.429571,
+      "theme": null,
+      "role": "structure",
+      "source": "https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf"
+    },
+    {
+      "id": "eta-leonis",
+      "name": "Eta Leonis",
+      "bayer": "eta",
+      "ra_deg": 151.833135,
+      "dec_deg": 16.762663,
+      "theme": null,
+      "role": "structure",
+      "source": "https://arcosmos.space/constellations/leo"
+    }
+  ],
+  "edges": [
+    [
+      "regulus",
+      "eta-leonis"
+    ],
+    [
+      "eta-leonis",
+      "algieba"
+    ],
+    [
+      "algieba",
+      "adhafera"
+    ],
+    [
+      "adhafera",
+      "rasalas"
+    ],
+    [
+      "rasalas",
+      "algenubi"
+    ],
+    [
+      "algieba",
+      "zosma"
+    ],
+    [
+      "zosma",
+      "denebola"
+    ],
+    [
+      "denebola",
+      "chertan"
+    ],
+    [
+      "chertan",
+      "regulus"
+    ],
+    [
+      "zosma",
+      "chertan"
+    ]
+  ]
+}

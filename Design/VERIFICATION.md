@@ -203,3 +203,6 @@ Reconstructed accepted source plus three Research patches. Static build, JavaScr
 
 ## v0.3.01 — Minor release consolidation
 Reconstructed accepted v0.2.00 plus all four Research patches. Static build, node syntax and 55 Python tests passed locally. Milestone classifier returns empty for 0.3.01. No runtime or metadata changes relative to .04 except VERSION; documentation records the approved constellation plan. No new hosted logs supplied; complete browser verification and timing remain pending.
+
+## v0.3.02.01
+Static anchor and navigation checks added; hosted browser verification remains required. No new independent browser suite.
