@@ -246,3 +246,7 @@ Local Python 3.13.5: static build, 63 unit tests in a clean venv without Playwri
 v0.3.02.10: verify publication selection, repeated memberships, year filtering, heading contrast and both renderer paths; hosted acceptance remains required.
 
 Local verification: 63 unit tests passed with and without Playwright; 16 targeted constellation cases and 16 alternative-mode cases passed using system Chromium, four widths, both themes and both renderer paths. Computed static section heading colors and AA contrast checked on all 13 content pages in both themes. Hosted full browser gate and manual visual acceptance pending.
+
+
+## v0.3.02.11
+65 unit tests passed; static build and JS syntax passed. Native disclosure keyboard/touch and overflow checks passed for home, teaching, research and circumbinary pages at four widths in both themes (32 cases). Existing footer browser suite completed home then timed out; full hosted gate pending.

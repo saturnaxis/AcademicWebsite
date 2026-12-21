@@ -147,6 +147,24 @@ def leo_preview():
 def research_routes(projects):
     return tuple('research/'+r['id'] for r in load_content(projects)['research'] if 'children' not in r)
 
+def artwork_credits(page, body, projects):
+    """Scope decorative credits to rendered content, not embedded catalog JSON."""
+    records=json.loads(read('data/artwork-credits.json'))
+    entries=[]
+    for r in records:
+        if r.get('page')==page or re.search(r'(?:src|poster)="[^" ]*/'+re.escape(r['path'])+r'"',body):
+            link=f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else ''
+            entries.append(f'<li><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}{link}</li>')
+    for p in projects:
+        art=p.get('artwork')
+        if art and re.search(r'src="[^" ]*'+re.escape(art['path'])+r'"',body):
+            entries.append(f'<li><strong>{esc(p["title"])}</strong>: {esc(art["credit"])}</li>')
+    if not entries: entries.append('<li>No decorative artwork credits on this page. Scientific figure credits, where present, appear in their captions.</li>')
+    return '<details id="artwork-credits" class="artwork-credits"><summary>Image credits</summary><ul>'+''.join(entries)+'</ul></details>'
+
+def artwork_info(label):
+    return f'<a class="artwork-info" href="#artwork-credits" aria-label="{esc(label)} — image credits">ⓘ</a>'
+
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' or page.startswith('research/') else '../';cards=[]
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
@@ -184,7 +202,13 @@ def render(page='home'):
     elif page.startswith('research/'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
-    result=read('index.template.html').replace('@@BODY@@',body)
+    body=body.replace('@@CARDS@@','\n'.join(cards))
+    credits=artwork_credits(page,body,projects)
+    if page=='home':
+        body=body.replace('<section id="home" class="hero">','<section id="home" class="hero">'+artwork_info('Header artwork'))
+    if page=='research' or page=='research/circumbinary-planets':
+        body=body.replace('<figure><img','<figure class="credited-portrait">'+artwork_info('Creative portrait')+'<img',1)
+    result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse the thematic teaching resource directory and public course projects.' if page=='teaching/dashboard' else theme['overview'] if theme else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}

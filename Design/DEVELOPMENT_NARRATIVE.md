@@ -224,3 +224,6 @@ Successful hosted run 137577181611 passed all nine suites and Pages deployment. 
 ## v0.3.02.10
 
 v0.3.02.10: alternative visualization usability and site-wide heading hierarchy; no CI workflow or canonical record changes.
+
+
+v0.3.02.11: remove stacked home credits; scope footer disclosure to rendered artwork and add contextual links.

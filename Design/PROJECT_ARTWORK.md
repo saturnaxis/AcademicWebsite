@@ -65,3 +65,6 @@ Research portrait: `research-portrait.webp`, 480 × 480 derivative of owner-supp
 
 ## v0.3.02.03
 `wizard-portrait.webp`: 320 × 480 derivative of owner-supplied ChatGPT_Wizard_Me.webp, creative artwork used on the Research landing page; creator/license not independently verified. Tatooine portrait relocated to the Circumbinary planets page. Public credits updated.
+
+
+v0.3.02.11: data/artwork-credits.json transcribes current decorative provenance; project artwork credits remain canonical in data/projects.json. Both home header variants are credited together.

@@ -126,8 +126,8 @@ dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
 :root{--hero-art-dark:url('../assets/images/kepler16-dark.webp');--hero-art-light:url('../assets/images/kepler16-light.webp');--hero-art:var(--hero-art-dark)}
 .hero{color:white;background-color:#101d30;background-image:linear-gradient(90deg,#101d30 0%,#101d30e8 38%,#101d30b0 53%,#101d3020 75%,#101d3000 100%),var(--hero-art);background-size:100% 100%,auto 145%;background-position:center,right 48%;background-repeat:no-repeat}
 .hero-copy{position:relative;background:#101d30e8;border-radius:12px;padding:12px}
-.hero-credit{font-size:.75rem;color:#e4edf8;background:#101d30;text-align:right;padding:4px 16px}.hero-credit a{color:#e4edf8}
-@media(max-width:600px){.hero{background-size:100% 100%,auto 100%;background-position:center,58% center}.hero-copy{padding:8px}.hero-credit{text-align:left}}
+
+@media(max-width:600px){.hero{background-size:100% 100%,auto 100%;background-position:center,58% center}.hero-copy{padding:8px}}
 
 /* Coordinated themes: semantic surface and foreground tokens. */
 :root{--surface:#fff;--soft:#eef3f7;--control-border:#64778b;--accent-text:#245b8d;color-scheme:light}
@@ -147,8 +147,6 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 :root[data-theme=light] .hero-intro,:root[data-theme=light] .affiliation{color:#34495c}
 :root[data-theme=light] .hero .outline{color:#182c40;background:#fff;border-color:#64778b}
 :root[data-theme=light] .hero :focus-visible{outline-color:#a65d00}
-:root[data-theme=light] .hero-credit{background:#e9f0f5;color:#182c40}
-:root[data-theme=light] .hero-credit a{color:#245b8d}
 .theme-control{display:flex;align-items:center;gap:6px;color:white;font-size:.85rem;flex-shrink:0}
 .theme-control select{min-height:44px;background:#14263b;color:white;border:1px solid #a0b5c9;border-radius:7px;padding:5px 8px}
 @media(max-width:600px){.theme-control{margin-top:8px}:root[data-theme=light] .hero{background-position:center,center top}}
@@ -380,3 +378,13 @@ main .catalog-group>h2{color:var(--heading-major)}
 .leo-time-years button{margin-top:4px}.leo-time-years>div{min-width:0}.leo-time-years>div>div{min-height:44px}
 #leo-publication-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#leo-clear-selection{width:auto;margin-top:8px}
 @media(max-width:480px){.leo-time-lane{grid-template-columns:1fr}.leo-network-column{grid-template-rows:auto repeat(6,minmax(100px,auto))}.leo-network-slot{min-height:100px}#leo-mode-graph button{padding:5px;font-size:.82rem}}
+
+/* Contextual decorative artwork attribution. */
+.hero,.credited-portrait{position:relative}
+.artwork-info{position:absolute;right:8px;top:8px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#101d30;color:#fff!important;border:1px solid #fff;text-decoration:none;font-size:1.25rem}
+.artwork-info:focus-visible,.artwork-credits summary:focus-visible{outline:3px solid #edc66d;outline-offset:3px}
+.footer-inner .artwork-credits{grid-column:1/-1;text-align:left;min-width:0;width:100%;overflow-wrap:anywhere}
+.artwork-credits summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;width:fit-content}
+.artwork-credits ul{margin:0 0 12px;padding-left:24px}
+.artwork-credits li{margin-block:6px}
+.artwork-credits:target{outline:2px solid #edc66d;outline-offset:3px}

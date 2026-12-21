@@ -77,7 +77,7 @@ def check_page(page,base,name,width,theme,offline=False):
     footer=page.locator('footer')
     expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
     expect(footer.get_by_role('link',name='GitHub',exact=True)).to_have_attribute('href','https://github.com/saturnaxis')
-    for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-toggle'),*footer.locator('a,button').all()]:
+    for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-toggle'),*footer.locator('a:visible,button:visible').all()]:
         r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
     # Explicitly trigger lazy loading before requiring successful decoding.
     for img in page.locator('img:visible').all():

@@ -184,8 +184,6 @@ $$('img[data-fallback]').forEach(img=>{
   select.setAttribute('aria-label',`Color theme: ${label(preference)}; switch to ${label(next)}`);select.title=select.getAttribute('aria-label');
   select.querySelector('path').setAttribute('d',({system:'M3 4h18v13H3z M8 21h8 M12 17v4',light:'M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',dark:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'})[preference]);
   document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#12243a':'#e9f0f5';
-  document.querySelectorAll('[data-art-dark]').forEach(el=>el.hidden=theme!=='dark');
-  document.querySelectorAll('[data-art-light]').forEach(el=>el.hidden=theme!=='light');
  }
  select.addEventListener('click',()=>{const modes=['system','light','dark'];preference=modes[(modes.indexOf(preference)+1)%3];try{localStorage.setItem('bq-theme',preference);}catch{}apply();});
  media.addEventListener('change',()=>{if(preference==='system')apply();});
@@ -209,4 +207,12 @@ document.querySelectorAll('.unk-media video').forEach(video=>{
  for(const event of ['play','pause','ended'])video.addEventListener(event,sync);
  video.addEventListener('error',()=>{sync();if(message)message.hidden=false;});
  sync();
+});
+
+// Open the native disclosure when a contextual credit link is activated.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="#artwork-credits"]');
+  if (!link) return;
+  const credits = document.getElementById('artwork-credits');
+  if (credits) { credits.open = true; credits.querySelector('summary').focus(); }
 });

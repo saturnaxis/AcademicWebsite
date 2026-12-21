@@ -122,3 +122,6 @@ Measure dependency preparation separately from regression execution. Record runn
 ## v0.3.02.10
 
 Content H2 headings use theme-aware blue and H3 headings gold; semantic hierarchy and contextual component styling remain independent of color. Self-explanatory visualizations use direct labels, native accessible controls and contextual details; legends explain encodings only.
+
+
+Contextual artwork attribution: decorative credits are page-scoped, accessible in native footer disclosures, and do not interrupt artwork. Scientific figure credits remain visible in captions.

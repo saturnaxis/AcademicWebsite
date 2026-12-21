@@ -1,0 +1,41 @@
+[
+  {
+    "path": "kepler16-dark.webp",
+    "page": "home",
+    "title": "Dark header artwork",
+    "credit": "NASA/JPL-Caltech (PIA14724); US public-domain designation reported by Wikimedia Commons; supplied derivative not independently matched.",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA14724"
+  },
+  {
+    "path": "kepler16-light.webp",
+    "page": "home",
+    "title": "Light header artwork",
+    "credit": "AI-generated hypothetical rocky circumbinary landscape; not NASA artwork or a scientific simulation.",
+    "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.1506Y/abstract"
+  },
+  {
+    "path": "portrait.jpg",
+    "title": "Professional portrait",
+    "credit": "Owner-supplied; photographer not independently identified."
+  },
+  {
+    "path": "teaching-caricature.webp",
+    "title": "Teaching caricature",
+    "credit": "Owner-supplied creative artwork; creator and license not independently verified."
+  },
+  {
+    "path": "wizard-portrait.webp",
+    "title": "Research portrait",
+    "credit": "Owner-supplied wizard-inspired creative artwork; creator and license not independently verified."
+  },
+  {
+    "path": "research-portrait.webp",
+    "title": "Circumbinary planets portrait",
+    "credit": "Owner-supplied Tatooine-inspired creative artwork; not a scientific visualization; creator and license not independently verified."
+  },
+  {
+    "path": "unk-lab-poster.webp",
+    "title": "Laboratory video poster",
+    "credit": "Frame from owner-supplied laboratory video; publication permission not independently verified."
+  }
+]

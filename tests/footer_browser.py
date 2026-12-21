@@ -24,8 +24,9 @@ with sync_playwright() as p:
      assert abs(utilities['y']-social['y'])<1 and abs(social['x']+social['width']-inner['x']-inner['width'])<1,(name,width,theme)
      assert abs(utilities['x']+utilities['width']/2-inner['x']-inner['width']/2)<1,(name,width,theme)
      assert len({round(t.bounding_box()['y']) for t in footer.locator('.footer-utilities a,.footer-utilities button').all()})==1
-    for target in footer.locator('a,button').all():
+    for target in footer.locator('a:visible,button:visible').all():
      r=target.bounding_box();assert r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,(name,width,theme,r)
+    credits=footer.locator('#artwork-credits'); summary=credits.locator('summary'); summary.focus(); page.keyboard.press('Enter'); expect(credits).to_have_attribute('open',''); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'); page.keyboard.press('Enter'); assert credits.get_attribute('open') is None
     for key in ('contact','privacy'):
      opener=footer.locator('[data-'+key+']');dialog=page.locator('#'+key+'-dialog');opener.focus();expect(opener).to_be_focused();page.keyboard.press('Enter');expect(dialog).to_be_visible();page.keyboard.press('Escape');verify_closed(page,dialog,opener,name)
    choose_theme(page,'system');page.emulate_media(color_scheme='light');expect(page.locator('html')).to_have_attribute('data-theme','light');page.emulate_media(color_scheme='dark');expect(page.locator('html')).to_have_attribute('data-theme','dark');page.close()
