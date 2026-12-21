@@ -1,6 +1,7 @@
 """Focused offline UNK layout and overlay state regression."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from course_contract import course_groups
 from browser_support import chromium_options
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
@@ -15,7 +16,10 @@ with sync_playwright() as p:
             page.add_script_tag(content=(ROOT/'js/site.js').read_text())
             page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme)
             grid=page.locator('.unk-layout .course-grid'); media=page.locator('.unk-media')
-            assert grid.locator('.course-card').count()==4
+            ids=course_groups()['University of Nebraska at Kearney']
+            cards=grid.locator('.course-card')
+            assert cards.count()==len(ids)
+            assert cards.evaluate_all('cards=>cards.map(c=>c.id)')==ids
             a,b=grid.bounding_box(),media.bounding_box()
             if width>700:
                 assert a['x']+a['width']<=b['x']+1

@@ -11,6 +11,7 @@ import re
 import base64
 import time
 from playwright.sync_api import sync_playwright, expect
+from course_contract import course_groups, course_columns
 from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
@@ -76,10 +77,15 @@ def check_page(page,base,name,width,theme,offline=False):
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,'featured teaching')
         expect(page.locator('#search')).to_have_count(0)
         courses=page.locator('.course-grid')
-        expect(courses).to_have_count(3)
-        for grid, count in zip(courses.all(), (8, 8, 3)):
-            expect(grid.locator('.course-card')).to_have_count(count)
-            assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (2 if width>600 else 1)
+        groups=course_groups()
+        expect(courses).to_have_count(len(groups))
+        sections=page.locator('.teaching-institution')
+        expect(sections.locator('h2')).to_have_text(list(groups))
+        for grid, (institution, ids) in zip(courses.all(), groups.items()):
+            cards=grid.locator('.course-card')
+            expect(cards).to_have_count(len(ids))
+            assert cards.evaluate_all('cards=>cards.map(c=>c.id)')==ids, institution
+            assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==course_columns(institution,width), institution
         expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
         for target in courses.locator('a').all():
             r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r

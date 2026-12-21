@@ -162,3 +162,8 @@ Before issuing an incremental patch, obtain the exact canonical GitHub commit or
 
 ## v0.2.00.09 consolidation
 See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revised inventory, UNK layout, verification evidence and remaining gates. Canonical baseline comparison blocked by DNS; retained synchronization archive verified locally.
+
+### v0.2.00.09.01 — Browser contract synchronization
+- Clean v0.2.00.09 cumulative archive baseline; canonical GitHub source not independently compared.
+- HTTP and UNK browser assertions share course IDs and counts from data/courses.json; independent portfolio checks retain approved inventory. UNK course grid remains single-column at every viewport.
+- 47 Python tests, static build and JS syntax passed. Real HTTP navigation blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Offline full suite timed out after 28 passing combinations, including all eight Teaching combinations; remaining combinations and hosted CI pending. No content or workflow changes.
