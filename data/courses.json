@@ -6,9 +6,14 @@
     "code": "PHYS 1401",
     "description": "Algebra-based mechanics, connecting physical concepts with quantitative problem solving.",
     "resources": [
-      "college-physics"
+      "college-physics",
+      "lost-laboratory"
     ],
-    "status": "taught"
+    "status": "taught",
+    "resource_roles": {
+      "college-physics": "primary",
+      "lost-laboratory": "game"
+    }
   },
   {
     "id": "etamu-phys-2425",
@@ -17,9 +22,18 @@
     "code": "PHYS 2425",
     "description": "Calculus-based mechanics with collaborative modeling, symbolic reasoning, laboratory investigations and computational verification.",
     "resources": [
-      "intro-physics"
+      "intro-physics",
+      "calculus-guide",
+      "computational-physics",
+      "lost-laboratory"
     ],
-    "status": "taught"
+    "status": "taught",
+    "resource_roles": {
+      "intro-physics": "primary",
+      "calculus-guide": "companion",
+      "computational-physics": "computation",
+      "lost-laboratory": "game"
+    }
   },
   {
     "id": "etamu-phys-401",
@@ -37,9 +51,14 @@
     "code": "PHYS 321",
     "description": "Explores the development of modern physics through experimental evidence, mathematical models and historical context.",
     "resources": [
-      "modern-physics"
+      "modern-physics",
+      "calculus-guide"
     ],
-    "status": "planned"
+    "status": "planned",
+    "resource_roles": {
+      "modern-physics": "primary",
+      "calculus-guide": "companion"
+    }
   },
   {
     "id": "etamu-astr-120",
@@ -50,7 +69,10 @@
     "resources": [
       "life-in-universe"
     ],
-    "status": "taught"
+    "status": "taught",
+    "resource_roles": {
+      "life-in-universe": "primary"
+    }
   },
   {
     "id": "etamu-astr-1303",
@@ -58,8 +80,13 @@
     "institution": "East Texas A&M University",
     "code": "ASTR 1303",
     "description": "Astronomy of stars and the wider universe.",
-    "resources": [],
-    "status": "taught"
+    "resources": [
+      "intro-astro"
+    ],
+    "status": "taught",
+    "resource_roles": {
+      "intro-astro": "related"
+    }
   },
   {
     "id": "etamu-astr-1304",
@@ -67,8 +94,13 @@
     "institution": "East Texas A&M University",
     "code": "ASTR 1304",
     "description": "Astronomy of the Solar System and its planetary environments.",
-    "resources": [],
-    "status": "taught"
+    "resources": [
+      "intro-astro"
+    ],
+    "status": "taught",
+    "resource_roles": {
+      "intro-astro": "related"
+    }
   },
   {
     "id": "etamu-phys-501",
@@ -84,10 +116,10 @@
     "title": "Introduction to the Universe",
     "institution": "Valdosta State University",
     "code": "ASTR 1000",
-    "resources": [
-      "intro-astro"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "A broad survey of astronomy, from its historical foundations to planetary motion, stellar lifecycles, galaxies and cosmic expansion."
   },
   {
     "id": "vsu-astr-1010k",
@@ -95,7 +127,9 @@
     "institution": "Valdosta State University",
     "code": "ASTR 1010K",
     "resources": [],
-    "status": "taught"
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Explores planetary systems, moons and smaller bodies, their formation and development, and astronomical observing techniques."
   },
   {
     "id": "vsu-astr-1020k",
@@ -103,79 +137,88 @@
     "institution": "Valdosta State University",
     "code": "ASTR 1020K",
     "resources": [],
-    "status": "taught"
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Examines stellar properties and lifecycles, interstellar material, star clusters, galaxies and cosmic evolution."
   },
   {
     "id": "vsu-phys-2700",
     "title": "Modern Physics",
     "institution": "Valdosta State University",
     "code": "PHYS 2700",
-    "resources": [
-      "modern-physics"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Preparation for advanced physics through special relativity, wave–particle duality, introductory quantum mechanics and condensed matter."
   },
   {
     "id": "vsu-astr-3800",
     "title": "Astrobiology",
     "institution": "Valdosta State University",
     "code": "ASTR 3800",
-    "resources": [
-      "astrobiology"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Combines biology, chemistry and physics to investigate requirements for life, extreme environments and the search for extraterrestrial organisms and intelligence."
   },
   {
     "id": "vsu-phys-3820",
     "title": "Computational Physics",
     "institution": "Valdosta State University",
     "code": "PHYS 3820",
-    "resources": [
-      "computational-physics"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Uses numerical modeling, simulations, data acquisition, analysis and visualization to investigate physical systems."
   },
   {
     "id": "vsu-astr-4410",
     "title": "Modern Astrophysics",
     "institution": "Valdosta State University",
     "code": "ASTR 4410",
-    "resources": [
-      "modern-astrophysics"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Applies physics to stellar atmospheres and interiors, stellar evolution, gaseous nebulae and cosmology."
   },
   {
     "id": "vsu-astr-3220",
     "title": "Cosmology",
     "institution": "Valdosta State University",
     "code": "ASTR 3220",
-    "resources": [
-      "cosmology"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Explores scientific and philosophical models of the cosmos, from ancient geocentric ideas through Copernican astronomy and Einstein’s theories."
   },
   {
     "id": "unk-intro-physics",
     "title": "Introductory Physics I & II for Health Science majors",
     "institution": "University of Nebraska at Kearney",
-    "resources": [],
-    "status": "taught"
+    "resources": [
+      "college-physics"
+    ],
+    "status": "taught",
+    "resource_roles": {
+      "college-physics": "related"
+    },
+    "description": "An algebra-based physics sequence covering motion, heat, waves, electromagnetism, optics and introductory atomic and nuclear phenomena."
   },
   {
     "id": "unk-conceptual-physical-science",
     "title": "Conceptual Physical Science",
     "institution": "University of Nebraska at Kearney",
     "resources": [],
-    "status": "taught"
+    "status": "taught",
+    "description": "Introduces physical laws and scientific reasoning across physics, chemistry, geology and astronomy, with connections to everyday technology."
   },
   {
     "id": "unk-intro-astronomy",
     "title": "Introductory Astronomy",
     "institution": "University of Nebraska at Kearney",
-    "resources": [
-      "intro-astro"
-    ],
-    "status": "taught"
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Surveys Earth and its planetary neighbors, the Sun, stellar systems, galaxies and the universe on the largest scales."
   }
 ]

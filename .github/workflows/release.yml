@@ -47,6 +47,7 @@ jobs:
           python scripts/release_notes.py "$VERSION_INPUT" "$RUNNER_TEMP/release-notes.md"
           python -m unittest discover -s tests -v
           node --check js/site.js
+          if [ -f data/media.json ]; then python scripts/media.py --required; fi
           python scripts/build.py
       - name: Install browser test dependencies
         run: |
@@ -95,5 +96,5 @@ jobs:
             gh release view "v$VERSION_INPUT" --json tagName --jq .tagName
             exit 0
           fi
-          git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
+          git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD -- . ":(exclude)assets/media/**"
           gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$TARGET_COMMIT" --title "v$VERSION_INPUT" --notes-file "$RUNNER_TEMP/release-notes.md"

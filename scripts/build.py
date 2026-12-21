@@ -130,8 +130,9 @@ def render(page='home'):
             filters='<div class="filters" role="group" aria-label="Filter teaching themes">'+''.join(f'<button type="button" data-filter="{esc(t)}" aria-pressed="{str(t=="all").lower()}">{esc("All" if t=="all" else t)}</button>' for t in ('all',*TEACHING_THEMES))+'</div>'
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
-        category_nav='<nav class="category-nav" aria-label="Project categories"><a href="'+root+'index.html#projects">Dashboard</a>'+''.join(f'<a href="{root}{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'+intro
+        if page=="teaching":
+            start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
@@ -155,6 +156,8 @@ def build(out):
             raise ValueError("Refusing to clean an unrecognized output directory")
         shutil.rmtree(out)
     out.mkdir(parents=True,exist_ok=True)
+    from scripts.media import verify
+    verify(ROOT)
     for page in PAGES:
         directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)

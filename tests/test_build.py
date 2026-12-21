@@ -27,8 +27,7 @@ class TestBuild(unittest.TestCase):
  def test_navigation_dialog(self):
   for page in build.PAGES:
    source=build.render(page);self.assertIn('id="project-image"',source);self.assertIn('aria-describedby="project-description"',source);self.assertIn('id="project-launch" target="_blank" rel="noopener noreferrer"',source)
-   if page in ("teaching","research","games"):
-    self.assertIn('aria-label="Project categories"',source);self.assertEqual(source.count('aria-current="page"'),2)
+   self.assertNotIn('aria-label="Project categories"',source);self.assertEqual(source.count('aria-current="page"'),1)
  def test_route_separation(self):
   self.assertEqual(build.CATEGORY_PAGES["education"],"teaching")
   self.assertNotIn("publications",build.CATEGORY_PAGES)

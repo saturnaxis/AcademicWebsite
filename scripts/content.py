@@ -27,7 +27,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status'} if group=='courses' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles'} if group=='courses' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed):
@@ -39,6 +39,13 @@ def validate(data, projects, root=ROOT):
     for r in data['courses']:
         check(text(r['title']) and text(r['institution']) and all(text(r[k]) for k in ('code','description','methods') if k in r),'Invalid course'); refs(r['resources'],ids['resources'])
         check('status' not in r or r['status'] in ('taught','planned'),'Invalid course status')
+        roles=r.get('resource_roles',{})
+        check(isinstance(roles,dict) and (not roles or set(roles)==set(r['resources'])),'Invalid resource role coverage')
+        check(all(isinstance(v,str) and v in RESOURCE_ROLES for v in roles.values()),'Invalid resource role')
+        check('primary' not in roles.values() or r['institution']=='East Texas A&M University','Historical adoption not established')
+        for ref,role in roles.items():
+            project=next(p for p in projects if p['id']==next(x['project'] for x in data['resources'] if x['id']==ref))
+            check((role=='game')==(project['category']=='games'),'Resource role/category mismatch')
     for r in data['publications']:
         check(text(r['title']) and type(r['year']) is int and 1800<=r['year']<=2100 and text(r['type']),'Invalid publication metadata')
         check(isinstance(r['authors'],list) and bool(r['authors']) and all(text(a) for a in r['authors']),'Invalid authors')
@@ -89,11 +96,13 @@ def recent_activity(data, projects, root=''):
     return '<section id="recent-activity" class="wrap section"><h2>Recent activity</h2><p class="lead">Selected research and educational projects.</p><div class="activity-grid">'+''.join(papers+other)+'</div></section>'
 
 
+RESOURCE_ROLES = {"primary":"Course materials", "related":"Related resource", "companion":"Companion reference", "computation":"Computational resource", "game":"Educational game"}
+
 def teaching_portfolio(data, projects):
     """Render institutional course records; resource destinations remain canonical."""
     resources={r['id']:r for r in data['resources']}
     catalog={p['id']:p for p in projects}
-    parts=[]
+    parts=['<p class="lead">Related resources are suggested references, not a record of historical textbook adoption.</p>']
     for institution in dict.fromkeys(c['institution'] for c in data['courses']):
         courses=[c for c in data['courses'] if c['institution']==institution]
         section_id='institution-'+courses[0]['id']
@@ -111,9 +120,16 @@ def teaching_portfolio(data, projects):
             if c.get('status')=='planned': parts.append('<p class="course-status">Planned offering · Spring 2027</p>')
             for key in ('description','methods'):
                 if c.get(key): parts.append(f'<p>{escape(c[key])}</p>')
+            if c['resources']: parts.append('<div class="course-resources">')
             for ref in c['resources']:
                 p=catalog[resources[ref]['project']]
-                parts.append(f'<a class="course-resource" href="{escape(p["homepage"] or p["repo"],quote=True)}" target="_blank" rel="noopener noreferrer">{escape(p["title"])} ↗<span class="sr-only"> (opens in new tab)</span></a>')
+                role=RESOURCE_ROLES[c.get("resource_roles",{}).get(ref,"related")]
+                parts.append(f'<a class="course-resource" href="{escape(p["homepage"] or p["repo"],quote=True)}" target="_blank" rel="noopener noreferrer"><span><span class="resource-role">{escape(role)}</span>{escape(p["title"])} ↗</span><span class="sr-only"> (opens in new tab)</span></a>')
+            if c['resources']: parts.append('</div>')
             parts.append('</article>')
-        parts.append('</div></section>')
+        parts.append('</div>')
+        if institution=='University of Nebraska at Kearney':
+            from scripts.media import render_unk
+            parts.append(render_unk(ROOT))
+        parts.append('</section>')
     return ''.join(parts)

@@ -45,3 +45,6 @@ v0.2.00.04: ETAMU institutional portfolio rendered from data/courses.json and da
 
 
 v0.2.00.05: institutional teaching history complete locally; next .06 course resource relationships.
+
+
+v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; desktop utilities follow primary navigation, narrow layouts retain upper-right controls with responsive DOM order. Remove redundant category navigation globally; contextual filters and dashboard access remain. Course data and workflows unchanged.

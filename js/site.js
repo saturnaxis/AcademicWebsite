@@ -183,3 +183,13 @@ $$('img[data-fallback]').forEach(img=>{
  window.addEventListener('storage',e=>{if(e.key==='bq-theme'||e.key===null){preference=['light','dark'].includes(e.newValue)?e.newValue:'system';apply();}});
  apply();select.hidden=false;
 })();
+
+// Keep sequential keyboard navigation aligned with the responsive header layout.
+(function(){
+ const header=document.querySelector('.header-inner'), nav=header.querySelector('nav'), controls=header.querySelector('.header-controls');
+ const desktop=matchMedia('(min-width:1101px)');
+ function order(){const active=document.activeElement; if(desktop.matches){if(nav.nextElementSibling!==controls)nav.after(controls);}else if(controls.nextElementSibling!==nav)nav.before(controls); if(controls.contains(active)&&document.activeElement!==active)active.focus();}
+ order();desktop.addEventListener('change',order);
+})();
+// Native playback failure feedback, without requesting media before user interaction.
+document.querySelectorAll('.unk-media video').forEach(video=>video.addEventListener('error',()=>{const message=video.parentElement.querySelector('.media-error');if(message)message.hidden=false;}));

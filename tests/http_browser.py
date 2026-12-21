@@ -31,6 +31,12 @@ def check_page(page,base,name,width,theme,offline=False):
     expect(links).to_have_text([label for label,_ in NAV])
     for link,(_,target) in zip(links.all(),NAV):
         assert urljoin(base+name,link.get_attribute('href'))==urljoin(base,target)
+    expect(page.locator('.category-nav')).to_have_count(0)
+    contact=page.locator('.header [data-contact]'); toggle=page.locator('#theme-toggle')
+    if width>1100: assert links.last.bounding_box()['x']+links.last.bounding_box()['width']<=contact.bounding_box()['x']<toggle.bounding_box()['x']
+    page.locator('.brand').focus()
+    for target in ([*links.all(),contact,toggle] if width>1100 else [contact,toggle,*links.all()]):
+        page.keyboard.press('Tab');expect(target).to_be_focused()
     footer=page.locator('footer')
     expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
     expect(footer.get_by_role('link',name='GitHub',exact=True)).to_have_attribute('href','https://github.com/saturnaxis')
@@ -47,6 +53,17 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
     if name=='teaching/':
+        expect(page.locator('.teaching-intro img')).to_be_visible()
+        media=page.locator('.unk-media')
+        expect(media).to_have_count(1)
+        if (ROOT/'assets/media/teaching/UNK_lab_video_web.mp4').is_file():
+            video=media.locator('video')
+            expect(video).to_have_attribute('preload','none')
+            assert video.get_attribute('controls') is not None and video.get_attribute('autoplay') is None
+            assert video.evaluate('v=>v.paused')
+        else:
+            expect(media).to_contain_text('Video unavailable')
+            expect(media.locator('img')).to_be_visible()
         grid=page.locator('.teaching-action-grid')
         expect(grid.locator('.teaching-feature')).to_have_count(4)
         expect(grid.locator('.teaching-dashboard-tile')).to_have_attribute('href','../teaching/dashboard/')

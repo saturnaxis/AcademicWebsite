@@ -29,3 +29,19 @@ v0.2.00.04: ETAMU portfolio includes seven CV-listed courses and PHYS 321 as pla
 
 
 v0.2.00.05: VSU (8 courses) and UNK (3 CV entries) added in reverse chronological institutional order. Historical course codes omitted where not documented. Seven relevant canonical resource links; no unsupported historical methods.
+
+
+v0.2.00.06: 12 typed course-resource relationships across 19 courses; no new project records. Professional service deferred to About (v0.5.00).
+
+Owner correction: IntroAstro is not cross-listed on VSU or UNK course cards; retain the course records and dashboard project.
+
+Owner correction: VSU is historical teaching only; no course-project cross-listings. Retain projects in the dashboard for future ETAMU reuse.
+
+### Historical course description sources
+Descriptions are paraphrased catalog topic summaries, not claims about individual teaching methods. VSU: [2010–11 astronomy catalog](https://www.valdosta.edu/academics/catalog/1011/ugrad/documents/ug284-329cours.pdf#page=18) (ASTR 1000, 1010K, 1020K, 3220, 3800, 4410); [2012–13 physics catalog](https://amp.valdosta.edu/academics/catalog/1213/ugrad/documents/UG_405-468cour.pdf#page=31) (PHYS 2700, 3820). UNK: [2026–27 physics catalog](https://catalog.unk.edu/undergraduate/courses/phys/) (likely equivalents PHYS 205/206, 100, 210). Appointment-year editions were not verified; retain CV titles and do not assign unverified UNK codes. No resource relationships changed.
+
+
+v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; desktop utilities follow primary navigation, narrow layouts retain upper-right controls with responsive DOM order. Remove redundant category navigation globally; contextual filters and dashboard access remain. Course data and workflows unchanged.
+
+## v0.2.00.08 — Persistent media
+Manually managed media under assets/media/ is deployed but excluded from custom source and patch archives. See Design/MEDIA.md for installation, checksums and privacy review. Hosted milestone confirmation remains mandatory.

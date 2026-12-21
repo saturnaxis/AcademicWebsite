@@ -55,3 +55,8 @@ The owner-supplied caricature is retained at `Design/FutureAssets/portrait-caric
 
 ## v0.0.10.02 — Current provenance status (supersedes historical pending entries)
 Updated portrait supplied by Billy Quarles with ownership confirmation; photographer not independently identified. Caricature supplied by owner, retained under Design/FutureAssets, not published by the build; creator/license unverified. Dark hero: NASA/JPL-Caltech PIA14724, https://www.jpl.nasa.gov/images/pia14724-where-the-sun-sets-twice-artist-concept/; derivative not byte-matched. Light hero: AI-generated hypothetical terrestrial circumbinary landscape, not a scientific simulation. Unused carina.jpg has unknown rights; remove manually from assets/images after applying patch (no runtime references). Original conceptual SVG credits remain recorded; no independent rights certification.
+
+## v0.2.00.07 — Teaching artwork
+`teaching-caricature.webp`: 384 × 480 WebP derivative of owner-supplied `Design/FutureAssets/portrait-caricature.webp`; original retained, creator/license not independently verified.
+
+`unk-lab-poster.webp`: frame at 10 seconds from owner-supplied UNK_lab_video_web.mp4, optimized WebP; publication permission and privacy review remain owner responsibilities.

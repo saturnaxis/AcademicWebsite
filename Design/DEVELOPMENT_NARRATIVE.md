@@ -125,3 +125,16 @@ v0.2.00.04: Reconstructed baseline from retained patches through .03 and changel
 
 
 v0.2.00.05: verified historical teaching appointments and course titles against Modern_CV.pdf, Teaching Experience (pp. 1–2). Added VSU and UNK sections, reused resource records, and handled missing course codes without punctuation artifacts.
+
+
+v0.2.00.06: Added course-level resource roles, compact labels, canonical Lost Laboratory resource reference, and validation for coverage, role and category. Historical links are related or companion references. No workflow changes.
+
+ v0.2.00.06 correction: removed four historical IntroAstro associations at owner request; ETAMU and dashboard unchanged.
+
+Owner correction (v0.2.00.06): retain VSU teaching history without course-resource links; projects remain independent for future ETAMU reuse. Preserve UNK and ETAMU associations.
+
+
+v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; desktop utilities follow primary navigation, narrow layouts retain upper-right controls with responsive DOM order. Remove redundant category navigation globally; contextual filters and dashboard access remain. Course data and workflows unchanged.
+
+## v0.2.00.08 — Persistent media
+Manually managed media under assets/media/ is deployed but excluded from custom source and patch archives. See Design/MEDIA.md for installation, checksums and privacy review. Hosted milestone confirmation remains mandatory.

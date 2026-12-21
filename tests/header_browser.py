@@ -24,8 +24,10 @@ with sync_playwright() as p:
     assert (max(r['y'] for r in rects)<min(r['y']+r['height'] for r in rects) if width>1100 else max(r['y']+r['height'] for r in rects[:3])<=min(r['y'] for r in rects[3:])),rects
     assert abs(rects[1]['y']-rects[2]['y'])<1
     assert len(set(round(r['y']) for r in rects[3:]))==(2 if width<=900 else 1)
+    if width>1100: assert max(r["x"]+r["width"] for r in rects[3:])<=rects[1]["x"] and rects[1]["x"]<rects[2]["x"]
+    expect(page.locator(".category-nav")).to_have_count(0)
     brand.focus()
-    for target in [contact,select,*links.all()]:
+    for target in ([*links.all(),contact,select] if width>1100 else [contact,select,*links.all()]):
      page.keyboard.press('Tab');expect(target).to_be_focused()
     contact.focus();page.keyboard.press('Enter');expect(page.locator('#contact-dialog')).to_be_visible();expect(page.locator('#contact-dialog [data-close]')).to_be_focused();page.keyboard.press('Escape');verify_closed(page,page.locator('#contact-dialog'),contact,f'{name} {width} {theme}')
     if name=='home':

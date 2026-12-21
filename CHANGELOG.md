@@ -1,12 +1,12 @@
 # Changelog
 
-## v0.2.00.05 — Teaching portfolio (in development)
-- Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, canonical resources and distinct planned offerings.
+## v0.2.00.08 — Teaching portfolio (in development)
+- Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, typed canonical resource relationships and distinct planned offerings; summarize historical courses using official catalogs.
 - Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
 - Automatically publish accepted milestone releases after successful main deployment; support exact-commit recovery.
 - Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.
 - Retire the short-lived Education route; retain stable internal project classifications.
-- Establish validated Teaching routes and content relationships; compact the shared header and add a three-state theme button.
+- Establish validated Teaching routes and content relationships; compact the shared header, move utilities to the right, remove redundant navigation and feature the teaching caricature; integrate manually managed UNK video and exclude large media from custom milestone archives.
 
 ## v0.1.00 — Architecture acceptance
 - Accept the six-page academic portfolio architecture, shared navigation, themes, privacy safeguards and project catalog.

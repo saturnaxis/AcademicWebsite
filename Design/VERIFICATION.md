@@ -139,3 +139,19 @@ Reconstructed retained patches; no retired theme selector found. Added static gu
 
 
 v0.2.00.05: 42 Python tests passed, static build and JS syntax passed. Offline shared browser checks: 52/56 passed (13 per width, including Teaching in both themes at all four widths); parallel run timed out before the four dark dashboard checks completed. No assertion failures observed. Real HTTP and hosted CI not run.
+
+
+v0.2.00.06: 43 Python tests, static build and Node syntax passed. All 56 distinct offline page/viewport/theme combinations passed across partitioned runs; initial parallel run timed out, remaining dashboard checks rerun separately. Hosted CI and real HTTP not verified. Baseline retained local v0.2.00.05.
+
+- v0.2.00.06 IntroAstro correction: 43 Python tests passed; static build and JS syntax passed. Browser checks not rerun.
+
+- v0.2.00.06 VSU correction: 43 Python tests, static build and JS syntax passed; browser checks not rerun. All eight VSU records retained, zero VSU resource links, 12 total links.
+
+- v0.2.00.06 catalog descriptions: 43 Python tests, static build and JS syntax passed; browser tests not rerun.
+
+
+## v0.2.00.07
+43 Python tests passed; static build and JS syntax passed. 41/56 distinct offline browser combinations reported PASS before execution limits; remaining cases, hosted CI and real HTTP pending. No remote changes.
+
+## v0.2.00.08
+45 Python tests passed with and without the original video installed; required checksum and output byte comparison passed. Static build and JS syntax passed. Focused offline layout/theme matrix: 56/56 (overflow, theme, media bounds in source-only state). Full shared browser suite: 13/56 passed before timeout; remaining full assertions, actual video playback, comprehensive contrast/keyboard audit, real HTTP and hosted CI pending. No acceptance claim. Poster frame reviewed; full video privacy review pending.

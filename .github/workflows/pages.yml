@@ -23,7 +23,9 @@ jobs:
       - run: |
           python -m unittest discover -s tests -v
           node --check js/site.js
+          python scripts/media.py --required
           python scripts/build.py
+          cmp assets/media/teaching/UNK_lab_video_web.mp4 _site/assets/media/teaching/UNK_lab_video_web.mp4
       - name: Classify version
         id: classify
         run: python scripts/milestone.py >> "$GITHUB_OUTPUT"

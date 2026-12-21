@@ -1,0 +1,10 @@
+{
+  "unk-lab": {
+    "path": "assets/media/teaching/UNK_lab_video_web.mp4",
+    "sha256": "dc12272d980356bb95a703c205df433b5ce0c34d0fa972dc55f201f6b9e0841a",
+    "bytes": 50206030,
+    "poster": "assets/images/unk-lab-poster.webp",
+    "source": "Owner-supplied Wix media archive",
+    "required": true
+  }
+}

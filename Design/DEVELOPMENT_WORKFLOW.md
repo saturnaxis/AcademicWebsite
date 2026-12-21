@@ -28,3 +28,6 @@ On main, locate the exact accepted commit using `git log --all -- VERSION` and c
 
 
 Before beginning the next milestone, confirm the accepted milestone commit on main has successfully deployed and its official GitHub release, matching tag and source archive exist. Do not advance to the next milestone subrelease until confirmed.
+
+## v0.2.00.08 — Persistent media
+Manually managed media under assets/media/ is deployed but excluded from custom source and patch archives. See Design/MEDIA.md for installation, checksums and privacy review. Hosted milestone confirmation remains mandatory.
