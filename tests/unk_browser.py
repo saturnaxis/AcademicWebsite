@@ -1,0 +1,34 @@
+"""Focused offline UNK layout and overlay state regression."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from browser_support import chromium_options
+ROOT=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+    browser=p.chromium.launch(**chromium_options())
+    for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+        for theme in ('light','dark'):
+            page=browser.new_page(viewport={'width':width,'height':height})
+            page.route('**/*',lambda route:route.abort())
+            page.set_content((ROOT/'_site/teaching/index.html').read_text())
+            page.add_style_tag(content=(ROOT/'css/site.css').read_text())
+            page.locator(".unk-media video").evaluate("v=>{v.removeAttribute('src');v.load();Object.defineProperty(v,'error',{configurable:true,value:null})}")
+            page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+            page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme)
+            grid=page.locator('.unk-layout .course-grid'); media=page.locator('.unk-media')
+            assert grid.locator('.course-card').count()==4
+            a,b=grid.bounding_box(),media.bounding_box()
+            if width>700:
+                assert a['x']+a['width']<=b['x']+1
+                assert abs(a['y']+a['height']/2-b['y']-b['height']/2)<2
+            else: assert a['y']+a['height']<=b['y']+1
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            video=media.locator('video'); button=media.locator('.unk-play')
+            assert video.bounding_box()['height']<=481
+            assert button.is_visible()
+            # Exercise event-driven overlay states without depending on network or codec.
+            video.evaluate("v=>{Object.defineProperty(v,'paused',{configurable:true,value:false});v.dispatchEvent(new Event('play'))}")
+            assert not button.is_visible()
+            video.evaluate("v=>{Object.defineProperty(v,'paused',{configurable:true,value:true});v.dispatchEvent(new Event('pause'))}")
+            assert button.is_visible()
+            page.close();print('PASS',width,theme,flush=True)
+    browser.close()

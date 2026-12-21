@@ -191,5 +191,13 @@ $$('img[data-fallback]').forEach(img=>{
  function order(){const active=document.activeElement; if(desktop.matches){if(nav.nextElementSibling!==controls)nav.after(controls);}else if(controls.nextElementSibling!==nav)nav.before(controls); if(controls.contains(active)&&document.activeElement!==active)active.focus();}
  order();desktop.addEventListener('change',order);
 })();
-// Native playback failure feedback, without requesting media before user interaction.
-document.querySelectorAll('.unk-media video').forEach(video=>video.addEventListener('error',()=>{const message=video.parentElement.querySelector('.media-error');if(message)message.hidden=false;}));
+// Enhance native playback only when JavaScript is available.
+document.querySelectorAll('.unk-media video').forEach(video=>{
+ const button=video.parentElement.querySelector('.unk-play'), message=video.closest('.unk-media').querySelector('.media-error');
+ if(!button)return;
+ function sync(){button.hidden=!!video.error||(!video.paused&&!video.ended);}
+ button.addEventListener('click',()=>{video.focus();video.play().catch(()=>{sync();if(message)message.hidden=false;});});
+ for(const event of ['play','pause','ended'])video.addEventListener(event,sync);
+ video.addEventListener('error',()=>{sync();if(message)message.hidden=false;});
+ sync();
+});

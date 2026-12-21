@@ -45,3 +45,6 @@ v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; 
 
 ## v0.2.00.08 — Persistent media
 Manually managed media under assets/media/ is deployed but excluded from custom source and patch archives. See Design/MEDIA.md for installation, checksums and privacy review. Hosted milestone confirmation remains mandatory.
+
+## v0.2.00.09 consolidation
+See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revised inventory, UNK layout, verification evidence and remaining gates. Canonical baseline comparison blocked by DNS; retained synchronization archive verified locally.

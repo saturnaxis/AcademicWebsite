@@ -119,7 +119,8 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "A broad survey of astronomy, from its historical foundations to planetary motion, stellar lifecycles, galaxies and cosmic expansion."
+    "description": "A survey for non-science majors covering astronomical history, celestial motion, light, stars, galaxies, cosmology and the search for life.",
+    "methods": "Class discussions, conceptual quizzes and quantitative exercises develop scientific literacy."
   },
   {
     "id": "vsu-astr-1010k",
@@ -129,17 +130,19 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Explores planetary systems, moons and smaller bodies, their formation and development, and astronomical observing techniques."
+    "description": "Explores planetary motion, solar system formation, planets, moons, minor bodies, exoplanets and habitability.",
+    "methods": "Night laboratories combine sky observations, planetarium exercises, spectroscopy and investigations of planetary motion and cratering."
   },
   {
     "id": "vsu-astr-1020k",
-    "title": "Stellar and Galactic Astronomy",
+    "title": "Stellar & Galactic Astronomy",
     "institution": "Valdosta State University",
     "code": "ASTR 1020K",
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Examines stellar properties and lifecycles, interstellar material, star clusters, galaxies and cosmic evolution."
+    "description": "Examines the Sun, stellar properties and evolution, interstellar matter, star clusters, galaxies and cosmic history.",
+    "methods": "Indoor laboratory investigations, planetarium instruction and outdoor observations connect light and motion to astronomical measurements."
   },
   {
     "id": "vsu-phys-2700",
@@ -149,7 +152,8 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Preparation for advanced physics through special relativity, wave–particle duality, introductory quantum mechanics and condensed matter."
+    "description": "Introduces special relativity, quantum phenomena and the experimental foundations of modern physics.",
+    "methods": "Collaborative problem-solving, pre-class reading questions, digital homework and presentations on Nobel Prize research connect theory with discovery."
   },
   {
     "id": "vsu-astr-3800",
@@ -159,7 +163,8 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Combines biology, chemistry and physics to investigate requirements for life, extreme environments and the search for extraterrestrial organisms and intelligence."
+    "description": "Integrates astronomy, physics, biology, chemistry and geology to investigate planetary habitability and the conditions for life.",
+    "methods": "Interdisciplinary problem-solving, collaborative GitHub lecture notes, Jupyter notebooks and research literature presentations develop scientific communication."
   },
   {
     "id": "vsu-phys-3820",
@@ -169,17 +174,19 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Uses numerical modeling, simulations, data acquisition, analysis and visualization to investigate physical systems."
+    "description": "Develops numerical algorithms and Python models for physical systems, including lunar age estimates and projectile motion in planetary environments.",
+    "methods": "Research-style projects use scientific writing, LaTeX, numerical analysis and oral presentations to communicate computational results."
   },
   {
     "id": "vsu-astr-4410",
-    "title": "Modern Astrophysics",
+    "title": "Astrophysics",
     "institution": "Valdosta State University",
     "code": "ASTR 4410",
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Applies physics to stellar atmospheres and interiors, stellar evolution, gaseous nebulae and cosmology."
+    "description": "Applies mathematical and computational methods to astrophysical systems, including stellar structure and evolution.",
+    "methods": "Numerical modeling, student-led Python package instruction, paired topical reviews and computational homework develop analytical skills."
   },
   {
     "id": "vsu-astr-3220",
@@ -189,11 +196,23 @@
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Explores scientific and philosophical models of the cosmos, from ancient geocentric ideas through Copernican astronomy and Einstein’s theories."
+    "description": "Examines historical and modern models of the universe using calculus, differential equations and computational techniques.",
+    "methods": "Python and Astropy modeling, collaborative GitHub notes, debugging and scientific literature presentations connect theory with numerical results."
   },
   {
-    "id": "unk-intro-physics",
-    "title": "Introductory Physics I & II for Health Science majors",
+    "id": "vsu-phys-4950",
+    "title": "Directed Studies in Physics",
+    "institution": "Valdosta State University",
+    "code": "PHYS 4950",
+    "status": "taught",
+    "resources": [],
+    "resource_roles": {},
+    "description": "Research-oriented instruction in planetary climate dynamics and exoplanet habitability. Python-based numerical models investigate radiative transfer, energy balance, ice-albedo feedback, orbital eccentricity and obliquity.",
+    "methods": "Incremental research assignments were designed to culminate in an application to the Kepler-62 planetary system, emphasizing computational modeling, interpretation and research communication."
+  },
+  {
+    "id": "unk-phys-205",
+    "title": "General Physics I",
     "institution": "University of Nebraska at Kearney",
     "resources": [
       "college-physics"
@@ -202,7 +221,20 @@
     "resource_roles": {
       "college-physics": "related"
     },
-    "description": "An algebra-based physics sequence covering motion, heat, waves, electromagnetism, optics and introductory atomic and nuclear phenomena."
+    "description": "Algebra-based mechanics, fluids, waves and thermodynamics for health science majors, emphasizing quantitative reasoning and applications in engineering and medicine.",
+    "code": "PHYS 205",
+    "methods": "Experimental evidence, mathematical problem-solving and entrance and exit quizzes."
+  },
+  {
+    "id": "unk-phys-206",
+    "title": "General Physics II",
+    "institution": "University of Nebraska at Kearney",
+    "resources": [],
+    "status": "taught",
+    "resource_roles": {},
+    "description": "Algebra-based electromagnetism, electric circuits, optics and modern physics for health science majors, with applications in technology, engineering and medicine.",
+    "code": "PHYS 206",
+    "methods": "Electronic homework, formative quizzes and practical applications of physical principles."
   },
   {
     "id": "unk-conceptual-physical-science",
@@ -210,15 +242,19 @@
     "institution": "University of Nebraska at Kearney",
     "resources": [],
     "status": "taught",
-    "description": "Introduces physical laws and scientific reasoning across physics, chemistry, geology and astronomy, with connections to everyday technology."
+    "description": "An interdisciplinary exploration of physics, chemistry, geology and astronomy, connecting physical principles to Earth, climate, the Solar System and everyday technology.",
+    "methods": "Weekly problem sets and entrance and exit quizzes emphasize scientific literacy.",
+    "code": "PHYS 100"
   },
   {
     "id": "unk-intro-astronomy",
-    "title": "Introductory Astronomy",
+    "title": "Astronomy",
     "institution": "University of Nebraska at Kearney",
     "resources": [],
     "status": "taught",
     "resource_roles": {},
-    "description": "Surveys Earth and its planetary neighbors, the Sun, stellar systems, galaxies and the universe on the largest scales."
+    "description": "Introduces celestial navigation, light, planetary systems, exoplanets, stars, galaxies, cosmology and life in the universe.",
+    "methods": "Planetarium resources, electronic assignments and concept-focused quizzes support astronomical discovery.",
+    "code": "PHYS 210"
   }
 ]

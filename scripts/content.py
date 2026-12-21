@@ -119,6 +119,7 @@ def teaching_portfolio(data, projects):
             parts.append('<p class="lead">Assistant Professor · August 2021–May 2024. Previously taught courses.</p>')
         elif institution=='University of Nebraska at Kearney':
             parts.append('<p class="lead">Visiting Assistant Professor · August 2015–May 2016. Previously taught courses.</p>')
+        if institution=='University of Nebraska at Kearney': parts.append('<div class="unk-layout">')
         parts.append('<div class="course-grid">')
         for c in courses:
             heading = (c["code"] + " · " if c.get("code") else "") + c["title"]
@@ -137,5 +138,6 @@ def teaching_portfolio(data, projects):
         if institution=='University of Nebraska at Kearney':
             from scripts.media import render_unk
             parts.append(render_unk(ROOT))
+            parts.append('</div>')
         parts.append('</section>')
     return ''.join(parts)

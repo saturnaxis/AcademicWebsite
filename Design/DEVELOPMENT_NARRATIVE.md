@@ -142,3 +142,6 @@ Manually managed media under assets/media/ is deployed but excluded from custom 
 
 ## v0.2.00.08.01 — Canonical baseline synchronization
 Before issuing an incremental patch, obtain the exact canonical GitHub commit or an owner-supplied checkout and verify its SHA and VERSION. Compare the entire tracked source inventory, apply the patch to a clean copy of that baseline, and run the unchanged regression gates. If canonical access is unavailable, explicitly mark the comparison unverified; do not claim hosted parity. Synchronize dependent data, validators, renderers and tests atomically. Preserve manually managed media and exclude payloads from custom packages. The failed commit a4bae18f36c045326983de88ccdffc2ee54714f0 could not be downloaded in this environment. The supplied logs show 25 shared reference-validation errors; exact hosted IDs are not known.
+
+## v0.2.00.09 consolidation
+See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revised inventory, UNK layout, verification evidence and remaining gates. Canonical baseline comparison blocked by DNS; retained synchronization archive verified locally.

@@ -17,5 +17,6 @@ class MediaTests(unittest.TestCase):
             html=render_unk(root)
             self.assertIn('controls playsinline preload="none"',html)
             self.assertNotIn('autoplay',html)
+            self.assertIn('aria-label="Play laboratory video"',html)
     def test_archive_exclusion(self):
         self.assertIn(':(exclude)assets/media/**',(ROOT/'.github/workflows/release.yml').read_text())

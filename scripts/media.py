@@ -31,7 +31,7 @@ def render_unk(root=ROOT):
     item=manifest(root)['unk-lab']; poster='../'+escape(item['poster'],quote=True)
     description='Silent laboratory demonstration showing water flowing through a tray of granular material with miniature plants and markers.'
     if (root/item['path']).is_file():
-        player=f'<video controls playsinline preload="none" poster="{poster}" aria-labelledby="unk-video-title" aria-describedby="unk-video-description" src="../{escape(item["path"],quote=True)}">Video playback is not supported by this browser.</video><p class="media-error" hidden>Video unavailable. Please try again later.</p>'
+        player=f'<div class="unk-player"><video controls playsinline preload="none" poster="{poster}" aria-labelledby="unk-video-title" aria-describedby="unk-video-description" src="../{escape(item["path"],quote=True)}">Video playback is not supported by this browser.</video><button type="button" class="unk-play" aria-label="Play laboratory video" hidden><span aria-hidden="true">▶</span></button></div><p class="media-error" hidden>Video unavailable. Please try again later.</p>'
     else:
         player=f'<img src="{poster}" width="360" height="640" alt="Laboratory tray with water and granular material" loading="lazy"><p>Video unavailable in this source-only copy.</p>'
     return f'<section class="unk-media" aria-labelledby="unk-video-title"><h3 id="unk-video-title">Laboratory teaching at UNK</h3>{player}<p id="unk-video-description">{description}</p></section>'

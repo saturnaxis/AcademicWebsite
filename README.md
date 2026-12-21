@@ -15,6 +15,10 @@ python -m http.server 8080 --directory _site
 
 Open http://localhost:8080. The generated site contains separate category pages.
 
+## Teaching portfolio
+
+Explore courses at ETAMU, VSU and UNK, with historical course summaries and instructional methods. The Teaching Dashboard organizes public learning resources. To enable the UNK laboratory video, install the original MP4 at `assets/media/teaching/UNK_lab_video_web.mp4`; see `Design/MEDIA.md`. Custom source archives omit manually managed media.
+
 ## Update project listings
 
 Edit `data/projects.json` and rebuild. The catalog is curated rather than imported automatically. It is intended for public, non-fork repositories belonging to saturnaxis; current eligibility is subject to verification. A project with a Pages URL opens that site; a code-only project opens its repository. Details link back to the project's README/release information instead of guessing development versions.

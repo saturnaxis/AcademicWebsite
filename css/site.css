@@ -253,3 +253,14 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .unk-media{margin-top:24px;max-width:100%;}
 .unk-media video,.unk-media img{display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;object-fit:contain;background:var(--surface);border-radius:8px}
 .unk-media p{max-width:65ch}
+
+/* UNK: centered course stack and compact portrait playback. */
+.unk-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:24px;margin-top:20px}
+.unk-layout .course-grid{grid-template-columns:1fr;margin:0}
+.unk-media{margin:0;min-width:0;text-align:center}
+.unk-player{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.unk-media video,.unk-media img{width:auto;max-width:100%;max-height:480px;margin:0 auto}
+.unk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:2px solid white;background:#172333;color:white;font-size:28px;cursor:pointer}
+.unk-play:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #172333}
+.unk-play[hidden]{display:none}
+@media(max-width:700px){.unk-layout{grid-template-columns:1fr}.unk-media{margin-top:8px}}
