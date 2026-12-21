@@ -13,7 +13,8 @@ class LeoTests(unittest.TestCase):
         html=build.render('research')
         self.assertIn('id="leo-visualization"',html)
         self.assertIn('aria-labelledby="leo-title leo-desc"',html)
-        self.assertIn('research-portrait.webp',html)
+        self.assertIn('wizard-portrait.webp',html)
+        self.assertIn('research-portrait.webp',build.render('research/circumbinary-planets'))
         self.assertNotIn('@@LEO_PREVIEW@@',html)
         for s in stars.values():
             if s['theme']: self.assertIn('href="'+s['theme']+'/"',html)
@@ -39,7 +40,7 @@ class LeoTests(unittest.TestCase):
         self.assertIn('v7.9.0',build.read('js/vendor/d3.min.js')[:100])
         self.assertIn('Permission to use',build.read('js/vendor/d3-LICENSE.txt'))
         self.assertNotIn('d3.min.js',build.render('games'))
-        self.assertIn('wizard-portrait.webp',build.render('games'))
+        self.assertNotIn('wizard-portrait.webp',build.render('games'))
 
     def test_contextual_details(self):
         projects=build.load()[0]

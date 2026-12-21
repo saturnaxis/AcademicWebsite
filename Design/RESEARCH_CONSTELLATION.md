@@ -47,3 +47,6 @@ Selected themes expand inline into canonical projects, guides, selected papers a
 
 ## v0.3.02.05
 Optional network and categorical publication-year views use canonical paper IDs, explicit leaf memberships and recorded years. Stable full-catalog positions survive filtering; no inferred citation edges, continuous animation or career trends. Default constellation and static links remain. Shared SVG attribute helper supports D3 and native rendering.
+
+
+v0.3.02.06: shared-paper edges are visible only for the selected endpoint; Regulus and mode changes reset selection. Contextual star names and full topic tooltips, gold selection and compact controls preserve fixed geometry. Wizard on Research; Tatooine on Circumbinary planets.

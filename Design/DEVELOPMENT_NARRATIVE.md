@@ -207,3 +207,9 @@ Added inline contextual expansion using build-derived canonical records; retaine
 
 ## v0.3.02.05
 Optional network and categorical publication-year views use canonical paper IDs, explicit leaf memberships and recorded years. Stable full-catalog positions survive filtering; no inferred citation edges, continuous animation or career trends. Default constellation and static links remain. Shared SVG attribute helper supports D3 and native rendering.
+
+
+v0.3.02.06: screenshot-driven copy, typography, selection lifecycle, responsive controls and portrait placement refinements.
+
+## v0.3.02.07 — HTTP regression hotfix
+Removed duplicated offline script injection from HTTP startup before the route variable was bound. HTTP pages load their own scripts; offline injection remains. Explicitly reset the year filter before asserting full network membership because offline theme checks reuse the document. Added mocked runner dispatch regression covering 28 base-page and 12 leaf-page checks, 42 navigations including setup, and no HTTP script injection. No runtime or CI workflow changes.

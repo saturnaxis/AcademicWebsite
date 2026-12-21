@@ -108,3 +108,6 @@ Run selected independent browser suites with two isolated processes sharing the 
 
 ## Research constellation
 Use right-facing Leo and Regulus as the stable astronomical framework for the evolving research network. Verify coordinates and distinguish astronomical, conceptual and publication-derived relationships. Derive graph data from canonical records, disclose incomplete coverage, prefer local pinned D3 with native JS/SVG fallback and static accessible links. Preserve both themes, reduced motion, privacy and keyboard/touch access. See RESEARCH_CONSTELLATION.md.
+
+
+Public interactive language explains the research and how to explore it, not implementation details. Scope disclosures remain plain and accurate.

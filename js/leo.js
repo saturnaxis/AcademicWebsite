@@ -15,7 +15,7 @@
   const items = data.stars.filter(s => s.role !== 'structure').map(s => {
     const card = s.theme && document.getElementById('theme-' + s.theme);
     const anchor = card && card.querySelector('h3 a');
-    return { ...s, label: anchor ? anchor.textContent : 'Regulus — central question',
+    return { ...s, label: anchor ? anchor.textContent : 'Heart of the Lion',
       description: card ? card.querySelector('p').textContent : document.querySelector('.research-question').textContent,
       href: anchor ? anchor.getAttribute('href') : null };
   });
@@ -29,10 +29,13 @@
     else for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
   }
   const radius = d3 ? d3.scaleSqrt().domain([0, Math.max(1,data.publication_total)]).range([7,14]).clamp(true) : n => 7+7*Math.sqrt(n/Math.max(1,data.publication_total));
+  const sharedLines = [];
   for (const edge of data.shared) {
     const a=anchors.get(edge.source), b=anchors.get(edge.target);
     const line=document.createElementNS(ns,'line');
     attributes(line,{x1:a.getAttribute('cx'),y1:a.getAttribute('cy'),x2:b.getAttribute('cx'),y2:b.getAttribute('cy'),class:'leo-shared'});
+    line.setAttribute("visibility", "hidden");
+    sharedLines.push({edge,line});
     layer.append(line);
   }
   for (const [theme,star] of anchors) {
@@ -40,6 +43,8 @@
     attributes(halo,{cx:star.getAttribute('cx'),cy:star.getAttribute('cy'),r:radius(data.counts[theme]),class:'leo-halo'});
     layer.append(halo);
   }
+  const hint = document.getElementById("leo-star-hint");
+  let selectedLabel = "Heart of the Lion";
   const buttons = new Map();
   const marks = new Map();
   function section(label, entries, empty, render) {
@@ -64,21 +69,23 @@
     content.replaceChildren(); content.hidden = !item.theme;
     if (!item.theme) return;
     const detail = data.details[item.theme];
-    section('Research projects', detail.projects, 'No dedicated projects in the current catalog.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
-    section('Research guides and methods', detail.references, 'No dedicated guides in the current catalog.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
-    section('Selected publications', detail.papers, 'No papers assigned in the current selection.', (li,p) => addLink(li,p.title,p.href,` (${p.year})`));
-    section('Related research themes', detail.related, 'No explicit related themes in the current selection.', (li,r) => {
+    section('Research projects', detail.projects, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
+    section('Research guides and methods', detail.references, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
+    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => addLink(li,p.title,p.href,` (${p.year})`));
+    section('Related research themes', detail.related, 'Explore the other research topics above.', (li,r) => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = r.title;
       button.addEventListener('click', () => { const next = items.find(s => s.theme === r.id); select(next); buttons.get(next.id).focus(); });
-      li.append(button, document.createTextNode(r.shared ? ` — ${r.shared} shared selected paper${r.shared===1?'':'s'}` : ' — shared stellar-binaries topic'));
+      li.append(button, document.createTextNode(r.shared ? ` — ${r.shared} shared selected paper${r.shared===1?'':'s'}` : ' — planets in binary stars'));
     });
     const all = document.createElement('a'); all.href = '../publications/'; all.textContent = 'All publications and bibliographic resources'; content.append(all);
   }
   function select(item) {
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === item.id));
     for (const [id, mark] of marks) mark.classList.toggle('leo-selected', id === item.id);
+    for (const {edge,line} of sharedLines) line.setAttribute("visibility", item.theme && [edge.source,edge.target].includes(item.theme) ? "visible" : "hidden");
+    selectedLabel = item.label; hint.textContent = selectedLabel;
     title.textContent = item.label;
-    text.textContent = item.description + (item.theme ? ` Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : ` Current selection: ${data.publication_total} papers; not a complete bibliography.`);
+    text.textContent = item.description + (item.theme ? ` Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : ` Explore the stars to discover connections across my research.`);
     link.hidden = !item.href;
     if (item.href) { link.href = item.href; link.textContent = 'Explore ' + item.label; }
     else link.removeAttribute('href');
@@ -94,13 +101,22 @@
     hit.setAttribute('r', '17');
     hit.setAttribute('class', 'leo-hit');
     const tip = document.createElementNS(ns, 'title'); tip.textContent = item.name + ': ' + item.label;
-    group.append(hit, tip);
+    const label = document.createElementNS(ns, 'text');
+    const x = Number(star.getAttribute('cx')), y = Number(star.getAttribute('cy'));
+    // Short star names fit even at the edge; full topic name is shown below.
+    attributes(label,{x,y:y-21,'text-anchor':'middle',class:'leo-context-label'});
+    label.textContent = item.name;
+    group.addEventListener("pointerenter", () => { hint.textContent = item.label; });
+    group.addEventListener("pointerleave", () => { hint.textContent = selectedLabel; });
+    group.append(hit, tip, label);
     svg.append(group);
     group.addEventListener('click', () => select(item));
     marks.set(item.id, group);
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = item.label; button.dataset.leoSelect = item.id; button.setAttribute('aria-controls','leo-details');
     button.addEventListener('click', () => select(item));
+    button.addEventListener('focus', () => { group.classList.add('leo-focused'); hint.textContent = item.label; });
+    button.addEventListener('blur', () => { group.classList.remove('leo-focused'); hint.textContent = selectedLabel; });
     selectors.append(button); buttons.set(item.id, button);
   }
   select(items.find(s => s.role === 'center'));
@@ -123,7 +139,7 @@
     for (const button of modes.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     if (overview) return;
     const papers = data.papers.filter(p => year.value === 'all' || String(p.year) === year.value);
-    document.getElementById('leo-mode-title').textContent = mode === 'network' ? 'Publication network' : 'Research evolution by publication year';
+    document.getElementById('leo-mode-title').textContent = mode === 'network' ? 'Connected research' : 'Research through time';
     document.getElementById('leo-mode-status').textContent = `${papers.length} of ${data.publication_total} selected papers shown.`;
     graph.replaceChildren(); list.replaceChildren();
     if (!papers.length) { list.textContent = 'No selected papers for this year.'; return; }
@@ -147,7 +163,7 @@
       }
     }
     graph.append(drawing);
-    const legend = document.createElement('p'); legend.textContent = mode === 'network' ? 'P = paper; T = research theme. Lines indicate explicit theme membership, not citations.' : 'Each marker is one selected paper; years are categorical, not a continuous timeline.'; list.append(legend);
+    const legend = document.createElement('p'); legend.textContent = mode === 'network' ? 'P = paper; T = research topic. Lines connect papers to their topics.' : 'Each marker represents a featured paper in its publication year.'; list.append(legend);
     if (mode === 'network') {
       const ul=document.createElement('ul');
       for (const [i,t] of themes.entries()) { const li=document.createElement('li'); addLink(li,`T${i+1}: ${t.label}`,t.href); ul.append(li); }
@@ -157,11 +173,11 @@
     for (const p of papers) {
       const li=document.createElement('li');
       addLink(li,`P${data.papers.indexOf(p)+1}: ${p.title}`,p.href,` (${p.year})`);
-      const detail=document.createElement('p'); detail.textContent=p.themes.length ? p.themes.map(t=>data.details[t].title).join(' · ') : 'No explicit leaf theme assigned.'; li.append(detail); ul.append(li);
+      const detail=document.createElement('p'); detail.textContent=p.themes.length ? p.themes.map(t=>data.details[t].title).join(' · ') : 'Explore this paper to learn more.'; li.append(detail); ul.append(li);
     }
     list.append(ul);
   }
-  for (const button of modes.querySelectorAll('button')) button.addEventListener('click',()=>{ mode=button.dataset.mode; renderMode(); });
+  for (const button of modes.querySelectorAll('button')) button.addEventListener('click',()=>{ mode=button.dataset.mode; select(items.find(s => s.role === "center")); renderMode(); });
   year.addEventListener('change',renderMode);
   modes.hidden=false;
 })();

@@ -177,8 +177,6 @@ def render(page='home'):
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
         body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore the scientific questions that connect my research, publications and computational resources." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
-        if page=='games':
-            start=body.index('<p class="eyebrow'); end=body.index('<div class="toolbar">'); body=body[:start]+'<div class="research-intro"><div>'+body[start:end]+'</div><figure><img src="../assets/images/wizard-portrait.webp" width="320" height="480" alt="Creative wizard portrait of Billy Quarles with a glowing spellbook" decoding="async"><figcaption>Wizard-inspired creative portrait.</figcaption></figure></div>'+body[end:]
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
         if page=="teaching":

@@ -187,6 +187,8 @@ def research_theme_page(data, projects, theme_id):
     e=lambda v:escape(str(v),quote=True)
     catalog={p['id']:p for p in projects}
     parts=['<section class="wrap section research-theme-page"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
+    if theme_id == 'circumbinary-planets':
+        parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"><figcaption>Tatooine-inspired creative portrait; not a scientific visualization.</figcaption></figure></div>'
     for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
         parts.append(f'<h2>{title}</h2>')
         if not r.get(key): parts.append('<p>No dedicated resources in the current catalog.</p>'); continue

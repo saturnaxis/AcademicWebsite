@@ -341,3 +341,20 @@ footer{padding-block:14px}
 #leo-mode-graph svg{display:block;width:100%;max-width:480px;height:auto;margin:auto;color:var(--ink)}
 #leo-mode-graph text{fill:currentColor;font-size:14px}.leo-mode-edge{stroke:currentColor;stroke-opacity:.6;stroke-dasharray:4 3}.leo-mode-node{fill:var(--surface);stroke:currentColor;stroke-width:2}
 #leo-mode-list a{display:inline-block;padding-block:10px;min-height:44px}
+
+/* Research exploration: compact controls, stable geometry and clear selection. */
+.research-question{font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.35;text-align:center;max-width:38em;margin:20px auto 12px;font-weight:700}
+.leo-instruction{text-align:center;color:var(--muted)}
+#leo-modes:not([hidden]){justify-content:center}
+#leo-selectors{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#leo-selectors button{font:inherit;font-size:.9rem;padding:6px 9px;border-color:var(--control-border)}
+#leo-selectors button[aria-pressed=true]{border-color:#936400}
+:root[data-theme=dark] #leo-selectors button[aria-pressed=true]{border-color:#f0cf78}
+.leo-line{stroke-opacity:.42}
+.leo-marker:hover .leo-hit,.leo-marker.leo-focused .leo-hit,.leo-marker.leo-selected .leo-hit{stroke:#936400;stroke-width:2;stroke-dasharray:none}
+:root[data-theme=dark] .leo-marker:hover .leo-hit,:root[data-theme=dark] .leo-marker.leo-focused .leo-hit,:root[data-theme=dark] .leo-marker.leo-selected .leo-hit{stroke:#f0cf78}
+#leo-visualization .leo-context-label{font-size:12px;visibility:hidden;pointer-events:none;paint-order:stroke;stroke:#f9f8f3;stroke-width:3px;stroke-linejoin:round}
+:root[data-theme=dark] #leo-visualization .leo-context-label{stroke:#101c30}
+.leo-marker:hover .leo-context-label,.leo-marker.leo-focused .leo-context-label,.leo-marker.leo-selected .leo-context-label{visibility:visible!important}
+@media(max-width:900px){#leo-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#leo-selectors{grid-template-columns:1fr}}

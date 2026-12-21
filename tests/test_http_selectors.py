@@ -49,3 +49,26 @@ class HTTPSelectors(unittest.TestCase):
                 self.assertEqual(course_columns(institution,width),1 if institution.startswith('University of Nebraska') or width<=600 else 2)
         for name in ('http_browser.py','unk_browser.py'):
             self.assertIn('course_groups()', (ROOT/'tests'/name).read_text())
+
+    def test_http_runner_dispatches_research_without_script_injection(self):
+        # Execute the real orchestration with a mocked browser, not a network.
+        from unittest.mock import MagicMock, patch, call
+        import http_browser as http
+        base = 'http://127.0.0.1:12345/AcademicWebsite/'
+        with patch.object(http, 'sync_playwright') as playwright, \
+             patch.object(http, 'choose_theme'), patch.object(http, 'start_trace'), \
+             patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
+             patch.object(http, 'check_research') as leaf:
+            browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
+            page = browser.new_context.return_value.new_page.return_value
+            http.run(base, ((1440, 900), (390, 844)))
+            expected = [call(page, base, name, width, theme)
+                        for width in (1440, 390) for theme in ('light', 'dark')
+                        for name in http.PAGES]
+            self.assertEqual(check.call_args_list, expected)
+            self.assertEqual(leaf.call_args_list, [call(page, base, name, theme)
+                for width in (1440, 390) for theme in ('light', 'dark')
+                for name in http.research_cases(width, theme)])
+            self.assertEqual(leaf.call_count, 12)
+            page.add_script_tag.assert_not_called()
+            self.assertEqual(page.goto.call_count, 42)

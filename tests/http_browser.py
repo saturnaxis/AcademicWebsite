@@ -111,12 +111,19 @@ def check_page(page,base,name,width,theme,offline=False):
         controls.locator('[data-leo-select="algieba"]').click()
         related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
         related.click(); expect(controls.locator('[data-leo-select="adhafera"]')).to_be_focused()
+        controls.locator('[data-leo-select="algieba"]').click()
+        expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(sum('circumstellar-planets' in (e['source'],e['target']) for e in data['shared']))
+        controls.locator('[data-leo-select="algenubi"]').click()
+        expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(sum('habitability-climate' in (e['source'],e['target']) for e in data['shared']))
         controls.locator('[data-leo-select="regulus"]').click()
+        expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(0)
         expect(controls.locator('#leo-topic-content')).not_to_be_visible()
         modes=page.locator('#leo-modes')
         modes.locator('[data-mode="network"]').click()
         expect(page.locator('#leo-alternative')).to_be_visible()
         expect(page.locator('#leo-visualization')).not_to_be_visible()
+        # Offline checks reuse the document across themes; reset the retained filter.
+        page.locator('#leo-year').select_option('all')
         expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in data['papers']))
         page.locator('#leo-year').select_option(str(data['years'][0]))
         count=sum(p['year']==data['years'][0] for p in data['papers'])
@@ -234,8 +241,6 @@ def run(base,viewports=VIEWPORTS):
             start_trace(page)
             try:
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
-                if name=='research/':
-                    for script in ('js/vendor/d3.min.js','js/leo.js'): page.add_script_tag(content=(ROOT/script).read_text())
                 for theme in ('light','dark'):
                     choose_theme(page,theme)
                     for name in (*PAGES,*research_cases(width,theme)):
