@@ -12,5 +12,8 @@ class LayoutTests(unittest.TestCase):
                 self.assertIn('data-launch="'+project['id']+'"',html)
                 self.assertIn(project['group'],html)
     def test_other_groups_retained(self):
-        for page in ('teaching','research'):
+        for page in ('research',):
             self.assertEqual(build.render(page).count('class="catalog-group"'),len(build.GROUPS[build.PAGE_CATEGORIES[page]]))
+
+    def test_teaching_groups(self):
+        self.assertEqual(build.render("teaching/dashboard").count('class="catalog-group"'),5)

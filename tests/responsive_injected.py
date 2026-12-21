@@ -17,7 +17,7 @@ for color in ('285d91','17695e','65458b','245b8d','4b5d6c','43566c','182c40','66
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
  descriptions=set()
- for name in ('home','teaching','research','games','publications','about'):
+ for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=SITE/'index.html' if name=='home' else SITE/name/'index.html'
   html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
   html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         page.keyboard.press(key);assert d.evaluate("x=>x.contains(document.activeElement)"),(name,width,selector,key)
       page.keyboard.press('Escape')
       verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
-    if name in ('teaching','research','games'):
+    if name in ('research','games','teaching/dashboard'):
      links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
      assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
      assert page.locator('.catalog-group h2').count()>0

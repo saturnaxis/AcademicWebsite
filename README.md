@@ -24,7 +24,7 @@ Edit `data/projects.json` and rebuild. The catalog is curated rather than import
 1. Create a dedicated public repository named `AcademicWebsite` (or choose another name).
 2. Commit the source contents, including the hidden `.github` directory.
 3. In repository **Settings → Pages**, select **GitHub Actions** as the source.
-4. Push to `main` to verify and deploy. For an accepted X.Y.00 milestone, manually run Publish accepted milestone with the matching VERSION. Ordinary pushes never create tags or releases.
+4. Push to `main` to verify and deploy. Accepted X.Y.00 milestone pushes also publish a GitHub release automatically after successful deployment. Other versions never create tags or releases.
 5. Test the resulting project Pages URL before changing a custom domain.
 
 No domain configuration is included. The prototype intentionally does not migrate or replace the Wix site.

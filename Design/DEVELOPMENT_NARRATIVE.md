@@ -114,3 +114,5 @@ Owner requested removal of the short-lived Education route. The build no longer 
 
 ### v0.2.00.02 — Featured teaching action bar
 Added a validated four-ID selection and reusable static action renderer with direct launch and existing detail dialogs. Dashboard action is internal. Existing header, project inventory, privacy and CI remain unchanged; Education route remains retired. Updated build image counts and shared browser checks for the new tiles.
+
+- v0.2.00.03: separated the Teaching landing page and dashboard; added theme filters and automatic milestone publishing with historical SHA recovery.

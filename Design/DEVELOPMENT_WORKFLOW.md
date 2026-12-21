@@ -16,9 +16,12 @@
 ## Verification gates
 Run the static build, Python regression tests and JavaScript syntax check for each subrelease. Add focused checks for the changed scope. Visual or interaction changes require browser checks on desktop, tablet and mobile before acceptance. Record unavailable checks as pending. Review privacy, asset rights, public repository status and legacy routes at milestones.
 
-Milestone publishing is manually dispatched on main after owner acceptance. Verification uses read-only permissions; publication alone receives contents write. The exact verified commit is archived, existing tags are rejected, and only the matching completed changelog section is published. Main-branch deployment is independent of release publication.
+A successful push to main automatically publishes a completed X.Y.00 milestone after deployment; owner approval to advance VERSION is the release approval. Minor releases and subreleases deploy only. Manual recovery accepts the exact historical commit SHA and matching milestone VERSION. Verification uses read-only permissions; publication alone receives contents write. The exact verified commit is archived, existing tags are rejected, and only the matching completed changelog section is published. Main-branch deployment is independent of release publication.
 
 
 Browser gates run before Pages upload and milestone publication. Install with `python -m pip install -r requirements-browser.txt` and `python -m playwright install chromium` (Linux CI uses `--with-deps`). Optional CHROMIUM_PATH selects an installed browser. Run responsive_injected.py, dialog_injected.py and privacy_browser.py from tests/ after building.
 
 CI browser jobs use Ubuntu 24.04 with Playwright 1.57.0. Review runner and browser compatibility together before changing either pin. Dialog checks wait for dismissal and restored focus; do not bypass failures.
+
+### Recover a missed milestone
+On main, locate the exact accepted commit using `git log --all -- VERSION` and confirm `git show SHA:VERSION` and its completed CHANGELOG entry. In Actions, run Publish accepted milestone with version `0.1.00` and the full 40-character commit SHA. The workflow checks ancestry, version, notes and all eight browser gates on that historical source, then archives and tags that SHA, not current main. Existing matching releases are skipped; conflicting or orphan tags require manual investigation. Recovery does not deploy Pages.

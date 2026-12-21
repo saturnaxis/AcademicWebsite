@@ -1,6 +1,8 @@
 # Changelog
 
 ## v0.2.00 — Teaching portfolio (in development)
+- Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
+- Automatically publish accepted milestone releases after successful main deployment; support exact-commit recovery.
 - Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.
 - Retire the short-lived Education route; retain stable internal project classifications.
 - Establish the dedicated Teaching Dashboard route and extend validated course and resource relationships.

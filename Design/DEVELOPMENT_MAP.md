@@ -11,7 +11,7 @@ Six pages, shared navigation and dialogs, original verification-only pushes and 
 - Confirm each project's public title, intended audience, release/development status and featured ordering.
 
 ## v0.0.04 — architecture corrections
-Continuous deployment on successful main builds, manual milestone publishing, privacy safeguards, curated inventory validation and CI browser gates. External acceptance pending.
+Continuous deployment on successful main builds, automatic accepted milestone publishing, privacy safeguards, curated inventory validation and CI browser gates. External acceptance pending.
 
 ## v0.1.00 — architecture accepted
 Owner accepted the architecture after the v0.0.11 hosted audit. Packaging local; official release and deployment remain pending owner action.
@@ -35,3 +35,7 @@ Target May 15, 2027; Wix Light plan expires June 20, 2027.
 - Verify custom domain in GitHub first, configure custom domain on dedicated project, then change only required DNS records per current GitHub/Squarespace documentation.
 - Validate www and apex, HTTPS, legacy paths, analytics, contact, accessibility and rollback.
 - Keep domain renewal active. No site or DNS changes in v0.0.01.
+
+
+## v0.2.00.01
+Teaching milestone plan: see TEACHING_PLAN.md. v0.2.00.01 implemented locally; featured action bar next.

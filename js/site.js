@@ -41,12 +41,12 @@ window.addEventListener('storage',e=>{if(e.key==='bq-analytics'||e.key===null)ap
 applyConsent(getConsent()==='allow');
 
 function filter(category){
-  active=categories.includes(category)?category:'all';
+  active=(categories.includes(category)||$$('[data-filter]').some(b=>b.dataset.filter===category))?category:'all';
   if(!$('#search'))return;
   const query=$('#search').value.trim().toLowerCase();
   let count=0;
   $$('.project-card').forEach(card=>{
-    const same=active==='all'||card.dataset.category===active;
+    const same=active==='all'||card.dataset.category===active||card.dataset.themeGroup===active;
     const matches=card.dataset.search.includes(query);
     card.hidden=!(same&&matches);
     count+=Number(!card.hidden);
@@ -162,20 +162,24 @@ $$('img[data-fallback]').forEach(img=>{
 
 // Local display preference only; independent of analytics consent.
 (function(){
- const root=document.documentElement, media=matchMedia('(prefers-color-scheme: dark)'), select=document.querySelector('#theme-select');
+ const root=document.documentElement, media=matchMedia('(prefers-color-scheme: dark)'), select=document.querySelector('#theme-toggle');
  if(!select)return;
  let preference=root.dataset.themePreference||'system';
  try{preference=localStorage.getItem('bq-theme')||preference;}catch{}
  if(!['system','light','dark'].includes(preference))preference='system';
  function apply(){
   const theme=preference==='system'?(media.matches?'dark':'light'):preference;
-  root.dataset.theme=theme;root.dataset.themePreference=preference;select.value=preference;
+  root.dataset.theme=theme;root.dataset.themePreference=preference;select.dataset.preference=preference;
+  const modes=['system','light','dark'], next=modes[(modes.indexOf(preference)+1)%3];
+  const label=v=>v[0].toUpperCase()+v.slice(1);
+  select.setAttribute('aria-label',`Color theme: ${label(preference)}; switch to ${label(next)}`);select.title=select.getAttribute('aria-label');
+  select.querySelector('path').setAttribute('d',({system:'M3 4h18v13H3z M8 21h8 M12 17v4',light:'M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',dark:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'})[preference]);
   document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#12243a':'#e9f0f5';
   document.querySelectorAll('[data-art-dark]').forEach(el=>el.hidden=theme!=='dark');
   document.querySelectorAll('[data-art-light]').forEach(el=>el.hidden=theme!=='light');
  }
- select.addEventListener('change',()=>{preference=select.value;try{localStorage.setItem('bq-theme',preference);}catch{}apply();});
+ select.addEventListener('click',()=>{const modes=['system','light','dark'];preference=modes[(modes.indexOf(preference)+1)%3];try{localStorage.setItem('bq-theme',preference);}catch{}apply();});
  media.addEventListener('change',()=>{if(preference==='system')apply();});
  window.addEventListener('storage',e=>{if(e.key==='bq-theme'||e.key===null){preference=['light','dark'].includes(e.newValue)?e.newValue:'system';apply();}});
- apply();select.closest('label').hidden=false;
+ apply();select.hidden=false;
 })();

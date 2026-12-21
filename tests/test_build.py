@@ -19,7 +19,7 @@ class TestBuild(unittest.TestCase):
  def test_catalog(self):
   projects,config=build.load();self.assertTrue(projects);self.assertEqual(config,{'analyticsMeasurementId':'','contactEndpoint':''})
  def test_education(self):
-  projects,_=build.load(); edu=[p for p in projects if p["category"]=="education"]; self.assertEqual(len({p["artwork"]["path"] for p in edu}),len(edu)); self.assertEqual({p["group"] for p in edu},{"Current course resources","Companion references","Course archives"}); self.assertIn("course archives",build.render("teaching"))
+  projects,_=build.load(); edu=[p for p in projects if p["category"]=="education"]; self.assertEqual(len({p["artwork"]["path"] for p in edu}),len(edu)); self.assertEqual({p["group"] for p in edu},{"Current course resources","Companion references","Course archives"}); self.assertIn("Course archives",build.render("teaching/dashboard"))
  def test_research(self):
   projects,_=build.load(); research=[p for p in projects if p["category"]=="research"];  self.assertEqual(len({p["artwork"]["path"] for p in research}),len(research)); self.assertEqual({p["group"] for p in research},{"Planetary orbital stability","Exomoons and tides","Climate and habitability","Research guides and tutorials"}); source=build.render("research"); parser=Parser(); parser.feed(source); self.assertEqual(len(parser.cards),len(research)); self.assertTrue(any("exomoons and tides" in a["data-search"] for a in parser.cards))
  def test_games(self):
@@ -37,16 +37,16 @@ class TestBuild(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    build.build(d);self.assertFalse((Path(d)/"education").exists());self.assertTrue((Path(d)/"teaching/index.html").is_file())
  def test_dashboard(self):
-  source=build.render("teaching/dashboard");self.assertIn("<h1>Teaching Dashboard</h1>",source);self.assertIn('data-root="../../"',source);self.assertIn('href="../teaching/dashboard/"',build.render("teaching"));self.assertEqual(source.count('class="project-card"'),build.render("teaching").count('class="project-card"'))
+  source=build.render("teaching/dashboard");self.assertIn("<h1>Teaching Dashboard</h1>",source);self.assertIn('data-root="../../"',source);self.assertIn('href="../teaching/dashboard/"',build.render("teaching"));self.assertEqual(source.count('class="project-card"'),14);self.assertNotIn('class="project-card"',build.render("teaching"))
  def test_pages(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);build.build(root)
    projects,_=build.load()
    for page in build.PAGES:
-    count=sum(p["category"]==build.PAGE_CATEGORIES.get("teaching" if page=="teaching/dashboard" else page) for p in projects)
+    count=14 if page=="teaching/dashboard" else 0 if page=="teaching" else sum(p["category"]==build.PAGE_CATEGORIES.get(page) for p in projects)
     path=root/'index.html' if page=='home' else root/page/'index.html';source=path.read_text();p=Parser();p.feed(source)
     self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
-    if count:
+    if count or page=="teaching":
      tiles=[a for a in p.images if 'tile-' in a.get('src','')]
      self.assertEqual(len(tiles),count+(4 if page=="teaching" else 0))
      for a in tiles:

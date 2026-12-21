@@ -91,30 +91,47 @@ def featured_teaching(projects, root):
     tiles.append(f'<a class="teaching-dashboard-tile" href="{root}teaching/dashboard/"><span aria-hidden="true" class="dashboard-mark">▦</span><strong>Open Teaching Dashboard</strong><span>Browse all resources →</span></a>')
     return '<section class="teaching-featured" aria-labelledby="teaching-featured-title"><h2 id="teaching-featured-title">Featured teaching projects</h2><div class="teaching-action-grid">'+''.join(tiles)+'</div></section>'
 
+TEACHING_THEMES = ('Physics','Astronomy and Astrophysics','Mathematics and Computation','Academic Resources','Interactive Learning')
+def teaching_groups(projects):
+    mapping=json.loads(read('data/teaching-themes.json'))
+    eligible={p['id']:p for p in projects if p['category'] in ('education','games') and p['public']}
+    require(tuple(mapping)==TEACHING_THEMES,'Invalid teaching themes')
+    ids=[i for group in mapping.values() for i in group]
+    require(len(ids)==len(set(ids)) and set(ids)<=eligible.keys(),'Invalid teaching theme membership')
+    require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
+    return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
+
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' else '../';cards=[]
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
     selected=[p for p in projects if p['category']==category]
     if category in GROUPS:
         selected.sort(key=lambda p:GROUPS[category].index(p['group']))
+    grouped=teaching_groups(projects) if page=='teaching/dashboard' else [(p['group'],p) for p in selected] if page!='teaching' else []
+    selected=[p for _,p in grouped]
     previous_group=None
     if page=='games':
         cards.append('<section class="catalog-group games-catalog"><h2 class="sr-only">All games</h2><div class="project-grid">')
-    for p in selected:
+    for group,p in grouped:
         link=p['homepage'] or p['repo'];words=' '.join(str(p.get(k,'')) for k in ('title','kind','description','id','category','group')).lower()
-        if page!='games' and p['group'] != previous_group:
+        if page!='games' and group != previous_group:
             if previous_group is not None: cards.append('</div></section>')
-            cards.append(f'<section class="catalog-group"><h2>{esc(p["group"])}</h2><div class="project-grid">')
-            previous_group=p['group']
-        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
+            cards.append(f'<section class="catalog-group"><h2>{esc(group)}</h2><div class="project-grid">')
+            previous_group=group
+        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
         intro=section('research') if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
+        if page=='teaching/dashboard':
+            catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6
+            filters='<div class="filters" role="group" aria-label="Filter teaching themes">'+''.join(f'<button type="button" data-filter="{esc(t)}" aria-pressed="{str(t=="all").lower()}">{esc("All" if t=="all" else t)}</button>' for t in ('all',*TEACHING_THEMES))+'</div>'
+            catalog=catalog[:start]+filters+catalog[end:]
+        if page=='teaching': catalog=''
         category_nav='<nav class="category-nav" aria-label="Project categories"><a href="'+root+'index.html#projects">Dashboard</a>'+''.join(f'<a href="{root}{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root) if page=='teaching' else '')}{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root) if page=='teaching' else '')}{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}

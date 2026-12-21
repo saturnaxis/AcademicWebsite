@@ -123,3 +123,7 @@ Owner requested removal of the short-lived Education route. The build no longer 
 
 ### v0.2.00.02 local verification
 Static build, Node syntax and 35 Python tests passed. Shared offline HTTP assertions passed for all 56 page/theme/viewport combinations (14 per width: 320, 390, 768, 1440), including eight featured-grid combinations with four keyboard dialog open/close and focus restoration checks each, touch targets, column counts and search independence. Existing eight hosted gates unchanged. Real HTTP and individual browser suites not rerun; hosted CI and independent visual review pending. No deployment performed.
+
+- v0.2.00.03: 37 Python tests passed, static build and JavaScript syntax passed. Hosted workflow execution remains pending.
+
+- v0.2.00.03: all 56 offline HTTP browser combinations passed (seven pages, four widths, both themes); real HTTP and hosted publication not verified.

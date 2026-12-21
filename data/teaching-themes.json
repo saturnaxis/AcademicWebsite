@@ -1,0 +1,26 @@
+{
+  "Physics": [
+    "IntroPhysics",
+    "CollegePhysics",
+    "ModernPhysics"
+  ],
+  "Astronomy and Astrophysics": [
+    "LifeInTheUniverse",
+    "IntroAstro",
+    "ModernAstro",
+    "Astrobio",
+    "Cosmology"
+  ],
+  "Mathematics and Computation": [
+    "CalculusGuide",
+    "CompPhysics"
+  ],
+  "Academic Resources": [
+    "ETAMU-Thesis"
+  ],
+  "Interactive Learning": [
+    "PhysicsQuest",
+    "PhysicsQuest_LostLab",
+    "PhysicsQuestRPG"
+  ]
+}

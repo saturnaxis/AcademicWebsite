@@ -57,7 +57,20 @@ def check_page(page,base,name,width,theme,offline=False):
             dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'featured teaching')
             expect(dialog.locator('#project-launch')).to_have_attribute('data-launch',opener.get_attribute('data-project-detail'))
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,'featured teaching')
-        page.locator('#search').fill('zz-no-results');expect(grid).to_be_visible();page.locator('#search').fill('')
+        expect(page.locator('#search')).to_have_count(0)
+    if name=='teaching/dashboard/':
+        cards=page.locator('.project-card');expect(cards).to_have_count(14)
+        filters=page.locator('[data-filter]');expect(filters).to_have_count(6)
+        for button in filters.all():
+            button.click();theme_group=button.get_attribute('data-filter')
+            count=14
+            if theme_group!='all': count=sum(c.get_attribute('data-theme-group')==theme_group for c in cards.all())
+            expect(page.locator('.project-card:visible')).to_have_count(count)
+            expect(page.locator('#result-count')).to_have_text(f'{count} project'+('' if count==1 else 's'))
+            expect(button).to_have_attribute('aria-pressed','true')
+            r=button.bounding_box();assert r and r['height']>=44 and r['width']>=44
+        filters.first.click();search=page.locator('#search');search.fill('zz-no-results');expect(page.locator('#empty')).to_be_visible();search.fill('');expect(page.locator('.project-card:visible')).to_have_count(14)
+        opener=cards.last.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'cross-listed game');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'cross-listed game')
     if name=='games/':
         grid=page.locator('.games-catalog .project-grid')
         expect(grid).to_have_count(1)

@@ -67,3 +67,5 @@ Use compact shared header controls, preserve DOM focus order and 44px targets; d
 
 ### Curated action bars
 Resolve featured actions from stable public project identifiers, not duplicated metadata. Keep curated actions independent of catalog filters; use compact responsive artwork and a distinct internal dashboard action.
+
+- Teaching resources use a validated thematic directory; cross-listed games retain their primary project identity. Accepted milestone pushes automatically publish only X.Y.00 versions after verification and deployment.

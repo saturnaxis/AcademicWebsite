@@ -6,6 +6,18 @@ on:
         description: Explicitly accepted milestone version (X.Y.00)
         required: true
         type: string
+      commit:
+        description: Exact accepted historical commit SHA (40 hex characters)
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -18,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -25,7 +39,11 @@ jobs:
       - name: Verify accepted version and source
         env:
           VERSION_INPUT: ${{ inputs.version }}
+          TARGET_COMMIT: ${{ inputs.commit }}
         run: |
+          [[ "$TARGET_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$TARGET_COMMIT"
+          git merge-base --is-ancestor HEAD origin/main
           python scripts/release_notes.py "$VERSION_INPUT" "$RUNNER_TEMP/release-notes.md"
           python -m unittest discover -s tests -v
           node --check js/site.js
@@ -60,16 +78,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.commit }}
           persist-credentials: false
       - name: Package and publish verified milestone
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION_INPUT: ${{ inputs.version }}
+          TARGET_COMMIT: ${{ inputs.commit }}
         run: |
+          test "$(git rev-parse HEAD)" = "$TARGET_COMMIT"
           python3 scripts/release_notes.py "$VERSION_INPUT" "$RUNNER_TEMP/release-notes.md"
           # Refuse existing tags, including tags without a release. API errors fail closed.
           tags=$(git ls-remote --tags origin "refs/tags/v$VERSION_INPUT")
-          test -z "$tags"
+          if [ -n "$tags" ]; then
+            test "$(git ls-remote origin "refs/tags/v$VERSION_INPUT^{}" | cut -f1)" = "$TARGET_COMMIT" || test "$(printf '%s\n' "$tags" | cut -f1)" = "$TARGET_COMMIT"
+            gh release view "v$VERSION_INPUT" --json tagName --jq .tagName
+            exit 0
+          fi
           git archive --format=zip --output="AcademicWebsite-$VERSION_INPUT-source.zip" HEAD
-          gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$GITHUB_SHA" --title "v$VERSION_INPUT" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release create "v$VERSION_INPUT" "AcademicWebsite-$VERSION_INPUT-source.zip" --target "$TARGET_COMMIT" --title "v$VERSION_INPUT" --notes-file "$RUNNER_TEMP/release-notes.md"
