@@ -1,12 +1,79 @@
 [
   {
-    "id": "exomoons",
-    "title": "Exomoons",
-    "overview": "The dynamics and detection of moons beyond the solar system."
-  },
-  {
     "id": "stellar-binaries",
     "title": "Planets in stellar binaries",
-    "overview": "Planetary architectures and stability in multiple-star systems."
+    "overview": "Planetary architectures and stability in multiple-star systems.",
+    "children": [
+      "circumstellar-planets",
+      "circumbinary-planets"
+    ],
+    "projects": [
+      "exomoon-in-binaries"
+    ],
+    "references": [
+      "exoplanet-binary"
+    ]
+  },
+  {
+    "id": "circumstellar-planets",
+    "title": "Circumstellar planets",
+    "overview": "Planet formation, orbital stability and evolution around individual stars in binary systems.",
+    "projects": [
+      "ThreeBody_Stability",
+      "Ice-ages-in-AlphaCen",
+      "Trojans-in-Alpha-Cen"
+    ],
+    "references": [
+      "exoplanet-binary",
+      "spock-tutorial"
+    ]
+  },
+  {
+    "id": "circumbinary-planets",
+    "title": "Circumbinary planets",
+    "overview": "Stability limits, planetary architectures and characterization of planets orbiting stellar pairs.",
+    "projects": [
+      "CBP_stability"
+    ],
+    "references": [
+      "exoplanet-binary"
+    ]
+  },
+  {
+    "id": "exomoons",
+    "title": "Exomoons and tides",
+    "overview": "Satellite stability, tidal evolution, moon packing and detection beyond the solar system.",
+    "projects": [
+      "exomoon-in-binaries",
+      "exomoons-in-Mdwarfs"
+    ],
+    "references": []
+  },
+  {
+    "id": "habitability-climate",
+    "title": "Planetary habitability and climate",
+    "overview": "Planetary spin and obliquity, orbital forcing, stellar irradiation and potentially habitable environments.",
+    "projects": [
+      "Ice-ages-in-AlphaCen"
+    ],
+    "references": []
+  },
+  {
+    "id": "multiplanet-dynamics",
+    "title": "Multiplanet and co-orbital dynamics",
+    "overview": "Planetary packing, Trojan configurations, resonances and dynamical interactions in multiple-planet systems.",
+    "projects": [
+      "Trojans-in-Alpha-Cen"
+    ],
+    "references": [
+      "spock-tutorial"
+    ]
+  },
+  {
+    "id": "solar-system-dynamics",
+    "title": "Solar system dynamics",
+    "overview": "Planet formation, early dynamical instabilities, planetesimal disks and small-body populations.",
+    "projects": [],
+    "references": []
   }
 ]

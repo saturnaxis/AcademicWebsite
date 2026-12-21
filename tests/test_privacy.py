@@ -15,5 +15,5 @@ class PrivacyTests(unittest.TestCase):
    with self.assertRaises(ValueError):build.validate_projects(modified)
   with self.assertRaises(ValueError):build.validate_projects(projects+[projects[0]])
  def test_safe_markup(self):
-  for page in build.PAGES:
+  for page in (*build.PAGES,*build.research_routes(build.load()[0])):
    html=build.render(page);self.assertIn('id="contact-form" method="dialog"',html);self.assertIn('id="contact-fields" disabled',html);self.assertIn('type="submit" disabled',html)

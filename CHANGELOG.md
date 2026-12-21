@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.01.04 — Research inventory and architecture (in development)
+- Start Research development from accepted Teaching source; place research overview before the existing software catalog.
+- Align shared footer utilities and professional profiles on one desktop row, retaining mobile wrapping and keyboard access.
+- Inventory existing research records and establish six CV-grounded canonical themes; retain the stellar-binaries umbrella and existing publication associations.
+- Validate research project and reference roles; add six static theme routes and refine Alpha Centauri publication associations without expanding umbrella references.
+
+- Extend integrated HTTP checks to all six leaf routes with complementary desktop/mobile theme coverage and canonical link and empty-state assertions.
+
 ## v0.2.00 — Teaching milestone acceptance
 - Accept the institutional portfolio of 21 courses, accessible details dialogs and ETAMU-only resource associations.
 - Deliver the curated Teaching action bar and thematic dashboard, with responsive layouts and coordinated themes.

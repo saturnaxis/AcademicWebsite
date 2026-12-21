@@ -51,3 +51,44 @@ class ContentTests(unittest.TestCase):
   self.assertIn('et al.',postcard(self.record))
   self.assertNotIn('Quarles',postcard(self.record))
   self.assertEqual(names,original)
+
+ def test_research_umbrella(self):
+  self.data['research'].append(dict(id='umbrella',title='Umbrella',overview='Broad scope',children=['fixture-theme']))
+  validate(self.data,self.projects)
+  for children in ([],['missing'],['umbrella'],['fixture-theme','fixture-theme']):
+   d=copy.deepcopy(self.data); d['research'][-1]['children']=children
+   with self.subTest(children=children),self.assertRaises(ValueError): validate(d,self.projects)
+
+ def test_canonical_research_cards(self):
+  from scripts.content import load, research_theme_cards
+  from scripts import build
+  data=load(self.projects); cards=research_theme_cards(data)
+  self.assertEqual(cards.count('<article '),6)
+  self.assertNotIn('id="theme-stellar-binaries"',cards)
+  self.assertIn(cards,build.render('research'))
+  self.assertIn('id="theme-exomoons"',cards)
+
+ def test_research_project_roles(self):
+  from scripts.content import load
+  data=load(self.projects)
+  assigned={p for r in data['research'] for key in ('projects','references') for p in r.get(key,[])}
+  self.assertEqual(assigned,{p['id'] for p in self.projects if p['category']=='research'})
+  for key,refs in [('projects',['spock-tutorial']),('references',['ThreeBody_Stability']),('projects',['missing']),('projects',['CBP_stability','CBP_stability'])]:
+   d=copy.deepcopy(data); d['research'][0][key]=refs
+   with self.subTest(key=key,refs=refs),self.assertRaises(ValueError): validate(d,self.projects)
+
+ def test_research_routes(self):
+  from scripts import build
+  routes=build.research_routes(self.projects)
+  self.assertEqual(len(routes),6)
+  self.assertNotIn('research/stellar-binaries',routes)
+  for route in routes:
+   h=build.render(route)
+   self.assertEqual(h.count('<h1>'),1)
+   self.assertIn('href="../../research/" aria-current="page"',h)
+   self.assertIn('href="../../publications/"',h)
+   self.assertIn('data-root="../../"',h)
+   self.assertNotIn('@@',h)
+  self.assertIn('Worlds Next Door',build.render('research/circumstellar-planets'))
+  self.assertNotIn('Worlds Next Door',build.render('research/circumbinary-planets'))
+  self.assertIn('No papers from the current recent-publication selection',build.render('research/solar-system-dynamics'))

@@ -27,7 +27,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -38,7 +38,17 @@ def validate(data, projects, root=ROOT):
             check(v in allowed, f'{context}: unknown reference {v!r}; allowed IDs: {sorted(allowed)}')
             check(v not in seen, f'{context}: duplicate reference {v!r}')
             seen.add(v)
-    for r in data['research']: check(text(r['title']) and text(r['overview']),'Invalid research theme')
+    eligible_research={p['id'] for p in projects if p['category']=='research' and p['public']}
+    reference_ids={p['id'] for p in projects if p['id'] in eligible_research and p['group']=='Research guides and tutorials'}
+    for r in data['research']:
+        refs(r.get('projects',[]),eligible_research-reference_ids,f"Research theme {r['id']} projects")
+        refs(r.get('references',[]),reference_ids,f"Research theme {r['id']} references")
+        check(text(r['title']) and text(r['overview']),'Invalid research theme')
+        if 'children' in r:
+            refs(r['children'],ids['research'],f"Research theme {r['id']} children")
+            check(bool(r['children']) and all('children' not in x for x in data['research'] if x['id'] in r['children']), 'Research umbrella must reference leaf themes only')
+    children=[c for r in data['research'] for c in r.get('children',[])]
+    check(len(children)==len(set(children)), 'Research theme has multiple umbrella parents')
     for r in data['resources']:
         check(isinstance(r['project'],str) and r['project'] in project_ids and text(r['group']),'Invalid teaching resource')
         check(any(p['id']==r['project'] and p['category'] in ('education','games') and p['public'] for p in projects),'Resource must be public teaching or educational game project')
@@ -163,4 +173,36 @@ def teaching_portfolio(data, projects):
             parts.append(render_unk(ROOT))
             parts.append('</div>')
         parts.append('</section>')
+    return ''.join(parts)
+
+
+def research_theme_cards(data):
+    """Render canonical leaf themes; umbrella IDs remain valid publication references."""
+    return "".join(f'<article id="theme-{escape(r["id"])}"><h3><a href="{escape(r["id"])}/">{escape(r["title"])}</a></h3><p>{escape(r["overview"])}</p></article>' for r in data["research"] if "children" not in r)
+
+
+def research_theme_page(data, projects, theme_id):
+    """Render a leaf route from canonical records; no inferred umbrella inheritance."""
+    r=next(x for x in data['research'] if x['id']==theme_id and 'children' not in x)
+    e=lambda v:escape(str(v),quote=True)
+    catalog={p['id']:p for p in projects}
+    parts=['<section class="wrap section research-theme-page"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
+    for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
+        parts.append(f'<h2>{title}</h2>')
+        if not r.get(key): parts.append('<p>No dedicated resources in the current catalog.</p>'); continue
+        parts.append('<ul>')
+        for ref in r[key]:
+            p=catalog[ref]; parts.append(f'<li><a href="{e(p["homepage"] or p["repo"])}">{e(p["title"])}</a> — {e(p["description"])}</li>')
+        parts.append('</ul>')
+    parts.append('<h2>Selected recent publications</h2>')
+    papers=[p for p in data['publications'] if theme_id in p['themes']]
+    if papers:
+        parts.append('<ul>')
+        for p in papers:
+            title=e(p['title']); link=p['links'].get('publication')
+            label=f'<a href="{e(link)}">{title}</a>' if link else title
+            parts.append(f'<li>{label} ({p["year"]})</li>')
+        parts.append('</ul>')
+    else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')
+    parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></section>')
     return ''.join(parts)

@@ -10,6 +10,7 @@ import mimetypes
 import re
 import base64
 import time
+import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
 from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace
@@ -17,6 +18,41 @@ ROOT=Path(__file__).resolve().parents[1]
 PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
 VIEWPORTS=((1440,900),(768,1024),(390,844),(320,568))
+# Six leaf routes, checked once per theme at complementary viewport sizes.
+# Existing seven-page coverage is unchanged; shared dialog tests are not repeated.
+RESEARCH = {r['id']:r for r in json.loads((ROOT/'data/research.json').read_text()) if 'children' not in r}
+PROJECTS = {r['id']:r for r in json.loads((ROOT/'data/projects.json').read_text())}
+PAPERS = json.loads((ROOT/'data/publications.json').read_text())
+
+def research_cases(width, theme):
+    return tuple('research/'+ident+'/' for i,ident in enumerate(RESEARCH)
+                 if width == ((1440,390)[(i+(theme=='dark'))%2]))
+
+def check_research(page, base, name, theme):
+    ident=name.split('/')[1]; record=RESEARCH[ident]
+    expect(page.locator('html')).to_have_attribute('data-theme',theme)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
+    assert urljoin(base+name,nav.get_by_role('link',name='Research',exact=True).get_attribute('href'))==base+'research/'
+    main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
+    expect(main.get_by_role('heading',level=2)).to_have_text(['Related research projects','Research guides and methods','Selected recent publications'])
+    expected=[]
+    for key in ('projects','references'):
+        expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
+    papers=[p for p in PAPERS if ident in p['themes']]
+    expected.extend((p['title'],p['links']['publication']) for p in papers if p['links'].get('publication'))
+    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('li a').all()]
+    assert actual==expected,(ident,actual,expected)
+    expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(sum(not record.get(k) for k in ('projects','references')))
+    expect(main.get_by_text('No papers from the current recent-publication selection are assigned to this theme yet.',exact=True)).to_have_count(int(not papers))
+    for label,target in [('← All research themes','research/'),('Publications and bibliographic resources','publications/')]:
+        link=main.get_by_role('link',name=label,exact=True)
+        assert urljoin(base+name,link.get_attribute('href'))==base+target
+        link.focus();expect(link).to_be_focused()
+    expect(page.locator('#contact-dialog')).not_to_be_visible()
+    expect(page.locator('footer')).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
@@ -163,11 +199,13 @@ def run(base,viewports=VIEWPORTS):
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
                 for theme in ('light','dark'):
                     choose_theme(page,theme)
-                    for name in PAGES:
+                    for name in (*PAGES,*research_cases(width,theme)):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
-                        check_page(page,base,name,width,theme)
+                        if name.startswith("research/") and name != "research/":
+                            check_research(page,base,name,theme)
+                        else: check_page(page,base,name,width,theme)
                         assert not failures,failures
                         assert not external,external
                         print('PASS',label,flush=True)

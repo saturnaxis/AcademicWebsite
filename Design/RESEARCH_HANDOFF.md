@@ -12,3 +12,7 @@ Read DESIGN_PRINCIPLES.md, DEVELOPMENT_WORKFLOW.md, ROADMAP.md, CONTENT_SCHEMA.m
 - v0.3.05: integration, responsive accessibility, regression and acceptance audit.
 
 Divide each minor release into approximately four or more independently verifiable subreleases (e.g. 0.3.01.01). Use Instant only; ask explicit permission before any agentic handoff. Keep complete scholarly bibliography and citation metrics on Publications, professional service on About, and do not enable external integrations or migrate DNS without approval. Retain two-worker browser gate, exact-commit milestone publication and manual recovery. Provide changed-files ZIPs, user-facing README, matching VERSION/CHANGELOG and explicit deletion instructions if needed. Formal v0.3.00 acceptance requires owner approval.
+
+Current development: v0.3.01.02 establishes six leaf themes and a stable stellar-binaries umbrella. See RESEARCH_PLAN.md for evidence and pending project relationship/route work.
+
+Current development: v0.3.01.03 adds validated project/reference relationships and six generated leaf routes. Next: audit and consolidate v0.3.01; richer theme presentation remains v0.3.02.

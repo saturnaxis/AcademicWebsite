@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.content import load as load_content, recent_activity, teaching_portfolio
+from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_theme_cards, research_theme_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
@@ -101,8 +101,11 @@ def teaching_groups(projects):
     require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
     return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
 
+def research_routes(projects):
+    return tuple('research/'+r['id'] for r in load_content(projects)['research'] if 'children' not in r)
+
 def render(page='home'):
-    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' else '../';cards=[]
+    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' or page.startswith('research/') else '../';cards=[]
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
     selected=[p for p in projects if p['category']==category]
     if category in GROUPS:
@@ -122,7 +125,7 @@ def render(page='home'):
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
-        intro=section('research') if page=='research' else ''
+        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))) if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         if page=='teaching/dashboard':
@@ -130,18 +133,23 @@ def render(page='home'):
             filters='<div class="filters" role="group" aria-label="Filter teaching themes">'+''.join(f'<button type="button" data-filter="{esc(t)}" aria-pressed="{str(t=="all").lower()}">{esc("All" if t=="all" else t)}</button>' for t in ('all',*TEACHING_THEMES))+'</div>'
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
-        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'+intro
+        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
+        if page=='research':
+            marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]
+    elif page.startswith('research/'):
+        body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
-    subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse the thematic teaching resource directory and public course projects.' if page=='teaching/dashboard' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
+    subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse the thematic teaching resource directory and public course projects.' if page=='teaching/dashboard' else theme['overview'] if theme else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
     result=result.replace('id="project-launch"','id="project-launch" target="_blank" rel="noopener noreferrer"').replace('id="project-repo"','id="project-repo" target="_blank" rel="noopener noreferrer"')
-    current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
+    current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else 'research/' if theme else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
     require('@@' not in result, 'Unresolved template token')
     return result
 def build(out):
@@ -158,7 +166,8 @@ def build(out):
     out.mkdir(parents=True,exist_ok=True)
     from scripts.media import verify
     verify(ROOT)
-    for page in PAGES:
+    projects,_=load()
+    for page in (*PAGES,*research_routes(projects)):
         directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)
     (out/'.nojekyll').touch()

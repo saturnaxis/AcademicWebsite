@@ -1,8 +1,8 @@
 # Structured academic content
 
-Five JSON arrays in data/ are validated on every build by scripts/content.py. Production arrays start empty; test fixtures are isolated in tests/test_content.py. IDs are lowercase hyphenated stable identifiers, unique within each collection. Unknown fields and dangling references fail validation.
+Five JSON arrays in data/ are validated on every build by scripts/content.py. Production arrays contain curated records; test fixtures are isolated in tests/test_content.py. IDs are lowercase hyphenated stable identifiers, unique within each collection. Unknown fields and dangling references fail validation.
 
-- research: id, title, overview.
+- research: id, title, overview; optional children (nonempty unique leaf theme IDs). Umbrellas preserve broad publication references and are not rendered as leaf cards. No nested umbrellas or multiple parents. Existing publication associations are not automatically expanded.
 - publications: id, title, authors (array), year (integer), type, themes (research IDs), summary (about, importance, relevance), result, figure (null or path, alt, caption, credit), links (optional publication/software/audio/video HTTPS URLs), projects (existing project IDs).
 - courses: id, title, institution, resources (resource IDs).
 - resources: id, project (existing education project ID), group.
@@ -15,3 +15,6 @@ Never copy the private source CV into public assets or Git history. Prepare a se
 
 
 Optional course resource_roles maps every referenced resource ID to primary, related, companion, computation or game. When present, coverage must be complete; legacy records without roles render as related. Game roles must match game projects; historical institutions cannot claim primary adoption without a future evidence-backed schema revision.
+
+## Research relationships and routes (.03)
+Research records may contain `projects` (public research project IDs excluding guides/tutorials) and `references` (public research guide/tutorial IDs). Each list is unique and validated; a project can support several themes. Publication `themes` is the sole paper-to-theme mapping; `projects` on publications denotes direct project association, not general topical similarity. No automatic umbrella inheritance. Six leaf routes are generated at `research/<id>/`; umbrella IDs remain valid but do not generate a page. Shared relative navigation, privacy and project metadata remain canonical. Theme pages show selected recent publications only, not a complete bibliography.

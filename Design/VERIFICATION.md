@@ -194,3 +194,9 @@ Local reconstructed source: 51 Python tests passed; static build and JavaScript 
 Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.
 
 Local milestone checks: 51/51 Python tests passed both source-only and prebuilt with original video; JS syntax, static build, required media manifest and byte comparison passed. Milestone classifier and release-note extraction passed. Full browser suite not rerun locally; hosted milestone verification remains required.
+
+### v0.3.01.03
+Local static build, 55 Python tests (including all generated local destinations and two new research tests), and JavaScript syntax passed. Six leaf routes generated. No full browser rerun or hosted verification performed. Existing CSS, JS, Teaching data, media manifest and workflows unchanged. Source-only baseline reconstructed from v0.2.00 and .01/.02 patches; external repository synchronization not verified.
+
+## v0.3.01.04
+Reconstructed accepted source plus three Research patches. Static build, JavaScript syntax and 55 Python tests passed. HTTP browser attempt blocked at initial localhost navigation by ERR_BLOCKED_BY_ADMINISTRATOR. Targeted offline Chromium attempt passed the first desktop light circumstellar case but timed out before completing the remaining cases. No hosted timing claim. Existing browser coverage remains intact; 12 focused route cases are added to the integrated HTTP suite. No changes to Teaching, CSS, media, privacy runtime or workflows.

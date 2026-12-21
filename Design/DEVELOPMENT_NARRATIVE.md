@@ -174,3 +174,15 @@ The deployed v0.2.00.12 is corrected prospectively to v0.2.12. Historical record
 
 ## v0.2.00 — Accepted Teaching milestone
 Owner approved formal acceptance on December 21, 2026, based on v0.2.12. Historical development identifiers are retained. See TEACHING_ACCEPTANCE.md for current evidence and outstanding hosted checks, and RESEARCH_HANDOFF.md for next milestone continuity.
+
+## v0.3.01.01
+Research inventory and shared footer layout initiated; see RESEARCH_PLAN.md. Hosted milestone publication remains unverified.
+
+## v0.3.01.02
+Reviewed private CV and established six canonical leaf themes, retaining stellar-binaries as an umbrella and exomoons as an existing ID. Render leaf cards directly from validated metadata. No publication or project records changed.
+
+### v0.3.01.03 — Research relationships and routes
+Reconciled the four recent papers against private CV entries 2, 5, 6 and 7 and mapped eight existing projects by scientific or reference role. Retained umbrella associations without implicit inheritance. Added six static leaf routes with shared navigation and canonical metadata; no private source or new figures distributed.
+
+### v0.3.01.04
+Extend existing HTTP suite with complementary desktop/mobile Research leaf checks, exact canonical link lists, explicit empty states, active navigation and keyboard focus. Extend static navigation and privacy markup coverage. Retain existing verification tiers and parallel runner. Hosted verification pending; no milestone publication.

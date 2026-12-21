@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import unittest
 from urllib.parse import urljoin
-from scripts.build import build
+from scripts.build import build, load, research_routes
 ROOT=Path(__file__).resolve().parents[1]
 class Navigation(HTMLParser):
     def __init__(self,html):
@@ -21,7 +21,7 @@ class HTTPSelectors(unittest.TestCase):
         if os.environ.get('ACADEMICWEBSITE_PREBUILT')!='1': build(ROOT/'_site')
         base='https://example.test/AcademicWebsite/'
         targets=['index.html','teaching/','research/','publications/','games/','about/']
-        for route in ('',*targets[1:],'teaching/dashboard/'):
+        for route in ('',*targets[1:],'teaching/dashboard/',*(r+'/' for r in research_routes(load()[0]))):
             with self.subTest(route=route):
                 nav=Navigation((ROOT/'_site'/route/'index.html').read_text())
                 self.assertEqual(nav.main,1)

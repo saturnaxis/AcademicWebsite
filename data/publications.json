@@ -68,7 +68,8 @@
     "type": "The Astrophysical Journal Letters",
     "themes": [
       "exomoons",
-      "stellar-binaries"
+      "stellar-binaries",
+      "circumstellar-planets"
     ],
     "summary": {
       "about": "A moon can reveal itself through tiny shifts in the apparent position of its planet.",
@@ -121,7 +122,8 @@
     "year": 2025,
     "type": "The Astrophysical Journal Letters",
     "themes": [
-      "stellar-binaries"
+      "stellar-binaries",
+      "circumstellar-planets"
     ],
     "summary": {
       "about": "Webb observations search for planets and dust around our nearest Sun-like star.",

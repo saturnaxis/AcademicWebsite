@@ -19,6 +19,11 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
     footer=page.locator('footer');expect(footer.get_by_role('link',name='GitHub')).to_have_attribute('href','https://github.com/saturnaxis')
     assert footer.locator('.footer-social a').count()==1
+    if width>900:
+     utilities=footer.locator('.footer-utilities').bounding_box();social=footer.locator('.footer-social').bounding_box();inner=footer.locator('.footer-inner').bounding_box()
+     assert abs(utilities['y']-social['y'])<1 and abs(social['x']+social['width']-inner['x']-inner['width'])<1,(name,width,theme)
+     assert abs(utilities['x']+utilities['width']/2-inner['x']-inner['width']/2)<1,(name,width,theme)
+     assert len({round(t.bounding_box()['y']) for t in footer.locator('.footer-utilities a,.footer-utilities button').all()})==1
     for target in footer.locator('a,button').all():
      r=target.bounding_box();assert r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,(name,width,theme,r)
     for key in ('contact','privacy'):
