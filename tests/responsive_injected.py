@@ -33,11 +33,11 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
     page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
     page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
-    for order in (("[data-contact]",), ("[data-privacy]",), ("[data-project-detail]",), ("[data-contact]","[data-privacy]","[data-project-detail]"), ("[data-project-detail]","[data-privacy]","[data-contact]")):
+    for order in (("[data-contact]",), ("[data-privacy]",), ("[data-project-detail]",), ("[data-course-detail]",), ("[data-contact]","[data-privacy]","[data-project-detail]"), ("[data-project-detail]","[data-privacy]","[data-contact]")):
      for selector in order:
       opener=page.locator(selector).first
       if not opener.count():continue
-      d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog"}[selector]);verify_open(page,d,opener,f"{name} {width}x{height} {selector}");r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
+      d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog","[data-course-detail]":"#course-dialog"}[selector]);verify_open(page,d,opener,f"{name} {width}x{height} {selector}");r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
       assert d.locator('.close').bounding_box()['height']>=44
       for key in ("Tab", "Shift+Tab"):
        for _ in range(8):

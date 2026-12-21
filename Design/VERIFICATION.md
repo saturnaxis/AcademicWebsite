@@ -173,3 +173,6 @@ Clean cumulative .09 plus .09.01 ZIP baseline. Canonical GitHub access failed DN
 
 
 v0.2.00.09.03: Reconstructed baseline from cumulative .09 ZIP plus .09.01 and .09.02 patches. 48 Python tests passed; static build, required media checksum and JS syntax passed. Focused offline UNK browser suite passed all eight theme/viewport combinations, including card style parity and zero links. Course metadata, dashboard inventory and workflows unchanged. Canonical checkout, full HTTP suite and hosted CI not independently verified.
+
+### v0.2.00.10
+49 Python tests passed; static build and JS syntax passed. Focused UNK browser checks passed at four widths in both themes. Full integrated browser execution incomplete; canonical GitHub DNS unavailable. Hosted CI and milestone acceptance pending.

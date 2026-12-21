@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from course_contract import course_groups
-from browser_support import chromium_options
+from browser_support import chromium_options, verify_open, verify_closed
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
     browser=p.chromium.launch(**chromium_options())
@@ -37,5 +37,10 @@ with sync_playwright() as p:
             assert not button.is_visible()
             video.evaluate("v=>{Object.defineProperty(v,'paused',{configurable:true,value:true});v.dispatchEvent(new Event('pause'))}")
             assert button.is_visible()
+            for opener in cards.locator('[data-course-detail]').all():
+                dialog=page.locator('#course-dialog')
+                verify_open(page,dialog,opener,'UNK course')
+                assert dialog.locator('.course-resource').count()==0
+                page.keyboard.press('Escape');verify_closed(page,dialog,opener,'UNK course')
             page.close();print('PASS',width,theme,flush=True)
     browser.close()

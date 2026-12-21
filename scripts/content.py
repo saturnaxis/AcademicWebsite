@@ -27,7 +27,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles'} if group=='courses' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -44,6 +44,7 @@ def validate(data, projects, root=ROOT):
         check(any(p['id']==r['project'] and p['category'] in ('education','games') and p['public'] for p in projects),'Resource must be public teaching or educational game project')
     for r in data['courses']:
         check(text(r['title']) and text(r['institution']) and all(text(r[k]) for k in ('code','description','methods') if k in r),'Invalid course'); refs(r['resources'],ids['resources'],f"Course {r['id']} ({r['title']}) resources")
+        check('summary' not in r or (text(r['summary']) and 15<=len(r['summary'].split())<=25), f"Course {r['id']}: summary must contain 15–25 words")
         check('status' not in r or r['status'] in ('taught','planned'),'Invalid course status')
         roles=r.get('resource_roles',{})
         check(isinstance(roles,dict) and (not roles or set(roles)==set(r['resources'])),'Invalid resource role coverage')
@@ -124,17 +125,20 @@ def teaching_portfolio(data, projects):
         parts.append('<div class="course-grid">')
         for c in courses:
             heading = (c["code"] + " · " if c.get("code") else "") + c["title"]
-            parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3>{escape(heading)}</h3>')
+            parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3><button type="button" class="course-detail" data-course-detail="{escape(c["id"])}" aria-haspopup="dialog">{escape(heading)} <span aria-hidden="true">›</span></button></h3>')
             if c.get('status')=='planned': parts.append('<p class="course-status">Planned offering · Spring 2027</p>')
+            parts.append(f'<p class="course-summary">{escape(c.get("summary",c.get("description",heading)))}</p></article>')
+            parts.append(f'<template id="course-detail-{escape(c["id"])}"><p class="eyebrow dark">{escape(institution)}</p><h2 data-course-title>{escape(heading)}</h2>')
+            if c.get('status')=='planned': parts.append('<p>Planned for Spring 2027</p>')
             for key in ('description','methods'):
-                if c.get(key): parts.append(f'<p>{escape(c[key])}</p>')
+                if c.get(key): parts.append(f'<h3>{"Course description" if key=="description" else "Instructional approach"}</h3><p>{escape(c[key])}</p>')
             if c['resources']: parts.append('<div class="course-resources">')
             for ref in c['resources']:
                 p=catalog[resources[ref]['project']]
                 role=RESOURCE_ROLES[c.get("resource_roles",{}).get(ref,"related")]
                 parts.append(f'<a class="course-resource" href="{escape(p["homepage"] or p["repo"],quote=True)}" target="_blank" rel="noopener noreferrer"><span><span class="resource-role">{escape(role)}</span>{escape(p["title"])} ↗</span><span class="sr-only"> (opens in new tab)</span></a>')
             if c['resources']: parts.append('</div>')
-            parts.append('</article>')
+            parts.append('</template>')
         parts.append('</div>')
         if institution=='University of Nebraska at Kearney':
             from scripts.media import render_unk

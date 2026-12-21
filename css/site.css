@@ -266,3 +266,15 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .unk-play:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #172333}
 .unk-play[hidden]{display:none}
 @media(max-width:700px){.unk-layout{grid-template-columns:1fr}.unk-media{margin-top:8px}}
+
+/* Compact course cards retain a full-card native button hit area. */
+.course-card{position:relative}
+.course-detail{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+.course-detail::after{content:"";position:absolute;inset:0;border-radius:12px}
+.course-detail:focus-visible::after{outline:3px solid var(--accent-text);outline-offset:2px}
+.course-detail span{color:var(--accent-text);font-size:1.5em;line-height:1}
+.course-card:hover{border-color:var(--accent-text)}
+#course-dialog .close{width:44px;height:44px}
+#course-dialog h3{margin-top:18px}
+#course-detail-body>.eyebrow{padding-right:48px}
+#course-dialog .course-resource{min-height:44px}

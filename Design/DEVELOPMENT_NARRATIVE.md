@@ -156,3 +156,6 @@ Audited nine browser suites and duplicate Pages/release verification. Introduced
 
 
 v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 ETAMU links retained; 21 courses unchanged). UNK video heading, player and caption share a course-style bordered card with existing centered responsive layout.
+
+### v0.2.00.10
+Compact course cards and reusable course dialogs; retain all prior course metadata and media policy. Clarify minor release numbering.

@@ -71,3 +71,12 @@ class TeachingPortfolioTests(unittest.TestCase):
             course['resource_roles']={'college-physics':'related'}
             with self.subTest(institution=institution), self.assertRaisesRegex(ValueError,'project cross-listing prohibited'):
                 content.validate(data,projects)
+
+    def test_compact_course_details(self):
+        projects,_=build.load(); data=content.load(projects); html=build.render('teaching')
+        self.assertEqual(html.count('data-course-detail='),21)
+        self.assertEqual(html.count('<template id="course-detail-'),21)
+        for c in data['courses']:
+            self.assertTrue(15<=len(c['summary'].split())<=25)
+        data['courses'][0]['summary']='too short'
+        with self.assertRaisesRegex(ValueError,'summary must contain'): content.validate(data,projects)

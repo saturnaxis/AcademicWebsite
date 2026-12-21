@@ -13,7 +13,8 @@
     "resource_roles": {
       "college-physics": "primary",
       "lost-laboratory": "game"
-    }
+    },
+    "summary": "Explore algebra-based mechanics through quantitative problem-solving and physical reasoning, connecting fundamental concepts to practical applications."
   },
   {
     "id": "etamu-phys-2425",
@@ -33,7 +34,8 @@
       "calculus-guide": "companion",
       "computational-physics": "computation",
       "lost-laboratory": "game"
-    }
+    },
+    "summary": "Explore calculus-based mechanics through collaborative modeling, symbolic reasoning, laboratory investigations and computational verification of physical predictions."
   },
   {
     "id": "etamu-phys-401",
@@ -42,7 +44,8 @@
     "code": "PHYS 401",
     "description": "Research seminar emphasizing scientific reading, questions, digital note-taking and communication of research results.",
     "resources": [],
-    "status": "taught"
+    "status": "taught",
+    "summary": "Develop scientific reading, research questions, digital note-taking and communication skills through a seminar focused on physics and astronomy research."
   },
   {
     "id": "etamu-phys-321",
@@ -58,7 +61,8 @@
     "resource_roles": {
       "modern-physics": "primary",
       "calculus-guide": "companion"
-    }
+    },
+    "summary": "Explore the development of modern physics through experimental evidence, mathematical models and the historical context of major discoveries."
   },
   {
     "id": "etamu-astr-120",
@@ -72,7 +76,8 @@
     "status": "taught",
     "resource_roles": {
       "life-in-universe": "primary"
-    }
+    },
+    "summary": "Investigate astrobiology, planetary environments and the physical conditions relevant to the emergence and persistence of life."
   },
   {
     "id": "etamu-astr-1303",
@@ -86,7 +91,8 @@
     "status": "taught",
     "resource_roles": {
       "intro-astro": "related"
-    }
+    },
+    "summary": "Explore stars and the wider universe through an introductory astronomy course focused on fundamental astronomical concepts."
   },
   {
     "id": "etamu-astr-1304",
@@ -100,7 +106,8 @@
     "status": "taught",
     "resource_roles": {
       "intro-astro": "related"
-    }
+    },
+    "summary": "Explore the Solar System and its planetary environments through an introductory astronomy course focused on our cosmic neighborhood."
   },
   {
     "id": "etamu-phys-501",
@@ -109,7 +116,8 @@
     "code": "PHYS 501",
     "description": "Graduate-level seminar in physics and astronomy.",
     "resources": [],
-    "status": "taught"
+    "status": "taught",
+    "summary": "Engage with physics and astronomy research topics through a graduate-level seminar focused on scientific discussion and communication."
   },
   {
     "id": "vsu-astr-1000",
@@ -120,7 +128,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "A survey for non-science majors covering astronomical history, celestial motion, light, stars, galaxies, cosmology and the search for life.",
-    "methods": "Class discussions, conceptual quizzes and quantitative exercises develop scientific literacy."
+    "methods": "Class discussions, conceptual quizzes and quantitative exercises develop scientific literacy.",
+    "summary": "Survey astronomical history, celestial motion, light, stars, galaxies, cosmology and the search for life for non-science majors."
   },
   {
     "id": "vsu-astr-1010k",
@@ -131,7 +140,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Explores planetary motion, solar system formation, planets, moons, minor bodies, exoplanets and habitability.",
-    "methods": "Night laboratories combine sky observations, planetarium exercises, spectroscopy and investigations of planetary motion and cratering."
+    "methods": "Night laboratories combine sky observations, planetarium exercises, spectroscopy and investigations of planetary motion and cratering.",
+    "summary": "Explore planetary motion, Solar System formation, planets, moons, minor bodies, exoplanets and habitability through observational and laboratory activities."
   },
   {
     "id": "vsu-astr-1020k",
@@ -142,7 +152,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Examines the Sun, stellar properties and evolution, interstellar matter, star clusters, galaxies and cosmic history.",
-    "methods": "Indoor laboratory investigations, planetarium instruction and outdoor observations connect light and motion to astronomical measurements."
+    "methods": "Indoor laboratory investigations, planetarium instruction and outdoor observations connect light and motion to astronomical measurements.",
+    "summary": "Investigate the Sun, stellar properties and evolution, interstellar matter, star clusters, galaxies and cosmic history through astronomy laboratories."
   },
   {
     "id": "vsu-phys-2700",
@@ -153,7 +164,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Introduces special relativity, quantum phenomena and the experimental foundations of modern physics.",
-    "methods": "Collaborative problem-solving, pre-class reading questions, digital homework and presentations on Nobel Prize research connect theory with discovery."
+    "methods": "Collaborative problem-solving, pre-class reading questions, digital homework and presentations on Nobel Prize research connect theory with discovery.",
+    "summary": "Explore special relativity, quantum phenomena and the experimental foundations of modern physics through collaborative reasoning and problem-solving."
   },
   {
     "id": "vsu-astr-3800",
@@ -164,7 +176,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Integrates astronomy, physics, biology, chemistry and geology to investigate planetary habitability and the conditions for life.",
-    "methods": "Interdisciplinary problem-solving, collaborative GitHub lecture notes, Jupyter notebooks and research literature presentations develop scientific communication."
+    "methods": "Interdisciplinary problem-solving, collaborative GitHub lecture notes, Jupyter notebooks and research literature presentations develop scientific communication.",
+    "summary": "Integrate astronomy, physics, biology, chemistry and geology to investigate planetary habitability and the conditions necessary for life."
   },
   {
     "id": "vsu-phys-3820",
@@ -175,7 +188,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Develops numerical algorithms and Python models for physical systems, including lunar age estimates and projectile motion in planetary environments.",
-    "methods": "Research-style projects use scientific writing, LaTeX, numerical analysis and oral presentations to communicate computational results."
+    "methods": "Research-style projects use scientific writing, LaTeX, numerical analysis and oral presentations to communicate computational results.",
+    "summary": "Develop numerical algorithms and Python models for physical systems through research-style computational projects and scientific communication."
   },
   {
     "id": "vsu-astr-4410",
@@ -186,7 +200,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Applies mathematical and computational methods to astrophysical systems, including stellar structure and evolution.",
-    "methods": "Numerical modeling, student-led Python package instruction, paired topical reviews and computational homework develop analytical skills."
+    "methods": "Numerical modeling, student-led Python package instruction, paired topical reviews and computational homework develop analytical skills.",
+    "summary": "Apply mathematical and computational methods to astrophysical systems, including stellar structure and evolution, through numerical modeling."
   },
   {
     "id": "vsu-astr-3220",
@@ -197,7 +212,8 @@
     "status": "taught",
     "resource_roles": {},
     "description": "Examines historical and modern models of the universe using calculus, differential equations and computational techniques.",
-    "methods": "Python and Astropy modeling, collaborative GitHub notes, debugging and scientific literature presentations connect theory with numerical results."
+    "methods": "Python and Astropy modeling, collaborative GitHub notes, debugging and scientific literature presentations connect theory with numerical results.",
+    "summary": "Investigate historical and modern models of the universe using calculus, differential equations, computational techniques and scientific literature."
   },
   {
     "id": "vsu-phys-4950",
@@ -208,7 +224,8 @@
     "resources": [],
     "resource_roles": {},
     "description": "Research-oriented instruction in planetary climate dynamics and exoplanet habitability. Python-based numerical models investigate radiative transfer, energy balance, ice-albedo feedback, orbital eccentricity and obliquity.",
-    "methods": "Incremental research assignments were designed to culminate in an application to the Kepler-62 planetary system, emphasizing computational modeling, interpretation and research communication."
+    "methods": "Incremental research assignments were designed to culminate in an application to the Kepler-62 planetary system, emphasizing computational modeling, interpretation and research communication.",
+    "summary": "Investigate planetary climate dynamics and exoplanet habitability using numerical models of energy balance, orbital eccentricity and obliquity."
   },
   {
     "id": "unk-phys-205",
@@ -219,7 +236,8 @@
     "resource_roles": {},
     "description": "Algebra-based mechanics, fluids, waves and thermodynamics for health science majors, emphasizing quantitative reasoning and applications in engineering and medicine.",
     "code": "PHYS 205",
-    "methods": "Experimental evidence, mathematical problem-solving and entrance and exit quizzes."
+    "methods": "Experimental evidence, mathematical problem-solving and entrance and exit quizzes.",
+    "summary": "Explore algebra-based mechanics, fluids, waves and thermodynamics for health science majors, with applications in engineering and medicine."
   },
   {
     "id": "unk-phys-206",
@@ -230,7 +248,8 @@
     "resource_roles": {},
     "description": "Algebra-based electromagnetism, electric circuits, optics and modern physics for health science majors, with applications in technology, engineering and medicine.",
     "code": "PHYS 206",
-    "methods": "Electronic homework, formative quizzes and practical applications of physical principles."
+    "methods": "Electronic homework, formative quizzes and practical applications of physical principles.",
+    "summary": "Explore algebra-based electromagnetism, circuits, optics and modern physics for health science majors, with applications in technology and medicine."
   },
   {
     "id": "unk-conceptual-physical-science",
@@ -241,7 +260,8 @@
     "description": "An interdisciplinary exploration of physics, chemistry, geology and astronomy, connecting physical principles to Earth, climate, the Solar System and everyday technology.",
     "methods": "Weekly problem sets and entrance and exit quizzes emphasize scientific literacy.",
     "code": "PHYS 100",
-    "resource_roles": {}
+    "resource_roles": {},
+    "summary": "Connect physics, chemistry, geology and astronomy to Earth, climate, the Solar System and everyday technology through interdisciplinary study."
   },
   {
     "id": "unk-intro-astronomy",
@@ -252,6 +272,7 @@
     "resource_roles": {},
     "description": "Introduces celestial navigation, light, planetary systems, exoplanets, stars, galaxies, cosmology and life in the universe.",
     "methods": "Planetarium resources, electronic assignments and concept-focused quizzes support astronomical discovery.",
-    "code": "PHYS 210"
+    "code": "PHYS 210",
+    "summary": "Explore celestial navigation, light, planetary systems, exoplanets, stars, galaxies, cosmology and life in the universe through introductory astronomy."
   }
 ]

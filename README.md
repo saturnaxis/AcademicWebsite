@@ -53,3 +53,5 @@ For browser checks, install `requirements-browser.txt` with pip and run `python 
 The dark header uses NASA/JPL-Caltech Kepler-16 artwork; the light header illustrates a hypothetical rocky circumbinary planet. The current professional portrait was supplied by Billy Quarles, who confirmed ownership; the photographer has not been independently identified. Research highlights link to original papers; scientific figures are not yet included.
 
 The professional footer displays configured public profiles only. To enable X or LinkedIn, set the corresponding URL in `data/profile.json`.
+
+Course tiles provide concise summaries; select a tile for the full course description, teaching methods and available ETAMU resources.

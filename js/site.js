@@ -96,6 +96,15 @@ $$('dialog').forEach(d=>{
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d);}});
 });
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
+$$('[data-course-detail]').forEach(button=>button.addEventListener('click',()=>{
+  const dialog=$('#course-dialog'), template=document.getElementById('course-detail-'+button.dataset.courseDetail);
+  if(!template || document.querySelector('dialog[open]'))return;
+  $('#course-detail-body').replaceChildren(template.content.cloneNode(true));
+  const title=dialog.querySelector('[data-course-title]');
+  $('#course-detail-title').textContent=title.textContent;
+  title.remove();
+  openDialog(dialog,button);
+}));
 $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const p=projects.find(x=>x.id===b.dataset.projectDetail);if(!p)return;
   const dialog=$('#project-dialog'), root=dialog.dataset.root;

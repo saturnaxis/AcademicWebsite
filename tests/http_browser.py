@@ -86,6 +86,14 @@ def check_page(page,base,name,width,theme,offline=False):
             expect(cards).to_have_count(len(ids))
             assert cards.evaluate_all('cards=>cards.map(c=>c.id)')==ids, institution
             assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==course_columns(institution,width), institution
+        for grid, (institution, ids) in zip(courses.all(), groups.items()):
+            opener=grid.locator('[data-course-detail]').first
+            dialog=page.locator('#course-dialog')
+            verify_open(page,dialog,opener,institution)
+            expect(dialog.locator('#course-detail-title')).to_have_text(opener.inner_text().rstrip(' ›'))
+            if institution!='East Texas A&M University': expect(dialog.locator('.course-resource')).to_have_count(0)
+            page.keyboard.press('Escape');verify_closed(page,dialog,opener,institution)
+        expect(courses.locator('.course-resource')).to_have_count(0)
         expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
         for target in courses.locator('a').all():
             r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
