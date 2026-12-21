@@ -46,7 +46,25 @@ def check_page(page,base,name,width,theme,offline=False):
         opener=page.locator(selector);d=page.locator(dialog)
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
+    if name=='games/':
+        grid=page.locator('.games-catalog .project-grid')
+        expect(grid).to_have_count(1)
+        expect(grid.locator('.project-card')).to_have_count(3)
+        columns=grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+        assert columns==(3 if width>900 else 2 if width>600 else 1),columns
+        cards=grid.locator('.project-card').all()
+        rows={}
+        for card in cards:
+            box=card.evaluate("e=>{const r=e.getBoundingClientRect(),a=e.querySelector('.card-actions').getBoundingClientRect();return {y:e.offsetTop,height:r.height,bottom:a.bottom-r.top}}")
+            rows.setdefault(round(box['y']),[]).append((box['height'],box['bottom']))
+        for row in rows.values():
+            assert max(x[0] for x in row)-min(x[0] for x in row)<1,row
+            assert max(x[1] for x in row)-min(x[1] for x in row)<1,row
+        search=page.locator('#search');search.fill('zz-no-results');expect(grid).not_to_be_visible();search.fill('');expect(grid).to_be_visible()
+        opener=grid.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog')
+        verify_open(page,dialog,opener,'games layout');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'games layout')
     if not name:
+        assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
         expect(page.locator('[data-art-'+theme+']')).to_be_visible()

@@ -52,3 +52,8 @@ Professional profile URLs are validated at build time; unconfigured links are om
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
 
 Recent activity uses reviewed publication records and curated project references; never fabricate figures or imply an unverified release date. Missing media are omitted. Candidate discoveries must remain explicitly conditional.
+
+### Efficient dashboards and artwork visibility (v0.0.09)
+- Use available horizontal space before adding rows; align actions within each card row.
+- Use category labels instead of separate sparse sections when grouping does not aid discovery.
+- Keep containers content-sized and use continuous theme-aware scrims instead of large opaque artwork overlays. Readability takes priority over artwork visibility on narrow screens.

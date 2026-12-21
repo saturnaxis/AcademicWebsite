@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.09 — Visual layout refinement
+- Unify Games into a responsive grid while retaining searchable gameplay labels and project actions.
+- Replace the opaque hero panel with theme-aware gradient scrims and a narrower introduction.
+- Document dashboard grouping and artwork visibility principles; add layout regression coverage.
+
 ## v0.0.08 — HTTP regression reliability
 - Scope primary navigation checks to the named landmark and verify all six labels and destinations.
 - Trigger lazy image loading before decoding; verify header/footer controls and dialog focus restoration.

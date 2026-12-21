@@ -86,14 +86,16 @@ def render(page='home'):
     if category in GROUPS:
         selected.sort(key=lambda p:GROUPS[category].index(p['group']))
     previous_group=None
+    if page=='games':
+        cards.append('<section class="catalog-group games-catalog"><h2 class="sr-only">All games</h2><div class="project-grid">')
     for p in selected:
         link=p['homepage'] or p['repo'];words=' '.join(str(p.get(k,'')) for k in ('title','kind','description','id','category','group')).lower()
-        if p['group'] != previous_group:
+        if page!='games' and p['group'] != previous_group:
             if previous_group is not None: cards.append('</div></section>')
             cards.append(f'<section class="catalog-group"><h2>{esc(p["group"])}</h2><div class="project-grid">')
             previous_group=p['group']
         cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
-    if previous_group is not None: cards.append('</div></section>')
+    if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES:
         intro=section('research') if page=='research' else ''

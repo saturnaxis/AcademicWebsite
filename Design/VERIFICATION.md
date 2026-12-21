@@ -89,3 +89,7 @@ Real loopback server mounts generated output under /AcademicWebsite/; CI runs th
 
 ## v0.0.08 HTTP hotfix
 Hosted failure: broad `nav a` matched ten links. Named main navigation now checks six exact labels and resolved destinations. Offline testing also exposed premature lazy-image checks; scroll each visible image into view and require successful decoding. Shared assertions cover all 48 page/theme/viewport combinations using injected generated HTML and local assets (`python tests/http_browser.py --offline`); initial theme observation, redirect, actual HTTP responses and cross-navigation persistence remain exclusive to the unchanged default HTTP mode. All 48 offline combinations passed across two runs (first run stopped after 41 cases due to execution budget; 320px rerun passed all 12). Static suite: 29 passed. Real HTTP remains blocked locally by Chromium administrator policy; hosted rerun required. No workflow changes. Scientific figures, full contrast, canonical reconciliation and repository eligibility remain open.
+
+## v0.0.09 layout checks
+- 31 Python tests passed; shared offline HTTP assertions passed across all 48 page/theme/viewport combinations (320px completed in a separate run). New checks cover grid columns, equal row heights, action alignment, search and project dialog restoration, and transparent hero copy.
+- Full hosted HTTP, legacy suite, pixel-level contrast and both-star visibility remain unverified. No CI gates changed.
