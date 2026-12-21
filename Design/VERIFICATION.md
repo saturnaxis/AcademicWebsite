@@ -206,3 +206,9 @@ Reconstructed accepted v0.2.00 plus all four Research patches. Static build, nod
 
 ## v0.3.02.01
 Static anchor and navigation checks added; hosted browser verification remains required. No new independent browser suite.
+
+## v0.3.02.02
+Native SVG interaction implemented as the approved fallback; D3 distribution and license verification blocked by registry DNS failure. D3 acceptance remains pending. No changes to canonical metadata, media or workflows.
+
+## v0.3.02.03
+Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, native fallback and wizard artwork. Existing Tatooine Research artwork retained. Browser visual acceptance remains pending; no hosted deployment or release performed.

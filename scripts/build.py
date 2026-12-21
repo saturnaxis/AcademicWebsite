@@ -101,6 +101,17 @@ def teaching_groups(projects):
     require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
     return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
 
+def leo_graph(projects):
+    data=json.loads(read('data/leo-anchors.json'))
+    content=load_content(projects)
+    papers=content['publications']
+    themes={s['theme'] for s in data['stars'] if s['theme']}
+    memberships={t:{p['id'] for p in papers if t in p['themes']} for t in sorted(themes)}
+    data['publication_total']=len({p['id'] for p in papers})
+    data['counts']={t:len(ids) for t,ids in memberships.items()}
+    data['shared']=[{'source':a,'target':b,'count':len(memberships[a]&memberships[b])} for a in memberships for b in memberships if a<b and memberships[a]&memberships[b]]
+    return data
+
 def leo_preview():
     data=json.loads(read('data/leo-anchors.json'))
     stars={s['id']:s for s in data['stars']}
@@ -110,7 +121,7 @@ def leo_preview():
     for a,b in data['edges']:
         x,y=xy(a); u,v=xy(b); parts.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{u:.2f}" y2="{v:.2f}" class="leo-line"/>')
     for ident,s in stars.items():
-        x,y=xy(ident); center=s['role']=='center'; parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{7 if center else 4}" class="leo-star{ " leo-heart" if center else ""}"/>')
+        x,y=xy(ident); center=s['role']=='center'; parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{7 if center else 4}" data-leo-star="{esc(ident)}" class="leo-star{ " leo-heart" if center else ""}"/>')
         if center or ident=='denebola': parts.append(f'<text x="{x:.2f}" y="{y+22:.2f}" text-anchor="middle">{esc(s["name"])}</text>')
     return ''.join(parts)+'</svg>'
 
@@ -138,7 +149,7 @@ def render(page='home'):
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
-        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))).replace('@@LEO_PREVIEW@@',leo_preview()) if page=='research' else ''
+        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))).replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))) if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         if page=='teaching/dashboard':
@@ -147,6 +158,8 @@ def render(page='home'):
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
         body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore the scientific questions that connect my research, publications and computational resources." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
+        if page=='games':
+            start=body.index('<p class="eyebrow'); end=body.index('<div class="toolbar">'); body=body[:start]+'<div class="research-intro"><div>'+body[start:end]+'</div><figure><img src="../assets/images/wizard-portrait.webp" width="320" height="480" alt="Creative wizard portrait of Billy Quarles with a glowing spellbook" decoding="async"><figcaption>Wizard-inspired creative portrait.</figcaption></figure></div>'+body[end:]
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
         if page=="teaching":

@@ -20,3 +20,9 @@ Current development: v0.3.01.03 adds validated project/reference relationships a
 Current development: v0.3.01 consolidated locally from .01–.04; hosted acceptance pending. Next: v0.3.02.01, following the owner-approved six-subrelease constellation plan.
 
 Current development: v0.3.02.01 adds the introduction, owner-supplied creative portrait and static coordinate-derived Leo framework. Next: .02 local D3 prototype; retain accessible canonical links and fixed anchors.
+
+## v0.3.02.02
+Native SVG interaction implemented as the approved fallback; D3 distribution and license verification blocked by registry DNS failure. D3 acceptance remains pending. No changes to canonical metadata, media or workflows.
+
+## v0.3.02.03
+Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, native fallback and wizard artwork. Existing Tatooine Research artwork retained. Browser visual acceptance remains pending; no hosted deployment or release performed.

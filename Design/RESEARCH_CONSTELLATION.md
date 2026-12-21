@@ -33,3 +33,9 @@ Coordinates in `data/leo-anchors.json` are decimal degrees transcribed from the 
 Provisional theme assignments retain adjacent binary themes at Algieba and Adhafera, exomoons at Rasalas adjacent to habitability at Algenubi, multiplanet dynamics at Zosma near solar-system dynamics at Denebola. Regulus is the central question; Chertan and eta Leonis are structural. These are spatial metaphors, not claims about planets orbiting these stars.
 
 Sources: https://www.iau.org/static/science/scientific_bodies/working_groups/280/WGSN_bulletin2.pdf ; https://arcosmos.space/constellations/leo ; https://www.astro4edu.org/media/diagrams/pdf/leo-constellation-map_en.pdf .
+
+## v0.3.02.02 implementation status
+Native SVG progressive enhancement implemented first because npm registry DNS access failed. D3 7.9.0 remains the preferred candidate, not an installed or verified dependency. Do not vendor an unrelated bundled legacy D3 without upstream provenance and license. The native renderer uses fixed build-generated SVG anchors and canonical theme card content; no publication weights or motion. Seven native buttons provide full keyboard and touch selection, with a live details region and ordinary canonical links. D3 acceptance remains open until an authentic distribution and license are available. Static SVG and links remain when scripts are unavailable.
+
+## v0.3.02.03
+Owner-supplied D3 7.9.0 minified distribution and ISC license from supplied d3-7.9.0 source archive are vendored under js/vendor. Research only loads the library, locally, before leo.js. D3 square-root scaling and SVG attribute selection have native equivalents. Fixed anchors are unchanged. Canonical unique paper counts and pairwise intersections drive bounded halos and dashed shared-paper edges; no implicit umbrella inheritance, animation or invented connections. The current selection is incomplete. Network and timeline views remain deferred. No independent upstream checksum verification.

@@ -193,3 +193,9 @@ Consolidate .01–.04 without changing runtime or data. Owner approved the Heart
 
 ## v0.3.02.01
 Introduce Heart of the Lion, optimized creative portrait, fixed coordinate data and static SVG preview. Preserve canonical content and existing browser gates; defer interactive D3 to .02.
+
+## v0.3.02.02
+Native SVG interaction implemented as the approved fallback; D3 distribution and license verification blocked by registry DNS failure. D3 acceptance remains pending. No changes to canonical metadata, media or workflows.
+
+## v0.3.02.03
+Local D3 7.9.0 and ISC license, canonical publication counts and shared edges, native fallback and wizard artwork. Existing Tatooine Research artwork retained. Browser visual acceptance remains pending; no hosted deployment or release performed.

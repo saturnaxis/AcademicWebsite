@@ -305,3 +305,19 @@ footer{padding-block:14px}
 .research-question{font-weight:650;margin:12px 0}.research-overview #leo-visualization{background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:760px;margin:16px auto;color:var(--ink)}
 #leo-visualization svg{display:block;width:100%;height:auto}#leo-visualization text{fill:currentColor;font-size:15px}.leo-line{stroke:currentColor;stroke-opacity:.55;stroke-width:1.5}.leo-star{fill:currentColor}.leo-heart{fill:#a57516;stroke:currentColor;stroke-width:1.5}
 @media(max-width:600px){.research-intro{grid-template-columns:1fr;gap:12px}.research-intro figure{max-width:180px;margin-inline:auto}}
+
+/* Leo interaction: fixed anchors, native controls, no animation. */
+#research-constellation #leo-visualization{background:#f9f8f3;color:#34465b}
+:root[data-theme=dark] #research-constellation #leo-visualization{background:#101c30;color:#d5e2f4}
+:root[data-theme=dark] #leo-visualization .leo-heart{fill:#f0cf78}
+.leo-hit{fill:transparent;stroke:transparent;cursor:pointer}
+.leo-marker:hover .leo-hit,.leo-marker.leo-selected .leo-hit{stroke:currentColor;stroke-width:2;stroke-dasharray:3 2}
+#leo-controls{max-width:760px;margin:12px auto 20px}
+#leo-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#leo-selectors button{min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-align:left;overflow-wrap:anywhere}
+#leo-selectors button[aria-pressed=true]{border:2px solid var(--accent-text);font-weight:700;text-decoration:underline}
+#leo-details{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:8px}
+#leo-detail-link:not([hidden]){display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:480px){#leo-selectors{grid-template-columns:1fr}}
+
+.leo-shared{stroke:currentColor;stroke-width:2;stroke-dasharray:5 4;opacity:.65}.leo-halo{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.5}.leo-publication-layer{pointer-events:none}

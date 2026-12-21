@@ -1,9 +1,10 @@
 # Changelog
 
-## v0.3.02.01 — Heart of the Lion (in development)
+## v0.3.02.03 — Heart of the Lion (in development)
 - Introduce the Research narrative and ETAMU Leo identity with a credited creative portrait.
 - Establish sourced stellar anchors, right-facing projection and static SVG framework with accessible canonical theme links.
-- Document provisional theme assignments and defer D3 interaction and publication weights to subsequent subreleases.
+- Add native SVG selection and canonical theme details; vendor D3 7.9.0 and ISC license locally, with native fallback.
+- Derive scoped publication counts and shared edges from canonical records; add owner-supplied wizard artwork.
 
 ## v0.3.01 — Research inventory and architecture
 - Start Research development from accepted Teaching source; place research overview before the existing software catalog.
