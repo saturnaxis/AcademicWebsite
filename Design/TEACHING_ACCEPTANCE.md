@@ -11,3 +11,6 @@
 - [ ] Explicit owner acceptance before changing VERSION to 0.2.00; verify hosted milestone deployment, tag, official release and custom archive before Research development.
 
 Professional Service remains deferred to About v0.5.00. No deployment or tag performed.
+
+
+v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 ETAMU links retained; 21 courses unchanged). UNK video heading, player and caption share a course-style bordered card with existing centered responsive layout.

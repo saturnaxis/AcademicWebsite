@@ -79,7 +79,7 @@ Historical teaching records use documented titles, appointment dates and positio
 
 Course links display compact role labels and canonical destinations. Historical related resources do not imply textbook adoption. Professional service belongs under About at v0.5.00, not Teaching.
 
-Owner correction (v0.2.00.06): retain VSU teaching history without course-resource links; projects remain independent for future ETAMU reuse. Preserve UNK and ETAMU associations.
+Owner correction (v0.2.00.06): retain VSU teaching history without course-resource links; projects remain independent for future ETAMU reuse. Superseded at v0.2.00.09.03: neither VSU nor UNK courses cross-list projects; preserve ETAMU associations and dashboard projects.
 
 
 v0.2.00.07: Teaching introduction uses the optimized owner-supplied caricature; desktop utilities follow primary navigation, narrow layouts retain upper-right controls with responsive DOM order. Remove redundant category navigation globally; contextual filters and dashboard access remain. Course data and workflows unchanged.

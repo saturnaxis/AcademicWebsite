@@ -11,7 +11,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         for c in courses.values(): self.assertIn('id="'+c['id']+'"',html)
         self.assertIn('Planned offering · Spring 2027',html)
         self.assertNotIn('class="course-grid"',build.render('teaching/dashboard'))
-        self.assertEqual(html.count('class="course-resource"'),12)
+        self.assertEqual(html.count('class="course-resource"'),11)
         self.assertEqual(sum(len(c['resources']) for c in courses.values()),11)
     def test_invalid_status(self):
         projects,_=build.load(); data=content.load(projects);data['courses'][0]['status']='current'
@@ -26,7 +26,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         self.assertEqual([c['code'] for c in vsu],['ASTR 1000','ASTR 1010K','ASTR 1020K','PHYS 2700','ASTR 3800','PHYS 3820','ASTR 4410','ASTR 3220','PHYS 4950'])
         self.assertEqual([c['title'] for c in unk],['General Physics I','General Physics II','Conceptual Physical Science','Astronomy'])
         self.assertTrue(all(c['status']=='taught' for c in vsu+unk))
-        self.assertTrue(all(not c['resources'] and not c.get('resource_roles') for c in vsu))
+        self.assertTrue(all(not c['resources'] and not c.get('resource_roles') for c in vsu+unk))
         self.assertTrue(all('intro-astro' not in c['resources'] for c in vsu+unk))
         self.assertEqual([c['code'] for c in unk],['PHYS 205','PHYS 206','PHYS 100','PHYS 210'])
         self.assertEqual(len(data['courses']),21)
@@ -46,7 +46,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         self.assertIn('not a record of historical textbook adoption',html)
         for c in data['courses']:
             self.assertEqual(set(c['resources']),set(c.get('resource_roles',{})))
-            if not c['id'].startswith('etamu-'): self.assertNotIn('primary',c.get('resource_roles',{}).values())
+            if not c['id'].startswith('etamu-'): self.assertFalse(c['resources'] or c.get('resource_roles'))
         for roles in ({'college-physics':'unknown','lost-laboratory':'game'}, {'college-physics':'primary'}, {'college-physics':'game','lost-laboratory':'game'}):
             data['courses'][0]['resource_roles']=roles
             with self.assertRaises(ValueError): content.validate(data,projects)
@@ -61,3 +61,13 @@ class TeachingPortfolioTests(unittest.TestCase):
                 content.validate(data,projects)
             self.assertIn(course['id'],str(err.exception))
             self.assertIn(message,str(err.exception))
+
+    def test_historical_cross_listing_rejected(self):
+        projects,_=build.load()
+        for institution in ('Valdosta State University','University of Nebraska at Kearney'):
+            data=content.load(projects)
+            course=next(c for c in data['courses'] if c['institution']==institution)
+            course['resources']=['college-physics']
+            course['resource_roles']={'college-physics':'related'}
+            with self.subTest(institution=institution), self.assertRaisesRegex(ValueError,'project cross-listing prohibited'):
+                content.validate(data,projects)

@@ -20,6 +20,9 @@ with sync_playwright() as p:
             cards=grid.locator('.course-card')
             assert cards.count()==len(ids)
             assert cards.evaluate_all('cards=>cards.map(c=>c.id)')==ids
+            assert cards.locator('.course-resource').count()==0
+            style='e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.paddingTop]}'
+            assert media.evaluate(style)==cards.first.evaluate(style)
             a,b=grid.bounding_box(),media.bounding_box()
             if width>700:
                 assert a['x']+a['width']<=b['x']+1

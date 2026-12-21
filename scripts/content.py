@@ -48,6 +48,7 @@ def validate(data, projects, root=ROOT):
         roles=r.get('resource_roles',{})
         check(isinstance(roles,dict) and (not roles or set(roles)==set(r['resources'])),'Invalid resource role coverage')
         check(all(isinstance(v,str) and v in RESOURCE_ROLES for v in roles.values()),'Invalid resource role')
+        check(r['institution'] not in ('Valdosta State University','University of Nebraska at Kearney') or (not r['resources'] and not roles), f"Historical course {r['id']}: project cross-listing prohibited")
         check('primary' not in roles.values() or r['institution']=='East Texas A&M University','Historical adoption not established')
         for ref,role in roles.items():
             project=next(p for p in projects if p['id']==next(x['project'] for x in data['resources'] if x['id']==ref))

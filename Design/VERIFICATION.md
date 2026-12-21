@@ -170,3 +170,6 @@ See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revis
 
 ### v0.2.00.09.02
 Clean cumulative .09 plus .09.01 ZIP baseline. Canonical GitHub access failed DNS resolution. Python 47/47 passed with source-only and installed original media; prebuilt mode passed; required media checksum, build, JS syntax and mock privacy browser passed. Real HTTP routine suite blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Hosted workflow semantics, timing and comprehensive browser coverage remain unverified. No publication or deployment performed. Full-suite plan tests retain nine gates and assert conservative path escalation and milestone dependency conditions. Active cancellation and cross-suite browser pooling deferred; existing HTTP browser reuse retained.
+
+
+v0.2.00.09.03: Reconstructed baseline from cumulative .09 ZIP plus .09.01 and .09.02 patches. 48 Python tests passed; static build, required media checksum and JS syntax passed. Focused offline UNK browser suite passed all eight theme/viewport combinations, including card style parity and zero links. Course metadata, dashboard inventory and workflows unchanged. Canonical checkout, full HTTP suite and hosted CI not independently verified.

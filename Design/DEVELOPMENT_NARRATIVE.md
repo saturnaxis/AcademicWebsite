@@ -153,3 +153,6 @@ See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revis
 
 ### v0.2.00.09.02 — CI optimization
 Audited nine browser suites and duplicate Pages/release verification. Introduced conservative changed-path tier selection, routine HTTP desktop/phone matrix, shared generated output for link/navigation tests, pip caching, manual full verification and same-SHA automatic milestone verification reuse. Retained independent manual recovery and all nine full gates. Active concurrency cancellation deliberately deferred for publication safety.
+
+
+v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 ETAMU links retained; 21 courses unchanged). UNK video heading, player and caption share a course-style bordered card with existing centered responsive layout.

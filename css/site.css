@@ -257,7 +257,9 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 /* UNK: centered course stack and compact portrait playback. */
 .unk-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:24px;margin-top:20px}
 .unk-layout .course-grid{grid-template-columns:1fr;margin:0}
-.unk-media{margin:0;min-width:0;text-align:center}
+.unk-media{margin:0;min-width:0;text-align:center;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}
+.unk-media h3{margin:0 0 12px}
+.unk-media p{margin:12px auto 0;color:var(--muted)}
 .unk-player{position:relative;width:fit-content;max-width:100%;margin:0 auto}
 .unk-media video,.unk-media img{width:auto;max-width:100%;max-height:480px;margin:0 auto}
 .unk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:2px solid white;background:#172333;color:white;font-size:28px;cursor:pointer}

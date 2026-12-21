@@ -214,13 +214,9 @@
     "id": "unk-phys-205",
     "title": "General Physics I",
     "institution": "University of Nebraska at Kearney",
-    "resources": [
-      "college-physics"
-    ],
+    "resources": [],
     "status": "taught",
-    "resource_roles": {
-      "college-physics": "related"
-    },
+    "resource_roles": {},
     "description": "Algebra-based mechanics, fluids, waves and thermodynamics for health science majors, emphasizing quantitative reasoning and applications in engineering and medicine.",
     "code": "PHYS 205",
     "methods": "Experimental evidence, mathematical problem-solving and entrance and exit quizzes."
@@ -244,7 +240,8 @@
     "status": "taught",
     "description": "An interdisciplinary exploration of physics, chemistry, geology and astronomy, connecting physical principles to Earth, climate, the Solar System and everyday technology.",
     "methods": "Weekly problem sets and entrance and exit quizzes emphasize scientific literacy.",
-    "code": "PHYS 100"
+    "code": "PHYS 100",
+    "resource_roles": {}
   },
   {
     "id": "unk-intro-astronomy",
