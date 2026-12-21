@@ -137,10 +137,10 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(page.locator('[data-art-'+theme+']')).to_be_visible()
         expect(page.locator('[data-art-'+('dark' if theme=='light' else 'light')+']')).not_to_be_visible()
 
-def run(base):
+def run(base,viewports=VIEWPORTS):
     with sync_playwright() as p:
         browser=p.chromium.launch(**chromium_options())
-        for width,height in VIEWPORTS:
+        for width,height in viewports:
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
             page=context.new_page();failures=[];external=[];label=f'http-{width}-teaching'
@@ -191,14 +191,15 @@ def offline_run(viewports=VIEWPORTS):
         browser.close()
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);args=parser.parse_args()
+    viewports=tuple(v for v in VIEWPORTS if (not args.routine or v[0] in (1440,390)) and (args.width is None or v[0]==args.width))
     started=time.monotonic()
-    if args.offline:offline_run(tuple(v for v in VIEWPORTS if args.width is None or v[0]==args.width))
+    if args.offline:offline_run(viewports)
     else:
         with TemporaryDirectory() as tmp:
             (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
             server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
             thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/')
+            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports)
             finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

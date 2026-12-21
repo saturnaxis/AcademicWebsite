@@ -1,12 +1,12 @@
 # Changelog
 
-## v0.2.00.09.01 — Teaching portfolio (in development)
+## v0.2.00.09.02 — Teaching portfolio (in development)
 - Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, typed canonical resource relationships and distinct planned offerings; expand historical descriptions and teaching methods from private syllabi, separate UNK physics courses and add VSU Directed Studies.
 - Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
 - Automatically publish accepted milestone releases after successful main deployment; support exact-commit recovery.
 - Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.
 - Retire the short-lived Education route; retain stable internal project classifications.
-- Establish validated Teaching routes and content relationships; compact the shared header, move utilities to the right, remove redundant navigation and feature the teaching caricature; integrate manually managed UNK video and exclude large media from custom milestone archives; synchronize course data and improve reference diagnostics; center UNK course tiles alongside compact video with accessible play overlay; synchronize browser course counts, IDs and UNK column expectations.
+- Establish validated Teaching routes and content relationships; compact the shared header, move utilities to the right, remove redundant navigation and feature the teaching caricature; integrate manually managed UNK video and exclude large media from custom milestone archives; synchronize course data and improve reference diagnostics; center UNK course tiles alongside compact video with accessible play overlay; synchronize browser course counts, IDs and UNK column expectations; tier CI verification and reuse verified milestone deployment.
 
 ## v0.1.00 — Architecture acceptance
 - Accept the six-page academic portfolio architecture, shared navigation, themes, privacy safeguards and project catalog.

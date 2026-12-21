@@ -150,3 +150,6 @@ See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revis
 - Clean v0.2.00.09 cumulative archive baseline; canonical GitHub source not independently compared.
 - HTTP and UNK browser assertions share course IDs and counts from data/courses.json; independent portfolio checks retain approved inventory. UNK course grid remains single-column at every viewport.
 - 47 Python tests, static build and JS syntax passed. Real HTTP navigation blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Offline full suite timed out after 28 passing combinations, including all eight Teaching combinations; remaining combinations and hosted CI pending. No content or workflow changes.
+
+### v0.2.00.09.02 — CI optimization
+Audited nine browser suites and duplicate Pages/release verification. Introduced conservative changed-path tier selection, routine HTTP desktop/phone matrix, shared generated output for link/navigation tests, pip caching, manual full verification and same-SHA automatic milestone verification reuse. Retained independent manual recovery and all nine full gates. Active concurrency cancellation deliberately deferred for publication safety.

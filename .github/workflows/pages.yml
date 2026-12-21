@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run comprehensive verification
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -17,33 +22,37 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-browser.txt
       - run: |
-          python -m unittest discover -s tests -v
           node --check js/site.js
           python scripts/media.py --required
           python scripts/build.py
+          ACADEMICWEBSITE_PREBUILT=1 python -m unittest discover -s tests -v
           cmp assets/media/teaching/UNK_lab_video_web.mp4 _site/assets/media/teaching/UNK_lab_video_web.mp4
       - name: Classify version
         id: classify
-        run: python scripts/milestone.py >> "$GITHUB_OUTPUT"
+        run: |
+          python scripts/milestone.py >> "$GITHUB_OUTPUT"
+          version=$(python scripts/milestone.py | cut -d= -f2)
+          if [ -n "$version" ]; then
+            python scripts/release_notes.py "$version" "$RUNNER_TEMP/release-notes.md"
+          fi
       - name: Install browser test dependencies
         run: |
           python -m pip install -r requirements-browser.txt
           python -m playwright install --with-deps chromium
       - name: Browser regression gate
-        run: |
-          python tests/responsive_injected.py
-          python tests/unk_browser.py
-          python tests/theme_browser.py
-          python tests/header_browser.py
-          python tests/footer_browser.py
-          python tests/activity_browser.py
-          python tests/http_browser.py
-          python tests/dialog_injected.py
-          python tests/privacy_browser.py
+        env:
+          MILESTONE: ${{ steps.classify.outputs.milestone }}
+          FULL: ${{ inputs.full }}
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: python tests/ci_browser.py
       - name: Upload browser failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v6
@@ -77,3 +86,4 @@ jobs:
     with:
       version: ${{ needs.build.outputs.milestone }}
       commit: ${{ github.sha }}
+      verified_by_pages: true

@@ -18,6 +18,9 @@ on:
       commit:
         required: true
         type: string
+      verified_by_pages:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -25,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ github.ref == 'refs/heads/main' && !(inputs.verified_by_pages && github.event_name == 'push' && inputs.commit == github.sha) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -36,6 +39,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-browser.txt
       - name: Verify accepted version and source
         env:
           VERSION_INPUT: ${{ inputs.version }}
@@ -74,6 +79,7 @@ jobs:
           retention-days: 7
   release:
     needs: verify
+    if: always() && github.ref == 'refs/heads/main' && (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && inputs.verified_by_pages && github.event_name == 'push' && inputs.commit == github.sha))
     runs-on: ubuntu-24.04
     permissions:
       contents: write

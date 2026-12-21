@@ -1,18 +1,30 @@
 from pathlib import Path
 import re
 import unittest
+from ci_browser import FULL, CORE, plan
 ROOT=Path(__file__).resolve().parents[1]
 class WorkflowIntegrity(unittest.TestCase):
     def test_browser_gates(self):
         expected={'responsive_injected','unk_browser','theme_browser','header_browser','footer_browser','activity_browser','http_browser','dialog_injected','privacy_browser'}
-        for name in ('pages','release'):
-            text=(ROOT/'.github/workflows'/f'{name}.yml').read_text()
-            gate=text.split('name: Browser regression gate\n        run: |\n',1)[1].split('      - name:',1)[0]
-            commands=[]
-            for line in gate.splitlines():
-                match=re.fullmatch(r'          python tests/(\w+)\.py',line)
-                self.assertIsNotNone(match,line)
-                commands.append(match[1])
-            self.assertEqual(set(commands),expected)
-            self.assertEqual(len(commands),len(expected))
+        self.assertEqual(set(FULL),expected)
+        self.assertEqual(len(FULL),len(expected))
+        for paths in (None,['css/site.css'],['tests/http_browser.py'],['unknown']):
+            self.assertEqual(plan(paths),[(n,[]) for n in FULL])
+        self.assertEqual(plan(['VERSION'],True),[(n,[]) for n in FULL])
+        self.assertEqual(set(n for n,a in plan(['VERSION'])),set(CORE))
+        self.assertIn(('http_browser',['--routine']),plan(['VERSION']))
+        self.assertIn(('http_browser',[]),plan(['data/courses.json']))
+        self.assertIn(('dialog_injected',[]),plan(['data/projects.json']))
+        pages=(ROOT/'.github/workflows/pages.yml').read_text()
+        release=(ROOT/'.github/workflows/release.yml').read_text()
+        self.assertIn('run: python tests/ci_browser.py',pages)
+        self.assertIn('MILESTONE: ${{ steps.classify.outputs.milestone }}',pages)
+        self.assertIn('needs: [build, deploy]',pages)
+        self.assertIn('verified_by_pages: true',pages)
+        self.assertIn("needs.verify.result == 'success'",release)
+        self.assertIn("inputs.commit == github.sha",release)
+        self.assertIn("github.event_name == 'push'",release)
+        gate=release.split('name: Browser regression gate\n        run: |\n',1)[1].split('      - name:',1)[0]
+        self.assertEqual(set(re.findall(r'python tests/(\w+)\.py',gate)),expected)
+        for text in (pages,release):
             self.assertTrue(all(x=='ubuntu-24.04' for x in re.findall(r'runs-on: (\S+)',text)))

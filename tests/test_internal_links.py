@@ -1,3 +1,4 @@
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -14,7 +15,7 @@ class Markup(HTMLParser):
             if a.get(k):self.links.append(a[k])
 class InternalLinks(unittest.TestCase):
     def test_generated_local_destinations(self):
-        build(ROOT/"_site")
+        if os.environ.get("ACADEMICWEBSITE_PREBUILT")!="1": build(ROOT/"_site")
         site=ROOT/'_site'
         for page in site.rglob('*.html'):
             for link in Markup(page).links:

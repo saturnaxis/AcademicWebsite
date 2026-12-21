@@ -167,3 +167,6 @@ See [Teaching acceptance](TEACHING_ACCEPTANCE.md) for syllabus provenance, revis
 - Clean v0.2.00.09 cumulative archive baseline; canonical GitHub source not independently compared.
 - HTTP and UNK browser assertions share course IDs and counts from data/courses.json; independent portfolio checks retain approved inventory. UNK course grid remains single-column at every viewport.
 - 47 Python tests, static build and JS syntax passed. Real HTTP navigation blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Offline full suite timed out after 28 passing combinations, including all eight Teaching combinations; remaining combinations and hosted CI pending. No content or workflow changes.
+
+### v0.2.00.09.02
+Clean cumulative .09 plus .09.01 ZIP baseline. Canonical GitHub access failed DNS resolution. Python 47/47 passed with source-only and installed original media; prebuilt mode passed; required media checksum, build, JS syntax and mock privacy browser passed. Real HTTP routine suite blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Hosted workflow semantics, timing and comprehensive browser coverage remain unverified. No publication or deployment performed. Full-suite plan tests retain nine gates and assert conservative path escalation and milestone dependency conditions. Active cancellation and cross-suite browser pooling deferred; existing HTTP browser reuse retained.

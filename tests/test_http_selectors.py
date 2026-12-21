@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from html.parser import HTMLParser
 import unittest
@@ -17,7 +18,7 @@ class Navigation(HTMLParser):
         if tag=='nav':self.inside=False
 class HTTPSelectors(unittest.TestCase):
     def test_primary_navigation_on_all_pages(self):
-        build(ROOT/'_site')
+        if os.environ.get('ACADEMICWEBSITE_PREBUILT')!='1': build(ROOT/'_site')
         base='https://example.test/AcademicWebsite/'
         targets=['index.html','teaching/','research/','publications/','games/','about/']
         for route in ('',*targets[1:],'teaching/dashboard/'):
