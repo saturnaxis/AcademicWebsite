@@ -39,3 +39,15 @@ class ContentTests(unittest.TestCase):
   validate(self.data,self.projects)
   self.data['courses'][0]['methods']=''
   with self.assertRaises(ValueError): validate(self.data,self.projects)
+
+ def test_postcard_author_abbreviation(self):
+  from scripts.content import postcard_authors
+  names=['Alan Briseño','Shaan D. Patel','Marialis Rosario-Franco','S. Pete Worden','Billy Quarles']
+  original=names[:]
+  self.assertEqual(postcard_authors(names[:1]),'Briseño, A.')
+  self.assertEqual(postcard_authors(names[:4]),'Briseño, A., Patel, S. D., Rosario-Franco, M., Worden, S. P.')
+  self.assertEqual(postcard_authors(names),'Briseño, A., Patel, S. D., Rosario-Franco, M., Worden, S. P., et al.')
+  self.record['authors']=names
+  self.assertIn('et al.',postcard(self.record))
+  self.assertNotIn('Quarles',postcard(self.record))
+  self.assertEqual(names,original)

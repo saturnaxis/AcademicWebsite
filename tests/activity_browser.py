@@ -23,6 +23,17 @@ with sync_playwright() as p:
      a.focus();expect(a).to_be_focused()
    assert page.locator('#recent-activity [id^=paper-]').count()==4
    assert page.locator('#recent-activity img').count()==0
+   assert page.locator('.home-dashboard .cat-mark').count()==0
+   assert page.locator('.home-dashboard .category').count()==4
+   authors=page.locator('.postcard-authors').all_text_contents()
+   assert len(authors)==4 and sum(a.endswith('et al.') for a in authors)==2
+   assert 'Wagner, K., Douglas, E., Ertel, S., Grattan, K., et al.' in authors
+   if width>700:
+    bottoms=cards.evaluate_all("cards=>cards.map(c=>c.querySelector('.postcard-links').getBoundingClientRect().bottom)")
+    for i in range(0,6,2):
+     assert abs(bottoms[i]-bottoms[i+1])<2, bottoms
+
+
    print('PASS',width,theme,flush=True)
   page.close()
  b.close()

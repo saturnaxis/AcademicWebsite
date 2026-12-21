@@ -21,8 +21,10 @@ with sync_playwright() as p:
             assert cards.count()==len(ids)
             assert cards.evaluate_all('cards=>cards.map(c=>c.id)')==ids
             assert cards.locator('.course-resource').count()==0
-            style='e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.paddingTop]}'
+            style='e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.paddingTop,s.boxShadow]}'
             assert media.evaluate(style)==cards.first.evaluate(style)
+            assert media.evaluate("e=>getComputedStyle(e).boxShadow")!="none"
+            assert media.evaluate("e=>getComputedStyle(e).backgroundColor") == ("rgb(237, 243, 250)" if theme=="light" else "rgb(34, 51, 73)")
             a,b=grid.bounding_box(),media.bounding_box()
             if width>700:
                 assert a['x']+a['width']<=b['x']+1

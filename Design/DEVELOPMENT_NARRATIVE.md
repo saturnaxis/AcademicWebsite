@@ -159,3 +159,7 @@ v0.2.00.09.03: Owner requests zero VSU and UNK course project associations (11 E
 
 ### v0.2.00.10
 Compact course cards and reusable course dialogs; retain all prior course metadata and media policy. Clarify minor release numbering.
+
+
+## Visual polish — v0.2.00.11
+v0.2.00.11: presentation-only teaching tile depth, removal of homepage decorative marks, display-only postcard author abbreviation and aligned actions. Existing category typography, descriptions and breakpoints retained.

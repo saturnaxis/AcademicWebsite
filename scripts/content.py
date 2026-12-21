@@ -73,10 +73,28 @@ def validate(data, projects, root=ROOT):
 def load(projects):
     return validate({k:json.loads((ROOT/'data'/f'{k}.json').read_text()) for k in FIELDS},projects)
 
+def postcard_authors(authors):
+    """Display-only abbreviation for the current given-name-first metadata.
+
+    Preserve explicit surname-first names and hyphenated surnames; canonical
+    author strings are never modified. Future complex names need structured metadata.
+    """
+    formatted=[]
+    for name in authors[:4]:
+        if ',' in name:
+            surname, given = name.split(',', 1)
+        else:
+            parts=name.split()
+            surname, given=parts[-1], ' '.join(parts[:-1])
+        initials=' '.join(part[0]+'.' for part in given.split())
+        formatted.append(surname.strip()+(', '+initials if initials else ''))
+    return ', '.join(formatted)+(', et al.' if len(authors)>4 else '')
+
+
 def postcard(record, root='', compact=False):
     """Render a validated publication; optional media are ordinary links, never embeds."""
     e=lambda v:escape(str(v),quote=True)
-    r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{e(r["title"])}</h3><p>{e(", ".join(r["authors"]))}</p>']
+    r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{e(r["title"])}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
     if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])}</span></figcaption></figure>')
     for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<h4>{label}</h4><p>{e(s[key])}</p>')
     if not compact: parts.append(f'<h4>Main result</h4><p>{e(r["result"])}</p>')

@@ -176,3 +176,7 @@ v0.2.00.09.03: Reconstructed baseline from cumulative .09 ZIP plus .09.01 and .0
 
 ### v0.2.00.10
 49 Python tests passed; static build and JS syntax passed. Focused UNK browser checks passed at four widths in both themes. Full integrated browser execution incomplete; canonical GitHub DNS unavailable. Hosted CI and milestone acceptance pending.
+
+
+## v0.2.00.11
+Reconstructed from cumulative v0.2.00.09 plus patches through .10. Static build, required media checksum, JS syntax and 50 Python tests passed. Focused activity and UNK Chromium suites passed all eight viewport/theme combinations each. Full HTTP and hosted CI not run. Author formatting assumes current given-name-first strings or explicit comma-separated surname; future complex surnames require structured names. Publications currently links to external indexes; no full bibliography or citation exporter is implemented in this baseline.

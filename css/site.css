@@ -179,7 +179,7 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 [data-theme="dark"] .scientific-postcard{background:#263447;color:#edf1f5;border-color:#9b8e78}
 
 /* Curated recent activity: two columns with a readable single-column mobile flow. */
-.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;align-items:start}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;align-items:stretch}
 .activity-grid .scientific-postcard h3{margin:0;line-height:1.35}
 @media(max-width:700px){.activity-grid{grid-template-columns:1fr;gap:16px}}
 
@@ -278,3 +278,15 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 #course-dialog h3{margin-top:18px}
 #course-detail-body>.eyebrow{padding-right:48px}
 #course-dialog .course-resource{min-height:44px}
+
+/* Shared visual depth for teaching tiles and the companion media card. */
+:root{--course-surface:#edf3fa;--course-shadow:0 3px 9px #172a4018;--course-hover-shadow:0 5px 14px #172a402b}
+:root[data-theme=dark]{--course-surface:#223349;--course-shadow:0 3px 9px #0005;--course-hover-shadow:0 5px 14px #0008}
+.course-card,.unk-media{background:var(--course-surface);box-shadow:var(--course-shadow)}
+.course-card:hover,.course-card:focus-within{box-shadow:var(--course-hover-shadow);border-color:var(--accent-text)}
+/* Preserve existing category typography, colors and grid breakpoints. */
+@media(max-width:600px){.home-dashboard .category{grid-template-columns:minmax(0,1fr)}.home-dashboard .category strong,.home-dashboard .category>span,.home-dashboard .category small{grid-column:1}}
+/* Stretch postcards in each row, not their individual text blocks. */
+.activity-grid{align-items:stretch}
+.scientific-postcard{display:flex;flex-direction:column}
+.scientific-postcard .postcard-links{margin-top:auto}

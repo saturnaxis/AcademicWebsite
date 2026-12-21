@@ -96,3 +96,7 @@ Every push retains Python, JavaScript, required-media integrity, generated-site 
 
 ## Compact course tiles and version hierarchy
 Use concise 15–25 word summaries with full details in keyboard-accessible dialogs. Historical institutions have no project links. Use X.Y.00 for accepted milestones, X.Y.ZZ for minor releases, and X.Y.ZZ.SS for development subreleases. Avoid five-component versions; use the next subrelease or a new minor release for distinct work. Do not rename historical versions.
+
+
+## Visual polish — v0.2.00.11
+Interactive tiles use theme-aware tinted surfaces, subtle elevation and visible keyboard focus. Decorative icons are omitted when labels suffice. Overview postcards abbreviate authors to four in canonical order; full metadata remains authoritative. Align actions at row bottoms without stretching text.
