@@ -22,3 +22,33 @@
 Project dialogs reuse catalog artwork and metadata, distinguish website launches from repository-only projects, and restore focus to their opener. Category navigation uses real links and current-page semantics.
 
 Responsive acceptance: check all primary pages at desktop, tablet and narrow phone widths; prioritize 44px interactive targets, visible keyboard focus, functional skip links, bounded dialogs and local artwork fallback. Offline checks do not replace deployed browser and assistive technology acceptance.
+
+## Academic portfolio architecture (v0.0.07)
+- Audience-neutral homepage: four work tiles and curated recent activity, including four latest distinct research papers and selected teaching/game milestones. Explain what the work is, why it matters in astronomy (or learning), and why a visitor should care/use it. Verify paper selection and claims before publishing.
+- Research themes have dedicated pages; individual repository details retain dialogs. Scientific Postcards use a natural paper-like border, original paper title, accessible overview, main result and a verified representative figure with caption, credit and alt text. Optional audio and video appear only when available; no autoplay; provide transcripts/captions and privacy-preserving external media activation.
+- Research includes Students, Talks, Grants, software and Research Opportunities linking to the exoplanet-binary research book and shared Contact dialog. Confirm student permissions.
+- Teaching opens with three or four configurable active resources and an Open Teaching Dashboard tile. The dedicated dashboard groups all eligible public resources by theme. Below the action bar describe current ETAMU teaching, then VSU, then Nebraska teaching history; verify against CV.
+- Publications contains scholarly records only, with JS search, sorting, type/topic/year filters, citation export and a top metrics summary (source and date). ORCID and SciX/ADS metadata synchronization requires manual review before publication. Deduplicate preprints and published versions; preserve curated classifications. Core content remains readable without JS.
+- About contains biography, qualifications, awards, professional experience, service and public-facing CV PDF plus HTML summary; review privacy before publishing.
+- Dark theme uses credited NASA/JPL Kepler-16b artwork; light theme uses a coordinated original cartoon interpretation. Respect system preference, allow persistent explicit selection, and verify contrast in both themes. Keep Contact reserved in top header on mobile; shared footer includes verified X, LinkedIn and GitHub links.
+- Stable identifiers connect research, publications, teaching resources and highlights without duplicating records. Public route names are independent of internal repository classifications; retain education as a stable internal category and redirect its former route to Teaching. Publications is not a repository category.
+
+### Coordinated astronomical artwork
+Use locally hosted Kepler-16 imagery, with original NASA credit and distinct attribution for the generated light-theme adaptation. Keep text on a contrast-protected surface and preserve the central transit composition. Theme selection is deferred to 0.0.07.03.
+
+
+### v0.0.07.03 — Coordinated themes
+System preference is the default; explicit light/dark choices persist locally independently of analytics. The light header replaces the earlier space illustration with an AI-generated hypothetical rocky circumbinary landscape, not the surface of gaseous Kepler-16b. Scientific connection: Yadavalli, Quarles, Li & Haghighipour (2020), Effects of flux variation on the surface temperatures of Earth-analog circumbinary planets, MNRAS 499, 1506, ADS 2020MNRAS.499.1506Y. `kepler16-light.webp` is illustrative, not a simulation or NASA artwork. Dark artwork retains NASA credit. Mobile Contact placement remains deferred to .04.
+
+
+### Responsive header (.04)
+Header identity and Contact/theme controls occupy a reserved top row, followed by six navigation links. Mobile and tablet use a three-column grid. Visual and keyboard order agree; header controls have 44px minimum targets. Contact is not sticky during scrolling.
+
+
+Professional profile URLs are validated at build time; unconfigured links are omitted. Social icons are local, labeled and do not embed tracking services. Scholarly profiles are reserved for Publications.
+
+## v0.0.07.06 — Structured content
+
+Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
+
+Recent activity uses reviewed publication records and curated project references; never fabricate figures or imply an unverified release date. Missing media are omitted. Candidate discoveries must remain explicitly conditional.

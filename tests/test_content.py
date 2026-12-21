@@ -1,0 +1,33 @@
+import copy, unittest, json
+from scripts.content import validate, postcard, FIELDS, ROOT
+class ContentTests(unittest.TestCase):
+ def setUp(self):
+  self.projects=json.loads((ROOT/'data/projects.json').read_text()); self.data={k:[] for k in FIELDS}
+  self.data['research']=[dict(id='fixture-theme',title='Test theme',overview='Test only')]
+  self.record=dict(id='fixture-paper',title='Test fixture <not science>',authors=['Fixture author'],year=2026,type='Test only',themes=['fixture-theme'],summary=dict(about='Fixture question',importance='Fixture context',relevance='Fixture relevance'),result='Fixture result',figure=None,links={'publication':'https://example.org/test'},projects=[])
+  self.data['publications']=[self.record]
+ def test_valid(self): self.assertEqual(validate(self.data,self.projects),self.data)
+ def test_render(self):
+  h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main result',h); self.assertNotIn('Audio overview',h); self.assertNotIn('<figure>',h); self.assertNotIn('Main result',postcard(self.record,compact=True))
+ def test_optional(self):
+  self.record['links']['audio']='https://example.org/audio'; self.record['figure']=dict(path='assets/images/kepler16-dark.webp',alt='Fixture alt',caption='Fixture caption',credit='Fixture credit'); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('<figcaption>',h)
+ def test_invalid(self):
+  for key,value in [('themes',['missing']),('links',{'video':'javascript:alert(1)'}),('year',True),('figure',dict(path='../private.pdf',alt='a',caption='b',credit='c'))]:
+   d=copy.deepcopy(self.data); d['publications'][0][key]=value
+   with self.subTest(key=key),self.assertRaises(ValueError): validate(d,self.projects)
+ def test_duplicate(self):
+  self.data['publications'].append(copy.deepcopy(self.record))
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_relationships(self):
+  p=next(p for p in self.projects if p['category']=='education'); self.data['resources']=[dict(id='fixture-resource',project=p['id'],group='Fixture')]; self.data['courses']=[dict(id='fixture-course',title='Fixture',institution='Fixture',resources=['fixture-resource'])]; self.data['highlights']=[dict(id='fixture-highlight',kind='resources',target='fixture-resource')]; validate(self.data,self.projects); self.data['highlights'][0]['target']='missing'
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+
+ def test_recent_activity(self):
+  from scripts.content import load, recent_activity
+  data=load(self.projects); h=recent_activity(data,self.projects)
+  self.assertEqual(h.count('id="paper-'),4)
+  self.assertEqual(h.count('Why do I care?'),4)
+  self.assertIn('A Physicist’s Guide to Calculus',h)
+  self.assertIn('Physics Quest: The Lost Laboratory',h)
+  self.assertNotIn('fixture',h.lower())
+  self.assertNotIn('Audio overview',h)

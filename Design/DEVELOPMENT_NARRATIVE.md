@@ -48,3 +48,37 @@ Pin Ubuntu 24.04 and use retry-aware dialog dismissal/focus checks with page, vi
 
 ### v0.0.06 — Dialog reliability hotfix
 Hosted v0.0.05 failed opening the privacy dialog after earlier interactions. Explicit opener tracking, synchronous close restoration and guarded native close events address a plausible race, not a reproduced hosted root cause. Expanded keyboard sequences and failure artifacts retain regression gates. Managed Chromium download failed DNS; local system Chromium remains the available test environment.
+
+## v0.0.07.01 — Navigation and academic architecture
+Owner accepted audience-neutral recent activity, four recent paper summaries, scientific postcards with optional media, dedicated research themes and opportunities, Students/Talks/Grants under Research, active Teaching resources and thematic dashboard, ETAMU/VSU/Nebraska teaching history, publication-only searchable records and metrics, awards/experience and public CV under About, reviewed metadata synchronization, and coordinated light/dark Kepler-16b artwork. The nine-stage plan is recorded in ROADMAP.md; substantive content and artwork are deferred. The canonical Teaching route now maps to the existing education category, preserving identifiers, artwork and analytics dimensions. The legacy route redirects via static HTML with a fallback link. Publications is a fourth homepage tile, not a catalog category. Local baseline reconstructed from cumulative patches; canonical hosted source and CI remain to be verified.
+
+## v0.0.07.02 — Astronomical artwork
+Owner supplied Kepler-16.webp after external download failed. Optimized the supplied reproduction and generated illustrated counterpart locally. Dark artwork is active; CSS tokens prepare light artwork for the next subrelease. Added visible source credit and generalized offline CSS asset embedding. No remote changes.
+
+Verification: static build, 16 Python tests and JS syntax passed; responsive suite confirmed all four homepage viewports before local time limit. Remaining pages and hosted CI pending.
+
+
+### v0.0.07.03 — Coordinated themes
+System preference is the default; explicit light/dark choices persist locally independently of analytics. The light header replaces the earlier space illustration with an AI-generated hypothetical rocky circumbinary landscape, not the surface of gaseous Kepler-16b. Scientific connection: Yadavalli, Quarles, Li & Haghighipour (2020), Effects of flux variation on the surface temperatures of Earth-analog circumbinary planets, MNRAS 499, 1506, ADS 2020MNRAS.499.1506Y. `kepler16-light.webp` is illustrative, not a simulation or NASA artwork. Dark artwork retains NASA credit. Mobile Contact placement remains deferred to .04.
+
+
+### Responsive header (.04)
+v0.0.07.04: Separate header controls from navigation, retain native labeled theme selection and use a balanced three-column navigation grid at widths up to 900px. Desktop retains six horizontal links in a separate row. No dialog or privacy logic changed.
+
+Verification: 48 header cases passed; catalog and privacy suites passed. Legacy responsive suite timed out after four home cases. Hosted CI pending.
+
+
+0.0.07.05: added data/profile.json, strict platform URL validation, local social icons and shared footer utility groups. GitHub enabled; other profiles remain null.
+
+## v0.0.07.06 — Structured content
+
+Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
+
+### v0.0.07.07 — Recent activity
+Static homepage renders four curated journal records and two project highlights from stable references. Selection follows ORCID and publisher records; excludes chapters, datasets and duplicate preprints. Figure downloads blocked by DNS; no unverified figures or media published. See RESEARCH_HIGHLIGHTS.md.
+
+### v0.0.07.08
+Added HTTP regression gate and static local destination audit. Local browser policy blocked loopback navigation; retain all injected suites and require hosted validation before acceptance. Reuse browser/context across page navigations in the new suite; no existing suite consolidation until timing and coverage are measured. Figure rights and retrieval remain outstanding.
+
+## v0.0.07.09 — Parent consolidation
+Consolidated against reconstructed v0.0.06, not canonical GitHub main. Corrected malformed repeated HTTP gate insertion in both workflows and added a regression guard. VERSION is 0.0.07; no milestone accepted. Removed obsolete PATCH-INSTRUCTIONS.txt locally (delete manually when applying ZIP). Updated README artwork description and roadmap. No remote actions.

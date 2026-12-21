@@ -4,8 +4,13 @@ import argparse, html, json, shutil, re
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlparse
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.content import load as load_content, recent_activity
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=('home','education','research','games','publications','about')
+PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
+CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
+PAGES=('home','teaching','research','publications','games','about')
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def esc(value):return html.escape(str(value),quote=True)
 def safe_json(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
@@ -17,6 +22,26 @@ def validate_config(config):
     for key, pattern in [('analyticsMeasurementId',r'G-[A-Z0-9]+'),('contactEndpoint',r'https://formspree\.io/f/[A-Za-z0-9]+')]:
         value=config[key]
         require(isinstance(value,str) and (not value or re.fullmatch(pattern,value)), f'Invalid public configuration: {key}')
+def validate_profile(profile):
+    require(isinstance(profile,dict) and set(profile)=={'name','social','scholarly'}, 'Invalid profile fields')
+    require(profile['name']=='Billy Quarles', 'Invalid profile name')
+    patterns={'x':r'https://x\.com/[A-Za-z0-9_]{1,15}', 'linkedin':r'https://www\.linkedin\.com/in/[A-Za-z0-9_-]+/?', 'github':r'https://github\.com/[A-Za-z0-9-]+', 'orcid':r'https://orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[0-9X]', 'scix':r'https://scixplorer\.org/[A-Za-z0-9/_-]+', 'googleScholar':r'https://scholar\.google\.com/citations\?user=[A-Za-z0-9_-]+'}
+    for group,keys in [('social',{'x','linkedin','github'}),('scholarly',{'orcid','scix','googleScholar'})]:
+        values=profile[group]
+        require(isinstance(values,dict) and set(values)==keys, 'Invalid profile group: '+group)
+        for key,value in values.items():
+            require(value is None or (isinstance(value,str) and re.fullmatch(patterns[key],value)), 'Invalid profile URL: '+key)
+
+def render_social(profile,root):
+    validate_profile(profile)
+    labels={'x':'X','linkedin':'LinkedIn','github':'GitHub'}
+    links=[]
+    for key,label in labels.items():
+        url=profile['social'][key]
+        if url:
+            links.append(f'<a href="{esc(url)}" rel="me noreferrer"><img src="{root}assets/icons/{key}.svg" alt="" width="24" height="24">{label}</a>')
+    return '<div class="footer-social" role="group" aria-label="Professional profiles">'+''.join(links)+'</div>' if links else ''
+
 def validate_projects(projects):
     require(isinstance(projects,list), 'Projects must be a list')
     seen=set()
@@ -43,7 +68,7 @@ def validate_projects(projects):
             require(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+',path) and asset.is_relative_to((ROOT/'assets/images').resolve()) and asset.is_file() and art['credit'].strip(), f'Invalid artwork: {ident}')
 def load():
     projects=json.loads(read('data/projects.json'));config=json.loads(read('data/config.json'))
-    validate_config(config);validate_projects(projects)
+    validate_config(config);validate_projects(projects);load_content(projects)
     return projects,config
 def section(name):return read(f'sections/{name}.html')
 def project_art(p,root):
@@ -55,10 +80,11 @@ def project_art(p,root):
         return f'<div class="project-art"><img src="{esc(root+path)}" data-fallback="{esc(fallback)}" alt="{esc(alt)}" width="640" height="360" loading="lazy" decoding="async"></div>'
     return f'<div class="project-art"><img src="{esc(fallback)}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>'
 def render(page='home'):
-    projects,config=load();root='' if page=='home' else '../';cards=[]
-    selected=[p for p in projects if p['category']==page]
-    if page in GROUPS:
-        selected.sort(key=lambda p:GROUPS[page].index(p['group']))
+    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../';cards=[]
+    category=PAGE_CATEGORIES.get(page)
+    selected=[p for p in projects if p['category']==category]
+    if category in GROUPS:
+        selected.sort(key=lambda p:GROUPS[category].index(p['group']))
     previous_group=None
     for p in selected:
         link=p['homepage'] or p['repo'];words=' '.join(str(p.get(k,'')) for k in ('title','kind','description','id','category','group')).lower()
@@ -68,16 +94,16 @@ def render(page='home'):
             previous_group=p['group']
         cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-search="{esc(words)}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None: cards.append('</div></section>')
-    if page=='home':body=section('home')+section('projects')
-    elif page in ('education','research','games'):
+    if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
+    elif page in PAGE_CATEGORIES:
         intro=section('research') if page=='research' else ''
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
-        category_nav='<nav class="category-nav" aria-label="Project categories"><a href="../index.html#projects">Dashboard</a>'+''.join(f'<a href="../{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in ("education","research","games"))+'</nav>'
-        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{page.title()}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if page=="education" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{catalog}</section>'+intro
+        category_nav='<nav class="category-nav" aria-label="Project categories"><a href="../index.html#projects">Dashboard</a>'+''.join(f'<a href="../{cat}/"'+(' aria-current="page"' if cat==page else '')+f'>{cat.title()}</a>' for cat in PAGE_CATEGORIES)+'</nav>'
+        body=f'<section class="wrap section" id="projects">{category_nav}<p class="eyebrow dark">Project dashboard</p><h1>{page.title()}</h1><p class="lead">{ "Open course materials, mathematical companions and archived teaching resources. Search by course number, topic or resource type." if page=="teaching" else "Explore public research software, data and computational tutorials. Search by scientific theme, topic or resource type." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{catalog}</section>'+intro
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     result=read('index.template.html').replace('@@BODY@@',body)
-    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'education':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
-    subs={'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(descriptions[page]),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
+    subs={'SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(descriptions[page]),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
@@ -101,7 +127,7 @@ def build(out):
         directory=out if page=='home' else out/page;directory.mkdir(exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)
     (out/'.nojekyll').touch()
-    for page,target in {'teaching':'../education/','latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():
+    for page,target in {'education':'../teaching/','latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():
         directory=out/page;directory.mkdir(exist_ok=True);(directory/'index.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Page moved | Billy Quarles</title><meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Open the new page</a></body></html>')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args();build(a.output)

@@ -1,0 +1,37 @@
+"""Verify theme behavior on every page, using offline browser fixtures."""
+from pathlib import Path
+import re
+from playwright.sync_api import sync_playwright, expect
+from browser_support import chromium_options, verify_closed
+ROOT=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+ b=p.chromium.launch(**chromium_options())
+ for name in ('home','teaching','research','games','publications','about'):
+  path=ROOT/'_site'/('index.html' if name=='home' else name+'/index.html')
+  html=re.sub(r'<script defer src="[^\"]+"></script>','',path.read_text())
+  for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+   page=b.new_page(viewport={'width':width,'height':height},color_scheme='dark')
+   page.route('**/*',lambda route:route.abort())
+   page.set_content(html);page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   select=page.locator('#theme-select');expect(select).to_have_value('system')
+   for theme in ('dark','light'):
+    select.select_option(theme);expect(page.locator('html')).to_have_attribute('data-theme',theme)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
+    links=page.locator('.header nav a');assert links.count()==6
+    contact=page.locator('.header [data-contact]');brand=page.locator('.brand')
+    rects=[x.bounding_box() for x in [brand,contact,select,*links.all()]]
+    assert all(r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5 for r in rects),rects
+    assert max(r['y']+r['height'] for r in rects[:3])<=min(r['y'] for r in rects[3:]),rects
+    assert abs(rects[1]['y']-rects[2]['y'])<1
+    assert len(set(round(r['y']) for r in rects[3:]))==(2 if width<=900 else 1)
+    brand.focus()
+    for target in [contact,select,*links.all()]:
+     page.keyboard.press('Tab');expect(target).to_be_focused()
+    contact.focus();page.keyboard.press('Enter');expect(page.locator('#contact-dialog')).to_be_visible();expect(page.locator('#contact-dialog [data-close]')).to_be_focused();page.keyboard.press('Escape');verify_closed(page,page.locator('#contact-dialog'),contact,f'{name} {width} {theme}')
+    if name=='home':
+     expect(page.locator('[data-art-'+theme+']')).to_be_visible()
+     expect(page.locator('[data-art-'+('light' if theme=='dark' else 'dark')+']')).not_to_be_visible()
+    page.locator('[data-contact]').first.click();expect(page.locator('#contact-dialog')).to_be_visible();page.keyboard.press('Escape');expect(page.locator('#contact-dialog')).not_to_be_visible()
+   select.select_option('system');page.emulate_media(color_scheme='light');expect(page.locator('html')).to_have_attribute('data-theme','light');page.emulate_media(color_scheme='dark');expect(page.locator('html')).to_have_attribute('data-theme','dark');page.close()
+  print('PASS',name,'both themes, four viewports',flush=True)
+ b.close()

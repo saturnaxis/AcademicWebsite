@@ -1,0 +1,138 @@
+[
+  {
+    "id": "briseno-2026-moon-packing",
+    "title": "Tidal Evolution of Packed Moon Systems around an Earth-mass Planet",
+    "authors": [
+      "Alan Briseño",
+      "Billy Quarles",
+      "Marialis Rosario-Franco"
+    ],
+    "year": 2026,
+    "type": "The Astrophysical Journal",
+    "themes": [
+      "exomoons"
+    ],
+    "summary": {
+      "about": "Computer models explore whether several moons can share the space around a rocky planet.",
+      "importance": "Stable arrangements help guide searches for moons beyond our solar system.",
+      "relevance": "A world with several moons could have a very different night sky and tidal environment from Earth."
+    },
+    "result": "The modeled systems accommodated two Moon-mass, three Pluto-mass or five Ceres-mass satellites; survival over billions of years requires sufficiently weak tidal dissipation.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-4357/ae8c33",
+      "software": "https://github.com/AlanB2006/Moon-Packing"
+    },
+    "projects": []
+  },
+  {
+    "id": "patel-2026-tidally-torn",
+    "title": "Tidally Torn: Why the Most Common Stars May Lack Large, Habitable-zone Moons",
+    "authors": [
+      "Shaan D. Patel",
+      "Billy Quarles",
+      "Nevin N. Weinberg",
+      "Manfred Cuntz"
+    ],
+    "year": 2026,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "exomoons"
+    ],
+    "summary": {
+      "about": "Simulations examine whether rocky planets near red dwarfs can keep large moons.",
+      "importance": "Red dwarfs dominate the stellar population, so moon survival affects expectations for exomoon surveys.",
+      "relevance": "Earth’s Moon shapes our tides; comparable companions may be uncommon around many other stars."
+    },
+    "result": "In the modeled systems, large moons often escape long before their host stars reach old age.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/ae1b8c"
+    },
+    "projects": []
+  },
+  {
+    "id": "wagner-2025-astrometry",
+    "title": "Astrometric Methods for Detecting Exomoons Orbiting Imaged Exoplanets: Prospects for Detecting Moons Orbiting a Giant Planet in α Centauri A’s Habitable Zone",
+    "authors": [
+      "Kevin Wagner",
+      "Ewan Douglas",
+      "Steve Ertel",
+      "Kyran Grattan",
+      "S. Pete Worden",
+      "Aniket Sanghi",
+      "Billy Quarles",
+      "Charles Beichman"
+    ],
+    "year": 2025,
+    "type": "The Astrophysical Journal Letters",
+    "themes": [
+      "exomoons",
+      "stellar-binaries"
+    ],
+    "summary": {
+      "about": "A moon can reveal itself through tiny shifts in the apparent position of its planet.",
+      "importance": "Precision imaging offers a complementary way to search for satellites without requiring transits.",
+      "relevance": "Nearby stars could offer a chance to discover moons in planetary systems unlike our own."
+    },
+    "result": "For a hypothetical Saturn-mass planet at Alpha Centauri A, simulations indicate that a five-year campaign with hourly measurements precise to 0.1 milliarcseconds could detect moons near 0.2 Earth masses.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/2041-8213/ae0741",
+      "software": "https://github.com/astrowagner/exomoonsim"
+    },
+    "projects": []
+  },
+  {
+    "id": "beichman-2025-worlds-next-door",
+    "title": "Worlds Next Door: A Candidate Giant Planet Imaged in the Habitable Zone of α Centauri A. I. Observations, Orbital and Physical Properties, and Exozodi Upper Limits",
+    "authors": [
+      "Charles Beichman",
+      "Aniket Sanghi",
+      "Dimitri Mawet",
+      "Pierre Kervella",
+      "Kevin Wagner",
+      "Billy Quarles",
+      "Jack J. Lissauer",
+      "Max Sommer",
+      "Mark Wyatt",
+      "Nicolas Godoy",
+      "William O. Balmer",
+      "Laurent Pueyo",
+      "Jorge Llop-Sayson",
+      "Jonathan Aguilar",
+      "Rachel Akeson",
+      "Ruslan Belikov",
+      "Anthony Boccaletti",
+      "Elodie Choquet",
+      "Edward Fomalont",
+      "Thomas Henning",
+      "Dean Hines",
+      "Renyu Hu",
+      "Pierre-Olivier Lagage",
+      "Jarron Leisenring",
+      "James Mang",
+      "Michael Ressler",
+      "Eugene Serabyn",
+      "Pascal Tremblin",
+      "Marie Ygouf",
+      "Mantas Zilinskas"
+    ],
+    "year": 2025,
+    "type": "The Astrophysical Journal Letters",
+    "themes": [
+      "stellar-binaries"
+    ],
+    "summary": {
+      "about": "Webb observations search for planets and dust around our nearest Sun-like star.",
+      "importance": "The proximity of Alpha Centauri makes it a valuable laboratory for direct imaging and planetary dynamics.",
+      "relevance": "A planetary system so close to Earth would be an especially compelling target for future telescopes."
+    },
+    "result": "A point source consistent with a giant planet was seen in one Webb observing epoch; further observations are needed to establish whether it is a planet.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/2041-8213/adf53f"
+    },
+    "projects": []
+  }
+]

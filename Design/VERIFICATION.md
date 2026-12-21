@@ -61,3 +61,27 @@ Hosted logs showed Ubuntu 26.04 unsupported by Playwright 1.57.0; after owner ru
 Hosted screenshot shows privacy dialog hidden after keyboard activation. Explicit trigger tracking and guarded close handling implemented; focus containment now requires focus inside the modal in both directions. Browser failure screenshots and traces are retained for seven days in both CI workflows. Managed Chromium 143 download failed DNS; local Chromium 144 on Debian is not identical to hosted Ubuntu 24.04. Hosted root cause and deployment remain unconfirmed.
 
 Local checks: 15 Python tests, static build, JS syntax, 22 catalog dialogs and mock privacy passed. See responsive test output for repeated keyboard checks.
+
+### v0.0.07.03
+Local static build, 16 Python tests, JS syntax and theme browser checks passed (six pages, four viewports, both themes; system changes, attribution and contact dismissal). Offline injected fixtures cannot verify storage persistence across real navigation or initial paint; hosted and full legacy responsive checks remain pending. Theme checks added to both CI workflows.
+
+
+### v0.0.07.04
+Local Chromium: header suite passed 48 page/viewport/theme cases, including geometry, keyboard traversal and Contact Escape focus restoration. Existing catalog dialog and privacy mock suites passed; 16 Python tests, build and JS syntax passed. Full responsive suite confirmed four home viewports before execution timeout; remaining cases and hosted CI pending. Both workflows retain existing gates and add header_browser.py.
+
+
+0.0.07.05: see footer-specific regression tests; hosted CI remains unverified.
+
+Local verification: 19 Python tests and 48 footer browser cases passed with system Chromium; static build and JS syntax passed. Full legacy responsive suite and hosted CI not verified in this subrelease.
+
+## v0.0.07.06 — Structured content
+
+Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
+
+v0.0.07.07: static build, 26 Python tests, Node syntax and eight actual homepage postcard browser cases passed using local Chromium with injected HTML/CSS/JS. Figure retrieval blocked; hosted CI and full legacy responsive suite not verified in this subrelease.
+
+### v0.0.07.08 HTTP verification
+Real loopback server mounts generated output under /AcademicWebsite/; CI runs the new suite alongside every existing suite. One browser and four contexts cover 48 planned page/theme/viewport combinations. Local Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR on the first navigation; no HTTP cases passed locally. Static link and fragment checks passed (including the intentional #contact JS route). Initial theme observation checks the first dataset mutation, not pixel-level flash. Full contrast and legacy runtime measurements remain pending; no existing assertions removed. Scientific figures remain absent pending retrieval and rights review. Hosted CI is unverified.
+
+## v0.0.07.09 — Consolidation
+28 Python tests, static build, JS syntax and both YAML parses passed. Added workflow gate integrity regression. Actual postcard, theme, catalog dialog and mock privacy suites passed locally. HTTP suite attempted and blocked on first loopback navigation. See CONSOLIDATION_AUDIT.md for acceptance blockers. No assertions weakened.

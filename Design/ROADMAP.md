@@ -27,3 +27,30 @@ The v0.1.00 milestone requires a separate audit and owner acceptance.
 | 0.0.04.04 | Inventory and asset provenance | Implemented locally; external acceptance pending |
 | 0.0.04.05 | Accessibility and responsive verification | Implemented locally; external acceptance pending |
 | 0.0.04.06 | Consolidation and acceptance | Implemented locally; external acceptance pending |
+
+## v0.0.07 — Academic architecture refinement
+
+| Subrelease | Scope | Status |
+|---|---|---|
+| 0.0.07.01 | Teaching route, four homepage tiles, accepted architecture | Implemented locally |
+| 0.0.07.02 | NASA Kepler-16b artwork and cartoon alternative | Implemented locally |
+| 0.0.07.03 | Light/dark themes and persistent preferences | Implemented locally |
+| 0.0.07.04 | Mobile navigation and reserved Contact | Implemented locally |
+| 0.0.07.05 | Social footer and professional profile configuration | Implemented locally |
+| 0.0.07.06 | Scientific Postcard and structured content schemas | Implemented locally |
+| 0.0.07.07 | Curated recent activity and four verified research summaries | Implemented; figures pending |
+| 0.0.07.08 | Real HTTP browser tests and shared components | Implemented; hosted verification pending |
+| 0.0.07.09 | Consolidation and comprehensive regression audit | Consolidated; acceptance pending |
+
+Later milestones: 0.1.00 architecture acceptance (hosted verification required); 0.2.00 Teaching action bar, thematic dashboard and institutional history; 0.3.00 dedicated research themes, scientific postcards, students, talks, grants and opportunities; 0.4.00 Games portfolio; 0.5.00 searchable scholarly publications and About/CV; 0.6.00 reviewed bibliographic synchronization, dated citation metrics, contact and analytics; 0.7.00 accessibility/SEO/performance; 0.8.00 Wix migration audit; 0.9.00 beta; 1.0.00 launch. No DNS changes before approval.
+
+
+### v0.0.07.03 — Coordinated themes
+System preference is the default; explicit light/dark choices persist locally independently of analytics. The light header replaces the earlier space illustration with an AI-generated hypothetical rocky circumbinary landscape, not the surface of gaseous Kepler-16b. Scientific connection: Yadavalli, Quarles, Li & Haghighipour (2020), Effects of flux variation on the surface temperatures of Earth-analog circumbinary planets, MNRAS 499, 1506, ADS 2020MNRAS.499.1506Y. `kepler16-light.webp` is illustrative, not a simulation or NASA artwork. Dark artwork retains NASA credit. Mobile Contact placement remains deferred to .04.
+
+
+0.0.07.05: shared social footer and validated profile configuration implemented; X and LinkedIn await confirmed URLs.
+
+## v0.0.07.06 — Structured content
+
+Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.

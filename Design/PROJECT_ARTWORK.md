@@ -41,3 +41,12 @@ Existing schematic credits are recorded as supplied, not independent proof of ow
 | `tile-research-threebody-stability.svg` | ThreeBody_Stability — Original conceptual schematic for AcademicWebsite; not research data or a project screenshot. | Pending owner confirmation |
 | `tile-research-trojans-in-alpha-cen.svg` | Trojans-in-Alpha-Cen — Original conceptual schematic for AcademicWebsite; not research data or a project screenshot. | Pending owner confirmation |
 | `tile-research.svg` | Category fallback schematic | Pending owner confirmation |
+
+## Kepler-16 header artwork (0.0.07.02)
+- `kepler16-dark.webp`: owner-supplied WebP reproduction of NASA/JPL-Caltech PIA14724, Where the Sun Sets Twice (2011-09-15), https://commons.wikimedia.org/wiki/File:Kepler-16.jpg. US public-domain designation reported by Commons; uploaded derivative not byte-matched to original.
+- `kepler16-light.webp`: AI-generated illustrated adaptation of the supplied composition; not NASA artwork or scientific data.
+- Both local, decorative, optimized WebP. Retain old carina.jpg for now to avoid ZIP deletion ambiguity; unused in CSS.
+
+
+### v0.0.07.03 — Coordinated themes
+System preference is the default; explicit light/dark choices persist locally independently of analytics. The light header replaces the earlier space illustration with an AI-generated hypothetical rocky circumbinary landscape, not the surface of gaseous Kepler-16b. Scientific connection: Yadavalli, Quarles, Li & Haghighipour (2020), Effects of flux variation on the surface temperatures of Earth-analog circumbinary planets, MNRAS 499, 1506, ADS 2020MNRAS.499.1506Y. `kepler16-light.webp` is illustrative, not a simulation or NASA artwork. Dark artwork retains NASA credit. Mobile Contact placement remains deferred to .04.

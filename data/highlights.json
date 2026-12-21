@@ -1,0 +1,32 @@
+[
+  {
+    "id": "highlight-briseno-2026-moon-packing",
+    "kind": "publications",
+    "target": "briseno-2026-moon-packing"
+  },
+  {
+    "id": "highlight-patel-2026-tidally-torn",
+    "kind": "publications",
+    "target": "patel-2026-tidally-torn"
+  },
+  {
+    "id": "highlight-wagner-2025-astrometry",
+    "kind": "publications",
+    "target": "wagner-2025-astrometry"
+  },
+  {
+    "id": "highlight-beichman-2025-worlds-next-door",
+    "kind": "publications",
+    "target": "beichman-2025-worlds-next-door"
+  },
+  {
+    "id": "highlight-calculus",
+    "kind": "resources",
+    "target": "calculus-guide"
+  },
+  {
+    "id": "highlight-lost-lab",
+    "kind": "projects",
+    "target": "PhysicsQuest_LostLab"
+  }
+]

@@ -12,16 +12,16 @@ def contrast(a,b):
   c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
   return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),c))
  x,y=sorted((lum(a),lum(b)));return (y+.05)/(x+.05)
-for color in ('285d91','17695e','65458b','245b8d','4b5d6c','43566c','182c40'):
+for color in ('285d91','17695e','65458b','245b8d','4b5d6c','43566c','182c40','665027'):
  assert contrast(color,'ffffff')>=4.5,color
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
  descriptions=set()
- for name in ('home','education','research','games','publications','about'):
+ for name in ('home','teaching','research','games','publications','about'):
   path=SITE/'index.html' if name=='home' else SITE/name/'index.html'
   html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
-  html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
-  css=(ROOT/'css/site.css').read_text().replace('../assets/images/carina.jpg',uri(ROOT/'assets/images/carina.jpg'))
+  html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
+  css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
   for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
    page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    start_trace(page)
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         page.keyboard.press(key);assert d.evaluate("x=>x.contains(document.activeElement)"),(name,width,selector,key)
       page.keyboard.press('Escape')
       verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
-    if name in ('education','research','games'):
+    if name in ('teaching','research','games'):
      links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
      assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
      assert page.locator('.catalog-group h2').count()>0

@@ -37,6 +37,11 @@ jobs:
       - name: Browser regression gate
         run: |
           python tests/responsive_injected.py
+          python tests/theme_browser.py
+          python tests/header_browser.py
+          python tests/footer_browser.py
+          python tests/activity_browser.py
+          python tests/http_browser.py
           python tests/dialog_injected.py
           python tests/privacy_browser.py
       - name: Upload browser failure diagnostics

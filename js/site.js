@@ -99,7 +99,9 @@ $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.close
 $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const p=projects.find(x=>x.id===b.dataset.projectDetail);if(!p)return;
   const dialog=$('#project-dialog'), root=dialog.dataset.root;
-  const category=p.category[0].toUpperCase()+p.category.slice(1);
+  const routes=JSON.parse($('#category-routes').textContent);
+  const route=routes[p.category];
+  const category=route[0].toUpperCase()+route.slice(1);
   dialog.dataset.category=p.category;
   $('#project-kind').textContent=category+' · '+p.kind;
   $('#project-group').textContent=p.group||'';
@@ -109,7 +111,7 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   image.alt=p.artwork?.alt||'';
   image.src=p.artwork?root+p.artwork.path:fallback;
   image.hidden=false;
-  $('#project-category-link').href=root+p.category+'/';
+  $('#project-category-link').href=root+route+'/';
   $('#project-category-link').textContent='Browse '+category;
 
   $('#project-title').textContent=p.title;
@@ -157,3 +159,23 @@ $$('img[data-fallback]').forEach(img=>{
   img.addEventListener('error',fallback,{once:true});
   if(img.complete && !img.naturalWidth)fallback();
 });
+
+// Local display preference only; independent of analytics consent.
+(function(){
+ const root=document.documentElement, media=matchMedia('(prefers-color-scheme: dark)'), select=document.querySelector('#theme-select');
+ if(!select)return;
+ let preference=root.dataset.themePreference||'system';
+ try{preference=localStorage.getItem('bq-theme')||preference;}catch{}
+ if(!['system','light','dark'].includes(preference))preference='system';
+ function apply(){
+  const theme=preference==='system'?(media.matches?'dark':'light'):preference;
+  root.dataset.theme=theme;root.dataset.themePreference=preference;select.value=preference;
+  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#12243a':'#e9f0f5';
+  document.querySelectorAll('[data-art-dark]').forEach(el=>el.hidden=theme!=='dark');
+  document.querySelectorAll('[data-art-light]').forEach(el=>el.hidden=theme!=='light');
+ }
+ select.addEventListener('change',()=>{preference=select.value;try{localStorage.setItem('bq-theme',preference);}catch{}apply();});
+ media.addEventListener('change',()=>{if(preference==='system')apply();});
+ window.addEventListener('storage',e=>{if(e.key==='bq-theme'||e.key===null){preference=['light','dark'].includes(e.newValue)?e.newValue:'system';apply();}});
+ apply();select.closest('label').hidden=false;
+})();

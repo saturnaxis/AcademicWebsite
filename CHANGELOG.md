@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.07 — Academic architecture refinement
+- Establish Teaching as the canonical route with a legacy Education redirect.
+- Add Publications to the homepage without adding a repository category.
+- Record the accepted content architecture, validated professional profiles, shared social footer, structured content collections, reusable scientific postcards and curated recent activity.
+- Replace the hero with optimized Kepler-16 artwork and prepare an illustrated light-theme asset.
+- Add persistent system/light/dark preferences and a planetary-view light header linked to circumbinary illumination research.
+- Reserve Contact and theme controls above a balanced mobile navigation grid; add real HTTP and internal-link regression gates; repair malformed workflow insertion during consolidation.
+
 ## v0.0.06 — Dialog reliability
 - Track explicit dialog triggers and synchronize cancellation, closure and focus restoration.
 - Verify keyboard activation, bidirectional focus containment and repeated dialog interactions.
