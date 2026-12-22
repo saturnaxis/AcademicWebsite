@@ -83,3 +83,6 @@ Independent postcard visual identity implemented. Revised sequence: .04 verified
 
 ## v0.3.03.04 — revised bibliography-first sequence
 Supersedes .03's proposed sequence and moves basic SciX integration forward from v0.6. .04 architecture; .05 offline retrieval/validation; .06 canonical merge and scholarly links; .07 monthly/manual workflow with permission gate; .08 research associations and visualization integration; .09 approved figure import when available; .10 acceptance. Full searchable Publications UI remains v0.5; advanced integrations remain v0.6. See PUBLICATION_SYNC.md. No live activation until permission documented.
+
+## v0.3.03.05
+Offline fixture engine implemented; .06 canonical merge and links next. Live transport, actual metrics wire mapping and larger aggregate batches remain activation prerequisites.

@@ -279,3 +279,6 @@ Static build and 70 Python unit tests passed; site.js and leo.js syntax passed. 
 
 ## v0.3.03.04
 Reconstructed supplied main archive plus consolidated .02 and .03.01–.03.03 patches; VERSION confirmed .03.03 before edits. Exact current hosted commit parity not independently established. Documentation-only .04: static build passed, prebuilt Python unit suite 70/70 (1.044 s), site.js and leo.js syntax passed. No new browser run, authenticated API calls, live sync or deployment. Policy approval and owner identity reconciliation pending; .03 hosted/visual acceptance remains outstanding.
+
+## v0.3.03.05
+Static build, 78 unit tests (including eight synthetic SciX tests), and site.js/leo.js syntax checks passed after correcting synthetic bibcode length. No full hosted browser run or live API verification. Existing canonical data and workflows unchanged.

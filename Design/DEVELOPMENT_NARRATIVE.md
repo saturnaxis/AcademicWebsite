@@ -255,3 +255,6 @@ Owner screenshot audit identified generic bordered text in dark mode. Implemente
 
 ## v0.3.03.04
 Owner selected SciX-only personal bibliography and metrics, monthly/manual refresh, existing SCIX_API_TOKEN secret, complementary SciX/DOI/software destinations. Reviewed official terms; recurring storage and redistribution require clarification before activation. Documented identity reconciliation, allowlist, atomic fallback, curated merge and independent data lifecycle. No runtime, data, workflow or asset changes; figure import deferred.
+
+## v0.3.03.05
+Added isolated synthetic SciX retrieval and atomic fixture snapshot validation. No authenticated calls, canonical merge or workflow changes. Aggregate metrics are not combined across batches; unsupported sizes fail closed.
