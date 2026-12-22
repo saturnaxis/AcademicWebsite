@@ -473,3 +473,49 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-overview > .research-intro .artwork-info{right:4px;top:4px}
 .research-overview > .research-intro .artwork-overlay{inset:48px 0 auto auto;width:min(280px,calc(100vw - 48px));max-height:240px;box-sizing:border-box;border:1px solid #91a6ba;border-radius:10px;box-shadow:0 6px 20px #0005;cursor:auto}
 @media(max-width:600px){.research-overview > .research-intro .artwork-info{left:44px;right:auto}.research-overview > .research-intro .artwork-overlay{left:0;right:auto;width:min(280px,100%)}}
+
+/* .11.01: Research-only wide layout; visualization has its own width. */
+.research-layout{width:min(1800px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start}
+.research-layout>.eyebrow,.research-layout>h1,.research-layout>.lead{grid-column:1/-1;margin:0}
+.research-main{min-width:0;container-type:inline-size}
+.research-sidebar{position:sticky;top:16px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:calc(100vh - 32px);overflow:auto}
+.research-sidebar summary{font-weight:700;cursor:pointer;min-height:44px;align-content:center}
+.research-sidebar nav{display:grid;gap:5px;margin:0}
+.research-sidebar h3{font:inherit;margin:0}
+.research-sidebar nav a{display:flex;align-items:center;min-height:44px;padding:7px 9px;border-radius:5px;overflow-wrap:anywhere;color:var(--accent-text);font-size:1rem}
+.research-sidebar a[aria-current=page]{background:var(--surface-alt,var(--paper));font-weight:700;text-decoration:underline}
+#leo-controls,#leo-alternative{max-width:none}
+@media(max-width:900px){.research-layout{grid-template-columns:minmax(0,1fr);width:calc(100% - 32px);gap:12px}.research-sidebar{position:static;max-height:none}.research-sidebar nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+
+/* .11.02: readable text and compact cards, without shrinking touch targets. */
+.research-layout{font-size:1.125rem;line-height:1.55}
+.research-layout .lead{font-size:1.125rem;max-width:80ch}
+.research-layout .scientific-postcard .postcard-title{font-size:1.375rem;line-height:1.3}
+.research-layout .postcard-meta,.research-layout .postcard-authors{font-size:1rem}
+.research-layout .scientific-postcard .postcard-question{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.scientific-postcard .postcard-question> :is(h4,h5,h6){font-size:1.125rem;line-height:1.35;margin:0;padding:0}
+.scientific-postcard .postcard-question>p{margin:0}
+.research-layout .postcard-links a,.research-layout .postcard-links button{font-size:1rem}
+.research-layout .project-card .summary{font-size:1.125rem}
+.research-layout .project-card .kind{font-size:1rem}
+#leo-topic-content{grid-template-columns:minmax(0,1fr)}
+#leo-topic-content ul:has(.scientific-postcard),.theme-postcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+#leo-topic-content li:has(.scientific-postcard){margin:0;min-width:0}
+#leo-topic-content .scientific-postcard{margin:0}
+
+/* .11.03: contextual rail shares the selected topic's lifecycle. */
+@container (min-width:950px){#leo-topic-content{grid-template-columns:minmax(0,1fr) minmax(0,240px);align-items:start}#leo-topic-content .research-papers{grid-column:1;grid-row:1 / span 3}#leo-topic-content .research-context,#leo-topic-content .research-context-resource{grid-column:2}#leo-topic-content>a{grid-column:1/-1}}
+#leo-topic-content .research-context,#leo-topic-content .research-context-resource{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+#leo-topic-content .research-context ul,#leo-topic-content .research-context-resource ul{list-style:none;padding:0}
+#leo-topic-content .research-context li,#leo-topic-content .research-context-resource li{margin-bottom:12px}
+
+@container (min-width:950px){#leo-topic-content:not(:has(.research-papers)){grid-template-columns:minmax(0,1fr)}#leo-topic-content:not(:has(.research-papers))>section{grid-column:1}}
+.research-layout .scientific-postcard .postcard-question> :is(h4,h5,h6){margin:0;padding:0;min-height:0}
+.research-layout .scientific-postcard .postcard-question{align-content:start}
+.research-layout .research-intro figcaption,.research-layout .constellation-note{font-size:1rem}
+.research-layout #leo-selectors button,.research-layout #leo-modes button,.research-layout #leo-mode-graph button{font-size:1rem}
+
+/* Keep narrow navigation compact and the desktop contextual rail proportional. */
+.research-sidebar nav{align-items:stretch}
+.research-sidebar nav a:focus-visible,.research-sidebar summary:focus-visible{outline:3px solid var(--heading-minor);outline-offset:2px}
+.research-layout .project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}

@@ -251,3 +251,12 @@ document.addEventListener('keydown',event=>{
  const panel=event.target.closest('.artwork-local')?.querySelector(':scope > .artwork-overlay:not([hidden])');
  if(panel){event.preventDefault();event.stopPropagation();closeArtwork(panel.previousElementSibling);}
 },true);
+
+// Keep direct links available without JS; collapse the theme list on narrow screens.
+(() => {
+ const menu=document.querySelector('#research-themes details');
+ if (!menu) return;
+ const narrow=matchMedia('(max-width:900px)');
+ const update=()=>{if (!menu.contains(document.activeElement)) menu.open=!narrow.matches;};
+ update(); narrow.addEventListener('change',update);
+})();

@@ -214,12 +214,22 @@ def research_theme_cards(data):
     return "".join(f'<article id="theme-{escape(r["id"])}"><h3><a href="{escape(r["id"])}/">{escape(r["title"])}</a></h3><p>{escape(r["overview"])}</p></article>' for r in data["research"] if "children" not in r)
 
 
+def research_navigation(data, current=None):
+    prefix='../' if current else ''
+    items=[]
+    for r in data['research']:
+        if 'children' in r: continue
+        active=' aria-current="page"' if r['id']==current else ''
+        items.append(f'<div id="theme-{escape(r["id"])}"><h3><a href="{prefix}{escape(r["id"])}/"{active}>{escape(r["title"])}</a></h3><p class="sr-only">{escape(r["overview"])}</p></div>')
+    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav></details></aside>'
+
+
 def research_theme_page(data, projects, theme_id):
     """Render a leaf route from canonical records; no inferred umbrella inheritance."""
     r=next(x for x in data['research'] if x['id']==theme_id and 'children' not in x)
     e=lambda v:escape(str(v),quote=True)
     catalog={p['id']:p for p in projects}
-    parts=['<section class="wrap section research-theme-page"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
+    parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"><figcaption>Tatooine-inspired creative portrait; not a scientific visualization.</figcaption></figure></div>'
     for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
@@ -232,5 +242,5 @@ def research_theme_page(data, projects, theme_id):
     if papers:
         parts.append('<h2>Selected recent publications</h2><div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
     else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')
-    parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></section>')
+    parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></div></section>')
     return ''.join(parts)

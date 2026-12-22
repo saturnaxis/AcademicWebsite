@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scholarly_links, scix_url
-from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_theme_cards, research_theme_page, postcard
+from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_page, postcard
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
@@ -215,7 +215,7 @@ def render(page='home'):
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
-        intro=section('research').replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects))).replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))) if page=='research' else ''
+        intro=section('research').replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))) if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         if page=='teaching/dashboard':
@@ -226,6 +226,9 @@ def render(page='home'):
         body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore the scientific questions that connect my research, publications and computational resources." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
+            body=body.replace('class="wrap section" id="projects"','class="wrap section research-layout" id="projects"',1)
+            start=body.index('<section id="research"'); body=body[:start]+research_navigation(load_content(projects))+'<div class="research-main">'+body[start:]
+            body=body[:-len('</section>')]+'</div></section>'
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]
     elif page.startswith('research/'):

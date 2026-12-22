@@ -59,6 +59,7 @@
     if (!entries.length) return;
     const block = document.createElement('section');
     const heading = document.createElement('h4'); heading.textContent = label; block.append(heading);
+    block.className = label === 'Related research themes' ? 'research-context' : label === 'Selected publications' ? 'research-papers' : 'research-context-resource';
     if (!entries.length) {
       const p = document.createElement('p'); p.textContent = empty; block.append(p);
     } else {
@@ -78,9 +79,9 @@
     content.replaceChildren(); content.hidden = !item.theme;
     if (!item.theme) return;
     const detail = data.details[item.theme];
+    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => preview(li,p.id));
     section('Research projects', detail.projects, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
     section('Research guides and methods', detail.references, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
-    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => preview(li,p.id));
     section('Related research themes', detail.related, 'Explore the other research topics above.', (li,r) => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = r.title;
       button.addEventListener('click', () => { const next = items.find(s => s.theme === r.id); select(next); buttons.get(next.id).focus(); });

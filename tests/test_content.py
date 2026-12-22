@@ -81,12 +81,16 @@ class ContentTests(unittest.TestCase):
    with self.subTest(children=children),self.assertRaises(ValueError): validate(d,self.projects)
 
  def test_canonical_research_cards(self):
-  from scripts.content import load, research_theme_cards
+  from scripts.content import load, research_theme_cards, research_navigation
   from scripts import build
   data=load(self.projects); cards=research_theme_cards(data)
   self.assertEqual(cards.count('<article '),6)
   self.assertNotIn('id="theme-stellar-binaries"',cards)
-  self.assertIn(cards,build.render('research'))
+  nav=research_navigation(data)
+  self.assertIn(nav,build.render('research'))
+  self.assertEqual(nav.count('id="theme-'),6)
+  for r in data['research']:
+   if 'children' not in r: self.assertIn(research_navigation(data,r['id']),build.render('research/'+r['id']))
   self.assertIn('id="theme-exomoons"',cards)
 
  def test_research_project_roles(self):

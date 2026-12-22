@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.03.11.05 — Research redesign (in development)
+- Local acceptance and cumulative packaging; hosted and author acceptance pending.
+
+## v0.3.03.11.04 — Research redesign (in development)
+- Share theme navigation across all six leaf routes.
+
+## v0.3.03.11.03 — Research redesign (in development)
+- Place contextual related themes and resources in a proportional right rail on wide layouts.
+
+## v0.3.03.11.02 — Research redesign (in development)
+- Increase Research typography, compact result headings and use responsive publication grids.
+
+## v0.3.03.11.01 — Research redesign (in development)
+- Widen Research layout and introduce persistent, collapsible canonical theme navigation.
+
+
 ## v0.3.03.10.04 — Research verification (in development)
 - Verify local Research presentation and widen compact wizard attribution popover; retain outstanding hosted and author acceptance gates.
 
