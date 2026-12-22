@@ -262,3 +262,11 @@ v0.3.02.14: Hosted .13 passed 8/9 suites. Local reproduction confirmed hidden di
 
 
 v0.3.02.15: Static build and JS syntax passed. 68 unit tests passed in standard and Playwright-free environments. Shared homepage browser contract passed eight injected Chromium cases (1440, 768, 390, 320 widths, both themes; mobile contexts touch-enabled). Verified active/inactive credit visibility, source href, native footer, 44px targets, popover bounds, Escape/focus, close button, content click and outside click. Actual touch taps, external navigation, complete hosted gate and manual visual acceptance remain unverified.
+
+## v0.3.02 consolidation
+Owner approved all eight visual acceptance checks for v0.3.02.15 and authorized consolidation. Final hosted nine-suite results have not been supplied; do not infer a pass. Archive reconstruction is not a verified canonical Git checkout. Persistent media excluded and must be retained.
+Consolidated source: 68/68 unit tests passed in standard and isolated environments; static build and JavaScript syntax checks passed. No new complete browser run performed.
+
+## v0.3.03.01
+v0.3.03.01 baseline: run 137643618295, commit f5026c2f0fc6731329709bb7aafa1753ee79c018 matches uploaded archive comment; 68 unit tests and nine browser suites passed, 244.9 s wall time, deployment successful. Consolidation overlay changes only five metadata/documentation files. Prior pending hosted gate resolved for functional baseline. New subrelease is documentation-only.
+Post-change: isolated Python unit suite 68/68 passed; static build and site/Leo JavaScript syntax checks passed. No new hosted browser run; prior hosted evidence applies to unchanged functional source.

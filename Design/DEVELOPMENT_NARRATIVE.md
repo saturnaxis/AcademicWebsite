@@ -240,3 +240,9 @@ v0.3.02.14: Teaching HTTP regression included closed artwork dismissal buttons i
 
 
 v0.3.02.15: Replace full hero scrim with compact 360px maximum popover, active-theme credit, outside dismissal and synchronized shared browser checks.
+
+## v0.3.02 consolidation
+Consolidate all fifteen v0.3.02 subreleases on owner authorization. All eight visual checks explicitly approved. No feature changes; final hosted regression evidence not supplied. Next planned work: v0.3.03 scientific postcards and research figures after hosted verification.
+
+## v0.3.03.01
+v0.3.03.01: reconciled complete hosted-tested source with consolidated v0.3.02 (five metadata/documentation differences only). Audited canonical publications, static postcards, theme lists and shared visualization detail renderer. Established SCIENTIFIC_POSTCARDS.md. No runtime or asset changes.

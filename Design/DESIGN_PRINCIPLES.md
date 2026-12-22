@@ -136,3 +136,6 @@ State-aware interaction testing: measure conditional controls after activating t
 
 
 **Proportional overlay sizing.** Large content-bearing hero backgrounds use compact anchored, content-sized attribution popovers; show the active artwork credit while retaining complete footer attribution. Preserve image-local overlays elsewhere.
+
+## v0.3.03.01
+Scientific evidence and presentation: use canonical publication records across compact, standard and detail variants; preserve scientific qualifiers, natural figure aspect ratio, axes, units and annotations. Publish only permission-reviewed scientific figures with visible provenance and meaningful alt text. Decorative artwork is not scientific evidence. Missing or unapproved figures yield complete text-only presentations. See SCIENTIFIC_POSTCARDS.md.

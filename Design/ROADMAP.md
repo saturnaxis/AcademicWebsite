@@ -68,3 +68,9 @@ v0.3.01 architecture consolidated locally; hosted verification pending. The owne
 ## v0.3.02.10
 
 v0.5.00 development: expand the network and thematic timeline with the complete reviewed bibliography, clustering, zoom and year-range filters. v0.6.00 development: synchronize reviewed bibliographic records and introduce citation edges only from verified relationships.
+
+## v0.3.02 consolidation
+v0.3.02 consolidated on owner authorization; visual acceptance complete, hosted regression pending. Next minor release v0.3.03: scientific postcards and research figures, after successful hosted verification.
+
+## v0.3.03.01
+v0.3.03.01 inventory and design contract complete. Next .02 figure selection and provenance, .03 responsive presentation, .04 integration, .05 acceptance; see SCIENTIFIC_POSTCARDS.md.

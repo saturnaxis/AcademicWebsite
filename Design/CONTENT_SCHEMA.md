@@ -18,3 +18,6 @@ Optional course resource_roles maps every referenced resource ID to primary, rel
 
 ## Research relationships and routes (.03)
 Research records may contain `projects` (public research project IDs excluding guides/tutorials) and `references` (public research guide/tutorial IDs). Each list is unique and validated; a project can support several themes. Publication `themes` is the sole paper-to-theme mapping; `projects` on publications denotes direct project association, not general topical similarity. No automatic umbrella inheritance. Six leaf routes are generated at `research/<id>/`; umbrella IDs remain valid but do not generate a page. Shared relative navigation, privacy and project metadata remain canonical. Theme pages show selected recent publications only, not a complete bibliography.
+
+## v0.3.03.01
+v0.3.03.01: current publication schema and validator unchanged. SCIENTIFIC_POSTCARDS.md defines proposed provenance extension and presentation contracts for subsequent implementation; do not treat pending figure candidates as public metadata.

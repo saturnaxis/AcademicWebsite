@@ -1,0 +1,38 @@
+# Scientific postcards — v0.3.03 design contract
+
+## Inventory (v0.3.03.01)
+Baseline: GitHub archive comment f5026c2f0fc6731329709bb7aafa1753ee79c018 matches hosted run 137643618295 (68 unit tests, nine browser suites exit 0, 244.9 s browser wall time, successful deployment). Overlaying consolidated v0.3.02 changes only VERSION, CHANGELOG and three Design documents; all functional files match the tested snapshot. Owner visual approval: eight checks.
+
+| Surface | Current source | Gap / next action |
+|---|---|---|
+| Home | content.py recent_activity → postcard(compact=True), highlights.json | Keep four paper cards and two resource cards; compact omits result today; provide concise result in future |
+| Theme routes | content.py research_theme_page | Replace selected-paper lists with standard cards; preserve empty states and explicit memberships |
+| Research landing / Leo | build.py derived theme details, leo.js theme selection | Keep concise linked paper list and route to standard cards; avoid crowding constellation |
+| Connected research / Research through time | build.py derived papers, leo.js shared renderDetails | Shared detail variant; currently full author list, about and result only, no figure or importance/relevance |
+| Publications | Existing bibliographic resources | Preserve full author metadata and defer full bibliography |
+| CSS | scientific-postcard, activity-grid, postcard-links | Reuse paper surfaces, natural image containment, aligned actions and 44px links; test both themes |
+
+## Canonical inventory
+Four records, all figure=null, all projects=[] (direct project IDs), all DOI links present. Two explicit software URLs. No inferred software associations. Six leaf themes plus stellar-binaries umbrella; no automatic inheritance. Current leaf counts: exomoons 3, circumstellar-planets 2, other four leaves 0. Umbrella has 2 papers; counts overlap and are not a complete bibliography.
+
+| ID | Scientific status to preserve | Candidate figure to review (not selected or licensed) | Software |
+|---|---|---|---|
+| briseno-2026-moon-packing | Numerical tidal evolution; modeled moon packing, conditional long survival | Stability/survival map or tidal evolution plot | AlanB2006/Moon-Packing |
+| patel-2026-tidally-torn | Numerical prediction of moon escape, not observed occurrence | Survival time or tidal evolution plot | None recorded |
+| wagner-2025-astrometry | Hypothetical planet and simulated detection sensitivity, not a detection | Astrometric signal or sensitivity plot | astrowagner/exomoonsim |
+| beichman-2025-worlds-next-door | Observational candidate, not confirmed planet | Published imaging or observational constraints | None recorded |
+
+All existing summaries and results are retained; scientific accuracy and figure selection must be checked against original papers in .02. Historical article-level CC BY evidence in RESEARCH_HIGHLIGHTS is not figure-level permission. Existing images are portraits, header art, project illustrations and teaching poster, not approved paper figures. Do not import private CV or use decorative art as scientific evidence.
+
+## Presentation contract (planned, not implemented)
+One canonical record in publications.json; highlights and themes reference IDs. Python static renderer remains authoritative for static cards. JS consumes a derived projection from build.py, not a second manually edited collection. Shared labels and author formatting should be generated or tested for parity. Preserve title, year, journal, first four authors then et al. only when needed; full authors remain canonical and accessible through bibliography/original paper. Preserve three guiding questions and scientific qualifiers. Use semantic headings appropriate to parent, unique instance IDs, escaped text, validated URLs, ordinary links (no embeds).
+
+- Compact: homepage; concise three-question summary, brief main result, optional approved figure and caption, paper/software links. Keep row-bottom actions and resource cards distinct in semantics.
+- Standard: theme pages; full three-question summary and result, optional approved figure with visible caption and attribution, links. Preserve empty states, relative paths, no-JS access and explicit leaf memberships.
+- Detail: shared network/timeline panel; concise summary/result and expandable additional context if needed; optional approved figure only when readable, otherwise link to standard card. Keep graph selection, keyboard focus, filtering and native SVG/D3 parity. Leo theme selection remains a concise list with links to theme cards, not a second full graph/card renderer.
+
+## Figure provenance contract (proposed schema for .02)
+Current validator requires exactly path, alt, caption, credit for non-null figures. Do not change validator or production schema in .01. Extend in .02 with source_url (HTTPS), source_figure (number/panel or original calculation identifier), license (identifier or explicit permission basis), license_url where applicable, permission_status (approved only for public rendering), modifications (explicit none or description), and review evidence/date. Keep pending/denied candidates in a development inventory, not public figure objects. For author-generated figures record reproducible source/code and data provenance. Inspect third-party credits and license scope; attribution includes authors/source/license and changes. Do not assume article-level license covers every panel. Local optimized assets only; validate paths and metadata. Preserve natural aspect ratio, axis labels, units, legends, uncertainty and annotations; no cropping or decorative recoloring. Meaningful alt and visible caption explain scientific content. Text-only fallback omits figure entirely, with all summary/result/link content intact; no empty image frame or fabricated placeholder. Test null, approved, malformed and unapproved states in .02.
+
+## Delivery and verification
+.01 documentation and inventory only; no runtime/schema changes. .02 verify original papers and figure rights, extend schema and tests, import only approved assets. .03 implement responsive compact/standard components. .04 integrate theme pages and derived visualization detail data, preserve no-JS navigation. .05 audit all surfaces, both themes and 1440/768/390/320 widths, 44px targets, contrast, keyboard/touch, focus, figure containment, unique IDs, links, no external requests and full regression gate. Reuse existing suites rather than add redundant browser initialization. Consolidate only after acceptance. Preserve Teaching, privacy, media and CI/CD. Full bibliography and metrics remain later milestones.

@@ -3,3 +3,6 @@ Reviewed 2026-12-20. Selection: four latest distinct journal articles identifiab
 
 ## v0.0.10.02 — Reconciliation of December 20 live audit
 The v0.0.09 audit corroborated metadata and scientific premises for the four cards. Complete recency ranking still requires SciX/ORCID reconciliation. Repository eligibility is now verified as of that audit. Article-level CC BY 4.0 evidence was reported for all four papers (publisher/institutional article records); DOI references: https://doi.org/10.3847/1538-4357/ae8c33, https://doi.org/10.3847/1538-3881/ae1b8c, https://doi.org/10.3847/2041-8213/ae0741, https://doi.org/10.3847/2041-8213/adf53f. This is historical audit evidence, not a fresh license verification. Before importing any figure, inspect the article license and individual caption/third-party credits, record figure number, source, attribution and modifications. All figure fields remain null; no figure reuse is authorized solely by this note. Defer retrieval to Research milestone.
+
+## v0.3.03.01
+v0.3.03.01: four existing records audited; all figures remain null. See SCIENTIFIC_POSTCARDS.md for candidate figure types, scientific status and permission review requirements. No new scientific claims or associations imported.

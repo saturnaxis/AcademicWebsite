@@ -1,20 +1,17 @@
 # Changelog
 
-## v0.3.02.15 — Heart of the Lion (in development)
-- Introduce the Research narrative and ETAMU Leo identity with credited creative portraits and polished public-facing controls.
-- Establish sourced stellar anchors, right-facing projection and static SVG framework with accessible canonical theme links.
-- Add native SVG selection and canonical theme details; vendor D3 7.9.0 and ISC license locally, with native fallback.
-- Derive scoped publication counts and shared edges from canonical records; add owner-supplied wizard artwork.
-- Expand selected themes inline with canonical projects, guides, papers and explicitly related themes.
-- Add optional publication membership network and categorical year views with scoped filters and equivalent text; reset shared edges on selection; correct HTTP regression dispatch and guard against premature script injection with a dependency-isolated unit test.
+## v0.3.03.01 — Scientific postcards (in development)
+- Audit existing scientific postcards and canonical publication relationships.
+- Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
+- Preserve existing website presentation while preparing verified figure selection.
 
-- Separate CI dependency installation timings and prioritize longer browser suites using successful hosted measurements; retain strict gates.
-
-- Add labeled interactive publication views, thematic timeline and theme-aware blue/gold content headings.
-
-- Move decorative artwork attribution into page-scoped footer disclosures with contextual links. Synchronize header, theme and HTTP regression contracts with the new disclosure. Add image-local credit overlays with hover, focus and touch controls; synchronize conditional target checks and improve failure diagnostics.
-
-- Use compact theme-specific hero attribution popovers while retaining image-local credits elsewhere.
+## v0.3.02 — Heart of the Lion and visual usability
+- Establish the sourced Leo constellation, fixed stellar anchors, accessible theme selection and local D3/native SVG rendering.
+- Add canonical publication relationships, directly labeled research network and thematic timeline with contextual details and explicit bibliography scope.
+- Introduce theme-aware blue/gold section headings and credited research portraits.
+- Provide page-scoped footer credits, image-local artwork overlays and compact active-theme hero attribution popovers.
+- Improve CI timing diagnostics and suite scheduling; synchronize regression contracts and conditional-control accessibility checks without weakening gates.
+- Consolidate fifteen subreleases with owner visual acceptance; final hosted nine-suite verification remains pending.
 
 ## v0.3.01 — Research inventory and architecture
 - Start Research development from accepted Teaching source; place research overview before the existing software catalog.
