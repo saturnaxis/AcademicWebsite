@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.03.06 — Scientific postcards and bibliography (in development)
+## v0.3.03.08 — Scientific postcards and bibliography (in development)
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
 - Preserve existing website presentation while preparing verified figure selection.
@@ -10,6 +10,8 @@
 - Plan monthly SciX bibliography and personal metrics synchronization with curated research content and complementary scholarly links.
 - Add offline-only synthetic retrieval, bounded pagination, identity validation, scoped metrics and atomic fixture snapshots.
 - Add isolated canonical merge candidates and secure complementary scholarly links; preserve curated records and defer unverified bibcodes.
+- Add monthly/manual offline synchronization workflow with hard-disabled credential boundary and isolated rollback smoke test.
+- Project explicit research associations separately from bibliography-only records; document versioned arXiv figure candidates.
 
 ## v0.3.02 — Heart of the Lion and visual usability
 - Establish the sourced Leo constellation, fixed stellar anchors, accessible theme selection and local D3/native SVG rendering.

@@ -4,7 +4,7 @@ from datetime import date
 from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
-from scripts.publication_merge import scholarly_links, scix_url
+from scripts.publication_merge import scholarly_links, scix_url, research_projection
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
  'research': ('id','title','overview'),
@@ -225,7 +225,7 @@ def research_theme_page(data, projects, theme_id):
             p=catalog[ref]; parts.append(f'<li><a href="{e(p["homepage"] or p["repo"])}">{e(p["title"])}</a> — {e(p["description"])}</li>')
         parts.append('</ul>')
     parts.append('<h2>Selected recent publications</h2>')
-    papers=[p for p in data['publications'] if theme_id in p['themes']]
+    papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
     if papers:
         parts.append('<ul>')
         for p in papers:

@@ -285,3 +285,9 @@ Static build, 78 unit tests (including eight synthetic SciX tests), and site.js/
 
 ### v0.3.03.06
 Local unittest discovery: 83 passed (five new merge tests); static build and JS syntax checks passed. Synthetic candidates never enter production build. Hosted nine-suite acceptance not established. No authenticated requests or deployment.
+
+## v0.3.03.07
+Reconstructed main archive plus .02 consolidation and .03.01–.03.06 overlays; VERSION .06 confirmed. Offline smoke check passed (successful temporary snapshot and failed refresh preservation); static build, 86 unit tests (2.216 s), site.js/leo.js syntax and YAML parse passed. Three new workflow tests cover smoke execution with dummy environment marker, sanitized failure and workflow boundaries. No hosted Actions execution, full browser suite, actual secret use, authenticated request or deployment. Future human merge trigger documented but not exercised.
+
+### v0.3.03.08 local verification
+90/90 unit tests passed (2.303 s), including four isolated research projection tests. Static build and JavaScript syntax passed. Activity browser passed all eight width/theme combinations (1440, 768, 390, 320). HTTP routine browser attempted but blocked by container policy (`ERR_BLOCKED_BY_ADMINISTRATOR` on loopback teaching route); hosted research interaction and full nine-suite regression remain pending. No authenticated API calls or figure imports.

@@ -1,0 +1,36 @@
+name: Verify publication synchronization
+on:
+  schedule:
+    - cron: '23 8 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: academicwebsite-publication-sync
+  cancel-in-progress: false
+jobs:
+  fixture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify isolated synthetic synchronization
+        run: python -m scripts.sync_workflow
+      - name: Verify retrieval and merge contracts
+        run: python -m unittest discover -s tests -p 'test_scix_sync.py' && python -m unittest discover -s tests -p 'test_publication_merge.py'
+  live:
+    # Hard gate: requires a reviewed code change, not merely a configured secret.
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Disabled credential boundary
+        env:
+          SCIX_API_TOKEN: ${{ secrets.SCIX_API_TOKEN }}
+        run: exit 1

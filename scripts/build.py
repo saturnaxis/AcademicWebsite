@@ -102,10 +102,13 @@ def teaching_groups(projects):
     require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
     return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
 
-def leo_graph(projects):
+def leo_graph(projects, *, fixture_candidate=None):
     data=json.loads(read('data/leo-anchors.json'))
     content=load_content(projects)
-    papers=content['publications']
+    from scripts.publication_merge import research_projection
+    collection=research_projection(content['publications'], fixture_candidate=fixture_candidate)
+    papers=collection['associated']
+    data['bibliography_total']=collection['bibliography_total']
     themes={s['theme'] for s in data['stars'] if s['theme']}
     memberships={t:{p['id'] for p in papers if t in p['themes']} for t in sorted(themes)}
     data['publication_total']=len({p['id'] for p in papers})
@@ -128,7 +131,7 @@ def leo_graph(projects):
             'references':[resource(i) for i in r.get('references',[])],
             'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode'))} for p in papers if p['id'] in memberships[t]],
             'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
-    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode')),'themes':sorted(set(p['themes']) & themes),'authors':p['authors'],'summary':p['summary']['about'],'result':p['result'],'links':scholarly_links(p)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
+    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode')),'themes':sorted(set(p['themes']) & themes),'authors':p['authors'],'summary':(p.get('summary') or {}).get('about'),'result':p.get('result'),'links':scholarly_links(p)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
     data['years']=sorted({p['year'] for p in data['papers']})
     return data
 

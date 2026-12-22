@@ -45,3 +45,14 @@ Static compact cards now display the existing canonical result, grouped question
 
 ## .04 bibliography-first revision
 PUBLICATION_SYNC.md supersedes the previous sequence. Preserve current postcard visual identity and curated content. Future titles and SciX actions link to SciX, Read paper to DOI, Software to verified repositories; external links open securely in new tabs. Missing identifiers omit actions. Figure import moves to .09 subject to materials and permission; research integration .08, acceptance .10. No rendering change in .04.
+
+## Versioned arXiv candidates (read-only audit carried forward in .08)
+
+| Publication | Manuscript | Figure | Reported manuscript license | Outstanding review |
+|---|---|---|---|---|
+| Briseño | https://arxiv.org/abs/2607.14323v1 | 2 | arXiv distribution license | Separate author/publisher reuse rights |
+| Patel | https://arxiv.org/abs/2511.03625v1 | 2 | CC BY 4.0 | Figure-level credits and source asset |
+| Wagner | https://arxiv.org/abs/2509.13513v1 | 3 | CC BY 4.0 | Figure-level credits and source asset |
+| Beichman | https://arxiv.org/abs/2508.03814v1 | 2 | CC BY 4.0 | Observatory/data credits and source asset |
+
+These are prior audit findings, not fresh license verification. Original archives were listed but not inspected (0/4); no figure is cleared or imported. Prefer original source assets, then vector PDF extraction, then faithful PDF crop. Preserve scientific colors, labels, aspect ratio and credits; no dark-mode inversion. Require author selection and figure-level rights approval before publication. Expanded accessible figure dialog planned for .09.04.

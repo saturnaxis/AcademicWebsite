@@ -89,3 +89,9 @@ Offline fixture engine implemented; .06 canonical merge and links next. Live tra
 
 ## v0.3.03.06
 Offline merge candidate and complementary links implemented. .07 workflow design remains next; live transport, permission, identity, metrics schema and aggregate capacity remain gates. Full bibliography promotion and display remain pending.
+
+## v0.3.03.07
+Monthly/manual offline workflow and isolated rollback smoke check implemented. Live job hard-disabled; reviewed human merge into main is the proposed future deployment trigger, not an implemented promotion path. .08 research integration next; permission, identity, actual API schema, metrics capacity and production promotion remain gates.
+
+## v0.3.03.08
+Research projection separates bibliography size from explicitly associated publications; synthetic candidates remain isolated. Revised figure sequence: .09.01 versioned arXiv source and license audit; .09.02 selection and extraction; .09.03 optimization and provenance; .09.04 approved postcard integration; .10 accessibility and acceptance. No figure import or live synchronization in .08.

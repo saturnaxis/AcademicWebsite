@@ -261,3 +261,9 @@ Added isolated synthetic SciX retrieval and atomic fixture snapshot validation. 
 
 ### v0.3.03.06
 Separated fixture merge from production rendering; retained curated source unchanged. Shared scholarly link helpers omit unknown bibcodes and use DOI destinations and existing curated repository associations. Updated graph and theme link regression contracts without changing internal selection.
+
+## v0.3.03.07
+Added independent scheduled/manual fixture workflow, read-only permissions, concurrency and hard-disabled secret boundary. Temporary synthetic snapshot and rollback verification never feed the site. Future reviewed human merge avoids GITHUB_TOKEN push-trigger suppression; existing deployment gates unchanged.
+
+### v0.3.03.08
+Separated research association projection from bibliography size and tested isolated expanded merge candidates. Preserved local records and native visualization fallbacks. Carried forward four versioned arXiv figure candidates and split figure import into four gated subreleases.

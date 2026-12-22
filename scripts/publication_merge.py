@@ -62,3 +62,21 @@ def merge_fixture(local, snapshot, *, aliases=None, overrides=None):
         require(set(fields)<= {'title','authors','summary','result','figure','themes','projects','links'},'Invalid override field')
         byid[id].update(deepcopy(fields))
     return {'synthetic':True,'publications':rows,'bibliography_only':new,'metrics':deepcopy(snapshot.get('metrics'))}
+
+
+def research_projection(local, *, fixture_candidate=None):
+    """Project explicit associations only; fixture candidates never enter build inputs.
+
+    Bibliography-only records contribute to collection size, not scientific edges.
+    The production caller supplies only validated local records.
+    """
+    rows = local
+    extra = []
+    if fixture_candidate is not None:
+        require(fixture_candidate.get('synthetic') is True, 'Only isolated fixtures allowed')
+        rows = fixture_candidate['publications']
+        extra = fixture_candidate['bibliography_only']
+        require(all(r.get('bibliography_only') is True and not r.get('themes') for r in extra), 'Unreviewed research association')
+    ids = [r['id'] for r in rows + extra]
+    require(len(ids) == len(set(ids)), 'Duplicate publication ID')
+    return {'bibliography_total': len(ids), 'associated': [r for r in rows if r.get('themes')]}

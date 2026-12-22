@@ -146,11 +146,11 @@
     const h = document.createElement('h4'); h.textContent = p ? p.title : t ? t.label : 'Explore the selected publications'; if (p && p.href) { h.textContent=''; addLink(h,p.title,p.href,'',true); } details.append(h);
     const paragraph = value => { const el = document.createElement('p'); el.textContent = value; details.append(el); };
     if (p) {
-      paragraph(p.authors.join(', ') + ' · ' + p.year); paragraph(p.summary); paragraph(p.result);
+      paragraph(p.authors.join(', ') + ' · ' + p.year); if (p.summary) paragraph(p.summary); if (p.result) paragraph(p.result);
       paragraph(p.themes.map(t => data.details[t].title).join(' · '));
       for (const [key,href] of Object.entries(p.links)) if (href) { const line=document.createElement('p'); addLink(line,key==='publication'?'Read paper':key==='scix'?'SciX':key==='software'?'Research software':key,href,'',true); details.append(line); }
     } else if (t) {
-      paragraph(t.description); paragraph(`${data.counts[t.theme]} featured papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
+      paragraph(t.description); paragraph(`${data.counts[t.theme]} explicitly associated papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
     } else paragraph('Choose a publication or research topic to see its details.');
   }
   function updateSelection() {
