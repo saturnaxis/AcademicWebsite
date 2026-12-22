@@ -1,6 +1,7 @@
 # Changelog
 
-## v0.3.03.09.05 — Scientific postcards and bibliography (in development)
+## v0.3.03.09.06 — Scientific postcards and bibliography (in development)
+- Recheck private figure checksums, manuscript correspondence and pixel fidelity; record unresolved reuse and author approval gates; retain text-only postcards.
 - Implement condensed homepage, contextual visualization and full theme-page scientific postcards with shared accessible detail dialogs; retain text-only pending figures.
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.

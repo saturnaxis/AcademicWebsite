@@ -289,3 +289,6 @@ Owner requested roadmap update to avoid duplicate Home/Research highlights and a
 
 ### v0.3.03.09.05
 Implemented the approved division of homepage, interactive research and theme-page publication content. No standalone Research highlights section, canonical metadata edits, figure promotion or workflow changes.
+
+### v0.3.03.09.06
+Rechecked four private candidates against original archives and fresh rasterization. See FIGURE_ACCEPTANCE.md for evidence and unresolved rights/visual gates. No public assets or canonical records changed.

@@ -89,3 +89,6 @@ Home: four condensed recent research entries, with optional approved thumbnail, 
 
 ### v0.3.03.09.05
 The shared static renderer emits condensed and contextual main-result cards and full three-question cards. Inert templates provide contextual previews and full dialogs without duplicating canonical records. Existing scholarly links remain available without JavaScript. The shared modal lifecycle restores focus. Pending figure manifest entries are not rendered; canonical null figures remain text-only.
+
+### v0.3.03.09.06
+See FIGURE_ACCEPTANCE.md for the current per-figure review register, superseding earlier acquisition status. Author selection and reuse clearance remain separate gates.

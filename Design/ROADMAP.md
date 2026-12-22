@@ -129,3 +129,6 @@ Figure synchronization hosted verification, public-repository review policy, ren
 
 ### v0.3.03.09.05 implementation
 Shared condensed, contextual and full postcards implemented; .09.06 remains figure acceptance and regression. Navigation and visualization polish remain in .10.01–.10.04.
+
+### v0.3.03.09.06
+Private candidate integrity and manuscript correspondence verified; see FIGURE_ACCEPTANCE.md. Author approval, reuse clearance and Beichman warning disposition remain pending. Proceed with .10 navigation work without promoting figures; consolidation requires explicit disposition of outstanding gates.
