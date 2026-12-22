@@ -431,3 +431,4 @@ main .catalog-group>h2{color:var(--heading-major)}
 .project-art > .artwork-local{height:100%}
 .artwork-overlay{overflow-wrap:anywhere}
 .artwork-dismiss{min-width:44px}
+.scientific-postcard h3 a{color:inherit;text-decoration:underline;text-underline-offset:.15em}

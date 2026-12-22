@@ -4,6 +4,7 @@ from datetime import date
 from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
+from scripts.publication_merge import scholarly_links, scix_url
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
  'research': ('id','title','overview'),
@@ -46,7 +47,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -92,6 +93,7 @@ def validate(data, projects, root=ROOT):
         f=r['figure']
         if f is not None:
             validate_figure(f, root)
+        check('bibcode' not in r or scix_url(r['bibcode']) is not None,'Invalid bibcode')
         links=r['links']; check(isinstance(links,dict) and set(links)<= {'publication','software','audio','video'} and all(url(v) for v in links.values()),'Invalid links')
     for r in data['highlights']:
         check(r['kind'] in ('publications','resources','projects'),'Invalid highlight kind')
@@ -119,15 +121,22 @@ def postcard_authors(authors):
     return ', '.join(formatted)+(', et al.' if len(authors)>4 else '')
 
 
+def scholarly_anchor(label, href):
+    return f'<a href="{escape(href,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label,quote=True)} (opens in new tab)">{escape(label)}</a>'
+
+def publication_title(record):
+    href=scix_url(record.get('bibcode'))
+    return scholarly_anchor(record['title'],href) if href else escape(record['title'])
+
 def postcard(record, root='', compact=False):
     """Render a validated publication; optional media are ordinary links, never embeds."""
     e=lambda v:escape(str(v),quote=True)
-    r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{e(r["title"])}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
+    r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{publication_title(r)}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
     if f is not None: validate_figure(f)
     if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])} · {e(f["license"])} · Changes: {e(f["modifications"])}</span><span>Source: {e(f["source_figure"])}</span></figcaption></figure>')
     for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h4>{label}</h4><p>{e(s[key])}</p></div>')
     parts.append(f'<div class="postcard-question postcard-result"><h4>Main result</h4><p>{e(r["result"])}</p></div>')
-    links=[f'<a href="{e(r["links"][k])}" rel="noreferrer">{label}</a>' for k,label in [('publication','Read paper'),('software','Software'),('audio','Audio overview'),('video','Video')] if k in r['links']]
+    links=[scholarly_anchor(label,href) for k,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if (href:=scholarly_links(r).get(k))]
     if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
     return ''.join(parts)+'</article>'
 
@@ -220,8 +229,10 @@ def research_theme_page(data, projects, theme_id):
     if papers:
         parts.append('<ul>')
         for p in papers:
-            title=e(p['title']); link=p['links'].get('publication')
-            label=f'<a href="{e(link)}">{title}</a>' if link else title
+            label=publication_title(p)
+            actions=scholarly_links(p)
+            for key, name in [('publication','Read paper'),('scix','SciX'),('software','Software')]:
+                if key in actions: label+=' — '+scholarly_anchor(name,actions[key])
             parts.append(f'<li>{label} ({p["year"]})</li>')
         parts.append('</ul>')
     else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')

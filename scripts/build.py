@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.publication_merge import scholarly_links, scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_theme_cards, research_theme_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
@@ -125,9 +126,9 @@ def leo_graph(projects):
         data['details'][t]={'title':r['title'],'overview':r['overview'],
             'projects':[resource(i) for i in r.get('projects',[])],
             'references':[resource(i) for i in r.get('references',[])],
-            'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':p['links'].get('publication')} for p in papers if p['id'] in memberships[t]],
+            'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode'))} for p in papers if p['id'] in memberships[t]],
             'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
-    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':p['links'].get('publication'),'themes':sorted(set(p['themes']) & themes),'authors':p['authors'],'summary':p['summary']['about'],'result':p['result'],'links':p['links']} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
+    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode')),'themes':sorted(set(p['themes']) & themes),'authors':p['authors'],'summary':p['summary']['about'],'result':p['result'],'links':scholarly_links(p)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
     data['years']=sorted({p['year'] for p in data['papers']})
     return data
 

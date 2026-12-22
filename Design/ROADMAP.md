@@ -86,3 +86,6 @@ Supersedes .03's proposed sequence and moves basic SciX integration forward from
 
 ## v0.3.03.05
 Offline fixture engine implemented; .06 canonical merge and links next. Live transport, actual metrics wire mapping and larger aggregate batches remain activation prerequisites.
+
+## v0.3.03.06
+Offline merge candidate and complementary links implemented. .07 workflow design remains next; live transport, permission, identity, metrics schema and aggregate capacity remain gates. Full bibliography promotion and display remain pending.

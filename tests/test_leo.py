@@ -1,5 +1,6 @@
 import json, unittest
 from scripts import build
+from scripts.publication_merge import scix_url, scholarly_links
 
 class LeoTests(unittest.TestCase):
     def test_anchors_and_navigation(self):
@@ -74,8 +75,8 @@ class LeoTests(unittest.TestCase):
             self.assertEqual(node['authors'],p['authors'])
             self.assertEqual(node['summary'],p['summary']['about'])
             self.assertEqual(node['result'],p['result'])
-            self.assertEqual(node['links'],p['links'])
-            self.assertEqual(node['href'],p['links'].get('publication'))
+            self.assertEqual(node['links'],scholarly_links(p))
+            self.assertEqual(node['href'],scix_url(p.get('bibcode')))
         html=build.render('research')
         self.assertIn('id="leo-modes" hidden',html)
         self.assertIn('id="leo-alternative" hidden',html)

@@ -15,6 +15,8 @@ from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
 from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT))
 PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
 VIEWPORTS=((1440,900),(768,1024),(390,844),(320,568))
@@ -41,7 +43,10 @@ def check_research(page, base, name, theme):
     for key in ('projects','references'):
         expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
     papers=[p for p in PAPERS if ident in p['themes']]
-    expected.extend((p['title'],p['links']['publication']) for p in papers if p['links'].get('publication'))
+    for p in papers:
+        from scripts.publication_merge import scholarly_links, scix_url
+        if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
+        expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software')] if key in scholarly_links(p))
     actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('li a').all()]
     assert actual==expected,(ident,actual,expected)
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(sum(not record.get(k) for k in ('projects','references')))

@@ -282,3 +282,6 @@ Reconstructed supplied main archive plus consolidated .02 and .03.01–.03.03 pa
 
 ## v0.3.03.05
 Static build, 78 unit tests (including eight synthetic SciX tests), and site.js/leo.js syntax checks passed after correcting synthetic bibcode length. No full hosted browser run or live API verification. Existing canonical data and workflows unchanged.
+
+### v0.3.03.06
+Local unittest discovery: 83 passed (five new merge tests); static build and JS syntax checks passed. Synthetic candidates never enter production build. Hosted nine-suite acceptance not established. No authenticated requests or deployment.

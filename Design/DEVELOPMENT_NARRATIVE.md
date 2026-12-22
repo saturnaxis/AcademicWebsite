@@ -258,3 +258,6 @@ Owner selected SciX-only personal bibliography and metrics, monthly/manual refre
 
 ## v0.3.03.05
 Added isolated synthetic SciX retrieval and atomic fixture snapshot validation. No authenticated calls, canonical merge or workflow changes. Aggregate metrics are not combined across batches; unsupported sizes fail closed.
+
+### v0.3.03.06
+Separated fixture merge from production rendering; retained curated source unchanged. Shared scholarly link helpers omit unknown bibcodes and use DOI destinations and existing curated repository associations. Updated graph and theme link regression contracts without changing internal selection.

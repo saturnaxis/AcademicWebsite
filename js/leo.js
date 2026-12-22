@@ -72,7 +72,7 @@
     const detail = data.details[item.theme];
     section('Research projects', detail.projects, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
     section('Research guides and methods', detail.references, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
-    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => addLink(li,p.title,p.href,` (${p.year})`));
+    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => addLink(li,p.title,p.href,` (${p.year})`,true));
     section('Related research themes', detail.related, 'Explore the other research topics above.', (li,r) => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = r.title;
       button.addEventListener('click', () => { const next = items.find(s => s.theme === r.id); select(next); buttons.get(next.id).focus(); });
@@ -143,12 +143,12 @@
     details.replaceChildren();
     const p = data.papers.find(p => p.id === selectedPaper);
     const t = themes.find(t => t.theme === selectedTheme);
-    const h = document.createElement('h4'); h.textContent = p ? p.title : t ? t.label : 'Explore the selected publications'; details.append(h);
+    const h = document.createElement('h4'); h.textContent = p ? p.title : t ? t.label : 'Explore the selected publications'; if (p && p.href) { h.textContent=''; addLink(h,p.title,p.href,'',true); } details.append(h);
     const paragraph = value => { const el = document.createElement('p'); el.textContent = value; details.append(el); };
     if (p) {
       paragraph(p.authors.join(', ') + ' · ' + p.year); paragraph(p.summary); paragraph(p.result);
       paragraph(p.themes.map(t => data.details[t].title).join(' · '));
-      for (const [key,href] of Object.entries(p.links)) if (href) { const line=document.createElement('p'); addLink(line,key==='publication'?'Read publication':key==='software'?'Research software':key,href); details.append(line); }
+      for (const [key,href] of Object.entries(p.links)) if (href) { const line=document.createElement('p'); addLink(line,key==='publication'?'Read paper':key==='scix'?'SciX':key==='software'?'Research software':key,href,'',true); details.append(line); }
     } else if (t) {
       paragraph(t.description); paragraph(`${data.counts[t.theme]} featured papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
     } else paragraph('Choose a publication or research topic to see its details.');
