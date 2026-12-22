@@ -77,3 +77,6 @@ v0.3.03.01 inventory and design contract complete. Next .02 figure selection and
 
 ## v0.3.03.02
 Provenance infrastructure implemented; scientific asset approval/import pending. Resolve before figure-specific acceptance; responsive presentation can be developed with null figures.
+
+## v0.3.03.03
+Independent postcard visual identity implemented. Revised sequence: .04 verified figure import (pending materials), .05 research integration, .06 accessibility and acceptance. Figure import may be deferred explicitly if materials remain unavailable; no fabricated assets or permissions.

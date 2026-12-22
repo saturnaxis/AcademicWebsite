@@ -273,3 +273,6 @@ Post-change: isolated Python unit suite 68/68 passed; static build and site/Leo 
 
 ## v0.3.03.02
 Static build passed; prebuilt Python unit suite 70/70 passed; site.js and leo.js syntax passed. No new hosted nine-suite run. Tests cover missing fields, invalid URLs/date/path, unapproved status, caption metadata and null fallback. Rights and real-image visual acceptance remain pending.
+
+## v0.3.03.03
+Static build and 70 Python unit tests passed; site.js and leo.js syntax passed. Local Chromium activity_browser passed light/dark at 1440, 768, 390 and 320 CSS px, including existing aligned action rows, no overflow, 44px action height, focus, and new computed text contrast >=4.5:1 on scientific cards, visible results, distinct resource classes and surface/accent checks. Desktop screenshots inspected in both themes. No new full nine-suite or hosted run; real scientific figure layout and owner visual acceptance pending.

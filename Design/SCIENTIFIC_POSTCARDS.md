@@ -39,3 +39,6 @@ Current validator requires exactly path, alt, caption, credit for non-null figur
 
 ## .02 implementation
 Strict provenance validation implemented in scripts/content.py, including renderer rejection of unapproved figures. See CONTENT_SCHEMA.md for exact fields and RESEARCH_HIGHLIGHTS.md for pending review. Existing natural-aspect-ratio CSS and text-only behavior retained. No frontend redesign. Figure selection/import remains open pending primary assets and rights review.
+
+## .03 implementation and revised sequence
+Static compact cards now display the existing canonical result, grouped questions, blue titles, gold headings, secondary metadata, theme-specific surfaces and shadows, and 44px scholarly links. Resource cards use a separate class and neutral surface. No figure or publication metadata changes. .04 is approved figure selection/import when primary materials and permissions are available; .05 integrates theme and visualization surfaces; .06 performs final acceptance. Do not treat absent figures as approved or block useful text-only styling. Standard/detail integration remains pending.

@@ -125,8 +125,8 @@ def postcard(record, root='', compact=False):
     r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{e(r["title"])}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
     if f is not None: validate_figure(f)
     if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])} · {e(f["license"])} · Changes: {e(f["modifications"])}</span><span>Source: {e(f["source_figure"])}</span></figcaption></figure>')
-    for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<h4>{label}</h4><p>{e(s[key])}</p>')
-    if not compact: parts.append(f'<h4>Main result</h4><p>{e(r["result"])}</p>')
+    for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h4>{label}</h4><p>{e(s[key])}</p></div>')
+    parts.append(f'<div class="postcard-question postcard-result"><h4>Main result</h4><p>{e(r["result"])}</p></div>')
     links=[f'<a href="{e(r["links"][k])}" rel="noreferrer">{label}</a>' for k,label in [('publication','Read paper'),('software','Software'),('audio','Audio overview'),('video','Video')] if k in r['links']]
     if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
     return ''.join(parts)+'</article>'
@@ -145,7 +145,7 @@ def recent_activity(data, projects, root=''):
         else:
             key=resources[h['target']]['project'] if h['kind']=='resources' else h['target']
             p=catalog[key]; label={'education':'Teaching','games':'Games','research':'Research'}[p['category']]
-            other.append(f'<article class="scientific-postcard"><p class="postcard-meta">{label} · Featured resource</p><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><div class="postcard-links"><a href="{e(p["homepage"] or p["repo"])}">Explore {e(p["title"])}</a></div></article>')
+            other.append(f'<article class="activity-resource"><p class="postcard-meta">{label} · Featured resource</p><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><div class="postcard-links"><a href="{e(p["homepage"] or p["repo"])}">Explore {e(p["title"])}</a></div></article>')
     if not papers and not other: return ''
     # A section heading is followed directly by article headings (h3).
     return '<section id="recent-activity" class="wrap section"><h2>Recent activity</h2><p class="lead">Selected research and educational projects.</p><div class="activity-grid">'+''.join(papers+other)+'</div></section>'

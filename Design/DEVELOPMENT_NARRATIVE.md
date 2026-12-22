@@ -249,3 +249,6 @@ v0.3.03.01: reconciled complete hosted-tested source with consolidated v0.3.02 (
 
 ## v0.3.03.02
 Extend strict figure provenance validation and visible caption metadata; preserve canonical records and text-only cards. Review four paper records and Patel Figure 2 caption; no approved assets imported.
+
+## v0.3.03.03
+Owner screenshot audit identified generic bordered text in dark mode. Implemented intentionally distinct dark and light scholarly surfaces, accent hierarchy, grouped questions, canonical main result, accessible actions and neutral resource cards. No scientific assets or canonical records changed. Revised sequence avoids five-component versioning and defers figure import until verified materials arrive.

@@ -21,6 +21,21 @@ with sync_playwright() as p:
     for a in card.locator('a').all():
      assert a.bounding_box()['height']>=44
      a.focus();expect(a).to_be_focused()
+   papers=page.locator('#recent-activity .scientific-postcard')
+   expect(papers).to_have_count(4)
+   expect(page.locator('#recent-activity .activity-resource')).to_have_count(2)
+   for paper in papers.all():
+    expect(paper.locator('.postcard-result')).to_be_visible()
+    assert paper.evaluate("e=>getComputedStyle(e).boxShadow!=='none' && parseFloat(getComputedStyle(e).borderTopWidth)>=4")
+    assert paper.evaluate("e=>getComputedStyle(e).backgroundColor!==getComputedStyle(document.body).backgroundColor")
+    assert paper.evaluate("e=>getComputedStyle(e.querySelector('h3')).color!==getComputedStyle(e.querySelector('h4')).color")
+    for node in paper.locator('h3,h4,p,a').all():
+     ratio=node.evaluate(r"""e=>{const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number); const lum=c=>rgb(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0); let b=e; while(getComputedStyle(b).backgroundColor==='rgba(0, 0, 0, 0)') b=b.parentElement; const x=lum(getComputedStyle(e).color),y=lum(getComputedStyle(b).backgroundColor); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}""")
+     assert ratio>=4.5,(theme,node.text_content(),ratio)
+    for link in paper.locator('a').all():
+     page.keyboard.press('Tab')
+     link.focus()
+     assert link.evaluate("e=>getComputedStyle(e).outlineStyle==='solid' && parseFloat(getComputedStyle(e).outlineWidth)>=3")
    assert page.locator('#recent-activity [id^=paper-]').count()==4
    assert page.locator('#recent-activity img').count()==0
    assert page.locator('.home-dashboard .cat-mark').count()==0

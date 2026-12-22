@@ -139,3 +139,6 @@ State-aware interaction testing: measure conditional controls after activating t
 
 ## v0.3.03.01
 Scientific evidence and presentation: use canonical publication records across compact, standard and detail variants; preserve scientific qualifiers, natural figure aspect ratio, axes, units and annotations. Publish only permission-reviewed scientific figures with visible provenance and meaningful alt text. Decorative artwork is not scientific evidence. Missing or unapproved figures yield complete text-only presentations. See SCIENTIFIC_POSTCARDS.md.
+
+### Independent scientific postcard identity
+Scientific postcards must read as curated scholarly exhibits in both themes even with no figure. Use distinct surfaces, restrained gold accents, blue publication titles, gold question headings, secondary metadata, visible results, depth and accessible scholarly actions. Dark mode is intentionally designed, not merely a color inversion. Educational resource cards remain visually and semantically distinct. Preserve natural scientific image aspect ratios and complete text-only fallbacks.
