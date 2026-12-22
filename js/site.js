@@ -222,7 +222,14 @@ function closeArtwork(button){
 initArtwork();
 document.addEventListener('click',event=>{
  const button=event.target.closest('.artwork-info');
- if(button){event.preventDefault();const panel=button.nextElementSibling;panel.hidden=false;button.setAttribute('aria-expanded','true');panel.querySelector('.artwork-dismiss').focus();return;}
+ const heroPanel=document.querySelector('.hero > .artwork-overlay:not([hidden])');
+ if(heroPanel&&!heroPanel.contains(event.target)&&button!==heroPanel.previousElementSibling){
+  const opener=heroPanel.previousElementSibling;
+  // Preserve the focus of an independently activated control.
+  const restore=heroPanel.contains(document.activeElement)||document.activeElement===document.body;
+  heroPanel.hidden=true;opener.setAttribute('aria-expanded','false');if(restore)opener.focus();
+ }
+ if(button){event.preventDefault();const panel=button.nextElementSibling;if(!panel.hidden){closeArtwork(button);return;}panel.hidden=false;button.setAttribute('aria-expanded','true');panel.querySelector('.artwork-dismiss').focus();return;}
  const panel=event.target.closest('.artwork-overlay');
  if(panel&&!event.target.closest('a'))closeArtwork(panel.previousElementSibling);
 });

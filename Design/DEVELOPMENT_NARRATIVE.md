@@ -237,3 +237,6 @@ Replace footer-navigation artwork controls with local overlays using canonical a
 
 
 v0.3.02.14: Teaching HTTP regression included closed artwork dismissal buttons in a broad target selector. Separate ordinary controls and explicitly exercise artwork states. Preserve 44px target checks.
+
+
+v0.3.02.15: Replace full hero scrim with compact 360px maximum popover, active-theme credit, outside dismissal and synchronized shared browser checks.

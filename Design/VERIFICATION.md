@@ -259,3 +259,6 @@ Local source build and dependency-free unit suite passed (66 tests). Shared artw
 
 
 v0.3.02.14: Hosted .13 passed 8/9 suites. Local reproduction confirmed hidden dismissal controls return None. Offline HTTP desktop passed Home, Teaching, Research, Games, Publications and About in both themes before timeout. Real HTTP blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Full hosted gate and touch verification pending.
+
+
+v0.3.02.15: Static build and JS syntax passed. 68 unit tests passed in standard and Playwright-free environments. Shared homepage browser contract passed eight injected Chromium cases (1440, 768, 390, 320 widths, both themes; mobile contexts touch-enabled). Verified active/inactive credit visibility, source href, native footer, 44px targets, popover bounds, Escape/focus, close button, content click and outside click. Actual touch taps, external navigation, complete hosted gate and manual visual acceptance remain unverified.

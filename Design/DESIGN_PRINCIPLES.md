@@ -133,3 +133,6 @@ When shared UI is removed, renamed or relocated, audit every regression suite fo
 
 
 State-aware interaction testing: measure conditional controls after activating their intended state; assert closed states separately and report selector, element, viewport and geometry on failure. Do not silently skip hidden controls.
+
+
+**Proportional overlay sizing.** Large content-bearing hero backgrounds use compact anchored, content-sized attribution popovers; show the active artwork credit while retaining complete footer attribution. Preserve image-local overlays elsewhere.

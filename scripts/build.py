@@ -162,9 +162,9 @@ def artwork_credits(page, body, projects):
     if not entries: entries.append('<li>No decorative artwork credits on this page. Scientific figure credits, where present, appear in their captions.</li>')
     return '<details id="artwork-credits" class="artwork-credits"><summary>Image credits</summary><ul>'+''.join(entries)+'</ul></details>'
 
-def artwork_info(records):
+def artwork_info(records, hero=False):
     label=' / '.join(r['title'] for r in records)
-    entries=''.join(f'<p><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}'+(f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else '')+'</p>' for r in records)
+    entries=''.join(f'<p'+(f' data-credit-theme="{esc(r["path"].split("-")[-1].split(".")[0])}"' if hero else '')+f'><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}'+(f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else '')+'</p>' for r in records)
     return f'<button type="button" class="artwork-info" aria-label="Image credits: {esc(label)}" aria-expanded="false" hidden>ⓘ</button><div class="artwork-overlay" hidden>{entries}<button type="button" class="artwork-dismiss">Close credits</button></div>'
 
 def decorate_artwork(page, body, projects):
@@ -187,7 +187,7 @@ def decorate_artwork(page, body, projects):
     if page=='teaching':
         body=re.sub(r'(<div class="unk-player">)(.*?</video>)(.*?</div>)',lambda m:m[1].replace('unk-player','unk-player artwork-local')+m[2]+artwork_info([by_path['unk-lab-poster.webp']])+m[3],body,flags=re.S)
     if page=='home':
-        body=body.replace('<section id="home" class="hero">','<section id="home" class="hero artwork-local">'+artwork_info([r for r in records if r.get('page')=='home']))
+        body=body.replace('<section id="home" class="hero">','<section id="home" class="hero artwork-local">'+artwork_info([r for r in records if r.get('page')=='home'], hero=True))
     return body
 
 def render(page='home'):

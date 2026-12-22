@@ -390,7 +390,10 @@ main .catalog-group>h2{color:var(--heading-major)}
 .artwork-overlay p{margin:0 0 8px;color:#fff!important}.artwork-overlay a{color:#b8d7ff!important;text-decoration:underline}.artwork-dismiss{color:#fff;background:transparent;border:1px solid #b8d7ff;border-radius:4px;min-height:44px;padding:4px 8px;cursor:pointer}
 .research-intro .artwork-local,.teaching-intro .artwork-local{border-radius:12px;overflow:hidden}
 .featured-credit{flex:1}.featured-credit .artwork-overlay{border-radius:11px}
-.hero > .artwork-overlay{border-radius:0}
+/* Large content-bearing hero: compact anchored attribution, not a full scrim. */
+.hero > .artwork-overlay{inset:52px 8px auto auto;width:min(360px,calc(100% - 16px));max-height:calc(100% - 60px);box-sizing:border-box;border-radius:10px;border:1px solid #91a6ba;box-shadow:0 6px 20px #0005}
+.hero > .artwork-overlay [data-credit-theme]{display:none}
+:root[data-theme=dark] .hero > .artwork-overlay [data-credit-theme=dark],:root[data-theme=light] .hero > .artwork-overlay [data-credit-theme=light]{display:block}
 
 .artwork-info:focus-visible,.artwork-credits summary:focus-visible{outline:3px solid #edc66d;outline-offset:3px}
 .footer-inner .artwork-credits{grid-column:1/-1;text-align:left;min-width:0;width:100%;overflow-wrap:anywhere}

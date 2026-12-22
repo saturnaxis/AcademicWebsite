@@ -35,3 +35,12 @@ class ArtworkCreditsTests(unittest.TestCase):
   verify_target(page,target,1440,'open overlay')
   source=(Path(__file__).resolve().parents[1]/'tests/http_browser.py').read_text()
   self.assertIn('verify_artwork_states(page,grid,width)',source)
+
+ def test_hero_theme_credit_contract(self):
+  html=build.render('home')
+  self.assertEqual(html.count('data-credit-theme="dark"'),1)
+  self.assertEqual(html.count('data-credit-theme="light"'),1)
+  self.assertNotIn('data-credit-theme=',build.render('research'))
+  footer=html.split('<footer>')[1].split('</footer>')[0]
+  self.assertIn('PIA14724',footer)
+  self.assertIn('AI-generated hypothetical rocky circumbinary landscape',footer)
