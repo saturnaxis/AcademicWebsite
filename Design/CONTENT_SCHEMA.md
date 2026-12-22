@@ -27,3 +27,6 @@ Non-null figures require exactly path, alt, caption, credit, source_url, source_
 
 ## Planned bibliographic extension (.04 architecture only)
 See PUBLICATION_SYNC.md for allowlisted facts, stable local IDs, bibcode/DOI reconciliation, curated overrides and dated metrics scope. Ordinary bibliographic records will not require postcard summaries; existing strict curated schema and figure validation remain unchanged until .06. Compact cards now include the canonical result (supersedes earlier omission description). No runtime schema change in .04.
+
+## Figure authorization clarification (.09.01)
+Acquisition URL and reuse authority may differ. Record license authority URL and correspondence evidence in review_evidence; source_url identifies actual acquired asset or versioned manuscript. Preserve original license distinctions. Pending candidates stay outside public records. No schema change.

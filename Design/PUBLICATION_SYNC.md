@@ -37,3 +37,7 @@ Future activation requires documented SciX permission, owner-confirmed identity,
 
 ## .08 research projection
 The build consumes validated local publications only. `research_projection` separates total bibliography size from explicitly associated records; unassigned fixture records never create edges, timeline entries or constellation counts. The optional fixture candidate argument is only exercised by tests, not render/build entry points. Theme pages use the same association projection. No metrics are projected into Research. Production promotion and live transport remain disabled. Future assignment of a bibliography-only record requires reviewed local curation; no inferred themes or summaries.
+
+
+## v0.3.03.09.02 — Curated figure acquisition
+Figure acquisition is separate from bibliographic refresh. data/publication-figures.json is an inert curated manifest; DOI lookup may resolve reviewed bibcodes in future. Test graphics resolver response before relying on it; fallback to publisher or exact versioned arXiv asset. Do not forward bearer tokens to external hosts. Future workflow must isolate credentials, bound requests and downloads, reject unsafe archive members, stage candidates privately, require license/credit and correspondence approval, and promote via reviewed changes. Preserve last approved assets on failures; no live requests or workflow changes in this release.

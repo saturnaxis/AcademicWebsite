@@ -95,3 +95,10 @@ Monthly/manual offline workflow and isolated rollback smoke check implemented. L
 
 ## v0.3.03.08
 Research projection separates bibliography size from explicitly associated publications; synthetic candidates remain isolated. Revised figure sequence: .09.01 versioned arXiv source and license audit; .09.02 selection and extraction; .09.03 optimization and provenance; .09.04 approved postcard integration; .10 accessibility and acceptance. No figure import or live synchronization in .08.
+
+## v0.3.03.09.01
+Versioned captions and article-level licenses reviewed; Briseño publisher CC BY 4.0 resolves article-level concern. Source archives and Zenodo inaccessible; repository figure map provides PDF/reproduction leads. .09.02 extraction and correspondence/owner approval next; .09.03 optimization and provenance; .09.04 approved integration; .10 acceptance. No assets approved yet.
+
+
+## v0.3.03.09.02 — Curated figure acquisition
+Revised sequence: .09.02 manifest and private extraction; .09.03 offline reusable acquisition/optimization script with bounded safe archive handling, checksum verification and fixtures; .09.04 separate manual/manifest-triggered figure workflow and permission-gated SciX resolver probe; .09.05 approved postcard integration; .09.06 rendering and acquisition regression; .10.01 navigation audit; .10.02 landing page direct theme links; .10.03 theme page consistency; .10.04 accessibility and navigation depth verification; consolidate only after acceptance. Ordinary builds remain offline and use approved local assets.

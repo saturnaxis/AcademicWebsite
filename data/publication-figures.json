@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "live_acquisition_enabled": false,
+  "figures": [
+    {
+      "publication_id": "briseno-2026-moon-packing",
+      "doi": "10.3847/1538-4357/ae8c33",
+      "scix_bibcode": null,
+      "figure_number": 2,
+      "arxiv_id": "2607.14323v1",
+      "source_url": "https://arxiv.org/src/2607.14323v1",
+      "source_asset": "Figs/logt_ecc_Luna.pdf",
+      "source_tex": "main.tex",
+      "source_sha256": "80aa69983ce632b2a54112aede93a54d365d7c9416ff08081ac3c125d43c5eaf",
+      "archive_sha256": "92edec98c50d54cb5d370d7d17876b385b7e4515e7cb53df51c71682d152d244",
+      "original_format": "pdf",
+      "original_dimensions": "847 x 442 pts",
+      "preview_dimensions": [
+        2000,
+        1044
+      ],
+      "source_priority": [
+        "scix_graphics",
+        "publisher",
+        "arxiv_source"
+      ],
+      "permission_status": "pending_review",
+      "correspondence": "Verified against numbered figure environment in supplied versioned manuscript; publisher artwork comparison not performed.",
+      "license_authority": "publisher CC BY 4.0 (prior audit; matching artwork required)",
+      "credit_review": "Author attribution and third-party exclusions pending"
+    },
+    {
+      "publication_id": "patel-2026-tidally-torn",
+      "doi": "10.3847/1538-3881/ae1b8c",
+      "scix_bibcode": null,
+      "figure_number": 2,
+      "arxiv_id": "2511.03625v1",
+      "source_url": "https://arxiv.org/src/2511.03625v1",
+      "source_asset": "m2plot_4_con.pdf",
+      "source_tex": "tides_arxiv.tex",
+      "source_sha256": "c3ff499f480de8975fccbe390592f3ad090ea0f482157c2cfd1565f1be94c530",
+      "archive_sha256": "f076990ef5ec65f2b487896e9c9c413badb356505d966aab9098f401e85bb7f4",
+      "original_format": "pdf",
+      "original_dimensions": "744.24 x 517.92 pts",
+      "preview_dimensions": [
+        2000,
+        1392
+      ],
+      "source_priority": [
+        "scix_graphics",
+        "publisher",
+        "arxiv_source"
+      ],
+      "permission_status": "pending_review",
+      "correspondence": "Verified against numbered figure environment in supplied versioned manuscript; publisher artwork comparison not performed.",
+      "license_authority": "arXiv CC BY 4.0 (prior audit; figure credits pending)",
+      "credit_review": "Author attribution and third-party exclusions pending"
+    },
+    {
+      "publication_id": "wagner-2025-astrometry",
+      "doi": "10.3847/2041-8213/ae0741",
+      "scix_bibcode": null,
+      "figure_number": 3,
+      "arxiv_id": "2509.13513v1",
+      "source_url": "https://arxiv.org/src/2509.13513v1",
+      "source_asset": "heatmap6.png",
+      "source_tex": "Exomoons.tex",
+      "source_sha256": "e8b49111b39b2e59a0b610120d8553a060fe897cf217d4ce1083d7b68c57518c",
+      "archive_sha256": "208b17e227de084fbecbd20ce8fa1ba78b309da447bab8dcb29e8e8978e2024d",
+      "original_format": "png",
+      "original_dimensions": [
+        3153,
+        3043
+      ],
+      "preview_dimensions": [
+        3153,
+        3043
+      ],
+      "source_priority": [
+        "scix_graphics",
+        "publisher",
+        "arxiv_source"
+      ],
+      "permission_status": "pending_review",
+      "correspondence": "Verified against numbered figure environment in supplied versioned manuscript; publisher artwork comparison not performed.",
+      "license_authority": "arXiv CC BY 4.0 (prior audit; figure credits pending)",
+      "credit_review": "Author attribution and third-party exclusions pending"
+    },
+    {
+      "publication_id": "beichman-2025-worlds-next-door",
+      "doi": "10.3847/2041-8213/adf53f",
+      "scix_bibcode": null,
+      "figure_number": 2,
+      "arxiv_id": "2508.03814v1",
+      "source_url": "https://arxiv.org/src/2508.03814v1",
+      "source_asset": "three_epoch_paper_1.pdf",
+      "source_tex": "main.tex",
+      "source_sha256": "273e53c405d787de4d6c42595baf45b0ae184ae3535677b916610b4c5b793951",
+      "archive_sha256": "254e0df1abbdaafc6624ebbe4cbb40d68dd309941a207fc6dfe8874a00b686bb",
+      "original_format": "pdf",
+      "original_dimensions": "1088.51 x 819.538 pts",
+      "preview_dimensions": [
+        2000,
+        1125
+      ],
+      "source_priority": [
+        "scix_graphics",
+        "publisher",
+        "arxiv_source"
+      ],
+      "permission_status": "pending_review",
+      "correspondence": "Verified against numbered figure environment in supplied versioned manuscript; publisher artwork comparison not performed.",
+      "license_authority": "arXiv CC BY 4.0 (prior audit; figure credits pending)",
+      "credit_review": "JWST/MIRI observatory and data credits pending",
+      "render_warning": "Poppler reported premature end of embedded JPEG data; preview visually inspected, independent renderer comparison required before approval. PDF crop box used by renderer differs from reported page dimensions."
+    }
+  ]
+}

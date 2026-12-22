@@ -26,7 +26,7 @@ class ReleaseNotesTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         version = (root / 'VERSION').read_text().strip()
         headings = re.findall(r'^## v([0-9.]+) — (.+)$', (root / 'CHANGELOG.md').read_text(), re.M)
-        self.assertRegex(version, r'^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.[0-9]{2}(?:\.[0-9]{2})?$', 'Current VERSION must have three or four components')
+        self.assertRegex(version, r'^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.[0-9]{2}(?:\.[0-9]{2}){0,2}$', 'Current VERSION must have three to five components')
         self.assertTrue(headings, 'Missing changelog version headings')
         self.assertEqual(headings[0][0], version)
         if len(version.split('.')) >= 4:

@@ -291,3 +291,11 @@ Reconstructed main archive plus .02 consolidation and .03.01–.03.06 overlays; 
 
 ### v0.3.03.08 local verification
 90/90 unit tests passed (2.303 s), including four isolated research projection tests. Static build and JavaScript syntax passed. Activity browser passed all eight width/theme combinations (1440, 768, 390, 320). HTTP routine browser attempted but blocked by container policy (`ERR_BLOCKED_BY_ADMINISTRATOR` on loopback teaching route); hosted research interaction and full nine-suite regression remain pending. No authenticated API calls or figure imports.
+
+## v0.3.03.09.01
+Initial unit run: 89/90, version contract rejected requested five-component identifier. Updated version policy and regression to permit explicitly planned nested subreleases; milestone classification unchanged. Final unit run: 90/90; static build and JS syntax passed. No new browser suite or hosted run. No assets imported; source archive and Zenodo access blocked.
+
+
+## v0.3.03.09.02 — Curated figure acquisition
+Four archive members verified against numbered TeX figure environments; SHA-256 recorded for archives and original bytes. Three single-page PDFs rendered with Poppler and one PNG copied unchanged; all previews inspected visually. Beichman embedded JPEG warning requires follow-up; no publisher artwork comparison or hosted verification claimed. Candidate files are outside deployable assets. See local test results below.
+Local verification: 91 unittest tests passed; static build passed; manifest not copied to output; selected source filename absent from generated output. Hosted nine-suite acceptance not run.

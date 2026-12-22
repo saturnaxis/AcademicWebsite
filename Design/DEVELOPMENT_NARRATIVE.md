@@ -267,3 +267,10 @@ Added independent scheduled/manual fixture workflow, read-only permissions, conc
 
 ### v0.3.03.08
 Separated research association projection from bibliography size and tested isolated expanded merge candidates. Preserved local records and native visualization fallbacks. Carried forward four versioned arXiv figure candidates and split figure import into four gated subreleases.
+
+## v0.3.03.09.01
+Documented independent acquisition and authorization, four versioned figure candidates and source access limits. No runtime or canonical data changes.
+
+
+## v0.3.03.09.02 — Curated figure acquisition
+Owner supplied four arXiv archives and requested sustainable manifest-driven acquisition. Verified source references and extracted original bytes privately; automated retrieval deferred to separate offline and permission-gated stages. Canonical records and public site remain unchanged.
