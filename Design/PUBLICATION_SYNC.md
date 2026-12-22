@@ -41,3 +41,7 @@ The build consumes validated local publications only. `research_projection` sepa
 
 ## v0.3.03.09.02 — Curated figure acquisition
 Figure acquisition is separate from bibliographic refresh. data/publication-figures.json is an inert curated manifest; DOI lookup may resolve reviewed bibcodes in future. Test graphics resolver response before relying on it; fallback to publisher or exact versioned arXiv asset. Do not forward bearer tokens to external hosts. Future workflow must isolate credentials, bound requests and downloads, reject unsafe archive members, stage candidates privately, require license/credit and correspondence approval, and promote via reviewed changes. Preserve last approved assets on failures; no live requests or workflow changes in this release.
+
+
+### v0.3.03.09.03
+Offline CLI: `python scripts/figure_acquire.py --archives /path/to/archives --output /outside/repository/review`. Install optional requirements-figures.txt and Poppler pdftoppm. No network or credentials. Archive SHA-256 and member SHA-256 required; bounded member counts and sizes; reject traversal, links and duplicates. Atomic per-candidate directories; existing candidates retained, nonzero exit on any failure. Determinism is scoped to fixed renderer/encoder versions; native Poppler version must be pinned before hosted use. No promotion implemented.

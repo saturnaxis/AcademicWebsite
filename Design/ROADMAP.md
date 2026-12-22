@@ -102,3 +102,7 @@ Versioned captions and article-level licenses reviewed; Briseño publisher CC BY
 
 ## v0.3.03.09.02 — Curated figure acquisition
 Revised sequence: .09.02 manifest and private extraction; .09.03 offline reusable acquisition/optimization script with bounded safe archive handling, checksum verification and fixtures; .09.04 separate manual/manifest-triggered figure workflow and permission-gated SciX resolver probe; .09.05 approved postcard integration; .09.06 rendering and acquisition regression; .10.01 navigation audit; .10.02 landing page direct theme links; .10.03 theme page consistency; .10.04 accessibility and navigation depth verification; consolidate only after acceptance. Ordinary builds remain offline and use approved local assets.
+
+
+### v0.3.03.09.03
+.09.03 offline acquisition implemented. .09.04 remains separate workflow and permission-gated resolver probe; no live calls enabled. .09.05 integration only after approval.

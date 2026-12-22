@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.03.09.02 — Scientific postcards and bibliography (in development)
+## v0.3.03.09.03 — Scientific postcards and bibliography (in development)
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
 - Preserve existing website presentation while preparing verified figure selection.
@@ -16,6 +16,8 @@
 - Audit versioned figure captions and license authorities; separate acquisition from authorization and retain pending asset verification.
 
 - Record four verified manuscript figure references and checksums in a disabled acquisition manifest; keep original assets and previews outside the deployable tree.
+
+- Add offline bounded archive extraction, lossless WebP review candidates, independent PDF rendering and isolated failure handling; keep all figures pending.
 
 ## v0.3.02 — Heart of the Lion and visual usability
 - Establish the sourced Leo constellation, fixed stellar anchors, accessible theme selection and local D3/native SVG rendering.

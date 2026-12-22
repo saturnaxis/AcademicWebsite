@@ -274,3 +274,7 @@ Documented independent acquisition and authorization, four versioned figure cand
 
 ## v0.3.03.09.02 — Curated figure acquisition
 Owner supplied four arXiv archives and requested sustainable manifest-driven acquisition. Verified source references and extracted original bytes privately; automated retrieval deferred to separate offline and permission-gated stages. Canonical records and public site remain unchanged.
+
+
+### v0.3.03.09.03
+Implemented manifest-driven offline extraction, independent PDF screening and lossless WebP candidates. All originals retained privately; no canonical records or deployment workflows changed.

@@ -74,3 +74,7 @@ Acquisition audit: all four https://arxiv.org/src/ versioned downloads were inac
 
 ## v0.3.03.09.02 — Curated figure acquisition
 Four supplied versioned archives inspected; each selected asset occurs in the expected numbered figure environment after removing TeX comments. Original bytes and PNG previews are delivered separately for private review; no files under assets/ changed. Manifest records SHA-256, source filename, canonical publication ID, DOI, dimensions and pending permissions. Beichman PDF rendered with embedded JPEG truncation warnings; independent renderer and published comparison required before approval. All four previews visually inspected; publisher artwork correspondence and credit clearance remain pending. No figure is approved by extraction alone.
+
+
+### v0.3.03.09.03
+Offline candidates use lossless WebP, original PNG resolution or PDF crop-box rendering at 2400 px long edge. No recoloring or additional crop. Exact decoded pixel roundtrip verified. Independent MuPDF/Poppler comparisons are screening only; author visual and license approval remain required. Beichman JPEG warnings persist (mean RGB difference 1.9224/255); prior 2000×1125 preview aspect is superseded by 2400×1807 crop-box candidate, pending visual review.
