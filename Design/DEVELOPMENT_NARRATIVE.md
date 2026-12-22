@@ -231,3 +231,6 @@ v0.3.02.11: remove stacked home credits; scope footer disclosure to rendered art
 ## v0.3.02.12
 Hosted v0.3.02.11 failed three suites on removed attribution selectors. Shared browser assertions now check computed hero artwork and native footer disclosure, source and scope, including contextual keyboard activation. No website or workflow changes.
 Contextual credit links now prevent default fragment navigation when the target exists, preserving keyboard focus; native no-JS behavior is unchanged.
+
+### v0.3.02.13
+Replace footer-navigation artwork controls with local overlays using canonical attribution. Preserve footer disclosures and update shared browser assertions in the same change. Project dialog credits use the selected project's canonical metadata.

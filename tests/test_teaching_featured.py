@@ -13,7 +13,7 @@ class FeaturedTeachingTests(unittest.TestCase):
             self.assertIn(f'data-project-detail="{ident}"',html)
             self.assertIn(p['homepage'] or p['repo'],html)
         self.assertIn('href="../teaching/dashboard/"',html)
-        self.assertIn(html,build.render('teaching'))
+        self.assertIn(build.decorate_artwork('teaching',html,projects),build.render('teaching'))
         self.assertNotIn('class="teaching-action-grid"',build.render('teaching/dashboard'))
     def test_invalid_selection(self):
         projects,_=build.load()

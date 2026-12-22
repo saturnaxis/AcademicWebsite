@@ -162,8 +162,33 @@ def artwork_credits(page, body, projects):
     if not entries: entries.append('<li>No decorative artwork credits on this page. Scientific figure credits, where present, appear in their captions.</li>')
     return '<details id="artwork-credits" class="artwork-credits"><summary>Image credits</summary><ul>'+''.join(entries)+'</ul></details>'
 
-def artwork_info(label):
-    return f'<a class="artwork-info" href="#artwork-credits" aria-label="{esc(label)} — image credits">ⓘ</a>'
+def artwork_info(records):
+    label=' / '.join(r['title'] for r in records)
+    entries=''.join(f'<p><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}'+(f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else '')+'</p>' for r in records)
+    return f'<button type="button" class="artwork-info" aria-label="Image credits: {esc(label)}" aria-expanded="false" hidden>ⓘ</button><div class="artwork-overlay" hidden>{entries}<button type="button" class="artwork-dismiss">Close credits</button></div>'
+
+def decorate_artwork(page, body, projects):
+    records=json.loads(read('data/artwork-credits.json'))
+    by_path={r['path']:r for r in records}
+    by_path.update({p['artwork']['path'].split('/')[-1]:{'title':p['title'],'credit':p['artwork']['credit']} for p in projects if p.get('artwork')})
+    # Do not nest interactive controls inside featured project launch links.
+    def wrap(m):
+        tag=m.group(0); path=re.search(r'src="[^" ]*/([^/" ]+)"',tag)
+        if not path or path[1] not in by_path:return tag
+        return '<div class="artwork-local">'+tag+artwork_info([by_path[path[1]]])+'</div>'
+    # Featured links retain their launch behavior; move credit controls outside the anchor.
+    def featured(m):
+        link=m.group(0); path=re.search(r'src="[^" ]*/([^/" ]+)"',link)
+        if not path or path[1] not in by_path:return link
+        return '<div class="artwork-local featured-credit">'+link+artwork_info([by_path[path[1]]])+'</div>'
+    body=re.sub(r'<a class="teaching-feature-link"[^>]*>.*?</a>',featured,body,flags=re.S)
+    # Skip featured images already handled above.
+    body=re.sub(r'<div class="artwork-local featured-credit">.*?</a>.*?</div></div>|<img\b[^>]*>',lambda m:m.group(0) if m.group(0).startswith('<div') else wrap(m),body,flags=re.S)
+    if page=='teaching':
+        body=re.sub(r'(<div class="unk-player">)(.*?</video>)(.*?</div>)',lambda m:m[1].replace('unk-player','unk-player artwork-local')+m[2]+artwork_info([by_path['unk-lab-poster.webp']])+m[3],body,flags=re.S)
+    if page=='home':
+        body=body.replace('<section id="home" class="hero">','<section id="home" class="hero artwork-local">'+artwork_info([r for r in records if r.get('page')=='home']))
+    return body
 
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' or page.startswith('research/') else '../';cards=[]
@@ -204,10 +229,7 @@ def render(page='home'):
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     body=body.replace('@@CARDS@@','\n'.join(cards))
     credits=artwork_credits(page,body,projects)
-    if page=='home':
-        body=body.replace('<section id="home" class="hero">','<section id="home" class="hero">'+artwork_info('Header artwork'))
-    if page=='research' or page=='research/circumbinary-planets':
-        body=body.replace('<figure><img','<figure class="credited-portrait">'+artwork_info('Creative portrait')+'<img',1)
+    body=decorate_artwork(page,body,projects)
     result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None

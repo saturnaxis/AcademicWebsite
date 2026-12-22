@@ -116,7 +116,10 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-group').textContent=p.group||'';
   $('#project-group').hidden=!p.group;
   const image=$('#project-image'), fallback=root+'assets/images/tile-'+p.category+'.svg';
-  image.onerror=()=>{image.onerror=null;image.alt='';image.src=fallback;};
+  const artButton=image.parentElement.querySelector('.artwork-info');
+  artButton.hidden=!p.artwork;artButton.setAttribute('aria-expanded','false');artButton.nextElementSibling.hidden=true;
+  $('#project-art-credit').textContent=p.artwork?.credit||'';
+  image.onerror=()=>{image.onerror=null;image.alt='';image.src=fallback;artButton.hidden=true;artButton.nextElementSibling.hidden=true;};
   image.alt=p.artwork?.alt||'';
   image.src=p.artwork?root+p.artwork.path:fallback;
   image.hidden=false;
@@ -164,7 +167,7 @@ window.addEventListener('hashchange',openContactFromHash);
 openContactFromHash();
 // Optional project artwork falls back to the local category illustration on failure.
 $$('img[data-fallback]').forEach(img=>{
-  const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt='';delete img.dataset.fallback;}};
+  const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt='';delete img.dataset.fallback;const button=img.closest('.artwork-local')?.querySelector(':scope > .artwork-info');if(button){button.hidden=true;button.nextElementSibling.hidden=true;button.dataset.unavailable='true';}}};
   img.addEventListener('error',fallback,{once:true});
   if(img.complete && !img.naturalWidth)fallback();
 });
@@ -209,10 +212,22 @@ document.querySelectorAll('.unk-media video').forEach(video=>{
  sync();
 });
 
-// Open the native disclosure when a contextual credit link is activated.
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href="#artwork-credits"]');
-  if (!link) return;
-  const credits = document.getElementById('artwork-credits');
-  if (credits) { event.preventDefault(); credits.open = true; credits.querySelector('summary').focus(); }
+// Image-local attribution; footer disclosures remain native without JS.
+function initArtwork(scope=document){
+ scope.querySelectorAll('.artwork-info:not(.dialog-art .artwork-info):not([data-unavailable])').forEach(button=>{button.hidden=false;});
+}
+function closeArtwork(button){
+ button.nextElementSibling.hidden=true;button.setAttribute('aria-expanded','false');button.focus();
+}
+initArtwork();
+document.addEventListener('click',event=>{
+ const button=event.target.closest('.artwork-info');
+ if(button){event.preventDefault();const panel=button.nextElementSibling;panel.hidden=false;button.setAttribute('aria-expanded','true');panel.querySelector('.artwork-dismiss').focus();return;}
+ const panel=event.target.closest('.artwork-overlay');
+ if(panel&&!event.target.closest('a'))closeArtwork(panel.previousElementSibling);
 });
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return;
+ const panel=event.target.closest('.artwork-local')?.querySelector(':scope > .artwork-overlay:not([hidden])');
+ if(panel){event.preventDefault();event.stopPropagation();closeArtwork(panel.previousElementSibling);}
+},true);

@@ -253,3 +253,6 @@ Local verification: 63 unit tests passed with and without Playwright; 16 targete
 
 ## v0.3.02.12
 66 unit tests passed in clean venv and standard environment. Static build and JS syntax passed. Header suite passed Home and Teaching across both themes and four widths before local timeout. Initial browser tests exposed fragment navigation overriding disclosure focus; prevent default only when the disclosure exists, preserving native fallback. Real HTTP blocked by local administrator policy. Full header, theme and HTTP acceptance pending.
+
+### v0.3.02.13
+Local source build and dependency-free unit suite passed (66 tests). Shared artwork browser contract now verifies actual hero background, native footer disclosure, local overlay, source link, Escape and focus restoration. Theme suite completed Home and Teaching before execution timeout; full header/theme runs incomplete. Real HTTP navigation blocked by local administrator policy. Hosted full gate and visual review remain required. Persistent MP4 not present in source-only reconstruction.

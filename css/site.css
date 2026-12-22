@@ -381,10 +381,31 @@ main .catalog-group>h2{color:var(--heading-major)}
 
 /* Contextual decorative artwork attribution. */
 .hero,.credited-portrait{position:relative}
-.artwork-info{position:absolute;right:8px;top:8px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#101d30;color:#fff!important;border:1px solid #fff;text-decoration:none;font-size:1.25rem}
+.artwork-local{position:relative;display:block;min-width:0}
+.hero.artwork-local{display:block}
+.artwork-info{position:absolute;right:4px;top:4px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#fff!important;text-shadow:0 1px 4px #000,0 0 5px #000;font-size:1.45rem;cursor:pointer}
+.artwork-info[hidden],.artwork-overlay[hidden]{display:none!important}
+@media(hover:hover) and (pointer:fine){.artwork-info{opacity:0}.artwork-local:hover > .artwork-info,.artwork-local:focus-within > .artwork-info{opacity:1}}
+.artwork-overlay{position:absolute;inset:0;z-index:4;background:rgba(10,18,30,.96);color:#fff!important;border-radius:inherit;padding:12px;overflow:auto;cursor:pointer;font-size:.85rem;line-height:1.4;overscroll-behavior:contain}
+.artwork-overlay p{margin:0 0 8px;color:#fff!important}.artwork-overlay a{color:#b8d7ff!important;text-decoration:underline}.artwork-dismiss{color:#fff;background:transparent;border:1px solid #b8d7ff;border-radius:4px;min-height:44px;padding:4px 8px;cursor:pointer}
+.research-intro .artwork-local,.teaching-intro .artwork-local{border-radius:12px;overflow:hidden}
+.featured-credit{flex:1}.featured-credit .artwork-overlay{border-radius:11px}
+.hero > .artwork-overlay{border-radius:0}
+
 .artwork-info:focus-visible,.artwork-credits summary:focus-visible{outline:3px solid #edc66d;outline-offset:3px}
 .footer-inner .artwork-credits{grid-column:1/-1;text-align:left;min-width:0;width:100%;overflow-wrap:anywhere}
 .artwork-credits summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;width:fit-content}
 .artwork-credits ul{margin:0 0 12px;padding-left:24px}
 .artwork-credits li{margin-block:6px}
 .artwork-credits:target{outline:2px solid #edc66d;outline-offset:3px}
+
+.teaching-feature .artwork-info{margin:0;padding:0;border:0;background:transparent;color:#fff!important;border-radius:0;font-weight:400}
+.teaching-feature .artwork-dismiss{margin:0;background:transparent;color:#fff;border:1px solid #b8d7ff}
+.teaching-intro > .artwork-local{width:fit-content}
+.featured-credit{display:flex;flex-direction:column}
+@media(max-width:480px){.featured-credit > .artwork-info{right:auto;left:calc(38% - 44px);top:0}}
+
+.unk-media > .artwork-local{width:fit-content;max-width:100%;margin:auto;border-radius:8px}
+.unk-player.artwork-local{border-radius:8px}
+.project-art > .artwork-local{height:100%}
+.artwork-overlay{overflow-wrap:anywhere}

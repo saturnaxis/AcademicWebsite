@@ -11,7 +11,7 @@ class ArtworkCreditsTests(unittest.TestCase):
    for text,expected in [('PIA14724','home'),('Wizard-inspired','research'),('Tatooine-inspired','research/circumbinary-planets'),('Teaching caricature','teaching')]:
     self.assertEqual(text.lower() in footer.lower(),page==expected,(page,text))
  def test_native_disclosure(self):
-  html=build.render('home');self.assertIn('<details id="artwork-credits"',html);self.assertIn('<summary>Image credits</summary>',html);self.assertIn('href="#artwork-credits"',html)
+  html=build.render('home');self.assertIn('<details id="artwork-credits"',html);self.assertIn('<summary>Image credits</summary>',html);self.assertIn('class="artwork-info"',html);self.assertIn('class="artwork-overlay" hidden',html)
  def test_browser_contract(self):
   root=Path(__file__).resolve().parents[1]
   for path in (root/'tests').glob('*.py'):
