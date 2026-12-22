@@ -106,3 +106,7 @@ Revised sequence: .09.02 manifest and private extraction; .09.03 offline reusabl
 
 ### v0.3.03.09.03
 .09.03 offline acquisition implemented. .09.04 remains separate workflow and permission-gated resolver probe; no live calls enabled. .09.05 integration only after approval.
+
+
+## v0.3.03.09.04
+Workflow and offline contracts implemented; hosted verification and private review channel remain pending. .09.05 approved postcard integration remains gated by reuse and visual acceptance; .09.06 regression and .10 navigation unchanged.

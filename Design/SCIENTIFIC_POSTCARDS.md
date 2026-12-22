@@ -78,3 +78,7 @@ Four supplied versioned archives inspected; each selected asset occurs in the ex
 
 ### v0.3.03.09.03
 Offline candidates use lossless WebP, original PNG resolution or PDF crop-box rendering at 2400 px long edge. No recoloring or additional crop. Exact decoded pixel roundtrip verified. Independent MuPDF/Poppler comparisons are screening only; author visual and license approval remain required. Beichman JPEG warnings persist (mean RGB difference 1.9224/255); prior 2000×1125 preview aspect is superseded by 2400×1807 crop-box candidate, pending visual review.
+
+
+## v0.3.03.09.04
+Review candidates remain nonpublic. GitHub Actions artifacts in public repositories are not private; real candidate uploads are restricted to private repositories. Use local acquisition for the current public repository until a private review channel or reuse approval exists. Approved assets will be committed by reviewed human change with checksums and credits, not promoted by automation.

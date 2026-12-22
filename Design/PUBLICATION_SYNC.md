@@ -45,3 +45,7 @@ Figure acquisition is separate from bibliographic refresh. data/publication-figu
 
 ### v0.3.03.09.03
 Offline CLI: `python scripts/figure_acquire.py --archives /path/to/archives --output /outside/repository/review`. Install optional requirements-figures.txt and Poppler pdftoppm. No network or credentials. Archive SHA-256 and member SHA-256 required; bounded member counts and sizes; reject traversal, links and duplicates. Atomic per-candidate directories; existing candidates retained, nonzero exit on any failure. Determinism is scoped to fixed renderer/encoder versions; native Poppler version must be pinned before hosted use. No promotion implemented.
+
+
+## v0.3.03.09.04
+Dedicated sync-figures.yml runs synthetic checks on manifest/tool changes and manual dispatch. Explicit manual arXiv acquisition is restricted to private repositories; fixed versioned URLs, no redirects, 20-second socket timeout, 64 MiB per archive, maximum 20 entries and existing archive/asset checksums. SciX graphics URL builder is prepared; live probe always raises, workflow job is hard-disabled and no token is read. Bibcodes, response schema and terms remain unverified. No ordinary build network dependency.

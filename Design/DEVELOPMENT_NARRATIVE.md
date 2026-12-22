@@ -278,3 +278,7 @@ Owner supplied four arXiv archives and requested sustainable manifest-driven acq
 
 ### v0.3.03.09.03
 Implemented manifest-driven offline extraction, independent PDF screening and lossless WebP candidates. All originals retained privately; no canonical records or deployment workflows changed.
+
+
+## v0.3.03.09.04
+Added separate read-only figure workflow with manifest path filters, manual private-repository acquisition, isolated short-lived artifacts and no automatic promotion. Python renderer versions remain pinned; Ubuntu Poppler upstream version is checked, not a byte-identical OS package lock. Public repository acquisition remains blocked to avoid exposing unapproved figures.

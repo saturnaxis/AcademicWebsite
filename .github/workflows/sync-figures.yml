@@ -1,0 +1,69 @@
+name: Verify scientific figure synchronization
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/publication-figures.json
+      - scripts/figure_acquire.py
+      - scripts/figure_sync.py
+      - requirements-figures.txt
+      - tests/test_figure_acquire.py
+      - tests/test_figure_sync.py
+      - .github/workflows/sync-figures.yml
+  workflow_dispatch:
+    inputs:
+      acquire_arxiv:
+        description: Acquire reviewed arXiv candidates (private repository only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: academicwebsite-figure-sync
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned Python renderers and verify Poppler version
+        run: |
+          python -m pip install -r requirements-figures.txt
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pdftoppm -v 2>&1 | grep -E '^pdftoppm version 24\.02\.0$'
+      - name: Verify offline contracts
+        run: |
+          python -m unittest discover -s tests -p 'test_figure*.py' -v
+      - name: Stage real candidates only in private repositories
+        if: github.event_name == 'workflow_dispatch' && inputs.acquire_arxiv && github.event.repository.private
+        run: python -m scripts.figure_sync --output "$RUNNER_TEMP/figure-review"
+      - name: Upload restricted review candidates
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.acquire_arxiv && github.event.repository.private
+        uses: actions/upload-artifact@v6
+        with:
+          name: figure-review-${{ github.run_id }}
+          path: ${{ runner.temp }}/figure-review
+          retention-days: 3
+          if-no-files-found: warn
+      - name: Explain public repository restriction
+        if: github.event_name == 'workflow_dispatch' && inputs.acquire_arxiv && !github.event.repository.private
+        run: |
+          echo 'Real review artifacts are disabled on public repositories.'
+          exit 1
+  scix-probe:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Disabled credential boundary
+        env:
+          SCIX_API_TOKEN: ${{ secrets.SCIX_API_TOKEN }}
+        run: exit 1
