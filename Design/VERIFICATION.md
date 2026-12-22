@@ -316,3 +316,24 @@ Reconstructed .09.04 plus roadmap overlay. Static build, 97 unit tests and JS sy
 
 ### v0.3.03.09.06
 97/97 unit tests passed after version/documentation changes; static build and JS syntax passed. Focused offline Chromium (explicit /usr/bin/chromium override after managed browser missing) passed eight homepage width/theme configurations, 18 research mode configurations and 36 theme-page configurations on .09.05 frontend (unchanged in .09.06). Network resources blocked in these tests; native SVG fallback exercised, not hosted D3 integration. Generated homepage and Research pages contain no figure/img within scientific postcards. All four candidate hashes and exact pixel comparisons passed; see FIGURE_ACCEPTANCE.md. Hosted nine-suite, full-resolution author review, reuse clearance and approved-figure responsive tests remain pending. No live SciX calls, workflow changes or deployment.
+
+### Author figure acceptance — 2026-12-22
+
+Briseño Figure 2, Patel Figure 2 and Beichman Figure 2 received explicit visual and selection approval. Beichman’s current rendering was visually accepted despite the recorded JPEG warning. Wagner Figure 3 remains pending. All four reuse gates remain pending; no public promotion authorized. See `Design/FIGURE_ACCEPTANCE.md` for the current register. This documentation-only decision does not change VERSION or prior test results.
+
+## Author selection revision — 2026-12-22
+
+Wagner et al. Figure 1 replaces Figure 3 (historical candidate only). Selection approved by author; visual fidelity approval and reuse authorization remain pending. Supplied arXiv 2509.13513v1, Exomoons.tex first active figure environment, label orbit, asset f1.png, 2882 × 1028 pixels. Two panels illustrate an intentionally exaggerated hypothetical 30 Earth-mass moon around a Saturn-mass planet and the actual-scale zoom; not an observed moon. Archive checksum matched; original SHA-256 `c3b7015d99be0fea2f60d4e3af953fa588e635a86c9f83befe4937215221a396`; lossless WebP decoded RGBA pixels exactly match source; candidate SHA-256 `662a1a52c078b9cde4ef470f292d6b22b8abc1378d4ead098bcae56d3499f796`. Publisher correspondence, license and credit clearance not newly verified. Prior Figure 3 review results are historical and do not transfer. Other three author approvals unchanged. No public promotion; VERSION unchanged.
+
+## Final author visual and selection acceptance — 2026-12-22
+
+The author explicitly approved Wagner et al. Figure 1 for visual fidelity and selection. This completes author acceptance for the four active candidates and supersedes earlier pending author statuses.
+
+| Active candidate | Author selection and visual fidelity | Reuse authorization |
+|---|---|---|
+| Briseño et al. Figure 2 | Approved | Pending |
+| Patel et al. Figure 2 | Approved | Pending |
+| Wagner et al. Figure 1 | Approved | Pending |
+| Beichman et al. Figure 2 | Approved, including current rendering despite JPEG warning | Pending |
+
+Wagner Figure 3 is historical only. Retain Beichman JPEG diagnostics in provenance. Author approval is not reuse clearance; publisher correspondence, applicable licenses and credits still require verification. No public promotion authorized. Preserve text-only fallbacks, canonical records, disabled live SciX requests and strict deployment gates. Research navigation work may proceed independently. VERSION remains 0.3.03.09.06. Documentation-only update; no executable changes or new regression results.
