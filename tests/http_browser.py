@@ -13,7 +13,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
@@ -78,7 +78,7 @@ def check_page(page,base,name,width,theme,offline=False):
     expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
     expect(footer.get_by_role('link',name='GitHub',exact=True)).to_have_attribute('href','https://github.com/saturnaxis')
     for target in [*links.all(),page.locator('.header [data-contact]'),page.locator('#theme-toggle'),*footer.locator('a:visible,button:visible').all()]:
-        r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+        verify_target(page,target,width,'visible navigation or course control')
     # Explicitly trigger lazy loading before requiring successful decoding.
     for img in page.locator('img:visible').all():
         img.scroll_into_view_if_needed()
@@ -155,8 +155,9 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(grid.locator('.teaching-feature')).to_have_count(4)
         expect(grid.locator('.teaching-dashboard-tile')).to_have_attribute('href','../teaching/dashboard/')
         assert grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")== (5 if width>1000 else 2 if width>480 else 1)
-        for target in grid.locator('a,button').all():
-            r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+        for target in grid.locator('a:not(.artwork-overlay a),button:not(.artwork-info):not(.artwork-dismiss)').all():
+            verify_target(page,target,width,'featured project control')
+        verify_artwork_states(page,grid,width)
         for opener in grid.locator('[data-project-detail]').all():
             dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'featured teaching')
             expect(dialog.locator('#project-launch')).to_have_attribute('data-launch',opener.get_attribute('data-project-detail'))
@@ -182,7 +183,7 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(courses.locator('.course-resource')).to_have_count(0)
         expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
         for target in courses.locator('a').all():
-            r=target.bounding_box();assert r and r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5,r
+            verify_target(page,target,width,'visible navigation or course control')
 
     if name=='teaching/dashboard/':
         cards=page.locator('.project-card');expect(cards).to_have_count(14)

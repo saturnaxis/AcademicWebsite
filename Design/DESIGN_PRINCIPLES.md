@@ -130,3 +130,6 @@ Contextual artwork attribution: decorative credits are page-scoped, accessible i
 When shared UI is removed, renamed or relocated, audit every regression suite for affected selectors and behavioral assumptions. Replace obsolete assertions with equivalent or stronger checks; verify actual behavior rather than retaining dummy markup.
 
 **Image-local decorative attribution.** Prefer a single circled information glyph on hover or keyboard focus, visible on touch devices. Open credits over the associated artwork without changing layout; dismiss by click or Escape, preserve source links and restore focus. Native page-scoped footer credits remain available without JavaScript. Scientific captions remain visible.
+
+
+State-aware interaction testing: measure conditional controls after activating their intended state; assert closed states separately and report selector, element, viewport and geometry on failure. Do not silently skip hidden controls.

@@ -234,3 +234,6 @@ Contextual credit links now prevent default fragment navigation when the target 
 
 ### v0.3.02.13
 Replace footer-navigation artwork controls with local overlays using canonical attribution. Preserve footer disclosures and update shared browser assertions in the same change. Project dialog credits use the selected project's canonical metadata.
+
+
+v0.3.02.14: Teaching HTTP regression included closed artwork dismissal buttons in a broad target selector. Separate ordinary controls and explicitly exercise artwork states. Preserve 44px target checks.

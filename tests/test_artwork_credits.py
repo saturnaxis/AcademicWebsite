@@ -22,3 +22,16 @@ class ArtworkCreditsTests(unittest.TestCase):
   for mode in ('light','dark'):
    self.assertTrue((root/'assets/images'/f'kepler16-{mode}.webp').is_file())
    self.assertIn(f'--hero-art-{mode}:url', (root/'css/site.css').read_text())
+
+ def test_state_aware_featured_contract(self):
+  from unittest.mock import Mock
+  from browser_support import verify_target
+  page=Mock(viewport_size={'width':1440,'height':900}); target=Mock()
+  target.bounding_box.return_value=None; target.is_visible.return_value=False
+  target.evaluate.return_value='<button>Close credits</button>'
+  with self.assertRaisesRegex(AssertionError,'Close credits'):
+   verify_target(page,target,1440,'closed overlay')
+  target.bounding_box.return_value={'x':10,'width':44,'height':44}
+  verify_target(page,target,1440,'open overlay')
+  source=(Path(__file__).resolve().parents[1]/'tests/http_browser.py').read_text()
+  self.assertIn('verify_artwork_states(page,grid,width)',source)

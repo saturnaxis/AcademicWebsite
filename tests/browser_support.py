@@ -101,3 +101,43 @@ def verify_home_artwork(page, theme, *, embedded=False):
     panel.locator('.artwork-dismiss').click()
     expect(panel).not_to_be_visible()
     expect(credits.locator('ul')).not_to_be_visible()
+
+
+def verify_target(page, target, width, state):
+    """Measure a control only in its intended active state, with useful diagnostics."""
+    rect = target.bounding_box()
+    assert rect and rect['width'] >= 44 and rect['height'] >= 44 and rect['x'] >= 0 and rect['x'] + rect['width'] <= width + .5, (
+        f'{state}: viewport={page.viewport_size}; selector={target}; visible={target.is_visible()}; '
+        f'box={rect}; element={target.evaluate("e=>e.outerHTML.slice(0,500)")}')
+
+
+def verify_artwork_states(page, scope, width):
+    from playwright.sync_api import expect
+    for info in scope.locator('.artwork-info').all():
+        panel = info.locator('xpath=following-sibling::*[1]')
+        expect(panel).not_to_be_visible()
+        if info.get_attribute('data-unavailable') == 'true':
+            expect(info).not_to_be_visible()
+            continue  # Failed image has no displayed artwork to credit.
+        expect(info).to_be_visible()
+        if page.evaluate("matchMedia('(hover:hover) and (pointer:fine)').matches"):
+            info.locator('..').hover()
+            expect(info).to_have_css('opacity', '1')
+            verify_target(page, info, width, 'artwork hover')
+        if page.evaluate("matchMedia('(pointer:coarse)').matches"):
+            expect(info).to_have_css('opacity', '1')
+            verify_target(page, info, width, 'artwork touch')
+        info.focus()
+        expect(info).to_have_css('opacity', '1')
+        verify_target(page, info, width, 'artwork focus/touch')
+        info.press('Enter')
+        expect(panel).to_be_visible()
+        dismiss = panel.locator('.artwork-dismiss')
+        verify_target(page, dismiss, width, 'open artwork overlay')
+        expect(dismiss).to_be_focused()
+        page.keyboard.press('Escape')
+        expect(panel).not_to_be_visible()
+        expect(info).to_be_focused()
+        info.click()
+        dismiss.click()
+        expect(panel).not_to_be_visible()

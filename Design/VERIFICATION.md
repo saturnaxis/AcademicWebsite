@@ -256,3 +256,6 @@ Local verification: 63 unit tests passed with and without Playwright; 16 targete
 
 ### v0.3.02.13
 Local source build and dependency-free unit suite passed (66 tests). Shared artwork browser contract now verifies actual hero background, native footer disclosure, local overlay, source link, Escape and focus restoration. Theme suite completed Home and Teaching before execution timeout; full header/theme runs incomplete. Real HTTP navigation blocked by local administrator policy. Hosted full gate and visual review remain required. Persistent MP4 not present in source-only reconstruction.
+
+
+v0.3.02.14: Hosted .13 passed 8/9 suites. Local reproduction confirmed hidden dismissal controls return None. Offline HTTP desktop passed Home, Teaching, Research, Games, Publications and About in both themes before timeout. Real HTTP blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Full hosted gate and touch verification pending.
