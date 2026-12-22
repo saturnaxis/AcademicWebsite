@@ -128,15 +128,20 @@ def publication_title(record):
     href=scix_url(record.get('bibcode'))
     return scholarly_anchor(record['title'],href) if href else escape(record['title'])
 
-def postcard(record, root='', compact=False):
+def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True):
     """Render a validated publication; optional media are ordinary links, never embeds."""
     e=lambda v:escape(str(v),quote=True)
-    r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{publication_title(r)}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
+    variant=variant or ('condensed' if compact else 'full')
+    check(variant in ('condensed','contextual','full') and heading in (3,4,5),'Invalid postcard presentation')
+    r=record; s=r['summary']; f=r['figure']; ident_attr=f' id="paper-{e(r["id"])}"' if anchor else ''
+    parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h{heading} class="postcard-title">{publication_title(r)}</h{heading}><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
     if f is not None: validate_figure(f)
     if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])} · {e(f["license"])} · Changes: {e(f["modifications"])}</span><span>Source: {e(f["source_figure"])}</span></figcaption></figure>')
-    for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h4>{label}</h4><p>{e(s[key])}</p></div>')
-    parts.append(f'<div class="postcard-question postcard-result"><h4>Main result</h4><p>{e(r["result"])}</p></div>')
+    if variant=='full':
+        for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
+    parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
     links=[scholarly_anchor(label,href) for k,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if (href:=scholarly_links(r).get(k))]
+    if variant!='full': links.append(f'<button type="button" data-paper-detail="{e(r["id"])}" aria-label="View research: {e(r["title"])}" hidden>View research</button>')
     if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
     return ''.join(parts)+'</article>'
 
@@ -227,14 +232,7 @@ def research_theme_page(data, projects, theme_id):
     parts.append('<h2>Selected recent publications</h2>')
     papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
     if papers:
-        parts.append('<ul>')
-        for p in papers:
-            label=publication_title(p)
-            actions=scholarly_links(p)
-            for key, name in [('publication','Read paper'),('scix','SciX'),('software','Software')]:
-                if key in actions: label+=' — '+scholarly_anchor(name,actions[key])
-            parts.append(f'<li>{label} ({p["year"]})</li>')
-        parts.append('</ul>')
+        parts.append('<div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
     else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')
     parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></section>')
     return ''.join(parts)

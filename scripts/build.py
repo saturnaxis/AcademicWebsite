@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scholarly_links, scix_url
-from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_theme_cards, research_theme_page
+from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_theme_cards, research_theme_page, postcard
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
@@ -232,6 +232,15 @@ def render(page='home'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
     body=body.replace('@@CARDS@@','\n'.join(cards))
+    if page in ('home','research'):
+        records=load_content(projects)['publications']
+        ids=({h['target'] for h in load_content(projects)['highlights'] if h['kind']=='publications'} if page=='home' else {p['id'] for p in leo_graph(projects)['papers']})
+        for p in records:
+            if p['id'] not in ids: continue
+            body+=f'<template id="paper-detail-{esc(p["id"])}">{postcard(p,root,anchor=False)}</template>'
+            if page=='research':
+                body+=f'<template id="paper-preview-{esc(p["id"])}">{postcard(p,root,variant="contextual",heading=5,anchor=False)}</template>'
+
     credits=artwork_credits(page,body,projects)
     body=decorate_artwork(page,body,projects)
     result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)

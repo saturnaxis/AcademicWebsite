@@ -432,3 +432,17 @@ main .catalog-group>h2{color:var(--heading-major)}
 .artwork-overlay{overflow-wrap:anywhere}
 .artwork-dismiss{min-width:44px}
 .scientific-postcard h3 a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+
+/* Shared scientific postcard presentation variants. */
+.scientific-postcard .postcard-title{color:var(--heading-major);font-size:1.12rem;line-height:1.35;margin:0}
+.scientific-postcard .postcard-title a{color:inherit;text-decoration:underline}
+.scientific-postcard [data-paper-detail]{min-height:44px;min-width:44px;padding:6px 12px;border:1px solid var(--pc-rule);border-radius:6px;background:var(--pc-action);color:var(--pc-action-ink);font-weight:600;cursor:pointer}
+.scientific-postcard [data-paper-detail]:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
+.scientific-postcard[data-postcard-variant="contextual"]{padding:14px;margin-block:10px;gap:8px}
+.scientific-postcard[data-postcard-variant="condensed"] img,.scientific-postcard[data-postcard-variant="contextual"] img{max-height:180px}
+.theme-postcards{display:grid;gap:20px;margin-block:16px}
+#paper-dialog{width:min(92vw,760px)}
+#paper-dialog .close{width:44px;height:44px}
+#paper-dialog .scientific-postcard p{margin:0}
+#leo-topic-content li:has(.scientific-postcard){list-style:none}
+#leo-topic-content ul:has(.scientific-postcard){padding-inline-start:0}

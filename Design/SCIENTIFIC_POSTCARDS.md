@@ -82,3 +82,10 @@ Offline candidates use lossless WebP, original PNG resolution or PDF crop-box re
 
 ## v0.3.03.09.04
 Review candidates remain nonpublic. GitHub Actions artifacts in public repositories are not private; real candidate uploads are restricted to private repositories. Use local acquisition for the current public repository until a private review channel or reuse approval exists. Approved assets will be committed by reviewed human change with checksums and credits, not promoted by automation.
+
+## Owner-directed presentation hierarchy (2026-12-22)
+Home: four condensed recent research entries, with optional approved thumbnail, title, brief main finding and full detail action. Research landing: contextual previews in all three visualization modes; no standalone duplicate highlights. Theme pages and shared expanded dialog: full postcard with three questions, main result, approved figure/caption and available resource links. Publications: bibliographic records only. Reuse canonical records and shared components; omit unapproved figures and unavailable actions. See ROADMAP.md for implementation and acceptance.
+
+
+### v0.3.03.09.05
+The shared static renderer emits condensed and contextual main-result cards and full three-question cards. Inert templates provide contextual previews and full dialogs without duplicating canonical records. Existing scholarly links remain available without JavaScript. The shared modal lifecycle restores focus. Pending figure manifest entries are not rendered; canonical null figures remain text-only.

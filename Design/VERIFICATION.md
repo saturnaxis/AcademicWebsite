@@ -309,3 +309,7 @@ Local verification: 91 unittest tests passed; static build passed; manifest not 
 Local verification uses installed Pillow 12.3.0, PyMuPDF 1.26.7 and Poppler 25.06.0. Hosted workflow expects Ubuntu 24.04 Poppler 24.02.0; hosted execution, package availability and real arXiv network behavior not verified. No live SciX calls or hosted deployment performed.
 
 Local static build and 97/97 unittest checks passed; node syntax checks for site.js and leo.js passed. Existing deployment workflows and canonical publication data unchanged.
+
+
+### v0.3.03.09.05
+Reconstructed .09.04 plus roadmap overlay. Static build, 97 unit tests and JS syntax passed. Homepage injected Chromium checks passed at four widths in both themes. Focused offline Chromium checks passed all three research modes and six theme pages at 1440, 390 and 320 pixels in both themes, including dialog focus restoration and native SVG fallback. Full HTTP suite blocked by administrator on Teaching; broader offline suite timed out after passing Research at desktop in both themes. Hosted nine-suite verification, physical devices and scientific figure approval remain pending. No handoff or deployment.

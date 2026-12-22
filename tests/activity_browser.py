@@ -36,11 +36,19 @@ with sync_playwright() as p:
      page.keyboard.press('Tab')
      link.focus()
      assert link.evaluate("e=>getComputedStyle(e).outlineStyle==='solid' && parseFloat(getComputedStyle(e).outlineWidth)>=3")
+   for paper in papers.all():
+    expect(paper).to_have_attribute('data-postcard-variant','condensed')
+    expect(paper.locator('.postcard-question')).to_have_count(1)
+    opener=paper.locator('[data-paper-detail]'); opener.focus(); opener.press('Enter')
+    dialog=page.locator('#paper-dialog'); expect(dialog).to_be_visible()
+    expect(dialog.locator('.postcard-question')).to_have_count(4)
+    expect(dialog.locator('[data-close]')).to_be_focused()
+    page.keyboard.press('Escape'); expect(dialog).not_to_be_visible(); expect(opener).to_be_focused()
    assert page.locator('#recent-activity [id^=paper-]').count()==4
    assert page.locator('#recent-activity img').count()==0
    assert page.locator('.home-dashboard .cat-mark').count()==0
    assert page.locator('.home-dashboard .category').count()==4
-   authors=page.locator('.postcard-authors').all_text_contents()
+   authors=page.locator('#recent-activity .postcard-authors').all_text_contents()
    assert len(authors)==4 and sum(a.endswith('et al.') for a in authors)==2
    assert 'Wagner, K., Douglas, E., Ertel, S., Grattan, K., et al.' in authors
    if width>700:

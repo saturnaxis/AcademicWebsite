@@ -110,3 +110,22 @@ Revised sequence: .09.02 manifest and private extraction; .09.03 offline reusabl
 
 ## v0.3.03.09.04
 Workflow and offline contracts implemented; hosted verification and private review channel remain pending. .09.05 approved postcard integration remains gated by reuse and visual acceptance; .09.06 regression and .10 navigation unchanged.
+
+## Owner-directed organization and visual roadmap (2026-12-22)
+This plan supersedes the remaining .09.05–.10 scopes above; it does not change VERSION or claim implementation. Desktop audit observed deployed .09.03 at 1363 × 936; mobile and hosted acceptance remain pending.
+
+| Subrelease | Scope and acceptance target |
+|---|---|
+| 0.3.03.09.05 | Condense four homepage research entries to title, brief main finding, optional approved thumbnail and detail action; retain Teaching/Games activity. Research landing page has contextual previews in constellation, network and timeline, not a standalone duplicate highlights section. Dedicated theme pages use full postcards; shared expanded dialog and canonical publication data. Publications stays bibliographic. Text-only fallback for unapproved figures. |
+| 0.3.03.09.06 | Verify figure correspondence, credits, reuse and author visual approval, Beichman independent render comparison, legibility, aspect ratio, responsive postcard variants and accessible dialog behavior. No unapproved assets in public output. |
+| 0.3.03.10.01 | Audit actual navigation paths, spacing, theme tiles, duplicate Regulus label, faint network edges, sparse timeline, theme page consistency and mobile layouts; establish measurable baseline and acceptance checklist. |
+| 0.3.03.10.02 | Compact introduction and wizard portrait whitespace; place all six direct theme links near top, before optional visualization; reuse Teaching-style tinted tile surfaces and subtle depth; target two clicks from homepage to primary theme content. Preserve deep links and software catalog. |
+| 0.3.03.10.03 | Remove duplicate Regulus contextual label, improve network edge contrast in both themes, improve sparse timeline/empty states without inventing records; retain right-facing Leo, native SVG fallback and local D3. Theme pages retain shared navigation/theme controls, related project tiles, full postcards and hide empty guide sections. |
+| 0.3.03.10.04 | Verify all six theme routes, all three modes, both themes, desktop/tablet/phone, keyboard/focus restoration, contrast, navigation depth, no duplicate landing-page highlights, figure fallback and existing nine hosted browser suites. |
+| 0.3.03 | Consolidate only after author acceptance and hosted regression verification; explicitly document any approved deferrals. |
+
+Figure synchronization hosted verification, public-repository review policy, renderer parity and authenticated SciX permission/response remain unresolved gates. No live requests or automatic promotion; ordinary builds remain offline. Text-only layout work may proceed without figure clearance, but public figure integration may not. No change to later milestones.
+
+
+### v0.3.03.09.05 implementation
+Shared condensed, contextual and full postcards implemented; .09.06 remains figure acceptance and regression. Navigation and visualization polish remain in .10.01–.10.04.

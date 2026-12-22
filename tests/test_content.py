@@ -42,7 +42,9 @@ class ContentTests(unittest.TestCase):
   from scripts.content import load, recent_activity
   data=load(self.projects); h=recent_activity(data,self.projects)
   self.assertEqual(h.count('id="paper-'),4)
-  self.assertEqual(h.count('Why do I care?'),4)
+  self.assertEqual(h.count('Why do I care?'),0)
+  self.assertEqual(h.count('data-postcard-variant="condensed"'),4)
+  self.assertEqual(h.count('data-paper-detail='),4)
   self.assertEqual(h.count('class="scientific-postcard"'),4)
   self.assertEqual(h.count('class="activity-resource"'),2)
   self.assertEqual(h.count('Main result'),4)

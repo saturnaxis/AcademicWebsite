@@ -46,9 +46,10 @@ def check_research(page, base, name, theme):
     for p in papers:
         from scripts.publication_merge import scholarly_links, scix_url
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
-        expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software')] if key in scholarly_links(p))
-    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('li a').all()]
+        expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if key in scholarly_links(p))
+    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('li a, .theme-postcards a').all()]
     assert actual==expected,(ident,actual,expected)
+    expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(sum(not record.get(k) for k in ('projects','references')))
     expect(main.get_by_text('No papers from the current recent-publication selection are assigned to this theme yet.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← All research themes','research/'),('Publications and bibliographic resources','publications/')]:
@@ -112,6 +113,7 @@ def check_page(page,base,name,width,theme,offline=False):
             for key,index in [('projects',0),('references',1)]:
                 expected=[PROJECTS[i]['title'] for i in record.get(key,[])]
                 expect(detail.locator('section').nth(index).locator('li a')).to_have_text(expected)
+            expect(detail.locator('.scientific-postcard[data-postcard-variant="contextual"]')).to_have_count(sum(t in p['themes'] for p in PAPERS))
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         controls.locator('[data-leo-select="algieba"]').click()
         related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
@@ -130,6 +132,12 @@ def check_page(page,base,name,width,theme,offline=False):
         # Offline checks reuse the document across themes; reset the retained filter.
         page.locator('#leo-year').select_option('all')
         expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in data['papers']))
+        network_paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
+        network_paper.click()
+        expect(page.locator('#leo-publication-details .scientific-postcard')).to_have_count(1)
+        opener=page.locator('#leo-publication-details [data-paper-detail]')
+        verify_open(page,page.locator('#paper-dialog'),opener,'network postcard')
+        page.keyboard.press('Escape'); verify_closed(page,page.locator('#paper-dialog'),opener,'network postcard')
         page.locator('#leo-year').select_option(str(data['years'][0]))
         count=sum(p['year']==data['years'][0] for p in data['papers'])
         expect(page.locator('#leo-mode-status')).to_contain_text(f'{count} of {data["publication_total"]}')
@@ -138,7 +146,7 @@ def check_page(page,base,name,width,theme,offline=False):
         paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
         paper.focus(); paper.press('Enter')
         expect(paper).to_have_attribute('aria-pressed','true')
-        expect(page.locator('#leo-publication-details h4')).to_have_text(next(p['title'] for p in data['papers'] if p['id']==paper.get_attribute('data-paper')))
+        expect(page.locator('#leo-publication-details .postcard-title')).to_have_text(next(p['title'] for p in data['papers'] if p['id']==paper.get_attribute('data-paper')))
         page.locator('#leo-clear-selection').click()
         expect(page.locator('#leo-mode-graph button[aria-pressed=true]')).to_have_count(0)
         modes.locator('[data-mode="constellation"]').click()

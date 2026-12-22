@@ -282,3 +282,10 @@ Implemented manifest-driven offline extraction, independent PDF screening and lo
 
 ## v0.3.03.09.04
 Added separate read-only figure workflow with manifest path filters, manual private-repository acquisition, isolated short-lived artifacts and no automatic promotion. Python renderer versions remain pinned; Ubuntu Poppler upstream version is checked, not a byte-identical OS package lock. Public repository acquisition remains blocked to avoid exposing unapproved figures.
+
+## 2026-12-22 — Research organization decision
+Owner requested roadmap update to avoid duplicate Home/Research highlights and address desktop visual audit findings. Adopt condensed Home entries, contextual Research previews and full theme-page postcards. Schedule direct theme navigation, compact portrait spacing, tile depth, Regulus label cleanup, network contrast and timeline empty states in existing .10 subreleases. Documentation only; VERSION unchanged, implementation and hosted verification pending.
+
+
+### v0.3.03.09.05
+Implemented the approved division of homepage, interactive research and theme-page publication content. No standalone Research highlights section, canonical metadata edits, figure promotion or workflow changes.

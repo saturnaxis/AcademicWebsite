@@ -96,6 +96,19 @@ $$('dialog').forEach(d=>{
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d);}});
 });
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
+// Delegation also supports previews inserted by the research visualizations.
+function enablePaperDetails(scope=document){
+  scope.querySelectorAll('[data-paper-detail]').forEach(b=>{b.hidden=false;});
+}
+enablePaperDetails();
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-paper-detail]');
+  if(!button || document.querySelector('dialog[open]'))return;
+  const template=document.getElementById('paper-detail-'+button.dataset.paperDetail);
+  if(!template)return;
+  $('#paper-dialog-body').replaceChildren(template.content.cloneNode(true));
+  openDialog($('#paper-dialog'),button);
+});
 $$('[data-course-detail]').forEach(button=>button.addEventListener('click',()=>{
   const dialog=$('#course-dialog'), template=document.getElementById('course-detail-'+button.dataset.courseDetail);
   if(!template || document.querySelector('dialog[open]'))return;

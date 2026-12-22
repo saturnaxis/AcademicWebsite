@@ -1,6 +1,7 @@
 # Changelog
 
-## v0.3.03.09.04 — Scientific postcards and bibliography (in development)
+## v0.3.03.09.05 — Scientific postcards and bibliography (in development)
+- Implement condensed homepage, contextual visualization and full theme-page scientific postcards with shared accessible detail dialogs; retain text-only pending figures.
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
 - Preserve existing website presentation while preparing verified figure selection.
