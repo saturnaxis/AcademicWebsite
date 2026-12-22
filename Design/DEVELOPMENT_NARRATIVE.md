@@ -227,3 +227,7 @@ v0.3.02.10: alternative visualization usability and site-wide heading hierarchy;
 
 
 v0.3.02.11: remove stacked home credits; scope footer disclosure to rendered artwork and add contextual links.
+
+## v0.3.02.12
+Hosted v0.3.02.11 failed three suites on removed attribution selectors. Shared browser assertions now check computed hero artwork and native footer disclosure, source and scope, including contextual keyboard activation. No website or workflow changes.
+Contextual credit links now prevent default fragment navigation when the target exists, preserving keyboard focus; native no-JS behavior is unchanged.

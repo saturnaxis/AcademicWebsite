@@ -250,3 +250,6 @@ Local verification: 63 unit tests passed with and without Playwright; 16 targete
 
 ## v0.3.02.11
 65 unit tests passed; static build and JS syntax passed. Native disclosure keyboard/touch and overflow checks passed for home, teaching, research and circumbinary pages at four widths in both themes (32 cases). Existing footer browser suite completed home then timed out; full hosted gate pending.
+
+## v0.3.02.12
+66 unit tests passed in clean venv and standard environment. Static build and JS syntax passed. Header suite passed Home and Teaching across both themes and four widths before local timeout. Initial browser tests exposed fragment navigation overriding disclosure focus; prevent default only when the disclosure exists, preserving native fallback. Real HTTP blocked by local administrator policy. Full header, theme and HTTP acceptance pending.

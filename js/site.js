@@ -214,5 +214,5 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href="#artwork-credits"]');
   if (!link) return;
   const credits = document.getElementById('artwork-credits');
-  if (credits) { credits.open = true; credits.querySelector('summary').focus(); }
+  if (credits) { event.preventDefault(); credits.open = true; credits.querySelector('summary').focus(); }
 });

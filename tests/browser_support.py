@@ -54,3 +54,43 @@ def choose_theme(page, theme):
         button.click()
     expect(button).to_have_attribute('data-preference',theme)
     expect(button).to_have_accessible_name(__import__('re').compile('Color theme: '+theme.capitalize()))
+
+
+def verify_home_artwork(page, theme, *, embedded=False):
+    """Check actual artwork selection and the replacement attribution contract."""
+    import base64
+    from pathlib import Path
+    from playwright.sync_api import expect
+    root = Path(__file__).resolve().parents[1]
+    def asset(mode):
+        path = root / 'assets/images' / f'kepler16-{mode}.webp'
+        assert path.is_file()
+        return ('data:image/webp;base64,' + base64.b64encode(path.read_bytes()).decode()
+                if embedded else path.name)
+    background = page.locator('.hero').evaluate('e => getComputedStyle(e).backgroundImage')
+    assert asset(theme) in background, f'Wrong hero artwork for {theme}'
+    assert asset('dark' if theme == 'light' else 'light') not in background
+    credits = page.locator('footer #artwork-credits')
+    summary = credits.locator('summary')
+    expect(summary).to_be_visible()
+    expect(summary).to_have_text('Image credits')
+    expect(credits.locator('ul')).not_to_be_visible()
+    summary.focus()
+    page.keyboard.press('Enter')
+    expect(credits).to_have_attribute('open', '')
+    expect(credits.locator('ul')).to_be_visible()
+    for text in ('NASA/JPL-Caltech (PIA14724)', 'AI-generated hypothetical rocky circumbinary landscape', 'Professional portrait'):
+        expect(credits).to_contain_text(text)
+    for text in ('wizard-inspired', 'Tatooine-inspired', 'Teaching caricature'):
+        assert text.lower() not in credits.inner_text().lower()
+    expect(credits.locator('a[href="https://photojournal.jpl.nasa.gov/catalog/PIA14724"]')).to_be_visible()
+    page.keyboard.press('Enter')
+    expect(credits.locator('ul')).not_to_be_visible()
+    info = page.locator('.hero .artwork-info')
+    expect(info).to_be_visible()
+    info.focus()
+    page.keyboard.press('Enter')
+    expect(credits.locator('ul')).to_be_visible()
+    expect(summary).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(credits.locator('ul')).not_to_be_visible()

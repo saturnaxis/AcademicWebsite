@@ -125,3 +125,6 @@ Content H2 headings use theme-aware blue and H3 headings gold; semantic hierarch
 
 
 Contextual artwork attribution: decorative credits are page-scoped, accessible in native footer disclosures, and do not interrupt artwork. Scientific figure credits remain visible in captions.
+
+## Regression contract synchronization
+When shared UI is removed, renamed or relocated, audit every regression suite for affected selectors and behavioral assumptions. Replace obsolete assertions with equivalent or stronger checks; verify actual behavior rather than retaining dummy markup.

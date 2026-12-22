@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options
+from browser_support import choose_theme, chromium_options, verify_home_artwork
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -19,8 +19,7 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
     assert select.bounding_box()['height']>=44
     if name=='home':
-     expect(page.locator('[data-art-'+theme+']')).to_be_visible()
-     expect(page.locator('[data-art-'+('light' if theme=='dark' else 'dark')+']')).not_to_be_visible()
+     verify_home_artwork(page, theme)
     page.locator('[data-contact]').first.click();expect(page.locator('#contact-dialog')).to_be_visible();page.keyboard.press('Escape');expect(page.locator('#contact-dialog')).not_to_be_visible()
    choose_theme(page,'system');page.emulate_media(color_scheme='light');expect(page.locator('html')).to_have_attribute('data-theme','light');page.emulate_media(color_scheme='dark');expect(page.locator('html')).to_have_attribute('data-theme','dark');page.close()
   print('PASS',name,'both themes, four viewports',flush=True)

@@ -13,7 +13,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
@@ -228,8 +228,7 @@ def check_page(page,base,name,width,theme,offline=False):
         assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
-        expect(page.locator('[data-art-'+theme+']')).to_be_visible()
-        expect(page.locator('[data-art-'+('dark' if theme=='light' else 'light')+']')).not_to_be_visible()
+        verify_home_artwork(page, theme, embedded=offline)
 
 def run(base,viewports=VIEWPORTS):
     with sync_playwright() as p:

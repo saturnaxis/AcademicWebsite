@@ -12,3 +12,13 @@ class ArtworkCreditsTests(unittest.TestCase):
     self.assertEqual(text.lower() in footer.lower(),page==expected,(page,text))
  def test_native_disclosure(self):
   html=build.render('home');self.assertIn('<details id="artwork-credits"',html);self.assertIn('<summary>Image credits</summary>',html);self.assertIn('href="#artwork-credits"',html)
+ def test_browser_contract(self):
+  root=Path(__file__).resolve().parents[1]
+  for path in (root/'tests').glob('*.py'):
+   if path==Path(__file__): continue
+   self.assertNotIn('data-art'+'-',path.read_text(),path.name)
+  for name in ('http_browser','header_browser','theme_browser'):
+   self.assertIn('verify_home_artwork(page, theme', (root/'tests'/f'{name}.py').read_text())
+  for mode in ('light','dark'):
+   self.assertTrue((root/'assets/images'/f'kepler16-{mode}.webp').is_file())
+   self.assertIn(f'--hero-art-{mode}:url', (root/'css/site.css').read_text())
