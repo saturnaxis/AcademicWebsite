@@ -1,11 +1,13 @@
 # Changelog
 
-## v0.3.03.03 — Scientific postcards (in development)
+## v0.3.03.04 — Scientific postcards and bibliography (in development)
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
 - Preserve existing website presentation while preparing verified figure selection.
 - Require reviewed scientific figure provenance and retain text-only cards until assets and permissions are verified.
 - Give scientific postcards a distinct light and dark exhibit style, visible main results and accessible scholarly actions.
+
+- Plan monthly SciX bibliography and personal metrics synchronization with curated research content and complementary scholarly links.
 
 ## v0.3.02 — Heart of the Lion and visual usability
 - Establish the sourced Leo constellation, fixed stellar anchors, accessible theme selection and local D3/native SVG rendering.

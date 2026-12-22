@@ -276,3 +276,6 @@ Static build passed; prebuilt Python unit suite 70/70 passed; site.js and leo.js
 
 ## v0.3.03.03
 Static build and 70 Python unit tests passed; site.js and leo.js syntax passed. Local Chromium activity_browser passed light/dark at 1440, 768, 390 and 320 CSS px, including existing aligned action rows, no overflow, 44px action height, focus, and new computed text contrast >=4.5:1 on scientific cards, visible results, distinct resource classes and surface/accent checks. Desktop screenshots inspected in both themes. No new full nine-suite or hosted run; real scientific figure layout and owner visual acceptance pending.
+
+## v0.3.03.04
+Reconstructed supplied main archive plus consolidated .02 and .03.01–.03.03 patches; VERSION confirmed .03.03 before edits. Exact current hosted commit parity not independently established. Documentation-only .04: static build passed, prebuilt Python unit suite 70/70 (1.044 s), site.js and leo.js syntax passed. No new browser run, authenticated API calls, live sync or deployment. Policy approval and owner identity reconciliation pending; .03 hosted/visual acceptance remains outstanding.

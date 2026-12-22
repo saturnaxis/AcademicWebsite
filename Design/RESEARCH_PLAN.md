@@ -49,3 +49,6 @@ All four architecture subreleases are consolidated locally. Historical notes abo
 
 ## v0.3.02.01
 Research introduction and static right-facing Leo framework now precede the existing canonical theme links and software catalog. See RESEARCH_CONSTELLATION.md for coordinate sources and provisional assignments. No publication weights or D3 runtime yet.
+
+## Bibliography-first revision (.04)
+Use the reviewed canonical SciX-derived collection for future research views; only explicitly curated theme associations count toward graph memberships. Unclassified accepted papers remain bibliography-only. Preserve selected-scope labels until integration; personal metrics only on Publications. See PUBLICATION_SYNC.md and ROADMAP.md for revised sequence.

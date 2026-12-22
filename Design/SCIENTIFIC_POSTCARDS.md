@@ -42,3 +42,6 @@ Strict provenance validation implemented in scripts/content.py, including render
 
 ## .03 implementation and revised sequence
 Static compact cards now display the existing canonical result, grouped questions, blue titles, gold headings, secondary metadata, theme-specific surfaces and shadows, and 44px scholarly links. Resource cards use a separate class and neutral surface. No figure or publication metadata changes. .04 is approved figure selection/import when primary materials and permissions are available; .05 integrates theme and visualization surfaces; .06 performs final acceptance. Do not treat absent figures as approved or block useful text-only styling. Standard/detail integration remains pending.
+
+## .04 bibliography-first revision
+PUBLICATION_SYNC.md supersedes the previous sequence. Preserve current postcard visual identity and curated content. Future titles and SciX actions link to SciX, Read paper to DOI, Software to verified repositories; external links open securely in new tabs. Missing identifiers omit actions. Figure import moves to .09 subject to materials and permission; research integration .08, acceptance .10. No rendering change in .04.

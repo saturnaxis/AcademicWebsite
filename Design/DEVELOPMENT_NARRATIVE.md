@@ -252,3 +252,6 @@ Extend strict figure provenance validation and visible caption metadata; preserv
 
 ## v0.3.03.03
 Owner screenshot audit identified generic bordered text in dark mode. Implemented intentionally distinct dark and light scholarly surfaces, accent hierarchy, grouped questions, canonical main result, accessible actions and neutral resource cards. No scientific assets or canonical records changed. Revised sequence avoids five-component versioning and defers figure import until verified materials arrive.
+
+## v0.3.03.04
+Owner selected SciX-only personal bibliography and metrics, monthly/manual refresh, existing SCIX_API_TOKEN secret, complementary SciX/DOI/software destinations. Reviewed official terms; recurring storage and redistribution require clarification before activation. Documented identity reconciliation, allowlist, atomic fallback, curated merge and independent data lifecycle. No runtime, data, workflow or asset changes; figure import deferred.

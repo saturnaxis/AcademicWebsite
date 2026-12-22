@@ -24,3 +24,6 @@ v0.3.03.01: current publication schema and validator unchanged. SCIENTIFIC_POSTC
 
 ## v0.3.03.02 figure schema
 Non-null figures require exactly path, alt, caption, credit, source_url, source_figure, license, license_url, permission_status, modifications, review_evidence, review_date. All are nonempty strings except license_url may be null for explicit permission without a public license URL. CC-* requires HTTPS license URL; source_url is HTTPS; review_date is ISO calendar date. Only approved status is accepted; pending/denied candidates stay in development documentation. Local existing image paths are required. Validation checks structure, not truth of rights claims; human review remains mandatory. Caption displays credit, license, changes and figure identifier. Existing CSS preserves aspect ratio.
+
+## Planned bibliographic extension (.04 architecture only)
+See PUBLICATION_SYNC.md for allowlisted facts, stable local IDs, bibcode/DOI reconciliation, curated overrides and dated metrics scope. Ordinary bibliographic records will not require postcard summaries; existing strict curated schema and figure validation remain unchanged until .06. Compact cards now include the canonical result (supersedes earlier omission description). No runtime schema change in .04.
