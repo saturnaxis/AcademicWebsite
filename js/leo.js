@@ -56,6 +56,7 @@
     parent.append(card);
   }
   function section(label, entries, empty, render) {
+    if (!entries.length) return;
     const block = document.createElement('section');
     const heading = document.createElement('h4'); heading.textContent = label; block.append(heading);
     if (!entries.length) {
@@ -117,7 +118,8 @@
     label.textContent = item.name;
     group.addEventListener("pointerenter", () => { hint.textContent = item.label; });
     group.addEventListener("pointerleave", () => { hint.textContent = selectedLabel; });
-    group.append(hit, tip, label);
+    group.append(hit, tip);
+    if (item.role !== 'center') group.append(label);
     svg.append(group);
     group.addEventListener('click', () => select(item));
     marks.set(item.id, group);
@@ -157,7 +159,7 @@
       preview(details,p.id);
       paragraph(p.themes.map(t => data.details[t].title).join(' · '));
     } else if (t) {
-      paragraph(t.description); paragraph(`${data.counts[t.theme]} explicitly associated papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
+      paragraph(t.description); paragraph(`${data.papers.filter(p=>p.themes.includes(t.theme) && (year.value==='all' || String(p.year)===year.value)).length} explicitly associated papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
       for (const paper of data.papers.filter(p=>p.themes.includes(t.theme) && (year.value==='all' || String(p.year)===year.value))) preview(details,paper.id);
     } else paragraph('Choose a publication or research topic to see its details.');
   }
@@ -192,16 +194,22 @@
       const left=document.createElement('div'), right=document.createElement('div');
       left.className='leo-network-column'; right.className='leo-network-column';
       for (const [column,label] of [[left,'Publications'],[right,'Research topics']]) { const h=document.createElement('h4');h.textContent=label;column.append(h); }
-      for (const p of data.papers) {const slot=document.createElement('div');slot.className='leo-network-slot'; const b=node(shortTitle(p)+' ('+p.year+')','paper',p.id); b.hidden=!papers.includes(p);slot.append(b);left.append(slot);}
+      for (const p of papers) {const slot=document.createElement('div');slot.className='leo-network-slot'; const b=node(shortTitle(p)+' ('+p.year+')','paper',p.id);slot.append(b);left.append(slot);}
       for (const t of themes) {const slot=document.createElement('div');slot.className='leo-network-slot';slot.append(node(t.label,'topic',t.theme));right.append(slot);}
       const drawing=element('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none','aria-hidden':'true'});
       drawing.classList.add('leo-network-lines');
       for (const p of papers) for (const t of p.themes) {const edge=element('line',{x1:0,y1:0,x2:100,y2:100,class:'leo-mode-edge'});edge.dataset.paper=p.id;edge.dataset.topic=t;drawing.append(edge);}
       graph.append(left,drawing,right);
-      const position=()=>{if(!drawing.isConnected)return;const rect=drawing.getBoundingClientRect();if(!rect.height)return;for(const edge of drawing.children){const a=left.querySelector('[data-paper="'+edge.dataset.paper+'"]').getBoundingClientRect(),b=right.querySelector('[data-topic="'+edge.dataset.topic+'"]').getBoundingClientRect();attributes(edge,{y1:100*(a.top+a.height/2-rect.top)/rect.height,y2:100*(b.top+b.height/2-rect.top)/rect.height});}};
-      requestAnimationFrame(position); if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(!drawing.isConnected)observer.disconnect();else position();});observer.observe(graph); networkObserver=observer;}
+      const position=()=>{if(!drawing.isConnected)return;const rect=drawing.getBoundingClientRect();if(!rect.height)return;for(const edge of drawing.children){const a=left.querySelector('[data-paper="'+edge.dataset.paper+'"]').getBoundingClientRect(),b=right.querySelector('[data-topic="'+edge.dataset.topic+'"]').getBoundingClientRect();attributes(edge,{x1:100*(a.left+a.width/2-rect.left)/rect.width,x2:100*(b.left+b.width/2-rect.left)/rect.width,y1:100*(a.top+a.height/2-rect.top)/rect.height,y2:100*(b.top+b.height/2-rect.top)/rect.height});}};
+      requestAnimationFrame(position); if(window.ResizeObserver){const observer=new ResizeObserver(()=>{if(!drawing.isConnected)observer.disconnect();else position();});observer.observe(graph); observer.observe(left); observer.observe(right); for(const b of graph.querySelectorAll("button")) observer.observe(b); networkObserver=observer;}
     } else {
-      for(const t of themes){const lane=document.createElement('section');lane.className='leo-time-lane';lane.append(node(t.label,'topic',t.theme));const years=document.createElement('div');years.className='leo-time-years';for(const y of data.years){const cell=document.createElement('div');const h=document.createElement('strong');h.textContent=y;cell.append(h);for(const p of data.papers.filter(p=>p.year===y&&p.themes.includes(t.theme))){const slot=document.createElement('div');const b=node(shortTitle(p),'paper',p.id);b.hidden=!papers.includes(p);slot.append(b);cell.append(slot);}years.append(cell);}lane.append(years);graph.append(lane);}
+      for(const t of themes){
+        const lane=document.createElement('section');lane.className='leo-time-lane';lane.append(node(t.label,'topic',t.theme));
+        const associated=papers.filter(p=>p.themes.includes(t.theme));
+        if(!associated.length){const empty=document.createElement('p');empty.className='leo-time-empty';empty.textContent='No featured papers in this selection.';lane.append(empty);}
+        else {const years=document.createElement('div');years.className='leo-time-years';for(const y of data.years.filter(y=>associated.some(p=>p.year===y))){const cell=document.createElement('div');const h=document.createElement('strong');h.textContent=y;cell.append(h);for(const p of associated.filter(p=>p.year===y)){const slot=document.createElement('div');slot.append(node(shortTitle(p),'paper',p.id));cell.append(slot);}years.append(cell);}lane.append(years);}
+        graph.append(lane);
+      }
     }
     list.textContent=mode==='network'?'Lines connect featured publications to their research topics. Highlighted nodes and lines show the current selection.':'Each lane represents a research topic. A paper can appear in multiple lanes; empty lanes do not imply an absence of research.';
     updateSelection();

@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.03.10.04 — Research verification (in development)
+- Verify local Research presentation and widen compact wizard attribution popover; retain outstanding hosted and author acceptance gates.
+
+## v0.3.03.10.03 — Research visualization and theme polish (in development)
+- Remove duplicate central label, strengthen network edges, compact filtered timeline and render nonempty resource tiles.
+
+## v0.3.03.10.02 — Research landing layout (in development)
+- Compact the landing portrait and move direct theme navigation above Leo; reuse Teaching tile surfaces and preserve leaf pages.
+
+## v0.3.03.10.01 — Research visual architecture audit (in development)
+- Document measured Research baseline, six theme routes and acceptance criteria for .10.02–.10.04; preserve all author figure approvals and pending reuse gates. No frontend changes.
+
 ## v0.3.03.09.06 — Scientific postcards and bibliography (in development)
 - Recheck private figure checksums, manuscript correspondence and pixel fidelity; record unresolved reuse and author approval gates; retain text-only postcards.
 - Implement condensed homepage, contextual visualization and full theme-page scientific postcards with shared accessible detail dialogs; retain text-only pending figures.

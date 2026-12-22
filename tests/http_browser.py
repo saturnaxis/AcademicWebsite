@@ -38,7 +38,7 @@ def check_research(page, base, name, theme):
     expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
     assert urljoin(base+name,nav.get_by_role('link',name='Research',exact=True).get_attribute('href'))==base+'research/'
     main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
-    expect(main.get_by_role('heading',level=2)).to_have_text(['Related research projects','Research guides and methods','Selected recent publications'])
+    expect(main.get_by_role('heading',level=2)).to_have_text([title for key,title in [('projects','Related research projects'),('references','Research guides and methods')] if record.get(key)] + (['Selected recent publications'] if any(ident in p['themes'] for p in PAPERS) else []))
     expected=[]
     for key in ('projects','references'):
         expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
@@ -47,10 +47,10 @@ def check_research(page, base, name, theme):
         from scripts.publication_merge import scholarly_links, scix_url
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if key in scholarly_links(p))
-    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('li a, .theme-postcards a').all()]
+    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards a').all()]
     assert actual==expected,(ident,actual,expected)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
-    expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(sum(not record.get(k) for k in ('projects','references')))
+    expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('No papers from the current recent-publication selection are assigned to this theme yet.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← All research themes','research/'),('Publications and bibliographic resources','publications/')]:
         link=main.get_by_role('link',name=label,exact=True)

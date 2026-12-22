@@ -60,21 +60,21 @@
       "publication_id": "wagner-2025-astrometry",
       "doi": "10.3847/2041-8213/ae0741",
       "scix_bibcode": null,
-      "figure_number": 3,
+      "figure_number": 1,
       "arxiv_id": "2509.13513v1",
       "source_url": "https://arxiv.org/src/2509.13513v1",
-      "source_asset": "heatmap6.png",
+      "source_asset": "f1.png",
       "source_tex": "Exomoons.tex",
-      "source_sha256": "e8b49111b39b2e59a0b610120d8553a060fe897cf217d4ce1083d7b68c57518c",
+      "source_sha256": "c3b7015d99be0fea2f60d4e3af953fa588e635a86c9f83befe4937215221a396",
       "archive_sha256": "208b17e227de084fbecbd20ce8fa1ba78b309da447bab8dcb29e8e8978e2024d",
       "original_format": "png",
       "original_dimensions": [
-        3153,
-        3043
+        2882,
+        1028
       ],
       "preview_dimensions": [
-        3153,
-        3043
+        2882,
+        1028
       ],
       "source_priority": [
         "scix_graphics",

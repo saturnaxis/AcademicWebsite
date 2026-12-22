@@ -153,3 +153,16 @@ The author explicitly approved Wagner et al. Figure 1 for visual fidelity and se
 | Beichman et al. Figure 2 | Approved, including current rendering despite JPEG warning | Pending |
 
 Wagner Figure 3 is historical only. Retain Beichman JPEG diagnostics in provenance. Author approval is not reuse clearance; publisher correspondence, applicable licenses and credits still require verification. No public promotion authorized. Preserve text-only fallbacks, canonical records, disabled live SciX requests and strict deployment gates. Research navigation work may proceed independently. VERSION remains 0.3.03.09.06. Documentation-only update; no executable changes or new regression results.
+
+
+## v0.3.03.10.01
+Research architecture baseline complete; see RESEARCH_VISUAL_AUDIT.md for measurable .10.02–.10.04 acceptance targets. All four author figure approvals retained; reuse pending. Next .10.02 layout only.
+
+## v0.3.03.10.02 — Landing layout implementation
+Moved six canonical theme links into a named section before Leo; scoped compact portrait to landing only, reused Teaching surface/shadow tokens, added 44px link height and static order regression. Local generated HTML measurements (1440/768/390/320): intro heights 268/268/392/448 px, portrait heights 216/216/132/132 px, initial grid tops 670/722/852/936 px with local D3 harness. All eight layout configurations met height and overflow targets. Static build, JS syntax and 98 Python tests passed. Focused postcard run reached all six mode configurations and 17 of 18 leaf-width configurations before environment timeout; final solar-system 320px check and hosted suites pending. Image loading and credit overlay visual usability at reduced portrait size, measured contrast and author acceptance remain pending. No changes to canonical records, figure approvals, reuse gates, leaf styling or visualization code. Next .10.03 visualization and leaf polish.
+
+## v0.3.03.10.03 — Research visualization and leaf polish
+Implemented single Regulus label, stronger aligned network edges, compact filtered timeline and nonempty resource tiles. Static build, JS syntax, 98 Python tests and 16 focused D3/native browser configurations passed. See RESEARCH_VISUAL_AUDIT.md for measured scope and remaining .10.04 gates. Figure approvals and separate reuse gates unchanged.
+
+## v0.3.03.10.04 — Local Research acceptance
+See RESEARCH_VISUAL_AUDIT.md for local matrix, contrast, compact portrait credit correction and exact remaining gates. Static build, 98 Python tests, 56 route overflow/fallback checks, 16 focused and 16 extended visualization configurations, 8 credit checks and 16 software dialog checks passed. Hosted regression, author visual acceptance and separate figure reuse disposition remain pending; do not consolidate yet.

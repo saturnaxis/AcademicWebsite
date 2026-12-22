@@ -223,16 +223,14 @@ def research_theme_page(data, projects, theme_id):
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"><figcaption>Tatooine-inspired creative portrait; not a scientific visualization.</figcaption></figure></div>'
     for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
-        parts.append(f'<h2>{title}</h2>')
-        if not r.get(key): parts.append('<p>No dedicated resources in the current catalog.</p>'); continue
-        parts.append('<ul>')
+        if not r.get(key): continue
+        parts.append(f'<h2>{title}</h2><div class="research-resource-grid">')
         for ref in r[key]:
-            p=catalog[ref]; parts.append(f'<li><a href="{e(p["homepage"] or p["repo"])}">{e(p["title"])}</a> — {e(p["description"])}</li>')
-        parts.append('</ul>')
-    parts.append('<h2>Selected recent publications</h2>')
+            p=catalog[ref]; parts.append(f'<article><h3><a href="{e(p["homepage"] or p["repo"])}">{e(p["title"])}</a></h3><p>{e(p["description"])}</p></article>')
+        parts.append('</div>')
     papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
     if papers:
-        parts.append('<div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
+        parts.append('<h2>Selected recent publications</h2><div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
     else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')
     parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></section>')
     return ''.join(parts)
