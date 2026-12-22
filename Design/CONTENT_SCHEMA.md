@@ -3,7 +3,7 @@
 Five JSON arrays in data/ are validated on every build by scripts/content.py. Production arrays contain curated records; test fixtures are isolated in tests/test_content.py. IDs are lowercase hyphenated stable identifiers, unique within each collection. Unknown fields and dangling references fail validation.
 
 - research: id, title, overview; optional children (nonempty unique leaf theme IDs). Umbrellas preserve broad publication references and are not rendered as leaf cards. No nested umbrellas or multiple parents. Existing publication associations are not automatically expanded.
-- publications: id, title, authors (array), year (integer), type, themes (research IDs), summary (about, importance, relevance), result, figure (null or path, alt, caption, credit), links (optional publication/software/audio/video HTTPS URLs), projects (existing project IDs).
+- publications: id, title, authors (array), year (integer), type, themes (research IDs), summary (about, importance, relevance), result, figure (null or strict provenance object; see below), links (optional publication/software/audio/video HTTPS URLs), projects (existing project IDs).
 - courses: id, title, institution, resources (resource IDs).
 - resources: id, project (existing education project ID), group.
 - highlights: id, kind (publications/resources/projects), target (ID in the selected collection).
@@ -21,3 +21,6 @@ Research records may contain `projects` (public research project IDs excluding g
 
 ## v0.3.03.01
 v0.3.03.01: current publication schema and validator unchanged. SCIENTIFIC_POSTCARDS.md defines proposed provenance extension and presentation contracts for subsequent implementation; do not treat pending figure candidates as public metadata.
+
+## v0.3.03.02 figure schema
+Non-null figures require exactly path, alt, caption, credit, source_url, source_figure, license, license_url, permission_status, modifications, review_evidence, review_date. All are nonempty strings except license_url may be null for explicit permission without a public license URL. CC-* requires HTTPS license URL; source_url is HTTPS; review_date is ISO calendar date. Only approved status is accepted; pending/denied candidates stay in development documentation. Local existing image paths are required. Validation checks structure, not truth of rights claims; human review remains mandatory. Caption displays credit, license, changes and figure identifier. Existing CSS preserves aspect ratio.

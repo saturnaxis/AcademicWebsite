@@ -246,3 +246,6 @@ Consolidate all fifteen v0.3.02 subreleases on owner authorization. All eight vi
 
 ## v0.3.03.01
 v0.3.03.01: reconciled complete hosted-tested source with consolidated v0.3.02 (five metadata/documentation differences only). Audited canonical publications, static postcards, theme lists and shared visualization detail renderer. Established SCIENTIFIC_POSTCARDS.md. No runtime or asset changes.
+
+## v0.3.03.02
+Extend strict figure provenance validation and visible caption metadata; preserve canonical records and text-only cards. Review four paper records and Patel Figure 2 caption; no approved assets imported.

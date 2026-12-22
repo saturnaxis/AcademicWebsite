@@ -74,3 +74,6 @@ v0.3.02 consolidated on owner authorization; visual acceptance complete, hosted 
 
 ## v0.3.03.01
 v0.3.03.01 inventory and design contract complete. Next .02 figure selection and provenance, .03 responsive presentation, .04 integration, .05 acceptance; see SCIENTIFIC_POSTCARDS.md.
+
+## v0.3.03.02
+Provenance infrastructure implemented; scientific asset approval/import pending. Resolve before figure-specific acceptance; responsive presentation can be developed with null figures.

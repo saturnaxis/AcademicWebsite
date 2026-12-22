@@ -36,3 +36,6 @@ Current validator requires exactly path, alt, caption, credit for non-null figur
 
 ## Delivery and verification
 .01 documentation and inventory only; no runtime/schema changes. .02 verify original papers and figure rights, extend schema and tests, import only approved assets. .03 implement responsive compact/standard components. .04 integrate theme pages and derived visualization detail data, preserve no-JS navigation. .05 audit all surfaces, both themes and 1440/768/390/320 widths, 44px targets, contrast, keyboard/touch, focus, figure containment, unique IDs, links, no external requests and full regression gate. Reuse existing suites rather than add redundant browser initialization. Consolidate only after acceptance. Preserve Teaching, privacy, media and CI/CD. Full bibliography and metrics remain later milestones.
+
+## .02 implementation
+Strict provenance validation implemented in scripts/content.py, including renderer rejection of unapproved figures. See CONTENT_SCHEMA.md for exact fields and RESEARCH_HIGHLIGHTS.md for pending review. Existing natural-aspect-ratio CSS and text-only behavior retained. No frontend redesign. Figure selection/import remains open pending primary assets and rights review.

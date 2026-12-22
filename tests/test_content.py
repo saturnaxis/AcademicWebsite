@@ -10,7 +10,23 @@ class ContentTests(unittest.TestCase):
  def test_render(self):
   h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main result',h); self.assertNotIn('Audio overview',h); self.assertNotIn('<figure>',h); self.assertNotIn('Main result',postcard(self.record,compact=True))
  def test_optional(self):
-  self.record['links']['audio']='https://example.org/audio'; self.record['figure']=dict(path='assets/images/kepler16-dark.webp',alt='Fixture alt',caption='Fixture caption',credit='Fixture credit'); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('<figcaption>',h)
+  self.record['links']['audio']='https://example.org/audio'; self.record['figure']=self.approved_figure(); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('<figcaption>',h)
+ def approved_figure(self):
+  return dict(path='assets/images/kepler16-dark.webp',alt='Fixture alt',caption='Fixture caption',credit='Fixture credit',source_url='https://example.org/paper',source_figure='Figure 2',license='CC-BY-4.0',license_url='https://creativecommons.org/licenses/by/4.0/',permission_status='approved',modifications='None',review_evidence='Synthetic test only',review_date='2026-12-22')
+ def test_figure_provenance(self):
+  for key,value in [('permission_status','pending'),('permission_status','denied'),('source_url','http://example.org'),('license_url',None),('review_date','2026-02-30'),('review_evidence',' '),('modifications',''),('path','assets/images/missing.png')]:
+   with self.subTest(key=key,value=value):
+    self.record['figure']=dict(self.approved_figure(),**{key:value})
+    with self.assertRaises(ValueError): validate(self.data,self.projects)
+    with self.assertRaises(ValueError): postcard(self.record)
+  for key in self.approved_figure():
+   self.record['figure']=self.approved_figure(); del self.record['figure'][key]
+   with self.subTest(missing=key),self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_figure_credit(self):
+  self.record['figure']=self.approved_figure(); h=postcard(self.record)
+  for value in ['CC-BY-4.0','Changes: None','Figure 2']: self.assertIn(value,h)
+  self.record['figure']=None; h=postcard(self.record)
+  self.assertNotIn('<figure>',h); self.assertIn('Fixture result',h)
  def test_invalid(self):
   for key,value in [('themes',['missing']),('links',{'video':'javascript:alert(1)'}),('year',True),('figure',dict(path='../private.pdf',alt='a',caption='b',credit='c'))]:
    d=copy.deepcopy(self.data); d['publications'][0][key]=value

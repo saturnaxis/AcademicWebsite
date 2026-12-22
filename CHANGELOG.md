@@ -1,9 +1,10 @@
 # Changelog
 
-## v0.3.03.01 — Scientific postcards (in development)
+## v0.3.03.02 — Scientific postcards (in development)
 - Audit existing scientific postcards and canonical publication relationships.
 - Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
 - Preserve existing website presentation while preparing verified figure selection.
+- Require reviewed scientific figure provenance and retain text-only cards until assets and permissions are verified.
 
 ## v0.3.02 — Heart of the Lion and visual usability
 - Establish the sourced Leo constellation, fixed stellar anchors, accessible theme selection and local D3/native SVG rendering.

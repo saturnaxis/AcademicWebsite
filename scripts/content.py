@@ -1,5 +1,6 @@
 """Validated content collections and static scientific postcard rendering."""
 import json, re
+from datetime import date
 from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -21,6 +22,24 @@ def url(v):
         p=urlsplit(v)
         return p.scheme=='https' and bool(p.hostname) and not p.username and not p.password and p.port in (None,443)
     except ValueError: return False
+FIGURE_FIELDS = {'path','alt','caption','credit','source_url','source_figure',
+                 'license','license_url','permission_status','modifications',
+                 'review_evidence','review_date'}
+
+def validate_figure(f, root=ROOT):
+    check(isinstance(f,dict) and set(f)==FIGURE_FIELDS,'Invalid figure fields')
+    check(all(text(f[k]) for k in FIGURE_FIELDS-{'license_url'}),'Invalid figure metadata')
+    check(f['permission_status']=='approved','Figure permission must be approved')
+    check(url(f['source_url']),'Invalid figure source URL')
+    check(f['license_url'] is None or url(f['license_url']),'Invalid figure license URL')
+    check(not f['license'].startswith('CC-') or f['license_url'] is not None,'Creative Commons license requires URL')
+    try:
+        reviewed=date.fromisoformat(f['review_date'])
+        check(reviewed.isoformat()==f['review_date'],'Invalid figure review date')
+    except ValueError:
+        raise ValueError('Invalid figure review date') from None
+    check(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',f['path']) and (root/f['path']).resolve().is_relative_to((root/'assets/images').resolve()) and (root/f['path']).is_file(),'Invalid figure path')
+
 def validate(data, projects, root=ROOT):
     check(isinstance(data,dict) and set(data)==set(FIELDS),'Invalid content collections')
     ids={}
@@ -72,8 +91,7 @@ def validate(data, projects, root=ROOT):
         check(text(r['result']),'Missing result')
         f=r['figure']
         if f is not None:
-            check(isinstance(f,dict) and set(f)=={'path','alt','caption','credit'} and all(text(v) for v in f.values()),'Invalid figure')
-            check(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',f['path']) and (root/f['path']).resolve().is_relative_to((root/'assets/images').resolve()) and (root/f['path']).is_file(),'Invalid figure path')
+            validate_figure(f, root)
         links=r['links']; check(isinstance(links,dict) and set(links)<= {'publication','software','audio','video'} and all(url(v) for v in links.values()),'Invalid links')
     for r in data['highlights']:
         check(r['kind'] in ('publications','resources','projects'),'Invalid highlight kind')
@@ -105,7 +123,8 @@ def postcard(record, root='', compact=False):
     """Render a validated publication; optional media are ordinary links, never embeds."""
     e=lambda v:escape(str(v),quote=True)
     r=record; s=r['summary']; f=r['figure']; parts=[f'<article class="scientific-postcard" id="paper-{e(r["id"])}"><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h3>{e(r["title"])}</h3><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
-    if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])}</span></figcaption></figure>')
+    if f is not None: validate_figure(f)
+    if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])} · {e(f["license"])} · Changes: {e(f["modifications"])}</span><span>Source: {e(f["source_figure"])}</span></figcaption></figure>')
     for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<h4>{label}</h4><p>{e(s[key])}</p>')
     if not compact: parts.append(f'<h4>Main result</h4><p>{e(r["result"])}</p>')
     links=[f'<a href="{e(r["links"][k])}" rel="noreferrer">{label}</a>' for k,label in [('publication','Read paper'),('software','Software'),('audio','Audio overview'),('video','Video')] if k in r['links']]

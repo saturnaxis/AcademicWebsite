@@ -270,3 +270,6 @@ Consolidated source: 68/68 unit tests passed in standard and isolated environmen
 ## v0.3.03.01
 v0.3.03.01 baseline: run 137643618295, commit f5026c2f0fc6731329709bb7aafa1753ee79c018 matches uploaded archive comment; 68 unit tests and nine browser suites passed, 244.9 s wall time, deployment successful. Consolidation overlay changes only five metadata/documentation files. Prior pending hosted gate resolved for functional baseline. New subrelease is documentation-only.
 Post-change: isolated Python unit suite 68/68 passed; static build and site/Leo JavaScript syntax checks passed. No new hosted browser run; prior hosted evidence applies to unchanged functional source.
+
+## v0.3.03.02
+Static build passed; prebuilt Python unit suite 70/70 passed; site.js and leo.js syntax passed. No new hosted nine-suite run. Tests cover missing fields, invalid URLs/date/path, unapproved status, caption metadata and null fallback. Rights and real-image visual acceptance remain pending.
