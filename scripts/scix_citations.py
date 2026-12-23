@@ -1,22 +1,25 @@
-"""Read arXiv numbers and citation entries from SciX during deployment.
+"""Read arXiv numbers and citation entries from SciX into data/scix-citations.json.
 
-    SCIX_API_TOKEN=... python -m scripts.scix_citations OUTPUT.json
+    SCIX_API_TOKEN=... python -m scripts.scix_citations
 
-The token comes only from the environment. A missing token, an outage or an answer
-that fails a check leaves the stored values in place, so this step never blocks a
-deployment. Messages are fixed text: no token, header or response body is printed.
+SciX is asked when that file does not exist yet, and then by the monthly run only.
+Every other deployment uses the file. The token comes only from the environment. A
+missing token, an outage or an answer that fails a check leaves the saved values in
+place, so this step never blocks a deployment. Messages are fixed text: no token,
+header or response body is printed.
 """
 import json
 import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from scripts.citation import ARXIV, bibcode, check_entry
+from scripts.citation import ARXIV, SNAPSHOT, bibcode, check_entry, read_snapshot
 from scripts.publication_merge import doi
 from scripts.scix_sync import BASE, SyncError, require
 
@@ -126,27 +129,39 @@ def retrieve(records, client):
             entries[value] = entry
     return entries, notes
 
-def main(output, environ=os.environ, connect=Client):
-    records = json.loads((ROOT/'data/publications.json').read_text())
-    output = Path(output)
-    output.unlink(missing_ok=True)
-    try:
-        require(environ.get('SCIX_API_TOKEN'), 'no token is configured')
-        entries, notes = retrieve(records, connect(environ['SCIX_API_TOKEN']))
-    except SyncError as reason:
-        entries, notes = {}, [f'SciX was not used: {reason}']
-    if entries:
-        output.write_text(json.dumps({'source': 'SciX', 'entries': entries}, indent=1))
-        if environ.get('GITHUB_ENV'):
-            with open(environ['GITHUB_ENV'], 'a') as handle: handle.write(f'SCIX_CITATIONS={output}\n')
-    missing = [r['id'] for r in records if doi(r['links'].get('publication')) not in entries and not ('arxiv' in r and 'citation' in r)]
-    notes += [f'{ident}: no stored backup, so it has no arXiv or citation button in this build' for ident in missing]
-    lines = [f'Citations from SciX: {len(entries)} of {len(records)}. Stored values used for the rest.']+notes
-    for note in notes: print('::warning::'+note)
+def due(saved, scheduled, today):
+    """The first reading, then one a month on the scheduled run."""
+    return saved is None or (scheduled and saved['retrieved'][:7] != today[:7])
+
+def report(lines, environ):
     print('\n'.join(lines))
     if environ.get('GITHUB_STEP_SUMMARY'):
         with open(environ['GITHUB_STEP_SUMMARY'], 'a') as handle: handle.write('\n'.join('- '+line for line in lines)+'\n')
+
+def main(path=SNAPSHOT, environ=os.environ, connect=Client, today=None):
+    records = json.loads((ROOT/'data/publications.json').read_text())
+    wanted = {doi(r['links'].get('publication')) for r in records}
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    saved = read_snapshot(path) if path.exists() else None
+    entries = {k: v for k, v in saved['entries'].items() if k in wanted} if saved else {}
+    if not due(saved, environ.get('GITHUB_EVENT_NAME') == 'schedule', today):
+        report([f'Citations from SciX: saved file of {saved["retrieved"]} used for {len(entries)} of {len(records)}. SciX was not contacted.'], environ)
+        return 0
+    try:
+        require(environ.get('SCIX_API_TOKEN'), 'no token is configured')
+        fresh, notes = retrieve(records, connect(environ['SCIX_API_TOKEN']))
+    except SyncError as reason:
+        fresh, notes = {}, [f'SciX was not used: {reason}']
+    entries |= fresh  # A paper without a new answer keeps its last one.
+    if fresh:
+        path.write_text(json.dumps({'source': 'SciX', 'retrieved': today, 'entries': dict(sorted(entries.items()))}, indent=1, ensure_ascii=False)+'\n')
+        if environ.get('GITHUB_OUTPUT'):
+            with open(environ['GITHUB_OUTPUT'], 'a') as handle: handle.write('updated=true\n')
+    missing = [r['id'] for r in records if doi(r['links'].get('publication')) not in entries and not ('arxiv' in r and 'citation' in r)]
+    notes += [f'{ident}: no stored backup, so it has no arXiv or citation button in this build' for ident in missing]
+    for note in notes: print('::warning::'+note)
+    report([f'Citations from SciX: {len(fresh)} of {len(records)} read. Saved or stored values used for the rest.']+notes, environ)
     return 0
 
 if __name__ == '__main__':
-    raise SystemExit(main(sys.argv[1]))
+    raise SystemExit(main())

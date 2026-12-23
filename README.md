@@ -35,7 +35,7 @@ No domain configuration is included. The prototype intentionally does not migrat
 
 ## Optional integrations
 
-To read arXiv numbers and citations from SciX, save a [SciX API token](https://scixplorer.org/user/settings/token) as a repository secret named `SCIX_API_TOKEN` under Settings, Secrets and variables, Actions. SciX asks for contact before regular use, so write to help@scixplorer.org first. Without a token the site uses its stored values. Never put the token in a file.
+To read arXiv numbers and citations from SciX, save a [SciX API token](https://scixplorer.org/user/settings/token) as a repository secret named `SCIX_API_TOKEN` under Settings, Secrets and variables, Actions. SciX asks for contact before regular use, so write to help@scixplorer.org first. The first deployment reads SciX and saves the answers in `data/scix-citations.json`; after that, SciX is asked once a month. Without a token the site uses its stored values. Never put the token in a file.
 
 Set a GA4 measurement ID and/or a Formspree form endpoint in `data/config.json`, then rebuild. Both are empty by default. These identifiers are public; never add credentials or private configuration. The contact form cannot submit natively and is enabled only after JavaScript installs its submission handler. Configure the recipient and rate-limiting/spam controls at Formspree, never in this repository. Test actual delivery before public launch. Analytics is opt-in; review the privacy notice and GA4 enhanced measurement settings before enabling it. Do not configure analytics to collect contact form fields, message content or search input.
 

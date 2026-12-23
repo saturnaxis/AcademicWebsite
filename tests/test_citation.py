@@ -10,6 +10,10 @@ BIBCODES = {
     'kipping-2022-exomoon-survey': '2022NatAs...6..367K', 'quarles-2019-early-solar-system': '2019AJ....157...67Q',
     'quarles-2019-obliquity-binaries': '2019ApJ...886...56Q', 'quarles-2018-circumbinary-stability': '2018ApJ...856..150Q',
     'quarles-2017-trappist-1': '2017ApJ...842L...5Q', 'quarles-2016-alpha-centauri': '2016AJ....151..111Q',
+    'satyal-2022-moon-packing': '2022MNRAS.516...39S', 'quarles-2021-exomoons-alpha-centauri': '2021AJ....162...58Q',
+    'quarles-2020-circumstellar-stability': '2020AJ....159...80Q', 'hong-2019-kepler-1647': '2019AJ....158....8H',
+    'quarles-2018-planet-packing': '2018AJ....155..130Q', 'quarles-2018-forced-eccentricity': '2018AJ....155...64Q',
+    'barnes-2016-early-venus': '2016AsBio..16..487B',
 }
 
 class CitationTests(unittest.TestCase):

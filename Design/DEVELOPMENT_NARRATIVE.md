@@ -462,3 +462,13 @@ The owner then pointed out that these details were always meant to come from Sci
 The site now asks SciX for arXiv numbers and citations when it is deployed. The step never blocks a deployment: the checked values from .18 stay as a backup, and a warning names anything that needs review. This environment cannot reach SciX, so the step was tested against a local stand-in.
 
 SciX publishes the code that writes its citations. Running it on the ten stored records gave a direct comparison, which the help page alone could not. It exposed two small differences in the .18 entries: the help page's author limit was out of date, and initials such as "E. V." need a LaTeX tie. Both are fixed, and a test now holds the backup to that output.
+
+## v0.3.03.20 — Coverage and scale
+
+The seven stories complete the original research page. Two needed care. The 2022 moon packing study left out tides, and the 2026 study that included them found lower limits, so the finding says so. The two alpha Centauri papers of 2018 belong together, but one is about where a single planet can start and the other about how many can fit, so each has its own question.
+
+Seventeen studies exposed a fault that ten had hidden. "Research through time" gave every year its own column, so nine years left room for only a few letters per line. Each topic now lists only its own years, at a readable width. The private 200-study list confirmed that the search and shared links stay quick, and that this view stays readable.
+
+SciX was first read at every deployment. The owner had expected one reading and a monthly update in a JSON file, as the original architecture described, so the step now works that way. The file is saved only after the site built from it has passed every check and gone live. The scheduled run that commits it is the one place where the site's own workflow writes to `main`.
+
+The owner found that the action bar looked like links in boxes and that "Study page" added nothing. All actions now share one solid button, and the shorter labels "View" and "GitHub" keep each bar on one line on tablets and desktops. The player moved from the privacy-enhanced address to youtube.com, so that signed-in Premium members do not have to watch ads.

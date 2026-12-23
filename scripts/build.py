@@ -241,7 +241,7 @@ def render(page='home'):
         ids=({h['target'] for h in load_content(projects)['highlights'] if h['kind']=='publications'} if page=='home' else {p['id'] for p in leo_graph(projects)['papers']})
         for p in records:
             if p['id'] not in ids: continue
-            body+=f'<template id="paper-detail-{esc(p["id"])}">{postcard(p,root,anchor=False,study=study_href(content,p,root))}</template>'
+            body+=f'<template id="paper-detail-{esc(p["id"])}">{postcard(p,root,anchor=False)}</template>'
             if page=='research':
                 body+=f'<template id="paper-preview-{esc(p["id"])}">{postcard(p,root,variant="contextual",heading=5,anchor=False,study=study_href(content,p,root))}</template>'
 
@@ -251,7 +251,7 @@ def render(page='home'):
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')

@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.19, the SciX connection, is implemented and starts when the owner saves the API token. Ten studies are public and every theme has at least one. Next is v0.3.03.20, wider coverage and scale. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.20, wider coverage and scale, is implemented. Seventeen studies are public, and every theme has at least two. SciX is read once and then monthly into `data/scix-citations.json`. Next is v0.3.03.21, Simplify Heart of the Lion. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -23,8 +23,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.16 | Integrate figures, simulations and YouTube | **Implemented; four figures public, video tested with private fixtures.** Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
 | v0.3.03.18 | Migrate selected stories and curate the landing page | **Implemented; six stories await author review.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
-| v0.3.03.19 | Read citations from SciX | **Implemented; waiting for the token and SciX's reply.** Deployments read arXiv numbers and citations by DOI, check them and fall back to stored values. |
-| v0.3.03.20 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
+| v0.3.03.19 | Read citations from SciX | **On `main`; monthly since .20.** SciX supplies arXiv numbers and citations by DOI. Answers are checked and saved in one JSON file, with stored values as the backup. SciX's agreement is still open. |
+| v0.3.03.20 | Expand coverage and test scale | **Implemented; seven stories await author review.** Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
 | v0.3.03.21 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
 | v0.3.03.22 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
 
@@ -70,7 +70,7 @@ Keep the study index visible or directly actionable on mobile so opening navigat
 
 Start with the [original Research page](https://www.billyquarles.com/latest-research). Pilot the Alpha Centauri obliquity comparison, early Solar System instability simulation and Kepler-1708 b-i candidate explanation. Match each to a verified paper before migration. Preserve the distinction between simulations, candidates and confirmed observations.
 
-Attach reviewed video references to the publication ID. Record title, creator, URL, relationship to the study, optional timestamp, caption availability and preview rights. Prefer the authors' explanation or simulation. Label interviews and third-party coverage clearly. Use a local authorized poster or a text play control. Load a privacy-enhanced YouTube player only after explicit activation, with no autoplay or initial third-party thumbnail requests. Keep an ordinary YouTube link, a text alternative and a fallback for blocked playback. Preserve persistent media and archive exclusions.
+Attach reviewed video references to the publication ID. Record title, creator, URL, relationship to the study, optional timestamp, caption availability and preview rights. Prefer the authors' explanation or simulation. Label interviews and third-party coverage clearly. Use a local authorized poster or a text play control. Load the YouTube player only after explicit activation, with no autoplay or initial third-party thumbnail requests. Keep an ordinary YouTube link, a text alternative and a fallback for blocked playback. Preserve persistent media and archive exclusions.
 
 The owner confirmed CC BY 4.0 reuse of the four selected figures on December 23, 2026. Keep any other candidate out of public builds until reuse is documented. Public figure integration may remain deferred beyond v0.3.03. Record each exception explicitly and retain useful text-only versions.
 
@@ -78,7 +78,7 @@ The owner confirmed CC BY 4.0 reuse of the four selected figures on December 23,
 
 Check Research and all six theme routes at 1440, 768, 390 and 320 CSS pixels in both themes. Verify direct access, readable plots and captions, 44 px controls, keyboard order, Escape and focus restoration, touch, contrast, reduced motion, no-JavaScript links and zero unsolicited video requests. Confirm optional media loads only as needed. Update superseded layout assertions with equivalent reader-task checks. Preserve privacy, Teaching and the full two-worker hosted gate.
 
-Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, was moved forward to v0.3.03.19 by the owner, ahead of wider coverage. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
+Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations and full-record visualization expansion, without citation metrics. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, was moved forward to v0.3.03.19 by the owner, ahead of wider coverage. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
 
 ## Historical roadmap and implementation notes
 

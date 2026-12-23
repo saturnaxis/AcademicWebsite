@@ -31,11 +31,11 @@ class LeoTests(unittest.TestCase):
 
     def test_graph_and_local_dependency(self):
         graph=build.leo_graph(build.load()[0])
-        self.assertEqual(graph['publication_total'],10)
-        self.assertEqual(graph['counts']['exomoons'],4)
-        self.assertEqual(graph['counts']['circumstellar-planets'],4)
-        for theme in ('circumbinary-planets','habitability-climate','multiplanet-dynamics','solar-system-dynamics'): self.assertEqual(graph['counts'][theme],1)
-        self.assertEqual(graph['shared'],[{'source':'circumstellar-planets','target':'exomoons','count':1},{'source':'circumstellar-planets','target':'habitability-climate','count':1}])
+        self.assertEqual(graph['publication_total'],17)
+        self.assertEqual(graph['counts'],{'exomoons':6,'circumstellar-planets':8,'circumbinary-planets':2,'habitability-climate':2,'multiplanet-dynamics':2,'solar-system-dynamics':2})
+        shared={(s['source'],s['target']):s['count'] for s in graph['shared']}
+        self.assertEqual(shared,{('circumstellar-planets','exomoons'):2,('circumstellar-planets','habitability-climate'):1,('circumstellar-planets','multiplanet-dynamics'):1,('habitability-climate','solar-system-dynamics'):1})
+        self.assertEqual(len(shared),len(graph['shared']))
         html=build.render('research')
         self.assertLess(html.index('src="../js/vendor/d3.min.js"'),html.index('src="../js/leo.js"'))
         self.assertIn('v7.9.0',build.read('js/vendor/d3.min.js')[:100])
@@ -58,8 +58,8 @@ class LeoTests(unittest.TestCase):
             self.assertEqual({p['id'] for p in detail['papers']},{p['id'] for p in content['publications'] if t in p['themes']})
             self.assertEqual(len(detail['papers']),graph['counts'][t])
             self.assertNotIn(t,[p['id'] for p in detail['related']])
-        self.assertEqual(graph['details']['solar-system-dynamics']['related'],[])
-        self.assertEqual({p['id'] for p in graph['details']['circumstellar-planets']['related']},{'circumbinary-planets','exomoons','habitability-climate'})
+        self.assertEqual({p['id'] for p in graph['details']['solar-system-dynamics']['related']},{'habitability-climate'})
+        self.assertEqual({p['id'] for p in graph['details']['circumstellar-planets']['related']},{'circumbinary-planets','exomoons','habitability-climate','multiplanet-dynamics'})
         self.assertIn('id="leo-topic-content" hidden',build.render('research'))
 
     def test_optional_modes(self):

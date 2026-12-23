@@ -261,13 +261,12 @@
     } else {
       const onlyPopulated=document.getElementById('leo-populated-only').checked;
       if(onlyPopulated && selectedTheme && !papers.some(p=>p.themes.includes(selectedTheme)))selectedTheme=null;
-      const shownYears=data.years.filter(y=>papers.some(p=>p.year===y));
       for(const t of themes){
         if(onlyPopulated && !papers.some(p=>p.themes.includes(t.theme)))continue;
         const lane=document.createElement('section');lane.className='leo-time-lane';lane.append(node(t.label,'topic',t.theme));
         const associated=papers.filter(p=>p.themes.includes(t.theme));
         if(!associated.length){const empty=document.createElement('p');empty.className='leo-time-empty';empty.textContent='No papers shown for this topic.';lane.append(empty);}
-        else {const years=document.createElement('div');years.className='leo-time-years';years.style.setProperty('--leo-years',String(Math.max(1,shownYears.length)));for(const y of shownYears){const cell=document.createElement('div');const h=document.createElement('strong');h.textContent=y;cell.append(h);for(const p of associated.filter(p=>p.year===y)){const slot=document.createElement('div');slot.append(node(shortTitle(p),'paper',p.id));cell.append(slot);}years.append(cell);}lane.append(years);}
+        else {const years=document.createElement('div');years.className='leo-time-years';for(const y of data.years.filter(y=>associated.some(p=>p.year===y))){const cell=document.createElement('div');const h=document.createElement('strong');h.textContent=y;cell.append(h);for(const p of associated.filter(p=>p.year===y)){const slot=document.createElement('div');slot.append(node(shortTitle(p),'paper',p.id));cell.append(slot);}years.append(cell);}lane.append(years);}
         graph.append(lane);
       }
     }

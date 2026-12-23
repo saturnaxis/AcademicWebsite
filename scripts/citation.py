@@ -1,22 +1,26 @@
 """BibTeX and AASTeX entries for each study.
 
-Deployments read them from SciX (scripts/scix_citations.py). Entries built here from reviewed
+SciX supplies them once a month through data/scix-citations.json (scripts/scix_citations.py). Entries built here from reviewed
 journal metadata are the backup and follow the same default formats:
 https://github.com/adsabs/export_service
 An unmapped character stops the build, so a published entry always compiles.
 """
 import json
-import os
 import re
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from textwrap import wrap
+
+SNAPSHOT = Path(__file__).resolve().parents[1]/'data/scix-citations.json'
 
 # type: (ADS bibliographic stem, AASTeX journal name, letters section)
 JOURNALS = {
     'The Astronomical Journal': ('AJ', r'\aj', ''),
     'The Astrophysical Journal': ('ApJ', r'\apj', ''),
     'The Astrophysical Journal Letters': ('ApJ', r'\apjl', 'L'),
+    'Monthly Notices of the Royal Astronomical Society': ('MNRAS', r'\mnras', ''),
+    'Astrobiology': ('AsBio', 'Astrobiology', ''),
     'Nature Astronomy': ('NatAs', 'Nature Astronomy', ''),
 }
 MONTHS = ('jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec')
@@ -101,16 +105,22 @@ def check_entry(identifier, entry):
         if not isinstance(text, str) or len(text) > 50_000 or not re.fullmatch(shape, text, re.S): raise ValueError(f'Invalid SciX {kind} entry')
         if not all(c.isprintable() or c == '\n' for c in text) or identifier not in text.replace('\\', '').lower(): raise ValueError(f'Invalid SciX {kind} entry')
 
+def read_snapshot(path):
+    """The saved SciX answers. A damaged file stops the build instead of reaching a page."""
+    saved = json.loads(Path(path).read_text())
+    if not isinstance(saved, dict) or set(saved) != {'source', 'retrieved', 'entries'} or saved['source'] != 'SciX': raise ValueError('Invalid SciX file')
+    if not isinstance(saved['retrieved'], str) or date.fromisoformat(saved['retrieved']).isoformat() != saved['retrieved']: raise ValueError('Invalid SciX date')
+    if not isinstance(saved['entries'], dict): raise ValueError('Invalid SciX entries')
+    for identifier, entry in saved['entries'].items(): check_entry(identifier, entry)
+    return saved
+
 @lru_cache(maxsize=1)
-def _scix_entries(path):
-    entries = json.loads(Path(path).read_text())['entries']
-    for identifier, entry in entries.items(): check_entry(identifier, entry)
-    return entries
+def _saved_entries(path):
+    return read_snapshot(path)['entries'] if path.exists() else {}
 
 def citation_details(record):
-    """What the arXiv and Cite buttons show: SciX values when this build has them, otherwise the stored ones."""
+    """What the arXiv and Cite buttons show: the saved SciX values when there are any, otherwise the stored ones."""
     details = dict(arxiv=record.get('arxiv'), bibcode=None, bibtex=None, aastex=None)
     if 'citation' in record: details.update(bibcode=bibcode(record), bibtex=bibtex(record), aastex=aastex(record))
-    path = os.environ.get('SCIX_CITATIONS')
-    entry = _scix_entries(path).get(doi(record).lower()) if path else None
+    entry = _saved_entries(SNAPSHOT).get(doi(record).lower())
     return details | {k: v for k, v in entry.items() if v} if entry else details

@@ -85,5 +85,5 @@ class WorkflowIntegrity(unittest.TestCase):
                'run: python tests/ci_browser.py','upload-pages-artifact']
         offsets=[build.index(step) for step in steps]
         self.assertEqual(offsets,sorted(offsets))
-        self.assertIn("needs: build",deploy.split('  milestone:')[0])
+        self.assertIn("needs: build",deploy.split('  save-citations:')[0])
         self.assertNotIn('always()',deploy)

@@ -8,7 +8,7 @@ from design_contract import THEMES
 from scripts.content import postcard
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAYER = 'https://www.youtube-nocookie.com/embed/fixture-001?rel=0&start=75'
+PLAYER = 'https://www.youtube.com/embed/fixture-001?rel=0&start=75'
 WATCH = 'https://www.youtube.com/watch?v=fixture-001&t=75s'
 CASES = (  # name, figure, video
     ('text-only', None, False),

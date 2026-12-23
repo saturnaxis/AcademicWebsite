@@ -305,6 +305,124 @@
     }
   },
   {
+    "id": "satyal-2022-moon-packing",
+    "title": "Moon packing around an Earth-mass planet",
+    "authors": [
+      "Suman Satyal",
+      "Billy Quarles",
+      "Marialis Rosario-Franco"
+    ],
+    "year": 2022,
+    "type": "Monthly Notices of the Royal Astronomical Society",
+    "themes": [
+      "exomoons"
+    ],
+    "summary": {
+      "about": "Simulations pack moons of equal mass around an Earth-mass planet to see how many can last.",
+      "importance": "The count gives searches for moon systems a first limit to test.",
+      "relevance": "Earth has one moon, but its surroundings could hold more."
+    },
+    "result": "Without tides, the planet could hold up to about seven Ceres-mass, four Pluto-mass or three Luna-mass moons.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.1093/mnras/stac2172"
+    },
+    "arxiv": "2208.03604",
+    "citation": {
+      "volume": 516,
+      "number": 1,
+      "page": "39-52",
+      "month": "oct"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Packing moons around a planet like Earth",
+      "overview": "Each giant planet in our Solar System has many moons, while Earth has only one. Could a planet like ours hold more? Moons that orbit too close together pull one another off course, so only so many can fit. This study used computer simulations to pack moons of equal mass around an Earth-mass planet, from close to the planet out to the widest orbit a single moon could keep. The result gives searches for moon systems a first limit to test.",
+      "finding": "In simulations covering tens of thousands of years, the planet could hold up to seven Ceres-mass, four Pluto-mass or three Luna-mass moons, each give or take one. These simulations left out tides. A 2026 follow-up that included tides found lower limits."
+    }
+  },
+  {
+    "id": "quarles-2021-exomoons-alpha-centauri",
+    "title": "Exomoons in Systems with a Strong Perturber: Applications to α Cen AB",
+    "authors": [
+      "Billy Quarles",
+      "Siegfried Eggl",
+      "Marialis Rosario-Franco",
+      "Gongjie Li"
+    ],
+    "year": 2021,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "exomoons",
+      "stellar-binaries",
+      "circumstellar-planets"
+    ],
+    "summary": {
+      "about": "Simulations test where a moon could survive around a planet that orbits one star of a pair.",
+      "importance": "A second star shrinks the space for moons, which matters when choosing where to search.",
+      "relevance": "Alpha Centauri is our nearest star system, so its planets and moons would be the closest to study."
+    },
+    "result": "In Alpha Centauri, the region where moons can last may shrink to much less than half of the planet’s gravitational reach.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/ac042a",
+      "software": "https://github.com/saturnaxis/exomoon-in-binaries"
+    },
+    "arxiv": "2105.00034",
+    "citation": {
+      "volume": 162,
+      "number": 2,
+      "page": "58",
+      "month": "aug"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Could a planet beside a second star keep a moon?",
+      "overview": "A planet can orbit one star of a pair, as might happen in Alpha Centauri, the nearest star system. The second star keeps stretching and relaxing the planet’s orbit, and that disturbs any moon. This study simulated moons in such systems to find how far from their planet they could orbit and still survive. It also estimated how much a moon would shift the times when its planet passes in front of the star, which is one way to look for moons in systems unlike our own.",
+      "finding": "In Alpha Centauri, the region where moons can last may shrink to much less than half of the planet’s gravitational reach. In star pairs, a moon would typically shift its planet’s timing by ten minutes or less. These are predictions, not detections."
+    }
+  },
+  {
+    "id": "quarles-2020-circumstellar-stability",
+    "title": "Orbital Stability of Circumstellar Planets in Binary Systems",
+    "authors": [
+      "Billy Quarles",
+      "Gongjie Li",
+      "Veselin Kostov",
+      "Nader Haghighipour"
+    ],
+    "year": 2020,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumstellar-planets"
+    ],
+    "summary": {
+      "about": "About 700 million simulations map where a planet can last around one star of a pair.",
+      "importance": "The map lets astronomers check whether a newly found planet in a star pair could be real.",
+      "relevance": "Nearly half of Sun-like stars have a companion, so many planetary systems may be unlike ours."
+    },
+    "result": "A planet is likely to last if its distance from its star is within about 8% of the distance between the stars.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/ab64fa",
+      "software": "https://github.com/saturnaxis/ThreeBody_Stability"
+    },
+    "arxiv": "1912.11019",
+    "citation": {
+      "volume": 159,
+      "number": 3,
+      "page": "80",
+      "month": "mar"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Where can planets last when their star has a partner?",
+      "overview": "Nearly half of Sun-like stars have a companion star. A planet can circle one of the two, but if it orbits too far out, the companion’s pull can throw it off course. This study ran about 700 million simulations to map where such orbits last, for many kinds of star pairs and for tilted and backward orbits. The map and the tools to read it are public, so astronomers can check whether a planet reported in a star pair could stay on its orbit.",
+      "finding": "In the simulations, a planet was likely to last if its distance from its star was within about 8% of the distance between the stars. The limit fell to about 4% for strongly tilted orbits and rose to about 10% for backward orbits."
+    }
+  },
+  {
     "id": "quarles-2019-early-solar-system",
     "title": "Instabilities in the Early Solar System Due to a Self-gravitating Disk",
     "authors": [
@@ -391,6 +509,45 @@
     }
   },
   {
+    "id": "hong-2019-kepler-1647",
+    "title": "Could There Be an Undetected Inner Planet Near the Stability Limit in Kepler-1647?",
+    "authors": [
+      "Ziqian Hong",
+      "Billy Quarles",
+      "Gongjie Li",
+      "Jerome A. Orosz"
+    ],
+    "year": 2019,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumbinary-planets"
+    ],
+    "summary": {
+      "about": "Simulations look for signs of a hidden planet in a system with two suns.",
+      "importance": "Hidden planets would change the picture of how worlds around star pairs form.",
+      "relevance": "A planet with two suns shows how different other planetary systems can be from ours."
+    },
+    "result": "A hidden planet of about 30 Earth masses or more near the edge of stability is highly unlikely.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/ab2127"
+    },
+    "arxiv": "1904.07929",
+    "citation": {
+      "volume": 158,
+      "number": 1,
+      "page": "8",
+      "month": "jul"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Is another planet hiding in the Kepler-1647 system?",
+      "overview": "Kepler-1647 b circles two stars at once, on a wide orbit that takes about three years. Most of the planets that the Kepler telescope found around star pairs orbit much closer in, near the edge of where orbits can last. Could a closer planet have gone unnoticed here? This study simulated hidden planets near that edge and worked out the signs they would leave in the timing of the known planet and the two stars. The answer helps explain how worlds with two suns form.",
+      "finding": "A hidden planet of about 30 Earth masses or more near that edge is highly unlikely, because the data would probably have shown signs of it. Lighter planets are not ruled out. The study lists later times when new observations could test for them."
+    }
+  },
+  {
     "id": "quarles-2018-circumbinary-stability",
     "title": "Stability Limits of Circumbinary Planets: Is There a Pile-up in the Kepler CBPs?",
     "authors": [
@@ -429,6 +586,82 @@
       "headline": "How close can a planet orbit two stars at once?",
       "overview": "Some planets circle two stars together, like the fictional Tatooine with its double sunset. Too close to the pair, the shifting pull of the stars throws a planet off course. Several planets found by the Kepler telescope seemed to sit just outside that danger zone, a possible clue to how they arrived there. This study ran about 150 million simulations to locate the edge precisely, so that newly found systems can be checked against it.",
       "finding": "The Kepler planets show no strong evidence of crowding near the edge of stability. In five of the nine systems studied, a second planet of equal mass could survive on a closer orbit. That is a possibility, not a detection."
+    }
+  },
+  {
+    "id": "quarles-2018-planet-packing",
+    "title": "Long-term Stability of Tightly Packed Multi-planet Systems in Prograde, Coplanar, Circumstellar Orbits within the α Centauri AB System",
+    "authors": [
+      "B. Quarles",
+      "Jack J. Lissauer"
+    ],
+    "year": 2018,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumstellar-planets",
+      "multiplanet-dynamics"
+    ],
+    "summary": {
+      "about": "Simulations pack Earth-mass planets around either star of Alpha Centauri.",
+      "importance": "The result shows how many neighboring worlds the nearest Sun-like stars could hold.",
+      "relevance": "Our own habitable zone has one planet with oceans, but others may have room for several."
+    },
+    "result": "Up to nine Earth-mass planets could last in the two habitable zones, four around star A and five around star B.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/aaa966"
+    },
+    "arxiv": "1801.06131",
+    "citation": {
+      "volume": 155,
+      "number": 3,
+      "page": "130",
+      "month": "mar"
+    },
+    "projects": [],
+    "story": {
+      "headline": "How many Earths could fit around Alpha Centauri?",
+      "overview": "A star’s habitable zone is the region where a planet could have liquid water on its surface. Ours holds one planet with oceans, but others may have room for several. Around Alpha Centauri A or B the space is tighter, because each star also tugs on the planets of the other. This study simulated families of two to six Earth-mass planets around either star for up to ten billion years. It shows how many neighboring worlds the nearest Sun-like stars could hold.",
+      "finding": "Up to nine Earth-mass planets could last in the two habitable zones, four around A and five around B. They could sit closer together if their starting orbits matched the companion star’s pull. The simulations show what is possible, not planets that exist."
+    }
+  },
+  {
+    "id": "quarles-2018-forced-eccentricity",
+    "title": "Long-term Stability of Planets in the α Centauri System. II. Forced Eccentricities",
+    "authors": [
+      "B. Quarles",
+      "Jack J. Lissauer",
+      "N. Kaib"
+    ],
+    "year": 2018,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumstellar-planets"
+    ],
+    "summary": {
+      "about": "Simulations test how the shape of a planet’s starting orbit affects its survival at Alpha Centauri.",
+      "importance": "The right starting orbit lets planets last farther from their star.",
+      "relevance": "It widens the region to search around our nearest Sun-like neighbors."
+    },
+    "result": "Planets that start on orbits matched to the companion star’s pull can survive farther from their own star.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/aaa197"
+    },
+    "arxiv": "1801.06116",
+    "citation": {
+      "volume": 155,
+      "number": 2,
+      "page": "64",
+      "month": "feb"
+    },
+    "projects": [],
+    "story": {
+      "headline": "The right starting orbit helps planets last at Alpha Centauri",
+      "overview": "Alpha Centauri A and B are the two nearest Sun-like stars, and the pull of each one reshapes the orbit of any planet around the other. A planet that starts on a circle does not stay on one. This study asked what happens if a planet starts instead on a slightly stretched orbit that already matches the companion star’s pull. The answer changes how far from either star a planet could survive, and so where to search around our nearest neighbors.",
+      "finding": "In simulations of up to a billion years, planets on the matching orbit could survive farther out. The gain was small for planets moving in the same direction as the stars. For planets moving backward, it was about the Earth–Sun distance."
     }
   },
   {
@@ -516,6 +749,46 @@
       "modifications": "Four animations cropped, relabeled and combined",
       "review_evidence": "Supplied by Billy Quarles, first author, from the original research page and matched to this study by Billy Quarles on 2026-12-23. File names give a starting distance of 1.000 AU and tilts of 0, 45, 90 and 180 degrees.",
       "review_date": "2026-12-23"
+    }
+  },
+  {
+    "id": "barnes-2016-early-venus",
+    "title": "Obliquity Variability of a Potentially Habitable Early Venus",
+    "authors": [
+      "Jason W. Barnes",
+      "Billy Quarles",
+      "Jack J. Lissauer",
+      "John Chambers",
+      "Matthew M. Hedman"
+    ],
+    "year": 2016,
+    "type": "Astrobiology",
+    "themes": [
+      "solar-system-dynamics",
+      "habitability-climate"
+    ],
+    "summary": {
+      "about": "Simulations follow the axial tilt of a young, fast-spinning Venus without a moon.",
+      "importance": "Tilt affects climate, so a steady tilt matters when judging habitable worlds.",
+      "relevance": "Earth has a large moon that helps steady its tilt, and Venus has none."
+    },
+    "result": "With a small tilt, the simulated early Venus stayed about as steady as Earth does with its Moon.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.1089/ast.2015.1427"
+    },
+    "arxiv": "1602.00053",
+    "citation": {
+      "volume": 16,
+      "number": 7,
+      "page": "487-499",
+      "month": "jul"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Could a young Venus have kept a steady tilt?",
+      "overview": "Venus is scorching today, but about four billion years ago the Sun was fainter and Venus may have been milder. A world’s climate depends partly on the tilt of its axis, which the pulls of other planets can change. Earth has a large moon that helps hold its tilt steady, and Venus has none. This study simulated a young Venus with a fast spin to see whether its tilt would wander. The answer bears on whether a planet needs a large moon to stay habitable.",
+      "finding": "In the simulations, a Venus with a small tilt stayed about as steady as Earth does with its Moon, even over a billion years. Large changes appeared mainly at steep tilts. The simulations left out tides, which slow a planet’s spin over time."
     }
   }
 ]

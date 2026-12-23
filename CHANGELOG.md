@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.03.20 — More studies and long lists (in development)
+- Add stories for the seven remaining papers on the original research page, for seventeen studies in all.
+- Search titles and authors, and filter by video, on Circumstellar planets and Exomoons and tides.
+- Give every postcard action the same button style, without underlines, on one line from tablets up. "View" and "GitHub" replace "View research" and "Software", and "Study page" is gone.
+- Play YouTube videos from youtube.com, so signed-in Premium members can watch without ads where their browser allows it.
+- Keep SciX citations in one JSON file and ask SciX only for the first reading and then once a month.
+- Keep "Research through time" readable as studies are added: each topic lists only the years that have a paper.
+
 ## v0.3.03.19 — SciX connection (in development)
 - Read arXiv numbers and citations from SciX each time the site is deployed.
 - Keep the stored, checked values as a backup, so a SciX outage never stops a deployment.

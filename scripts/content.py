@@ -171,9 +171,9 @@ def postcard_authors(authors):
     return ', '.join(formatted)+(', et al.' if len(authors)>4 else '')
 
 
-def scholarly_anchor(label, href, name='', attributes=''):
+def scholarly_anchor(label, href, name=''):
     spoken=f'{label}: {name}' if name else label
-    return f'<a href="{escape(href,quote=True)}"{attributes} target="_blank" rel="noopener noreferrer" aria-label="{escape(spoken,quote=True)} (opens in new tab)">{escape(label)}</a>'
+    return f'<a href="{escape(href,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(spoken,quote=True)} (opens in new tab)">{escape(label)}</a>'
 
 def publication_title(record):
     href=scix_url(record.get('bibcode'))
@@ -224,7 +224,8 @@ def postcard_video(video, name, root=''):
     e=lambda v:escape(str(v),quote=True)
     title=f'{VIDEO_KINDS[video["kind"]]}: {video["title"]}'; start=video['start']
     watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={start}s' if start else '')
-    player='https://www.youtube-nocookie.com/embed/'+video['youtube_id']+'?rel=0'+(f'&start={start}' if start else '')
+    # The standard address lets YouTube recognize a signed-in Premium member.
+    player='https://www.youtube.com/embed/'+video['youtube_id']+'?rel=0'+(f'&start={start}' if start else '')
     captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
     # YouTube rejects players that send no referrer (error 153). Send the site origin only.
     return media_popup('video',title,('YouTube video',watch,name),
@@ -262,14 +263,14 @@ def study_href(data, record, root=''):
 
 def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True, study=None):
     """Render a validated publication. Every variant ends with the same action bar; its popups wait in templates.
-    study is the address of the full study; scripting opens compact cards in place.
+    study is the address of the full study, for cards that do not show it; scripting opens it in place.
 
     A record with a reviewed story uses the in-depth layout in its full variant.
     Other full records keep the three guiding questions.
     """
     e=lambda v:escape(str(v),quote=True)
     variant=variant or ('condensed' if compact else 'full')
-    check(variant in ('condensed','contextual','full') and heading in (3,4,5),'Invalid postcard presentation')
+    check(variant in ('condensed','contextual','full') and heading in (3,4,5) and not (study and variant=='full'),'Invalid postcard presentation')
     r=record; s=r['summary']; f=r['figure']; ident_attr=f' id="paper-{e(r["id"])}"' if anchor else ''
     story=r.get('story') if variant=='full' else None
     meta=f'<p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p>'
@@ -285,18 +286,16 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
         parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
     bar=[]; popups=[]; links=scholarly_links(r); details=citation_details(r)
     def popup(pair): bar.append(pair[0]); popups.append(pair[1])
-    def link(label,href,attributes=''):
-        if href: bar.append(scholarly_anchor(label,href,name,attributes))
-    link('arXiv','https://arxiv.org/abs/'+details['arxiv'] if details['arxiv'] else None,' data-paper-link')
-    link('Journal',links.get('publication'),' data-paper-link')
+    def link(label,href):
+        if href: bar.append(scholarly_anchor(label,href,name))
+    link('arXiv','https://arxiv.org/abs/'+details['arxiv'] if details['arxiv'] else None)
+    link('Journal',links.get('publication'))
     if f is not None: popup(postcard_figure(f,name,root))
     if 'video' in r: popup(postcard_video(r['video'],name,root))
     if 'simulation' in r: popup(postcard_simulation(r['simulation'],name,root))
-    for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')]: link(label,links.get(key))
+    for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')]: link(label,links.get(key))
     if details['bibcode']: popup(postcard_citation(r,details,name))
-    if study:
-        label,detail=('Study page','') if variant=='full' else ('View research',f' data-paper-detail="{e(r["id"])}"')
-        bar.append(f'<a href="{e(study)}"{detail} aria-label="{label}: {e(name)}">{label}</a>')
+    if study: bar.append(f'<a href="{e(study)}" data-paper-detail="{e(r["id"])}" aria-label="View: {e(name)}">View</a>')
     parts.extend(popups)
     if bar: parts.append('<div class="postcard-links postcard-actions" role="group" aria-label="Paper, media and citation">'+''.join(bar)+'</div>')
     return ''.join(parts)+'</article>'
@@ -379,7 +378,7 @@ def featured_research(data, root='../', selection=None):
     check(isinstance(selection,list) and len(selection)==3 and all(isinstance(i,str) for i in selection) and len(set(selection))==3,'Expected three distinct featured studies')
     check(all(i in records and leaves.intersection(records[i]['themes']) for i in selection),'Featured study must reference a canonical themed publication')
     check(all('story' in records[i] for i in selection),'Featured study requires a reviewed story')
-    cards=''.join(postcard(records[i],root,study=study_href(data,records[i],root)) for i in selection)
+    cards=''.join(postcard(records[i],root) for i in selection)
     return '<section id="featured-research" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
 
 

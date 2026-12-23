@@ -1,5 +1,5 @@
 """Real HTTP regression and offline DOM checks using shared assertions."""
-from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable, strip_local_scripts
+from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -53,7 +53,7 @@ def check_research(page, base, name, theme):
         expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
         for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube video','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
-        expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')] if key in scholarly_links(p))
+        expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')] if key in scholarly_links(p))
         expected.append(('Cite',scix_url(citation_details(p)['bibcode'])))
     for key in ('projects','references'):
         expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
@@ -62,7 +62,10 @@ def check_research(page, base, name, theme):
     links=main.locator('.related-themes a')
     assert [(a.inner_text(),a.get_attribute('href')) for a in links.all()]==related,(ident,related)
     for link in links.all(): verify_target(page,link,page.viewport_size['width'],'related theme'); verify_readable(link)
-    expect(main.locator('.study-filter')).to_have_count(0)
+    if len(papers)>=STUDY_FILTER_MIN:
+        expect(main.locator('.study-filter')).to_be_visible(); expect(main.locator('#study-count')).to_have_text(f'{len(papers)} studies')
+        verify_target(page,main.locator('#study-search'),page.viewport_size['width'],'study search')
+    else: expect(main.locator('.study-filter')).to_have_count(0)
     verify_study_index(page,papers)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     if papers:
@@ -199,6 +202,7 @@ def check_page(page,base,name,width,theme,offline=False):
                     expect(link).to_have_attribute('rel','noopener noreferrer')
                     expect(link).to_have_accessible_name(title+' (opens in new tab)')
             expect(detail.locator('.scientific-postcard[data-postcard-variant="contextual"]')).to_have_count(sum(t in p['themes'] for p in PAPERS))
+            verify_action_bar(detail.locator('.scientific-postcard').first)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         controls.locator('[data-leo-select="algieba"]').click()
         related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
@@ -470,7 +474,7 @@ def check_study_links(browser,base,width,height):
         with context.expect_page() as opened: opener.click(modifiers=['ControlOrMeta'])
         opened.value.wait_for_url(target); opened.value.close(); expect(page.locator('#paper-dialog')).not_to_be_visible()
         opener.click(); expect(page.locator('#paper-dialog')).to_be_visible(); assert page.url==base
-        assert page.locator('#paper-dialog').get_by_role('link',name=re.compile('^Study page')).evaluate('a=>a.href')==target
+        expect(page.locator('#paper-dialog').get_by_role('link',name=re.compile('^(Study page|View)'))).to_have_count(0)
     finally: context.close()
     context=browser.new_context(viewport={'width':width,'height':height},java_script_enabled=False); serve(context); page=context.new_page()
     try:

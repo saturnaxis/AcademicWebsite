@@ -137,3 +137,11 @@ Six studies from the original research page joined the public records: Kipping e
 The owner confirmed on December 23, 2026 that arXiv numbers and citation details are read from the SciX API during deployment, and chose to add this before wider coverage. New studies then need only a DOI. PUBLICATION_SYNC.md describes the step, its checks and the backup. Two things remain with the owner: SciX's agreement and the `SCIX_API_TOKEN` repository secret.
 
 **Next: v0.3.03.20, coverage and scale**, as listed above. The full list on the Publications page (v0.5.00) will use the same connection. It needs an owner-confirmed list of papers, such as a public SciX library, because a search by name can match other people.
+
+## v0.3.03.20 — Coverage and scale
+
+The seven remaining papers from the original research page are public: Satyal et al. (2022), Quarles et al. (2021), Quarles et al. (2020), Hong et al. (2019), Quarles & Lissauer (2018), Quarles, Lissauer & Kaib (2018) and Barnes et al. (2016). Circumstellar planets and Exomoons and tides now offer search and the video choice. Private lists of 50, 100 and 200 studies cover search, filters, deep links, themes and speed; see `tests/scale_browser.py`.
+
+During this release the owner limited SciX to paper lists, metadata and citation information; asked for one reading and then monthly updates in a JSON file; moved YouTube videos to youtube.com; and asked for uniform buttons without "Study page".
+
+**Next: v0.3.03.21, Simplify Heart of the Lion.** Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies, and verify the same navigation without the graph. Long lists make the two views tall, so the explorer needs a compact default.

@@ -2,7 +2,6 @@
 import copy
 import io
 import json
-import os
 import re
 import tempfile
 import threading
@@ -14,12 +13,12 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from scripts import scix_citations as sc
-from scripts.citation import aastex, bibcode, bibtex, check_entry, citation_details, doi
+from scripts.citation import aastex, bibcode, bibtex, check_entry, citation_details, doi, read_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = 'private-test-marker-0123456789'
 RECORDS = json.loads((ROOT/'data/publications.json').read_text())
-# Entries for the ten studies, written by the formatter code that SciX publishes.
+# Entries for every stored study, written by the formatter code that SciX publishes.
 EXPORT = json.loads((ROOT/'tests/scix_export.json').read_text())
 DOCS = [{'bibcode': bibcode(r), 'doi': [doi(r).upper()], 'identifier': ['arXiv:'+r['arxiv'], doi(r), bibcode(r)]} for r in RECORDS]
 
@@ -59,22 +58,24 @@ class StandIn:
 
 class SciXCitationTests(unittest.TestCase):
     def setUp(self):
-        """A deployment runs these tests with its own SciX file in place; each test starts without one."""
-        environment = patch.dict(os.environ); environment.start(); self.addCleanup(environment.stop)
-        os.environ.pop('SCIX_CITATIONS', None)
+        """The site may already have its saved SciX file; each test starts without one."""
+        folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup); self.folder = Path(folder.name)
+        absent = patch('scripts.citation.SNAPSHOT', self.folder/'absent.json'); absent.start(); self.addCleanup(absent.stop)
 
-    def run_step(self, server=None, token=TOKEN):
+    def run_step(self, server=None, token=TOKEN, saved=None, event='push', today='2026-12-23'):
         """The deployment step as the workflow runs it."""
         self.waits = []
         with tempfile.TemporaryDirectory() as folder:
             output, env, summary = (Path(folder)/n for n in ('citations.json', 'env', 'summary'))
-            environ = {'GITHUB_ENV': str(env), 'GITHUB_STEP_SUMMARY': str(summary)} | ({'SCIX_API_TOKEN': token} if token is not None else {})
+            if saved is not None: output.write_text(json.dumps(saved))
+            environ = {'GITHUB_OUTPUT': str(env), 'GITHUB_STEP_SUMMARY': str(summary), 'GITHUB_EVENT_NAME': event} | ({'SCIX_API_TOKEN': token} if token is not None else {})
             connect = lambda value: sc.Client(value, base=server.base if server else 'http://127.0.0.1:9/', sleep=self.waits.append)
-            with redirect_stdout(io.StringIO()) as printed: self.assertEqual(sc.main(output, environ, connect), 0)
+            with redirect_stdout(io.StringIO()) as printed: self.assertEqual(sc.main(output, environ, connect, today), 0)
             written = [p.read_text() if p.exists() else '' for p in (output, env, summary)]
         self.printed = printed.getvalue()
         for text in (*written, self.printed): self.assertNotIn(TOKEN, text)
-        self.assertEqual(bool(written[0]), 'SCIX_CITATIONS=' in written[1])
+        self.saved = json.loads(written[0]) if written[0] else None
+        self.assertEqual(written[1], 'updated=true\n' if self.saved != saved else '')
         return json.loads(written[0])['entries'] if written[0] else {}
 
     def test_every_study_comes_from_scix(self):
@@ -84,7 +85,7 @@ class SciXCitationTests(unittest.TestCase):
             entry = entries[doi(r)]
             self.assertEqual((entry['arxiv'], entry['bibcode']), (r['arxiv'], bibcode(r)))
             self.assertIn('adsnote', entry['bibtex']); self.assertTrue(entry['aastex'].startswith('\\bibitem['))
-        self.assertIn('Citations from SciX: 10 of 10', self.printed); self.assertNotIn('::warning::', self.printed)
+        self.assertIn(f'Citations from SciX: {len(RECORDS)} of {len(RECORDS)}', self.printed); self.assertNotIn('::warning::', self.printed)
         self.assertEqual([(m, urlsplit(p).path) for m, p, _, _ in server.requests],
                          [('GET', '/v1/search/query'), ('POST', '/v1/export/bibtex'), ('POST', '/v1/export/aastex')])
         for _, path, headers, body in server.requests:
@@ -118,8 +119,37 @@ class SciXCitationTests(unittest.TestCase):
         self.assertEqual(self.run_step(), {}); self.assertIn('could not be reached', self.printed)
 
     def test_one_busy_answer_recovers(self):
-        with StandIn(failures=[(503, {'Retry-After': '1'}, {})]) as server: self.assertEqual(len(self.run_step(server)), 10)
+        with StandIn(failures=[(503, {'Retry-After': '1'}, {})]) as server: self.assertEqual(len(self.run_step(server)), len(RECORDS))
         self.assertEqual(self.waits, [1])
+
+    def test_first_reading_then_once_a_month(self):
+        with StandIn() as server:
+            self.run_step(server); first = self.saved; self.assertEqual((first['source'], first['retrieved']), ('SciX', '2026-12-23'))
+            self.assertEqual(len(server.requests), 3)
+            for event, today in (('push', '2026-12-23'), ('push', '2027-03-04'), ('workflow_dispatch', '2027-03-04'), ('schedule', '2026-12-31')):
+                with self.subTest(event=event, today=today):
+                    self.run_step(server, saved=first, event=event, today=today); self.assertEqual(self.saved, first)
+                    self.assertEqual(len(server.requests), 3); self.assertIn('SciX was not contacted', self.printed)
+            self.run_step(server, saved=first, event='schedule', today='2027-01-01')
+            self.assertEqual(self.saved, dict(first, retrieved='2027-01-01')); self.assertEqual(len(server.requests), 6)
+
+    def test_a_failed_month_keeps_the_saved_file(self):
+        with StandIn() as server: self.run_step(server)
+        first, ident = self.saved, doi(RECORDS[0])
+        later = dict(saved=first, event='schedule', today='2027-01-01')
+        with StandIn(failures=[(401, {}, {})]) as server: self.run_step(server, **later)
+        self.assertEqual(self.saved, first)
+        with StandIn(docs=DOCS[1:]) as server: self.run_step(server, **later)  # One paper without an answer keeps its last one.
+        self.assertEqual(self.saved['entries'][ident], first['entries'][ident]); self.assertEqual(self.saved['retrieved'], '2027-01-01')
+        removed = dict(first, entries=first['entries'] | {'10.1/removed': dict(first['entries'][ident], bibtex=first['entries'][ident]['bibtex'].replace(ident, '10.1/removed'), aastex=first['entries'][ident]['aastex'].replace(ident, '10.1/removed'))})
+        with StandIn() as server: self.assertNotIn('10.1/removed', self.run_step(server, **dict(later, saved=removed)))
+
+    def test_a_damaged_file_stops_the_build(self):
+        with StandIn() as server: self.run_step(server)
+        path = self.folder/'saved.json'; path.write_text(json.dumps(self.saved)); self.assertEqual(read_snapshot(path), self.saved)
+        for change in (dict(source='x'), dict(retrieved='2026-13-01'), dict(retrieved=None), dict(entries=[]), dict(extra=1), dict(entries={'10.1/x': {}})):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                path.write_text(json.dumps(self.saved | change)); read_snapshot(path)
 
     def test_time_budget(self):
         clock = iter([0, sc.BUDGET+1])
@@ -140,12 +170,12 @@ class SciXCitationTests(unittest.TestCase):
         for reason, answer in cases.items():
             with self.subTest(reason), StandIn(**answer) as server:
                 entries = self.run_step(server)
-                self.assertNotIn(doi(first), entries); self.assertEqual(len(entries), 9); self.assertIn(reason, self.printed)
+                self.assertNotIn(doi(first), entries); self.assertEqual(len(entries), len(RECORDS)-1); self.assertIn(reason, self.printed)
         with StandIn(docs=changed(identifier=[])) as server: self.assertIsNone(self.run_step(server)[doi(first)]['arxiv'])
 
     def test_batches(self):
-        with patch.object(sc, 'BATCH', 4), StandIn() as server: self.assertEqual(len(self.run_step(server)), 10)
-        self.assertEqual(len(server.requests), 9)
+        with patch.object(sc, 'BATCH', 4), StandIn() as server: self.assertEqual(len(self.run_step(server)), len(RECORDS))
+        self.assertEqual(len(server.requests), 3*-(-len(RECORDS)//4))
 
     def test_entry_checks(self):
         with StandIn() as server: entries = self.run_step(server)
@@ -159,12 +189,11 @@ class SciXCitationTests(unittest.TestCase):
         record = RECORDS[1]; new = copy.deepcopy(record); del new['arxiv'], new['citation']
         with StandIn() as server: entries = self.run_step(server)
         entries = {doi(record): entries[doi(record)]}
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder)/'c.json'; path.write_text(json.dumps({'source': 'SciX', 'entries': entries}))
-            with patch.dict(os.environ, SCIX_CITATIONS=str(path)):
-                for study in (record, new):  # A new study needs no stored values while SciX answers.
-                    html = postcard(study); self.assertIn('adsnote', html); self.assertIn('https://arxiv.org/abs/2511.03625', html)
-                self.assertEqual(citation_details(RECORDS[0])['bibtex'], bibtex(RECORDS[0]))
+        path = self.folder/'c.json'; path.write_text(json.dumps(dict(self.saved, entries=entries)))
+        with patch('scripts.citation.SNAPSHOT', path):
+            for study in (record, new):  # A new study needs no stored values once SciX has answered.
+                html = postcard(study); self.assertIn('adsnote', html); self.assertIn('https://arxiv.org/abs/2511.03625', html)
+            self.assertEqual(citation_details(RECORDS[0])['bibtex'], bibtex(RECORDS[0]))
         self.assertNotIn('adsnote', postcard(record)); self.assertIn('>Cite</a>', postcard(record))
         html = postcard(new); self.assertNotIn('>Cite</a>', html); self.assertNotIn('>arXiv</a>', html); self.assertIn('>Journal</a>', html)
 
@@ -173,8 +202,14 @@ class SciXCitationTests(unittest.TestCase):
         pages = workflows['pages.yml']
         self.assertEqual(pages.count('secrets.'), 1)
         step = next(s for s in pages.split('\n      - ') if 'secrets.SCIX_API_TOKEN' in s)
-        for required in ("if: github.ref == 'refs/heads/main'", 'timeout-minutes: 5', 'run: python -m scripts.scix_citations "$RUNNER_TEMP/scix-citations.json"'): self.assertIn(required, step)
+        for required in ("if: github.ref == 'refs/heads/main'", 'timeout-minutes: 5', 'id: scix'): self.assertIn(required, step)
+        self.assertTrue(step.endswith('run: python -m scripts.scix_citations'))
         self.assertLess(pages.index('scripts.scix_citations'), pages.index('python scripts/build.py'))
+        self.assertIn("schedule:\n    - cron: '23 9 1 * *'", pages)
+        save = pages.split('\n  save-citations:\n')[1].split('\n  milestone:\n')[0]
+        for required in ("needs.build.outputs.citations == 'true'", 'needs: [build, deploy]', 'contents: write', 'git add data/scix-citations.json\n'): self.assertIn(required, save)
+        self.assertEqual(save.count('git add'), 1); self.assertNotIn('secrets.', save)
+        self.assertEqual(pages.count('contents: write'), 2)  # The save and milestone jobs; the build stays read-only.
         for name in ('validate.yml', 'release.yml'): self.assertNotIn('SCIX', workflows[name])
         self.assertNotIn('scix_citations', (ROOT/'scripts/build.py').read_text()+(ROOT/'scripts/preflight.py').read_text())
 

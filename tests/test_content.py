@@ -47,11 +47,11 @@ class ContentTests(unittest.TestCase):
   self.record['story']=self.story(); self.record['video']=self.video(start=75); self.record['links']['software']='https://github.com/example/code'; h=postcard(self.record)
   self.assertIn('&lt;video&gt;',h); self.assertIn('href="https://www.youtube.com/watch?v=abcDEF_-123&amp;t=75s" data-media-open="video"',h)
   card,popup=h.split('<template data-media="video"'); popup,bar=popup.split('</template>',1); card+=bar  # Nothing inside a template loads until the reader opens it.
-  for absent in ('<iframe','<img','ytimg','youtube-nocookie'): self.assertNotIn(absent,card)
-  self.assertEqual(popup.count('<iframe'),1); self.assertIn('src="https://www.youtube-nocookie.com/embed/abcDEF_-123?rel=0&amp;start=75"',popup); self.assertNotIn('autoplay',h)
+  for absent in ('<iframe','<img','ytimg','youtube.com/embed'): self.assertNotIn(absent,card)
+  self.assertEqual(popup.count('<iframe'),1); self.assertIn('src="https://www.youtube.com/embed/abcDEF_-123?rel=0&amp;start=75"',popup); self.assertNotIn('autoplay',h)
   for variant in ('condensed','contextual'): self.assertEqual(postcard(self.record,variant=variant).count('<template data-media="video"'),1)
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
-  places=[h.index(x) for x in ('>Journal</a>','>Main figure</a>','>YouTube video</a>','>Software</a>') if x in h]; self.assertEqual(places,sorted(places)); self.assertGreaterEqual(len(places),3)
+  places=[h.index(x) for x in ('>Journal</a>','>Main figure</a>','>YouTube video</a>','>GitHub</a>') if x in h]; self.assertEqual(places,sorted(places)); self.assertGreaterEqual(len(places),3)
  def test_unconfirmed_captions_make_no_claim(self):
   from scripts.content import postcard_video
   self.assertIn('Captions available',''.join(postcard_video(self.video(),'Fixture')))
@@ -121,9 +121,13 @@ class ContentTests(unittest.TestCase):
   data={k:json.loads((ROOT/f'data/{k}.json').read_text()) for k in ('publications','research')}
   h=build.render('research/circumstellar-planets')
   parts=['<h1>','id="studies"','class="study-index"','class="theme-postcards"','Software and projects','Research guides and methods','Related themes']
-  places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places)); self.assertNotIn('study-filter',h)
+  places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places))
+  # Long lists offer search; short ones do not.
+  self.assertLess(h.index('id="studies"'),h.index('class="study-filter"')); self.assertLess(h.index('class="study-filter"'),h.index('class="study-index"'))
+  self.assertNotIn('study-filter',build.render('research/solar-system-dynamics'))
   self.assertEqual([t['id'] for t in related_themes(data,'exomoons')],['circumstellar-planets'])
-  self.assertEqual(related_themes(data,'solar-system-dynamics'),[])
+  self.assertEqual([t['id'] for t in related_themes(data,'solar-system-dynamics')],['habitability-climate'])
+  self.assertEqual(related_themes(dict(data,publications=[]),'solar-system-dynamics'),[])
   from scripts.content import research_theme_page
   projects=json.loads((ROOT/'data/projects.json').read_text())
   h=research_theme_page(dict(data,publications=[]),projects,'solar-system-dynamics')

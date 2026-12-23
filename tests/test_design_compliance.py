@@ -38,18 +38,21 @@ class DesignCompliance(unittest.TestCase):
         for name,broken in (('software first',html.replace(studies+software,software+studies)),
                             ('index entry',html.replace(f'href="#paper-{ids[1]}"','href="#studies"',1)),
                             ('anchor',html.replace(f'id="paper-{ids[0]}"','id="moved"')),
-                            ('early filter',html.replace('<div class="theme-postcards">','<div class="study-filter"></div><div class="theme-postcards">'))):
+                            ('missing filter',html.replace('class="study-filter"','class="moved"'))):
             with self.subTest(name=name): self.assertNotEqual(broken,html); self.assertTrue(check_theme_page(broken,ids))
+        short=[p['id'] for p in papers if 'solar-system-dynamics' in p['themes']]; html=render('research/solar-system-dynamics')
+        broken=html.replace('<div class="theme-postcards">','<div class="study-filter"></div><div class="theme-postcards">')
+        self.assertNotEqual(broken,html); self.assertTrue(check_theme_page(broken,short))  # A filter on a short list.
         for suffix in ('.study-index a{min-height:30px}','.related-themes a{min-height:30px}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
     def test_postcard_media_regressions(self):
         for theme in self.themes: self.assertEqual(check_postcard_media(render('research/'+theme)),[])
         moons=render('research/exomoons'); solar=render('research/solar-system-dynamics')
-        for html,old,new in ((moons,'<template data-media="figure"','<div data-media="figure"'),(moons,' data-media-open="video"',''),(moons,'youtube-nocookie.com','youtube.com'),
+        for html,old,new in ((moons,'<template data-media="figure"','<div data-media="figure"'),(moons,' data-media-open="video"',''),(moons,'https://www.youtube.com/embed/','https://www.youtube-nocookie.com/embed/'),
                              (moons,'?rel=0','?rel=0&amp;autoplay=1'),(moons,'allow="encrypted-media','allow="autoplay; encrypted-media'),(moons,'strict-origin-when-cross-origin','no-referrer'),
                              (moons,'class="postcard-credit"',''),(moons,'<div class="postcard-links','<img src="a.webp" alt="a"><div class="postcard-links'),
                              (moons,'</div></article>','</div><p>after</p></article>'),(moons,' data-media-open="citation"',''),(moons,'aria-label="Journal: ','aria-label="Read paper: '),
-                             (moons,'data-paper-link target="_blank"','data-paper-link'),(moons,'<template data-media="citation"','<template data-media="other"'),
+                             (moons,'target="_blank" rel="noopener noreferrer" aria-label="Journal: ','aria-label="Journal: '),(moons,'<div class="postcard-links postcard-actions" role="group" aria-label="Paper, media and citation">','<div class="postcard-links postcard-actions" role="group" aria-label="Paper, media and citation"><a href="#x" aria-label="Study page: x">Study page</a>'),(moons,'<template data-media="citation"','<template data-media="other"'),
                              (solar,' controls ',' '),(solar,' playsinline ',' autoplay playsinline '),(solar,'src="../../assets/media','src="https://example.org/media'),(solar,' poster="',' data-poster="')):
             with self.subTest(new=new): self.assertIn(old,html); self.assertTrue(check_postcard_media(html.replace(old,new)))
     def test_postcard_regressions(self):

@@ -224,7 +224,7 @@ def check_postcard_media(html):
         if any(n[1].get('target')!='_blank' for n,label in zip(links,labels) if label in ('arXiv','Journal')): errors.append(f'{name}: papers open in a new tab')
         if 'figure' in buttons and not any('postcard-credit' in n[1].get('class','') and any(p[0]=='noscript' for p in n[2]) for n in inside): errors.append(f'{name}: figure credit without scripting')
         for tag,attrs,_ in inside:
-            if tag=='iframe' and (not attrs.get('src','').startswith('https://www.youtube-nocookie.com/embed/') or 'autoplay' in attrs.get('src','')+attrs.get('allow','') or attrs.get('referrerpolicy')!='strict-origin-when-cross-origin' or not attrs.get('title')):
+            if tag=='iframe' and (not attrs.get('src','').startswith('https://www.youtube.com/embed/') or 'autoplay' in attrs.get('src','')+attrs.get('allow','') or attrs.get('referrerpolicy')!='strict-origin-when-cross-origin' or not attrs.get('title')):
                 errors.append(f'{name}: YouTube player privacy or playback')
             if tag=='video' and ('autoplay' in attrs or 'controls' not in attrs or not attrs.get('poster') or not attrs.get('aria-label') or ':' in attrs.get('src',':')):
                 errors.append(f'{name}: local player must be labeled, reader-started and have a preview')

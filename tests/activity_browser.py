@@ -2,7 +2,7 @@
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options, strip_local_scripts, embed_images, verify_citation_popup, verify_story_postcard
+from browser_support import choose_theme, chromium_options, strip_local_scripts, embed_images, verify_action_bar, verify_citation_popup, verify_story_postcard
 import json, sys
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 RECORDS=json.loads((ROOT/'data/publications.json').read_text())
@@ -41,7 +41,7 @@ with sync_playwright() as p:
    for paper in papers.all():
     expect(paper).to_have_attribute('data-postcard-variant','condensed')
     expect(paper.locator('.postcard-question')).to_have_count(1)
-    expect(paper.locator('.postcard-actions a').first).to_have_text('arXiv')
+    expect(paper.locator('.postcard-actions a').first).to_have_text('arXiv'); verify_action_bar(paper)
     record=next(r for r in RECORDS if r['id']==paper.locator('[data-paper-detail]').get_attribute('data-paper-detail'))
     verify_citation_popup(page,paper,record)
     opener=paper.locator('[data-paper-detail]'); opener.focus(); opener.press('Enter')
@@ -56,7 +56,7 @@ with sync_playwright() as p:
    authors=page.locator('#recent-activity .postcard-authors').all_text_contents()
    assert len(authors)==4 and sum(a.endswith('et al.') for a in authors)==2
    assert 'Wagner, K., Douglas, E., Ertel, S., Grattan, K., et al.' in authors
-   if width>700:
+   if width>=1200:
     bottoms=cards.evaluate_all("cards=>cards.map(c=>c.querySelector('.postcard-links').getBoundingClientRect().bottom)")
     for i in range(0,6,2):
      assert abs(bottoms[i]-bottoms[i+1])<2, bottoms

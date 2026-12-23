@@ -164,3 +164,19 @@ Facts come from the papers themselves (arXiv versions), and titles, authors, jou
 **Prepared files.** `early-solar-system.mp4` is the full 68 s original at 1280 × 720, 9.4 MB instead of 35.6 MB, and decodes without errors. `alpha-centauri-tilts.mp4` places the four original clips side by side in step, crops empty space and replaces the small tilt labels with larger ones. The 90° original ends at 77.5 stellar orbits, so its last frame stays on screen while the others run to 100. No orbit was redrawn. Older figures from the original page stay unpublished until their reuse is approved.
 
 **Citation details.** Volume, issue, page and issue month come from each journal's Crossref record, read on December 23, 2026. The formats follow the [ADS export help](https://ui.adsabs.harvard.edu/help/actions/export): all authors in BibTeX, and in AASTeX all authors up to three, otherwise the first three and "et al." The help page describes a limit of five, which .18 followed; the code SciX runs uses three, so .19 corrected it. Two differences from an ADS download are deliberate: the keywords and the ADS credit note are omitted. Author names are written as in the study record, which can differ slightly from ADS. The month and issue number of Kipping et al. (2022) are those of the journal issue, March 2022.
+
+## v0.3.03.20 — Remaining stories from the original research page
+
+Journal details come from Crossref and, for the MNRAS issue month, from the journal's issue page. None of these studies has an approved figure yet, so the cards are text only. The stories await author review.
+
+| Study | Main support | Limit kept in the text |
+|---|---|---|
+| Satyal et al. (2022) | [arXiv 2208.03604](https://arxiv.org/abs/2208.03604): 7 ± 1 Ceres-mass, 4 ± 1 Pluto-mass or 3 ± 1 Luna-mass moons; ten million orbits of the innermost moon | Tides left out; Briseño et al. (2026) found lower limits with tides |
+| Quarles et al. (2021) | [arXiv 2105.00034](https://arxiv.org/abs/2105.00034): outer limit can be much less than half the Hill radius; timing shifts typically 10 minutes or less | Predictions, not detections |
+| Quarles et al. (2020) | [arXiv 1912.11019](https://arxiv.org/abs/1912.11019): about 700 million simulations; limits near 8%, 4% and 10% of the binary separation | Likelihood within the simulated star pairs |
+| Hong et al. (2019) | [arXiv 1904.07929](https://arxiv.org/abs/1904.07929): a planet of about 30 Earth masses or more near the stability limit is highly unlikely. The orbit of about 1,100 days is from [arXiv 1512.00189](https://arxiv.org/abs/1512.00189) | Lighter planets are not ruled out |
+| Quarles & Lissauer (2018) | [arXiv 1801.06131](https://arxiv.org/abs/1801.06131): up to nine Earth-mass planets, four around A and five around B; runs up to ten billion years | What is possible, not planets that exist |
+| Quarles, Lissauer & Kaib (2018) | [arXiv 1801.06116](https://arxiv.org/abs/1801.06116): about 0.1 to 0.3 au more room for prograde orbits and about 1 au for retrograde ones | Simulations of up to a billion years |
+| Barnes et al. (2016) | [arXiv 1602.00053](https://arxiv.org/abs/1602.00053): low-tilt cases vary about as little as Earth with its Moon; one main chaotic zone at high prograde tilt | Hypothetical fast-spinning Venus; tides left out |
+
+Software links: [exomoon-in-binaries](https://github.com/saturnaxis/exomoon-in-binaries) and [ThreeBody_Stability](https://github.com/saturnaxis/ThreeBody_Stability). The README of each names its paper.

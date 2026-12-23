@@ -47,7 +47,7 @@ class LayoutTests(unittest.TestCase):
             self.assertIn('href="../#research-resources"',leaf)
             self.assertIn('aria-label="Research themes"',leaf)
         css=build.read('css/site.css')
-        self.assertIn('#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:repeat(2,minmax(0,1fr))',css)
+        self.assertIn('#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:minmax(0,1fr);',css)
 
     def test_research_opportunities_and_supporting_sections(self):
         html=build.render("research")

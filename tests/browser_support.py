@@ -359,6 +359,17 @@ def embed_images(html, page_path):
         return f'{match[1]}="data:{mimetypes.guess_type(path)[0]};base64,{base64.b64encode(path.read_bytes()).decode()}"'
     return re.sub(r'\b(src)="([^":]+/figure-[^":]+\.(?:webp|jpg|png))"',inline,html)
 
+def verify_action_bar(card):
+    """Every action is one kind of button: same fill, edge, shape and type, without an underline.
+    From tablets up the whole bar is one line; phones may wrap."""
+    styles=card.locator('.postcard-links a').evaluate_all("""links=>links.map(a=>{const s=getComputedStyle(a);
+      return [s.backgroundColor,s.color,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.boxShadow,s.fontSize,s.fontWeight,s.textDecorationLine,s.paddingLeft,a.getBoundingClientRect().height].join('|')})""")
+    assert styles and len(set(styles))==1, styles
+    fill,_,_,_,_,_,_,_,line=styles[0].split('|')[:9]
+    lines=card.locator('.postcard-links a').evaluate_all('a=>new Set(a.map(x=>Math.round(x.getBoundingClientRect().top))).size')
+    assert lines==1 or card.page.viewport_size['width']<=700, (lines,'action bar lines')
+    assert line=='none' and fill!='rgba(0, 0, 0, 0)' and fill!=card.locator('.postcard-links').evaluate('e=>getComputedStyle(e).backgroundColor'), styles[0]
+
 def verify_story_postcard(card, record):
     """Check one rendered in-depth postcard: complete text, reading order, columns, legibility and media buttons."""
     from playwright.sync_api import expect
@@ -371,6 +382,7 @@ def verify_story_postcard(card, record):
     expect(card.locator('.postcard-result p')).to_have_text(story['finding'])
     for name in ('headline','title','overview','result','links'):
         expect(card.locator('.postcard-'+name)).to_be_visible()
+    verify_action_bar(card)
     # Media stay out of the card: one button each, and nothing embedded.
     expect(card.locator('img,figure,iframe,video')).to_have_count(0)
     labels=[label for label,present in (('Main figure',record['figure']),('YouTube video',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
@@ -439,7 +451,7 @@ def verify_media_popups(page, card, record, *, youtube=False):
         if 'youtube_id' in media:
             start=media['start']
             # The player is already requested: no second button, and no automatic playback.
-            expect(player).to_have_attribute('src',f'https://www.youtube-nocookie.com/embed/{media["youtube_id"]}?rel=0'+(f'&start={start}' if start else ''))
+            expect(player).to_have_attribute('src',f'https://www.youtube.com/embed/{media["youtube_id"]}?rel=0'+(f'&start={start}' if start else ''))
             expect(player).to_have_attribute('referrerpolicy','strict-origin-when-cross-origin')
             assert 'autoplay' not in player.get_attribute('allow'),context
             expect(page.locator('#video-dialog-body')).to_contain_text(media['creator'])
