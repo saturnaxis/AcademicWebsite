@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.03.16 — Figures, simulations and video (in development)
+- Show a published figure with each of the four studies, with a short explanation, credit and links to the license and paper.
+- Enlarge a figure in place at a readable size on phones and desktops.
+- Support one reviewed YouTube simulation or explanation per study, loaded only after the reader asks for the player.
+- Keep an ordinary YouTube link, creator, source and caption details visible when the player is not loaded or is blocked.
+- Stop a video when its details dialog closes, and check every media record strictly on each build.
+
 ## v0.3.03.15 — Scientific Postcard (in development)
 - Present each in-depth study as one full-width article with a plain-language headline, the original paper title, a short overview and the main finding, all readable without opening a dialog.
 - Place the overview beside the finding or figure on wide screens and stack them in reading order on phones.

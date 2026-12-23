@@ -34,12 +34,36 @@ def validate_figure(f, root=ROOT):
     check(url(f['source_url']),'Invalid figure source URL')
     check(f['license_url'] is None or url(f['license_url']),'Invalid figure license URL')
     check(not f['license'].startswith('CC-') or f['license_url'] is not None,'Creative Commons license requires URL')
-    try:
-        reviewed=date.fromisoformat(f['review_date'])
-        check(reviewed.isoformat()==f['review_date'],'Invalid figure review date')
-    except ValueError:
-        raise ValueError('Invalid figure review date') from None
-    check(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',f['path']) and (root/f['path']).resolve().is_relative_to((root/'assets/images').resolve()) and (root/f['path']).is_file(),'Invalid figure path')
+    validate_review_date(f['review_date'],'figure')
+    validate_image_path(f['path'],root,'figure')
+
+VIDEO_KINDS = {'simulation':'Simulation','explanation':'Explanation','interview':'Interview','coverage':'News coverage'}
+VIDEO_SOURCES = {'authors':'From the study authors','independent':'Independent source'}
+VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions'}
+VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','poster','review_evidence','review_date'}
+POSTER_FIELDS = {'path','credit','permission_status','review_evidence'}
+
+def validate_review_date(value, label):
+    try: check(text(value) and date.fromisoformat(value).isoformat()==value,f'Invalid {label} review date')
+    except ValueError: raise ValueError(f'Invalid {label} review date') from None
+
+def validate_image_path(path, root, label):
+    check(isinstance(path,str) and re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',path) and (root/path).resolve().is_relative_to((root/'assets/images').resolve()) and (root/path).is_file(),f'Invalid {label} path')
+
+def validate_video(v, root=ROOT):
+    """One reviewed YouTube video for a study. Structure only; a person confirms the association."""
+    check(isinstance(v,dict) and set(v)==VIDEO_FIELDS,'Invalid video fields')
+    check(all(text(v[k]) for k in ('title','creator','description','review_evidence')),'Invalid video metadata')
+    check(isinstance(v['youtube_id'],str) and re.fullmatch(r'[A-Za-z0-9_-]{11}',v['youtube_id']),'Invalid YouTube ID')
+    for key,allowed in (('kind',VIDEO_KINDS),('source',VIDEO_SOURCES),('captions',VIDEO_CAPTIONS)):
+        check(isinstance(v[key],str) and v[key] in allowed,f'Invalid video {key}')
+    check(v['start'] is None or (type(v['start']) is int and 0<v['start']<86400),'Invalid video start time')
+    validate_review_date(v['review_date'],'video')
+    poster=v['poster']
+    if poster is not None:
+        check(isinstance(poster,dict) and set(poster)==POSTER_FIELDS and all(text(x) for x in poster.values()),'Invalid video poster')
+        check(poster['permission_status']=='approved','Video poster permission must be approved')
+        validate_image_path(poster['path'],root,'video poster')
 
 # Editorial lengths approved in Design/ROADMAP.md, in words.
 STORY_WORDS = {'headline':(6,14), 'overview':(60,90), 'finding':(25,45)}
@@ -56,7 +80,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story'} if group=='publications' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','video'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -103,6 +127,9 @@ def validate(data, projects, root=ROOT):
         f=r['figure']
         if f is not None:
             validate_figure(f, root)
+        if 'video' in r:
+            check('story' in r and 'video' not in r['links'],f"Publication {r['id']}: a video requires a story and replaces the video link")
+            validate_video(r['video'],root)
         check('bibcode' not in r or scix_url(r['bibcode']) is not None,'Invalid bibcode')
         links=r['links']; check(isinstance(links,dict) and set(links)<= {'publication','software','audio','video'} and all(url(v) for v in links.values()),'Invalid links')
     for r in data['highlights']:
@@ -138,17 +165,53 @@ def publication_title(record):
     href=scix_url(record.get('bibcode'))
     return scholarly_anchor(record['title'],href) if href else escape(record['title'])
 
+def image_size(path):
+    """Pixel size from the file header, so the page reserves space before a figure loads."""
+    data=path.read_bytes()
+    if data[:8]==b'\x89PNG\r\n\x1a\n': return int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')
+    if data[:4]==b'RIFF' and data[8:12]==b'WEBP':
+        kind=data[12:16]
+        if kind==b'VP8X': return int.from_bytes(data[24:27],'little')+1,int.from_bytes(data[27:30],'little')+1
+        if kind==b'VP8L':
+            bits=int.from_bytes(data[21:25],'little'); return (bits&0x3fff)+1,(bits>>14&0x3fff)+1
+        if kind==b'VP8 ': return int.from_bytes(data[26:28],'little')&0x3fff,int.from_bytes(data[28:30],'little')&0x3fff
+    if data[:2]==b'\xff\xd8':
+        at=2
+        while at+9<len(data) and data[at]==0xff:
+            if data[at+1] in (0xc0,0xc1,0xc2): return int.from_bytes(data[at+7:at+9],'big'),int.from_bytes(data[at+5:at+7],'big')
+            at+=2+int.from_bytes(data[at+2:at+4],'big')
+    return None  # SVG files carry their own proportions.
+
 def postcard_figure(figure, root=''):
     """Approved figures only. The enlargement link works without JavaScript."""
     validate_figure(figure)
     e=lambda v:escape(str(v),quote=True)
     src=e(root+figure['path'])
-    return (f'<figure><a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: {e(figure["alt"])} (opens in new tab)">'
-            f'<img src="{src}" alt="{e(figure["alt"])}" loading="lazy" decoding="async"><span class="postcard-enlarge">Enlarge figure</span></a>'
-            f'<figcaption>{e(figure["caption"])} <span>Credit: {e(figure["credit"])} · {e(figure["license"])} · Changes: {e(figure["modifications"])}</span><span>Source: {e(figure["source_figure"])}</span></figcaption></figure>')
+    name=figure['license'].replace('-',' ') if figure['license'].startswith('CC-') else figure['license']
+    license=scholarly_anchor(name,figure['license_url']) if figure['license_url'] else e(name)
+    size=image_size(ROOT/figure['path']); reserve=f' width="{size[0]}" height="{size[1]}"' if size else ''
+    return (f'<figure><a href="{src}" data-figure target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: {e(figure["alt"])} (opens in new tab)">'
+            f'<img src="{src}" alt="{e(figure["alt"])}"{reserve} loading="lazy" decoding="async"><span class="postcard-enlarge">Enlarge figure</span></a>'
+            f'<figcaption>{e(figure["caption"])} <span>Credit: {e(figure["credit"])} · {license} · Changes: {e(figure["modifications"])}</span><span>Source: {scholarly_anchor(figure["source_figure"],figure["source_url"])}</span></figcaption></figure>')
+
+def postcard_video(video, root='', heading=4):
+    """Request nothing from YouTube until a reader chooses to load the player."""
+    validate_video(video)
+    e=lambda v:escape(str(v),quote=True)
+    watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={video["start"]}s' if video['start'] else '')
+    poster=video['poster']
+    image=f'<img src="{e(root+poster["path"])}" alt="" loading="lazy" decoding="async">' if poster else ''
+    credit=f' · Preview image: {e(poster["credit"])}' if poster else ''
+    return (f'<div class="postcard-video" data-youtube="{e(video["youtube_id"])}" data-start="{video["start"] or 0}" data-title="{e(video["title"])}">'
+            f'<h{heading}>{VIDEO_KINDS[video["kind"]]}: {e(video["title"])}</h{heading}><p>{e(video["description"])}</p>'
+            f'<div class="video-frame" hidden>{image}<button type="button" class="video-load" aria-label="Load YouTube player: {e(video["title"])}"><span aria-hidden="true">▶</span> Load YouTube player</button></div>'
+            f'<p class="video-note" hidden>YouTube receives data about your visit only after you load the player.</p>'
+            f'<p class="video-status" role="status"></p>'
+            f'<p class="video-source">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]} · {VIDEO_CAPTIONS[video["captions"]]}{credit}</p>'
+            f'<p class="video-link"><a href="{e(watch)}" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: {e(video["title"])} (opens in new tab)">Watch on YouTube</a></p></div>')
 
 def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True):
-    """Render a validated publication; optional media are ordinary links, never embeds.
+    """Render a validated publication. Compact cards never include a figure or video.
 
     A record with a reviewed story uses the in-depth layout in its full variant.
     Other full records keep the three guiding questions.
@@ -160,11 +223,13 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
     story=r.get('story') if variant=='full' else None
     meta=f'<p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p>'
     authors=f'<p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>'
-    figure=postcard_figure(f,root) if f is not None else ''
+    figure=postcard_figure(f,root) if f is not None and variant=='full' else ''
     if story:
-        media=' data-has-figure' if figure else ''
+        video=postcard_video(r['video'],root,heading+1) if 'video' in r else ''
+        # A video without a figure takes the prominent place beside the text.
+        media=' data-has-figure' if figure else ' data-has-video' if video else ''
         parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{media}{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{publication_title(r)}</p>{meta}{authors}'
-               f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div>{figure}</div>']
+               f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div>{figure or video}</div>{video if figure else ""}']
     else:
         parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}{figure}']
         if variant=='full':

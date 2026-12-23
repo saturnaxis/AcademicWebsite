@@ -483,3 +483,14 @@ Still required: a hosted run of this version and author visual review.
 - The HTTP suite checks every rendered study on the landing page and six theme pages at 1440, 768, 390 and 320px in both themes. The responsive suite adds three private cases at the same sizes: a text-only study with a very long title, a wide image and a tall image, each with the longest permitted text.
 - Screenshots reviewed: landing page at 1440px in both themes and 390px dark, a theme page at 1440px light, the details dialog at 1440px light and 390px dark, and the homepage cards at 1440px light.
 - Not verified: the hosted run, the author's approval of the complete story text, and a real scientific figure. No figure has reuse clearance.
+
+## v0.3.03.16 — Figures, simulations and YouTube
+
+- Baseline: commit cbe63bc on `main`, identical to the .15 package.
+- Preflight passed with 128 Python tests and three optional skips. New tests check the four published figures' license, source and caption length, and reject malformed video records, unapproved preview images, a video without a story, third-party images or players in the generated page, and reduced figure or player sizes.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 with four workers in 186.54 s, with the four published figures in place. The HTTP suite confirms that each one loads, keeps its proportions and stays readable at every size. `tests/postcard_browser.py`, which is not one of the nine, also passed.
+- The responsive suite checks six private cases at 1440, 768, 390 and 320px: text only, wide and tall figures, video with and without a preview image, and a figure with a video. Layouts are checked in both themes.
+- Before the reader loads a player, the page makes no YouTube or Google request. Loading makes exactly one player request without autoplay. With requests blocked, the explanation and YouTube link remain visible. Closing a details dialog removes its player. A page without JavaScript shows links only.
+- Over real HTTP at 390px, a stand-in player received the site's origin as its referrer and no page path.
+- Screenshots reviewed: figure with video, video only, and the enlarged figure at 1440px light; the preview image and enlarged figure at 390px dark. The published figures were reviewed on the landing page at 1440px in both themes and 390px dark, and on a theme page at 1440px light.
+- Not verified: playback from YouTube itself, which this environment cannot reach; any real video; author review of the four captions; and the hosted run.

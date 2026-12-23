@@ -110,6 +110,12 @@ From .15 on, each planned version is one complete release without nested subrele
 
 ## v0.3.03.15 — Scientific Postcard
 
-Implemented on the landing page, all six theme pages and the details dialog through one shared component. Homepage cards are unchanged. Awaiting the author's review of the four stories and the layout, and a hosted run.
+Implemented on the landing page, all six theme pages and the details dialog through one shared component. Homepage cards are unchanged. Uploaded to `main` in commit cbe63bc.
 
 **Next: v0.3.03.16, figures, simulations and YouTube.** Verify media associations, enlargement, click-to-load video, captions, source links and unavailable media. Use private fixtures where rights are pending. Theme page structure, including the study index, remains .17.
+
+## v0.3.03.16 — Figures, simulations and YouTube
+
+The four approved figures are public with CC BY 4.0 credits and enlarge in place. Click-to-load video is tested with private fixtures and waits for a confirmed video; see SCIENTIFIC_POSTCARDS.md.
+
+**Next: v0.3.03.17, theme pages.** Add a study index and shareable anchors, move related software below the studies, and verify keyboard navigation, Back and direct URLs on all six pages.

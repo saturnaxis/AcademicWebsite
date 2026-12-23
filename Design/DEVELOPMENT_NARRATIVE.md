@@ -418,3 +418,15 @@ Full postcards answered three separate questions under repeated headings, and th
 Columns depend on the card's width instead of the screen's, because the same card appears beside the theme sidebar, on the landing page and inside a dialog. The finding is the side panel when no figure exists, so a text-only study fills the row without an empty frame.
 
 Assertions that required two columns or four question blocks described the superseded design. They were replaced by checks of the exact text, reading order, column position, full row width, type size, targets, overflow and image proportions.
+
+## v0.3.03.16 — Figures, simulations and YouTube
+
+The baseline is commit cbe63bc on `main`, which matches the .15 package.
+
+The enlargement link previously opened the image in a new tab. It now opens a dialog that keeps the caption and credit with the figure, and the link remains as the fallback. Phones scroll a 720px figure because the approved plots have small axis labels.
+
+The video button says "Load YouTube player" instead of "Play". Autoplay is ruled out, so YouTube needs a second press, and the label also states who receives the request. Late in 2025 YouTube began rejecting players that send no referrer (error 153), so the player sends the site's origin and nothing more. A cross-origin player gives no dependable failure signal. The ordinary link and a short explanation therefore stay visible instead of a timed guess.
+
+The layout fixtures moved to their own module so that the injected and real HTTP suites share them.
+
+The owner then confirmed CC BY 4.0 reuse of the four selected figures, before .16 was uploaded, so they joined the same release. Published copies were used where available because they settle the earlier question of whether the arXiv artwork matches the journal version. Compact cards previously showed any approved figure; they now omit it, which keeps the approved homepage unchanged.

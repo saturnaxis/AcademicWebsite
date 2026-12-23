@@ -654,15 +654,39 @@ main .catalog-group>h2{color:var(--heading-major)}
 .postcard-story .postcard-result :is(h4,h5,h6){color:var(--heading-minor);font-size:1.125rem;line-height:1.35;margin:0 0 6px}
 .postcard-story figure{margin:0;min-width:0}
 .scientific-postcard .postcard-story img{max-height:none;background:#fff;border-radius:6px}
-.postcard-story figure a{display:block;color:inherit}
+.postcard-story a[data-figure]{display:block;color:inherit}
 .postcard-enlarge{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:1rem;text-decoration:underline}
-.postcard-story figure a:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
+.postcard-story a[data-figure]:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
 .scientific-postcard .postcard-story figcaption{font-size:1rem;margin-top:0}
 .theme-postcards article{scroll-margin-top:24px}
+.postcard-video{display:grid;gap:8px;min-width:0}
+.scientific-postcard .postcard-video :is(h4,h5,h6){color:var(--heading-minor);font-size:1.125rem;line-height:1.35;margin:0}
+.scientific-postcard .postcard-video p{font-size:1rem;margin:0}
+.scientific-postcard .postcard-video .video-note,.scientific-postcard .postcard-video .video-source{color:var(--pc-muted)}
+.video-status:empty{display:none}
+.video-frame{position:relative;display:grid;place-items:center;width:100%;min-height:200px;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#12243a}
+.video-frame[hidden]{display:none}
+.scientific-postcard .video-frame img,.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scientific-postcard .video-frame img{object-fit:cover;background:none}
+.video-load{position:relative;min-height:44px;padding:10px 18px;border:2px solid #fff;border-radius:8px;background:#12243a;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.video-load:focus-visible,.video-frame iframe:focus-visible{outline:3px solid var(--pc-focus);outline-offset:3px}
+.video-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+#figure-dialog{width:min(96vw,1500px)}
+#figure-dialog .close{width:44px;height:44px}
+#figure-viewport{overflow:auto;max-height:70dvh;background:#fff;border-radius:6px}
+#figure-viewport:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* Keep axis labels readable on phones: scroll the figure instead of shrinking it. */
+#figure-image{display:block;width:100%;min-width:720px;height:auto}
+#figure-caption{margin-top:12px}
+.figure-hint{color:var(--muted)}
+@media(min-width:850px){.figure-hint{display:none}}
+#figure-caption span{display:block;color:var(--muted)}
+#figure-original{display:inline-flex;align-items:center;min-height:44px}
 @container postcard (min-width:640px){
  .postcard-story{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 28px}
- [data-has-figure] .postcard-story{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
- [data-has-figure] .postcard-story figure{grid-column:2;grid-row:1/span 2}
+ [data-has-figure] .postcard-story,[data-has-video] .postcard-story{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}
+ .postcard-story figure,.postcard-story .postcard-video{grid-column:2;grid-row:1/span 2}
+ .postcard-story + .postcard-video{max-width:760px}
 }
 
 /* Research opportunities and supporting exploration */

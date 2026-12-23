@@ -24,9 +24,50 @@ class ContentTests(unittest.TestCase):
    with self.subTest(missing=key),self.assertRaises(ValueError): validate(self.data,self.projects)
  def test_figure_credit(self):
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
-  for value in ['CC-BY-4.0','Changes: None','Figure 2']: self.assertIn(value,h)
+  for value in ['CC BY 4.0</a>','href="https://creativecommons.org/licenses/by/4.0/"','href="https://example.org/paper"','Changes: None','Figure 2']: self.assertIn(value,h)
+  for variant in ('condensed','contextual'): self.assertNotIn('<figure>',postcard(self.record,variant=variant))
   self.record['figure']=None; h=postcard(self.record)
   self.assertNotIn('<figure>',h); self.assertIn('Fixture result',h)
+ def video(self,**changes):
+  return dict(dict(youtube_id='abcDEF_-123',title='Fixture <video>',creator='Fixture creator',kind='simulation',source='authors',description='Fixture description',start=None,captions='available',poster=None,review_evidence='Synthetic test only',review_date='2026-12-23'),**changes)
+ def test_video_validation(self):
+  poster=dict(path='assets/images/kepler16-dark.webp',credit='Fixture',permission_status='approved',review_evidence='Synthetic test only')
+  self.record['story']=self.story()
+  for good in (self.video(),self.video(start=75),self.video(poster=poster)):
+   self.record['video']=good; self.assertEqual(validate(self.data,self.projects),self.data)
+  bad=[self.video(**{k:v}) for k,v in [('youtube_id','short'),('youtube_id','abc/../?x=1'),('youtube_id',None),('title',' '),('creator',''),('description',''),('kind','advert'),('kind',[]),('source','unknown'),('captions',True),('start',0),('start',True),('start','75'),('review_date','2026-02-30'),('review_evidence',''),('extra','x'),
+   ('poster',{}),('poster',dict(poster,permission_status='pending')),('poster',dict(poster,path='assets/images/missing.webp')),('poster',dict(poster,path='https://i.ytimg.com/vi/x.jpg'))]]+[None,'https://youtu.be/x']
+  for value in bad:
+   self.record['video']=value
+   with self.subTest(value=value),self.assertRaises(ValueError): validate(self.data,self.projects)
+  self.record['video']=self.video(); self.record['links']['video']='https://example.org/video'
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+  del self.record['links']['video'],self.record['story']
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_video_postcard(self):
+  self.record['story']=self.story(); self.record['video']=self.video(start=75); self.record['links']['software']='https://github.com/example/code'; h=postcard(self.record)
+  self.assertIn('data-has-video',h); self.assertIn('&lt;video&gt;',h); self.assertIn('watch?v=abcDEF_-123&amp;t=75s',h)
+  for absent in ('<iframe','<img','ytimg','youtube-nocookie','autoplay'): self.assertNotIn(absent,h)
+  self.assertIn('class="video-frame" hidden',h)
+  self.assertLess(h.index('postcard-result'),h.index('postcard-video'))
+  for variant in ('condensed','contextual'): self.assertNotIn('postcard-video',postcard(self.record,variant=variant))
+  self.record['figure']=self.approved_figure(); h=postcard(self.record)
+  self.assertIn('data-has-figure',h); self.assertNotIn('data-has-video',h)
+  self.assertLess(h.index('</figure>'),h.index('postcard-video')); self.assertLess(h.index('postcard-video'),h.index('postcard-links'))
+ def test_published_figures(self):
+  records=json.loads((ROOT/'data/publications.json').read_text())
+  for record in records:
+   figure=record['figure']
+   with self.subTest(record=record['id']):
+    self.assertTrue(30<=len(figure['caption'].split())<=50)
+    self.assertEqual(figure['license'],'CC-BY-4.0'); self.assertEqual(figure['source_url'],record['links']['publication'])
+    self.assertIn(str(record['year']),figure['credit']); self.assertNotEqual(figure['alt'],figure['caption'])
+ def test_image_size(self):
+  from scripts.content import image_size
+  images=ROOT/'assets/images'
+  for name,size in [('figure-briseno-2026-moon-packing.webp',(2400,1253)),('figure-patel-2026-tidally-torn.webp',(2400,1672)),('figure-wagner-2025-astrometry.jpg',(1088,390)),('figure-beichman-2025-worlds-next-door.jpg',(1280,953)),('wizard-portrait.webp',(320,480)),('tile-research.svg',None)]:
+   with self.subTest(name=name): self.assertEqual(image_size(images/name),size)
+  self.assertIn('width="',postcard(dict(self.record,figure=self.approved_figure())))
  def test_author_terminology(self):
   """Published titles stay as printed; the site's own text follows DESIGN_PRINCIPLES.md."""
   import re

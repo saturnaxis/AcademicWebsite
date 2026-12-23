@@ -38,3 +38,20 @@ The author explicitly approved Wagner et al. Figure 1 for visual fidelity and se
 | Beichman et al. Figure 2 | Approved, including current rendering despite JPEG warning | Pending |
 
 Wagner Figure 3 is historical only. Retain Beichman JPEG diagnostics in provenance. Author approval is not reuse clearance; publisher correspondence, applicable licenses and credits still require verification. No public promotion authorized. Preserve text-only fallbacks, canonical records, disabled live SciX requests and strict deployment gates. Research navigation work may proceed independently. VERSION remains 0.3.03.09.06. Documentation-only update; no executable changes or new regression results.
+
+## Reuse clearance and publication — v0.3.03.16, 2026-12-23
+
+The site owner confirmed that the four selected figures may be reused with attribution under CC BY 4.0. This closes the reuse gate that earlier entries record as pending. All four are now public. The entries in `data/publication-figures.json` describe the earlier private arXiv candidates and keep their review status.
+
+**License authority.** [AAS Journals](https://journals.aas.org/article-charges-and-copyright) state that authors of articles accepted after 11 October 2021 keep copyright and that the articles carry a CC BY 4.0 license. All four papers are in AAS journals and were published in 2025 or 2026. The [Astronomy Image Explorer](https://www.astroexplorer.org/) pages list each figure as "© The Author(s). Published by the American Astronomical Society." None of the captions reviewed there credits a third party.
+
+| Figure | Source used | Source SHA-256 | Change |
+|---|---|---|---|
+| Briseño Fig. 2 | `figures/reference/figure02_luna_lifetime_reference.pdf` in AlanB2006/Moon-Packing, identical to the approved arXiv PDF | `80aa69983ce632b2a54112aede93a54d365d7c9416ff08081ac3c125d43c5eaf` | Rendered at 2400px, lossless WebP |
+| Patel Fig. 2 | [ajae1b8cf2](https://www.astroexplorer.org/details/ajae1b8cf2), 3263 × 2273 | `774fbd8b75eae0de0219be4c7c68b999da8f96a9d9533bf92ceda8026f1e3f94` | Resized to 2400px, WebP quality 92 |
+| Wagner Fig. 1 | [apjlae0741f1](https://www.astroexplorer.org/details/apjlae0741f1), 1088 × 390 | `b6cff5343a6698bf72d5532fb04fb3779e5e6c8cf8385565b8f59bdf374c396d` | None |
+| Beichman Fig. 2 | [apjladf53ff2](https://www.astroexplorer.org/details/apjladf53ff2), 1280 × 953 | `f4dbd7dc0bd412bca3edb22252d4575a95d2c9e5120102319a26adddab675586` | None |
+
+The published Briseño figure (apjae8c33f2, 1280 × 670) was compared by eye with the repository PDF and shows the same six panels. The published Beichman file avoids the damaged JPEG data recorded for the arXiv candidate. The Wagner and Beichman files are smaller than the arXiv originals; replace them if higher-resolution copies are supplied.
+
+Captions and alternative text were written for the site from the published captions and need author review.

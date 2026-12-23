@@ -48,7 +48,7 @@ def check_research(page, base, name, theme):
         from scripts.publication_merge import scholarly_links, scix_url
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if key in scholarly_links(p))
-    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards a').all()]
+    actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards .postcard-title a, .theme-postcards .postcard-links a').all()]
     assert actual==expected,(ident,actual,expected)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     if papers:
@@ -402,7 +402,29 @@ def run(base,viewports=VIEWPORTS,focused=None):
                 finish_trace(page,label,True);raise
             else:finish_trace(page,label)
             finally:context.close()
+            if focused is None and width==390: check_player_referrer(browser,base,width,height)
         browser.close()
+def check_player_referrer(browser,base,width,height):
+    """YouTube rejects players without a referrer (error 153); send the origin, never the page path."""
+    from postcard_fixtures import PLAYER, insert, records
+    from scripts.content import postcard
+    context=browser.new_context(viewport={'width':width,'height':height})
+    page=context.new_page();external=[]
+    def route(r):
+        if r.request.url.startswith(base): r.continue_();return
+        external.append((r.request.url,r.request.all_headers().get('referer')))
+        r.fulfill(content_type='text/html',body='<p>Fixture player</p>')
+    context.route('**/*',route)
+    try:
+        page.goto(base+'research/',wait_until='load')
+        insert(page,postcard(next(r for r in records() if r['id']=='fixture-video-poster'),'../'))
+        page.evaluate('()=>enableVideos()')
+        assert not external,external
+        page.locator('#paper-fixture-video-poster .video-load').click()
+        expect(page.frame_locator('#paper-fixture-video-poster iframe').get_by_text('Fixture player')).to_be_visible()
+        assert external==[(PLAYER,base.split('AcademicWebsite')[0])],external
+        print('PASS video player request and referrer',width,flush=True)
+    finally: context.close()
 def offline_run(viewports=VIEWPORTS):
     def uri(path):
         return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()

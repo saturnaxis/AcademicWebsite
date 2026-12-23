@@ -130,3 +130,17 @@ All four current records have stories, written from the versioned manuscripts be
 | Beichman, arXiv 2508.03814v1 | Source seen in August 2024, not in February or April 2025 | Candidate only; more observations needed |
 
 The figure layout is tested with approved site artwork as a private fixture. No scientific figure is public. All four selected figures still await reuse clearance; see FIGURE_ACCEPTANCE.md.
+
+## v0.3.03.16 — Figures, simulations and video
+All four records show their author-approved figure under CC BY 4.0. Each caption explains what to compare in 30–50 words and links the license and the published paper. Compact and contextual cards stay text-only. See FIGURE_ACCEPTANCE.md for sources.
+
+The video component is tested with private fixtures in `tests/postcard_fixtures.py`. No public record has a video, because none was confirmed for the four current studies.
+
+**Simulations from the original site.** The owner supplied the [original Research page](https://www.billyquarles.com/latest-research) media in `wix-media files.zip`. All files below play without errors from start to finish.
+
+| File | Content | Study | Use |
+|---|---|---|---|
+| `Nice_5pl[26.197].mp4` | 68 s, 1920 × 1080, 35.6 MB. Five giant planets and a planetesimal disk over about 50 million years | Instabilities in the Early Solar System Due to a Self-gravitating Disk (2019AJ....157...67Q) | Add in .18 with a reviewed record. Re-encode first: it is large, and jumping ahead shows decoding errors |
+| `alphaCenA_[1.000,000]`, `045`, `090` and `180` (MP4 and GIF) | 10–13 s each. A planet orbit around Alpha Centauri A at mutual inclinations of 0°, 45°, 90° and 180° | Not stated on the page; needs author confirmation | Candidate for .18 |
+
+The page also describes a video by David Kipping about Kepler-1708 b-i. That file is not in the archive and its address is still unknown.

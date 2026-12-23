@@ -351,6 +351,14 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
     assert_state(initial)
 
 
+def embed_images(html, page_path):
+    """Inline local images so fixtures without a server still render them."""
+    import base64, mimetypes
+    def inline(match):
+        path=(page_path.parent/match[2]).resolve()
+        return f'{match[1]}="data:{mimetypes.guess_type(path)[0]};base64,{base64.b64encode(path.read_bytes()).decode()}"'
+    return re.sub(r'\b(src|href)="([^":]+/figure-[^":]+\.(?:webp|jpg|png))"',inline,html)
+
 def verify_story_postcard(card, record, *, figure=False):
     """Check one rendered in-depth postcard: complete text, reading order, columns and legibility."""
     from playwright.sync_api import expect
@@ -364,31 +372,49 @@ def verify_story_postcard(card, record, *, figure=False):
     expect(card.locator('figure')).to_have_count(int(figure))
     for name in ('headline','title','overview','result','links'):
         expect(card.locator('.postcard-'+name)).to_be_visible()
+    if figure:
+        # Layout is measured after the deferred image has loaded; a failed image fails here.
+        card.locator('figure img').scroll_into_view_if_needed()
+        card.page.wait_for_function('i=>i.complete&&i.naturalWidth>0',arg=card.locator('figure img').element_handle())
     state=card.evaluate("""card=>{
       const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}, one=s=>card.querySelector(s), style=getComputedStyle(card);
-      const image=one('.postcard-story img');
+      const image=one('.postcard-story figure img');
       return {inner:card.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
         card:box(card), headline:box(one('.postcard-headline')), title:box(one('.postcard-title')), overview:box(one('.postcard-overview')),
-        finding:box(one('.postcard-result')), links:box(one('.postcard-links')), figure:one('figure')&&box(one('figure')),
+        finding:box(one('.postcard-result')), video:one('.postcard-video')&&box(one('.postcard-video')),
+        frame:one('.video-frame')&&box(one('.video-frame')), links:box(one('.postcard-links')), figure:one('figure')&&box(one('figure')),
         overflow:[...card.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>card.getBoundingClientRect().right+1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className||e.tagName),
         fonts:['.postcard-overview','.postcard-result p'].map(s=>parseFloat(getComputedStyle(one(s)).fontSize)),
-        targets:[...card.querySelectorAll('.postcard-links a,figure a')].map(e=>e.getBoundingClientRect().height),
+        targets:[...card.querySelectorAll('.postcard-links a,a[data-figure],.video-link a,.video-load')].map(e=>e.getBoundingClientRect().height),
         image:image&&{natural:image.naturalWidth/image.naturalHeight,shown:image.clientWidth/image.clientHeight,width:image.clientWidth}}}""")
     assert not state['overflow'],(context,state)
     assert all(size>=RESEARCH_BODY_PX for size in state['fonts']),(context,state)
     assert state['targets'] and all(height>=MIN_TARGET_PX-.01 for height in state['targets']),(context,state)
     assert state['headline']['b']<=state['title']['t']+1 and state['title']['b']<=state['overview']['t']+1,(context,state)
-    side=state['figure'] if figure else state['finding']
+    side=state['figure'] if figure else state['video'] or state['finding']
     if state['inner']>=POSTCARD_COLUMNS_MIN:
         assert side['l']>=state['overview']['r'] and abs(side['t']-state['overview']['t'])<=1,(context,'columns',state)
     else:
         assert state['finding']['t']>=state['overview']['b']-1 and abs(state['finding']['l']-state['overview']['l'])<=1,(context,'stack',state)
+    video=record.get('video')
+    expect(card.locator('.postcard-video')).to_have_count(int(video is not None))
+    if video:
+        expect(card.locator('.video-load')).to_be_visible()
+        expect(card.locator('.postcard-video')).to_contain_text(video['description'])
+        expect(card.locator('.postcard-video')).to_contain_text(video['creator'])
+        expect(card.locator('.video-note')).to_be_visible()
+        expect(card.locator('iframe')).to_have_count(0)
+        frame=state['frame']
+        assert frame['r']-frame['l']>=200 and frame['b']-frame['t']>=199.9,(context,'player size',frame)
+        if figure: assert state['video']['t']>=max(state['finding']['b'],state['figure']['b'])-1,(context,'video follows story',state)
+        elif state['inner']<POSTCARD_COLUMNS_MIN: assert state['video']['t']>=state['finding']['b']-1,(context,'video last',state)
+        side=max((side,state['video']),key=lambda b:b['b'])
     if figure:
         assert state['finding']['t']>=state['overview']['b']-1,(context,'finding follows overview',state)
-        if state['inner']<POSTCARD_COLUMNS_MIN: assert side['t']>=state['finding']['b']-1,(context,'figure last',state)
+        if state['inner']<POSTCARD_COLUMNS_MIN: assert state['figure']['t']>=state['finding']['b']-1,(context,'figure last',state)
         image=state['image']
         assert abs(image['shown']/image['natural']-1)<.02,(context,'aspect ratio',image)
-        link=card.locator('figure a')
+        link=card.locator('a[data-figure]')
         assert link.get_attribute('href')==card.locator('figure img').get_attribute('src')
         expect(link).to_contain_text('Enlarge figure')
         expect(card.locator('figcaption')).to_be_visible()

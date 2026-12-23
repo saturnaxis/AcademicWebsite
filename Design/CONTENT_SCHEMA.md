@@ -33,3 +33,22 @@ Acquisition URL and reuse authority may differ. Record license authority URL and
 
 ## v0.3.03.15 publication story
 `story` is an optional publication object with exactly `headline` (6–14 words), `overview` (60–90) and `finding` (25–45), all plain text. The build rejects other keys, empty text and lengths outside these limits. Words are counted between spaces. Records in `data/research-featured.json` require a story. `summary` and `result` remain required and supply the compact cards. The `figure` schema is unchanged.
+
+## v0.3.03.16 publication video
+`video` is an optional publication object that requires a `story` and cannot be combined with `links.video`. All fields are required:
+
+| Field | Value |
+|---|---|
+| `youtube_id` | 11-character YouTube ID |
+| `title`, `creator` | As shown on YouTube |
+| `kind` | `simulation`, `explanation`, `interview` or `coverage` |
+| `source` | `authors` or `independent` |
+| `description` | What to watch for |
+| `start` | Start time in seconds, or null |
+| `captions` | `available`, `automatic` or `none` |
+| `poster` | Null, or `path`, `credit`, `permission_status` (`approved` only) and `review_evidence` |
+| `review_evidence`, `review_date` | How a person confirmed that the video belongs to this study, and when |
+
+The build checks structure. It cannot confirm that a video exists, belongs to the study or may be used. When any record has a video, the privacy dialog gains one sentence about YouTube.
+
+Simulations stored as local files are not supported yet. Add them in .18 with the first reviewed record; SCIENTIFIC_POSTCARDS.md lists the available files.

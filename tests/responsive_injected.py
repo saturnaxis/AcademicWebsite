@@ -1,37 +1,15 @@
 """Offline Chromium layout and interaction checks with local artwork embedded."""
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
-import base64,copy,json,re,mimetypes,sys
+import base64,re,mimetypes,sys
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace, strip_local_scripts, choose_theme, verify_story_postcard
+from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 sys.path.insert(0,str(ROOT))
-from scripts.content import postcard
-def postcard_fixtures():
- """Private layout cases, never published: approved site artwork stands in for a figure."""
- base=json.loads((ROOT/'data/publications.json').read_text())[0]
- words='the layout keeps every word readable at each approved screen size without hiding or shrinking any part of the study '.split()
- text=lambda n:' '.join((words*5)[:n])
- for ident,image in (('text-only',None),('wide-figure','kepler16-light.webp'),('tall-figure','wizard-portrait.webp')):
-  record=copy.deepcopy(base)
-  record.update(id='fixture-'+ident,title='A deliberately long publication title: '+text(35)+' near α Centauri AB',story=dict(headline='Fixture headline '+text(12),overview=text(90),finding=text(45)))
-  record['links'].update(software='https://github.com/example/code',audio='https://example.org/audio',video='https://example.org/video')
-  if image: record['figure']=dict(path='assets/images/'+image,alt='Fixture artwork',caption=text(50),credit='Fixture',source_url='https://example.org/paper',source_figure='Fixture',license='Fixture',license_url=None,permission_status='approved',modifications='None',review_evidence='Layout fixture only',review_date='2026-12-23')
-  yield record,re.sub(r'(src|href)="\.\./(assets/[^"]+)"',lambda m:m[1]+'="'+uri(ROOT/m[2])+'"',postcard(record,'../'))
-def check_postcard_fixtures(page,width):
- studies=page.locator('.featured-research-studies')
- for record,markup in postcard_fixtures():
-  studies.evaluate('(e,html)=>e.insertAdjacentHTML("beforeend",html)',markup)
-  card=page.locator('#paper-'+record['id'])
-  if record['figure']:
-   card.scroll_into_view_if_needed()
-   page.wait_for_function('id=>{const i=document.getElementById(id).querySelector("img");return i.complete&&i.naturalWidth>0}',arg='paper-'+record['id'])
-  for theme in THEMES:
-   choose_theme(page,theme)
-   columns=verify_story_postcard(card,record,figure=bool(record['figure']))
-   if width in (1440,390,320): assert columns==(width==1440),(record['id'],width,'columns')
-  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(record['id'],width,'overflow')
+from postcard_fixtures import check_layouts, check_enlargement, check_video_request, check_dialog_video, check_without_script
+def inline(markup):
+ return re.sub(r'(src|href)="\.\./(assets/[^"]+)"',lambda m:m[1]+'="'+uri(ROOT/m[2])+'"',markup)
 def uri(path):
  return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
 def contrast(a,b):
@@ -80,7 +58,10 @@ with sync_playwright() as p:
      img=page.locator('img[data-fallback]').first
      img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
      page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")
-    if name=='research': check_postcard_fixtures(page,width)
+    if name=='research':
+     requests=[];page.on('request',lambda r:requests.append(r.url))
+     check_layouts(page,width,inline);check_enlargement(page,width);check_video_request(page,requests,width);check_dialog_video(page,requests)
+     if width==390: check_without_script(b,html,css,inline)
     assert not errors,errors
    except BaseException:
     finish_trace(page,f"responsive-{name}-{width}-{height}",True);raise

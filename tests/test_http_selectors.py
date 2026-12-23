@@ -72,10 +72,12 @@ class HTTPSelectors(unittest.TestCase):
         with patch.object(http, 'sync_playwright') as playwright, \
              patch.object(http, 'choose_theme'), patch.object(http, 'start_trace'), \
              patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
+             patch.object(http, 'check_player_referrer') as player, \
              patch.object(http, 'check_research') as leaf:
             browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
             page = browser.new_context.return_value.new_page.return_value
             http.run(base, ((1440, 900), (390, 844)))
+            player.assert_called_once_with(browser, base, 390, 844)
             expected = [call(page, base, name, width, theme)
                         for width in (1440, 390) for theme in ('light', 'dark')
                         for name in http.PAGES]

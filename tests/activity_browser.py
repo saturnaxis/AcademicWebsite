@@ -2,7 +2,7 @@
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options, strip_local_scripts, verify_story_postcard
+from browser_support import choose_theme, chromium_options, strip_local_scripts, embed_images, verify_story_postcard
 import json
 ROOT=Path(__file__).resolve().parents[1]
 RECORDS=json.loads((ROOT/'data/publications.json').read_text())
@@ -11,7 +11,7 @@ with sync_playwright() as p:
  for width,height in DESIGN_VIEWPORTS:
   page=b.new_page(viewport={'width':width,'height':height})
   page.route('**/*',lambda route:route.abort())
-  page.set_content(strip_local_scripts((ROOT/'_site/index.html').read_text()))
+  page.set_content(embed_images(strip_local_scripts((ROOT/'_site/index.html').read_text()),ROOT/'_site/index.html'))
   page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
   for theme in THEMES:
    choose_theme(page,theme)

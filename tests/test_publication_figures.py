@@ -17,7 +17,9 @@ class PublicationFigureTests(unittest.TestCase):
         for e in entries:
             p = pubs[e['publication_id']]
             self.assertEqual(p['links']['publication'], 'https://doi.org/'+e['doi'])
-            self.assertIsNone(p['figure'])
+            self.assertEqual(p['figure']['permission_status'], 'approved')
+            self.assertIn(f"Figure {e['figure_number']},", p['figure']['source_figure'])
+            self.assertEqual(p['figure']['source_url'], 'https://doi.org/'+e['doi'])
             self.assertIsNone(e['scix_bibcode'])
             self.assertEqual(e['permission_status'], 'pending_review')
             self.assertRegex(e['arxiv_id'], r'^\d{4}\.\d{5}v\d+$')

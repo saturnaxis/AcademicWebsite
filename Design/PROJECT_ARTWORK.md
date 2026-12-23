@@ -68,3 +68,5 @@ Research portrait: `research-portrait.webp`, 480 × 480 derivative of owner-supp
 
 
 v0.3.02.11: data/artwork-credits.json transcribes current decorative provenance; project artwork credits remain canonical in data/projects.json. Both home header variants are credited together.
+
+Published study figures: `figure-briseno-2026-moon-packing.webp`, `figure-patel-2026-tidally-torn.webp`, `figure-wagner-2025-astrometry.jpg` and `figure-beichman-2025-worlds-next-door.jpg`. These are scientific figures under CC BY 4.0, credited in their captions. Sources and checksums are in FIGURE_ACCEPTANCE.md.

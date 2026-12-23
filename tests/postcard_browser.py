@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
 from playwright.sync_api import sync_playwright,expect
-from browser_support import choose_theme,chromium_options, strip_local_scripts, verify_story_postcard
+from browser_support import choose_theme,chromium_options, strip_local_scripts, embed_images, verify_story_postcard
 from http_browser import RESEARCH,PAPERS,check_research
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -11,7 +11,7 @@ with sync_playwright() as p:
   page=b.new_page(viewport={'width':width,'height':900})
   page.route('**/*',lambda r:r.abort())
   def load(route):
-   page.set_content(strip_local_scripts(((ROOT/'_site')/route/'index.html').read_text()));page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   page.set_content(embed_images(strip_local_scripts(((ROOT/'_site')/route/'index.html').read_text()),(ROOT/'_site')/route/'index.html'));page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
   load('research');page.add_script_tag(content=(ROOT/'js/leo.js').read_text())
   for theme in ('light','dark'):
    choose_theme(page,theme)

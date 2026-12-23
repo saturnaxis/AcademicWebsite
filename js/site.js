@@ -73,6 +73,7 @@ function restoreDialogFocus(dialog){
 function closeDialog(dialog){
   if(!dialog.open)return;
   dialog.close();
+  dialog.querySelectorAll('.postcard-video').forEach(resetVideo); // Closing the dialog also stops playback.
   restoreDialogFocus(dialog);
 }
 function openDialog(dialog, opener=document.activeElement){
@@ -107,7 +108,50 @@ document.addEventListener('click',event=>{
   const template=document.getElementById('paper-detail-'+button.dataset.paperDetail);
   if(!template)return;
   $('#paper-dialog-body').replaceChildren(template.content.cloneNode(true));
+  enableVideos($('#paper-dialog-body'));
   openDialog($('#paper-dialog'),button);
+});
+// Enlarge a figure in place. Without scripting, or from inside a dialog, the ordinary link opens the file.
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-figure]');
+  if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  const source=link.querySelector('img');
+  if(document.querySelector('dialog[open]') || !source.complete || !source.naturalWidth)return;
+  event.preventDefault();
+  const image=$('#figure-image');
+  image.src=source.src;image.alt=source.alt;
+  $('#figure-caption').replaceChildren(...link.parentElement.querySelector('figcaption').cloneNode(true).childNodes);
+  $('#figure-original').href=link.href;
+  openDialog($('#figure-dialog'),link);
+  $('#figure-viewport').scrollTo(0,0);
+});
+// YouTube is contacted only from the reader's own request for the player.
+function enableVideos(scope=document){
+  scope.querySelectorAll('.video-frame,.video-note').forEach(node=>{node.hidden=false;});
+}
+function resetVideo(card){
+  const player=card.querySelector('iframe');
+  if(!player)return;
+  player.remove();
+  card.querySelector('.video-load').hidden=false;
+  card.querySelector('.video-status').textContent='';
+}
+enableVideos();
+document.addEventListener('click',event=>{
+  const button=event.target.closest('.video-load');
+  if(!button)return;
+  const card=button.closest('.postcard-video'), player=document.createElement('iframe');
+  const start=Number(card.dataset.start);
+  player.title='YouTube video: '+card.dataset.title;
+  player.allow='encrypted-media; fullscreen; picture-in-picture';
+  player.allowFullscreen=true;
+  // YouTube rejects players that send no referrer (error 153). Send the site origin only.
+  player.referrerPolicy='strict-origin-when-cross-origin';
+  player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(card.dataset.youtube)+'?rel=0'+(start?'&start='+start:'');
+  button.hidden=true;
+  button.parentElement.append(player);
+  card.querySelector('.video-status').textContent='Player requested. If it does not appear, use the YouTube link below.';
+  player.focus();
 });
 $$('[data-course-detail]').forEach(button=>button.addEventListener('click',()=>{
   const dialog=$('#course-dialog'), template=document.getElementById('course-detail-'+button.dataset.courseDetail);

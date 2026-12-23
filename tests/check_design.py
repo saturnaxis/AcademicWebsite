@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from design_contract import (GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
     RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
     CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT,
-    POSTCARD_COLUMNS_MIN)
+    POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, VIDEO_MIN_PX)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,6 +118,9 @@ def check_css(css):
     responsive('.postcard-story', 'grid-template-columns',
                [((), 'minmax(0,1fr)'), (wide, 'minmax(0,3fr)minmax(0,2fr)')])
     responsive('[data-has-figure] .postcard-story', 'grid-template-columns', [(wide, 'repeat(2,minmax(0,1fr))')])
+    responsive('[data-has-video] .postcard-story', 'grid-template-columns', [(wide, 'repeat(2,minmax(0,1fr))')])
+    exact('#figure-image', 'min-width', f'{FIGURE_MIN_PX}px')
+    exact('.video-frame', 'min-height', f'{VIDEO_MIN_PX}px')
     exact('.scientific-postcard[data-postcard-story]', 'container', 'postcard/inline-size')
     exact('.scientific-postcard .postcard-story img', 'max-height', 'none')
     for selector in ('.scientific-postcard .postcard-overview', '.postcard-story .postcard-result p'):
@@ -190,10 +193,12 @@ def check_html(html, theme_ids, featured_ids):
             order.extend(found[:1])
         require(order==sorted(order),f'{ident}: postcard reading order')
         require(any(classes(n,'postcard-headline') and n[0]=='h3' for n in children),f'{ident}: headline must be the card heading')
-        images=[n for n in children if n[0]=='img']; figures=[n for n in children if n[0]=='figure']
+        images=[n for n in children if n[0]=='img' and any(p[0]=='figure' for p in n[2])]; figures=[n for n in children if n[0]=='figure']
         require(len(images)==len(figures)<=1,f'{ident}: a figure frame needs one image')
         require(not any('data-paper-detail' in n[1] for n in children),f'{ident}: dialog-first control')
     require(any(n[0]=='button' and 'data-contact' in n[1] and within(n,'research-opportunities') and live(n) for n in nodes),'Missing research contact action')
+    for n in nodes:
+        if n[0]=='iframe' or n[1].get('src','').startswith(('http:','https:','//')): errors.append(f'Third-party content before a reader request: {n[0]}')
     return errors
 
 # Specific retired UI strings only. Scientific terminology, source data, and

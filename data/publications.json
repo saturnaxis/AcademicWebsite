@@ -18,7 +18,20 @@
       "relevance": "A world with several moons could have a very different night sky and tidal environment from Earth."
     },
     "result": "The modeled systems accommodated two Luna-mass, three Pluto-mass or five Ceres-mass satellites; survival over billions of years requires sufficiently weak tidal dissipation.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-briseno-2026-moon-packing.webp",
+      "alt": "Six graph panels for two Luna-mass moons. Top panels show survival time against moon spacing for no tides, weak tides and Earth-like tides. Bottom panels show the greatest orbital eccentricity of each moon.",
+      "caption": "How closely can two Luna-mass moons orbit? Spacing increases to the right in each panel. In the top row, the flat line marks moons that survived the full simulation. Tides strengthen from the left column to the right, and the closest stable spacing grows wider.",
+      "credit": "Briseño et al. (2026), © The Author(s)",
+      "source_url": "https://doi.org/10.3847/1538-4357/ae8c33",
+      "source_figure": "Figure 2, The Astrophysical Journal",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_status": "approved",
+      "modifications": "Converted from PDF to WebP",
+      "review_evidence": "AAS Journals license articles accepted after 11 October 2021 under CC BY 4.0; reuse confirmed by Billy Quarles on 2026-12-23. Original PDF from the author repository AlanB2006/Moon-Packing, compared with the published figure.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-4357/ae8c33",
       "software": "https://github.com/AlanB2006/Moon-Packing"
@@ -50,7 +63,20 @@
       "relevance": "Earth’s Moon shapes our tides; comparable companions may be uncommon around many other stars."
     },
     "result": "In the modeled systems, large moons often escape long before their host stars reach old age.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-patel-2026-tidally-torn.webp",
+      "alt": "Four color maps of moon lifetime against planet mass and distance from an M2 dwarf star. Lifetimes grow toward heavier planets, wider orbits and weaker tides.",
+      "caption": "Maximum lifetime of a Luna-mass moon around planets orbiting an M2 red dwarf. Color runs from red, the shortest, to pink, the longest, and each whole step on the scale is ten times longer. Moons last longer around heavier planets and farther from the star.",
+      "credit": "Patel et al. (2026), © The Author(s)",
+      "source_url": "https://doi.org/10.3847/1538-3881/ae1b8c",
+      "source_figure": "Figure 2, The Astronomical Journal",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_status": "approved",
+      "modifications": "Resized and converted to WebP",
+      "review_evidence": "AAS Journals license articles accepted after 11 October 2021 under CC BY 4.0; reuse confirmed by Billy Quarles on 2026-12-23. Published high-resolution figure from Astronomy Image Explorer.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/ae1b8c"
     },
@@ -87,7 +113,20 @@
       "relevance": "Nearby stars could offer a chance to discover moons in planetary systems unlike our own."
     },
     "result": "For a hypothetical Saturn-mass planet at Alpha Centauri A, simulations indicate that a five-year campaign with hourly measurements precise to 0.1 milliarcseconds could detect moons near 0.2 Earth masses.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-wagner-2025-astrometry.jpg",
+      "alt": "Two graph panels. The left shows a simulated planet orbit around a star. The right enlarges a short section, where the solid planet path separates from the dotted path of the planet and moon’s center of mass.",
+      "caption": "A simulated Saturn-mass planet with a deliberately oversized moon, 30 times Earth’s mass. The left panel shows the full orbit. On the right, the planet’s solid path departs slightly from the dotted path of the balance point it shares with the moon. That offset is the signal.",
+      "credit": "Wagner et al. (2025), © The Author(s)",
+      "source_url": "https://doi.org/10.3847/2041-8213/ae0741",
+      "source_figure": "Figure 1, The Astrophysical Journal Letters",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_status": "approved",
+      "modifications": "None",
+      "review_evidence": "AAS Journals license articles accepted after 11 October 2021 under CC BY 4.0; reuse confirmed by Billy Quarles on 2026-12-23. Published high-resolution figure from Astronomy Image Explorer.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/ae0741",
       "software": "https://github.com/astrowagner/exomoonsim"
@@ -146,7 +185,20 @@
       "relevance": "A planetary system so close to Earth would be an especially compelling target for future telescopes."
     },
     "result": "A point source consistent with a giant planet was seen in one Webb observing epoch; further observations are needed to establish whether it is a planet.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-beichman-2025-worlds-next-door.jpg",
+      "alt": "Webb infrared image of Alpha Centauri A and B with three circular insets around star A. A source labeled S1 is circled in the August 2024 inset and absent in the February and April 2025 insets.",
+      "caption": "Webb’s infrared view of Alpha Centauri A and B, with star symbols marking both stars. The three circular insets show the region around Alpha Centauri A on different dates. The possible planet, labeled S1, appears in August 2024 but not in February or April 2025.",
+      "credit": "Beichman et al. (2025), © The Author(s); JWST/MIRI data",
+      "source_url": "https://doi.org/10.3847/2041-8213/adf53f",
+      "source_figure": "Figure 2, The Astrophysical Journal Letters",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_status": "approved",
+      "modifications": "None",
+      "review_evidence": "AAS Journals license articles accepted after 11 October 2021 under CC BY 4.0; reuse confirmed by Billy Quarles on 2026-12-23. Published high-resolution figure from Astronomy Image Explorer.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/adf53f"
     },

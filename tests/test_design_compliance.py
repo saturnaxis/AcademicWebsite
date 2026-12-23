@@ -30,13 +30,16 @@ class DesignCompliance(unittest.TestCase):
         self.assertEqual(STORY_WORDS,POSTCARD_WORDS)
         for suffix in ('.theme-postcards{grid-template-columns:1fr 1fr}', '.postcard-story{grid-template-columns:1fr 1fr}',
                        '.scientific-postcard .postcard-overview{font-size:1rem}',
-                       '.scientific-postcard .postcard-story img{max-height:200px}'):
+                       '.scientific-postcard .postcard-story img{max-height:200px}',
+                       '#figure-image{min-width:0}', '.video-frame{min-height:120px}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
         self.assertTrue(check_css(self.css.replace('@container postcard (min-width:640px)','@container postcard (min-width:300px)')))
         for name in ('postcard-headline','postcard-title','postcard-overview','postcard-result','postcard-links'):
             start=self.html.index('id="paper-'+self.featured[0]+'"')
             broken=self.html[:start]+self.html[start:].replace(name,'wrong',1)
             with self.subTest(name=name): self.assertTrue(self.html_errors(broken))
+        for extra in ('<iframe></iframe>','<img src="https://i.ytimg.com/vi/x/hqdefault.jpg" alt="">'):
+            with self.subTest(extra=extra): self.assertTrue(self.html_errors(self.html.replace('</main>',extra+'</main>')))
         framed=self.html.replace('<div class="postcard-links">','<figure></figure><div class="postcard-links">')
         self.assertTrue(self.html_errors(framed))
     def test_markup_regressions(self):
