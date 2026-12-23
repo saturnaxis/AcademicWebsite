@@ -392,3 +392,9 @@ Kept lazy loading and corrected the order of the check. The investigation also s
 Two injected suites (dialog and privacy) still looked for unversioned script addresses after .14.08 introduced fingerprints, and the UNK suite left its script tag in place. Network blocking hid this. One strict helper now serves these fixtures.
 
 The uploaded main archive already contained .14.09 (commit 1a216f7), so the .13.02 baseline came from repository commit 0af287c.
+
+### v0.3.03.14.11 — Single-branch release checks
+
+The owner asked to remove the development branch once the image decoding fix worked, because the browser check is the slowest step and the usual failure. The branch had not received an upload since .13.02, while .14.02 and later went to `main`. Checking both would have run the same browser suites twice.
+
+A review found that `main` did not run the generated asset fingerprint and image checks that ran on candidates. They now run there, before the browser is installed.

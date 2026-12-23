@@ -8,11 +8,13 @@ class CandidateWorkflow(unittest.TestCase):
     def test_isolation(self):
         text = (ROOT / '.github/workflows/validate.yml').read_text()
         for required in ('contents: read', 'persist-credentials: false',
-                         'branches: [development, \'development/**\']',
+                         'workflow_dispatch:',
                          'pull_request:\n    branches: [main]',
                          'ref: ${{ github.sha }}', 'cancel-in-progress: true',
                          'test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"'):
             self.assertIn(required, text)
+        # main has its own gate; this workflow runs for pull requests or by hand.
+        self.assertNotIn('push:', text)
         for forbidden in ('pull_request_target', 'secrets.', 'contents: write',
                           'pages: write', 'id-token: write', 'deploy-pages',
                           'upload-pages-artifact', 'release.yml', 'continue-on-error'):

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.03.14.11 — Single-branch release checks (in development)
+- Retire the development branch: uploads go to main, which deploys only after every check passes. Pull request and manual checks remain available.
+- Run the full design, asset fingerprint and image checks on main before the browser suites, so these failures stop the run early.
+
 ## v0.3.03.14.10 — Regression reliability (in development)
 - Wait for each image to load before checking its decoding, which resolves the hosted Research failure at 390px without retries or delays.
 - Report the exact image, loading state, dimensions, fallback, viewport and theme on failure; treat dropped local requests and displayed fallback artwork as failures.

@@ -62,3 +62,15 @@ class WorkflowIntegrity(unittest.TestCase):
         offsets=[pages.index(stage) for stage in stages]
         self.assertEqual(offsets,sorted(offsets))
         self.assertNotIn('continue-on-error',pages)
+
+    def test_main_checks_everything_before_deployment(self):
+        # Uploads go straight to main, so its own job must cover the static preflight.
+        pages=(ROOT/'.github/workflows/pages.yml').read_text()
+        build,deploy=pages.split('\n  deploy:\n',1)
+        steps=['node --check js/site.js','node --check js/leo.js','python scripts/media.py --required',
+               'python scripts/build.py','python tests/check_design.py','python -m unittest discover',
+               'run: python tests/ci_browser.py','upload-pages-artifact']
+        offsets=[build.index(step) for step in steps]
+        self.assertEqual(offsets,sorted(offsets))
+        self.assertIn("needs: build",deploy.split('  milestone:')[0])
+        self.assertNotIn('always()',deploy)

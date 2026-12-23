@@ -1,7 +1,5 @@
 name: Candidate validation
 on:
-  push:
-    branches: [development, 'development/**']
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -87,3 +87,15 @@ To match the hosted browser when Playwright's download is blocked, use the same 
 `https://storage.googleapis.com/chrome-for-testing-public/143.0.7499.4/linux64/chrome-headless-shell-linux64.zip`
 
 The HTTP suite prints the Chromium version. A pass on a different version is weaker evidence: the .14.08 failure did not appear in Chromium 159. After changing image checks, also run `python tests/image_diagnostics_browser.py`. It is a focused check, not a tenth hosted suite. Failed HTTP checks now add an `-images.json` file beside the screenshot and trace.
+
+### v0.3.03.14.11 — Single-branch release checks
+
+The owner retired the `development` branch on December 23, 2026. This section supersedes every earlier instruction to upload there first.
+
+1. Run `python scripts/preflight.py` and applicable browser checks before packaging.
+2. Upload the changed files to `main` in one commit.
+3. `Verify and deploy website` runs syntax, media, build, design, asset and Python checks, then the browser suites. Deployment needs that job to succeed, so a failed run leaves the last published site in place. The failed commit does remain on `main`; correct it with the next upload.
+
+Changes to shared code, tests or workflows still run all nine suites with two workers. `Candidate validation` remains for pull requests to `main` and for manual runs, including a single-page check. Neither is required for an ordinary upload. The .13.03 evidence for pull requests and branch protection applies only if that route is used again.
+
+After installing this version, delete the branch on GitHub under Branches. All its commits are already in `main`. First remove any branch rule that names it.

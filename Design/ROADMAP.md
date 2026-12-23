@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.14.10 is a local candidate with all nine browser suites passing locally. Hosted and author visual acceptance follow in .14.11. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.14.11 retires the development branch and completes the static checks on main. All nine browser suites passed on GitHub for .14.10. The .14.11 hosted run and author visual acceptance remain. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -315,3 +315,7 @@ Research uses the existing `.wrap` container (1160px maximum, existing responsiv
 ### v0.3.03.14.10 — Regression reliability
 
 The hosted image decoding failure is reproduced and corrected. Next is .14.11, hosted and author visual acceptance, followed by Research landing consolidation as .14.
+
+### v0.3.03.14.11 — Single-branch release checks
+
+Uploads go to `main` and deploy only after all checks pass. This replaces the .13.03 requirement for pull request and branch protection evidence before promotion, unless pull requests are used again.

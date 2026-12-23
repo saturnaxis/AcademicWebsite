@@ -188,3 +188,7 @@ This revision supersedes the .14.08 single-column desktop landing rule and earli
 - Failure output names the image URL, element, loading state, intrinsic and rendered dimensions, fallback state, viewport and theme.
 - Before packaging, every local image, fallback, poster and stylesheet image must resolve with exact letter case, and each image file must be structurally complete.
 - Injected fixtures use `strip_local_scripts`, which fails if the expected script tags are absent. No design values changed.
+
+## Release checks on main (v0.3.03.14.11)
+
+Supersedes the requirement to validate on a non-deploying branch before promotion. `main` deploys only from a successful build job containing the complete static checks and the browser suites selected by `ci_browser.py`. Keep that dependency strict. A failed run never publishes. Coverage, two-worker scheduling and assertions are unchanged.

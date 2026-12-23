@@ -30,8 +30,10 @@ jobs:
           cache-dependency-path: requirements-browser.txt
       - run: |
           node --check js/site.js
+          node --check js/leo.js
           python scripts/media.py --required
           python scripts/build.py
+          python tests/check_design.py
           ACADEMICWEBSITE_PREBUILT=1 python -m unittest discover -s tests -v
           cmp assets/media/teaching/UNK_lab_video_web.mp4 _site/assets/media/teaching/UNK_lab_video_web.mp4
       - name: Classify version

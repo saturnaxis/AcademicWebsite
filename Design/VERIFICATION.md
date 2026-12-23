@@ -447,3 +447,11 @@ The .14.10 row used three processes alongside the full browser gate. Every rejec
 - Negative tests reject missing, truncated, mislabeled and wrongly cased images, SVG files without a namespace or size, and unresolved stylesheet images.
 
 **Still required.** Hosted verification on the exact candidate, author visual review, and the .13.03 infrastructure evidence. The local environment is not the GitHub runner. No workflow, scientific content, media or design value changed.
+
+### v0.3.03.14.11 — Single-branch release checks
+
+- Commit d738913 on `main` matches the .14.10 package file for file. **Its hosted run passed on December 23, 2026**: 117 Python tests (three optional skips) and all nine suites with two workers on Chromium 143.0.7499.4, including Research at 390 × 844 in dark mode, the case that failed on .14.08. Browser wall time 277.12 s: HTTP 214.05, footer 126.62, responsive 105.43, header 42.29, theme 40.77, activity 13.24, dialog 4.30, UNK 3.73, privacy 1.54.
+- The earlier HTTP time of 116.20 s (run log 138854843399) was cut short by the failure and is not a baseline for a complete suite.
+- `origin/development` is still 0af287c (.13.02) and is an ancestor of `main`, so deleting it loses no commits.
+- Site output differs from .14.10 only in the displayed version. The local nine-suite result for .14.10 was not repeated.
+- Still required: a hosted run of .14.11 with its added static checks, and author visual review at 1440, 768, 390 and 320px in both themes.
