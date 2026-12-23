@@ -33,7 +33,7 @@ class ContentTests(unittest.TestCase):
  def test_video_validation(self):
   poster=dict(path='assets/images/kepler16-dark.webp',credit='Fixture',permission_status='approved',review_evidence='Synthetic test only')
   self.record['story']=self.story()
-  for good in (self.video(),self.video(start=75),self.video(poster=poster)):
+  for good in (self.video(),self.video(start=75),self.video(source='publisher',captions='unconfirmed'),self.video(poster=poster)):
    self.record['video']=good; self.assertEqual(validate(self.data,self.projects),self.data)
   bad=[self.video(**{k:v}) for k,v in [('youtube_id','short'),('youtube_id','abc/../?x=1'),('youtube_id',None),('title',' '),('creator',''),('description',''),('kind','advert'),('kind',[]),('source','unknown'),('captions',True),('start',0),('start',True),('start','75'),('review_date','2026-02-30'),('review_evidence',''),('extra','x'),
    ('poster',{}),('poster',dict(poster,permission_status='pending')),('poster',dict(poster,path='assets/images/missing.webp')),('poster',dict(poster,path='https://i.ytimg.com/vi/x.jpg'))]]+[None,'https://youtu.be/x']
@@ -54,6 +54,17 @@ class ContentTests(unittest.TestCase):
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
   self.assertIn('data-has-figure',h); self.assertNotIn('data-has-video',h)
   self.assertLess(h.index('</figure>'),h.index('postcard-video')); self.assertLess(h.index('postcard-video'),h.index('postcard-links'))
+ def test_unconfirmed_captions_make_no_claim(self):
+  from scripts.content import postcard_video
+  self.assertIn('Captions available',postcard_video(self.video()))
+  h=postcard_video(self.video(source='publisher',captions='unconfirmed'))
+  self.assertIn('Fixture creator · From the journal publisher</p>',h); self.assertNotIn('aptions',h)
+ def test_published_videos(self):
+  from scripts import build
+  records={r['id']:r['video'] for r in json.loads((ROOT/'data/publications.json').read_text()) if 'video' in r}
+  self.assertEqual({k:v['youtube_id'] for k,v in records.items()},{'patel-2026-tidally-torn':'eJvsEVhTSzw'})
+  h=build.render('research/exomoons'); self.assertIn('watch?v=eJvsEVhTSzw',h); self.assertNotIn('<iframe',h)
+  self.assertIn('connect to YouTube only after you load the player',h)
  def test_published_figures(self):
   records=json.loads((ROOT/'data/publications.json').read_text())
   for record in records:
@@ -68,6 +79,37 @@ class ContentTests(unittest.TestCase):
   for name,size in [('figure-briseno-2026-moon-packing.webp',(2400,1253)),('figure-patel-2026-tidally-torn.webp',(2400,1672)),('figure-wagner-2025-astrometry.jpg',(1088,390)),('figure-beichman-2025-worlds-next-door.jpg',(1280,953)),('wizard-portrait.webp',(320,480)),('tile-research.svg',None)]:
    with self.subTest(name=name): self.assertEqual(image_size(images/name),size)
   self.assertIn('width="',postcard(dict(self.record,figure=self.approved_figure())))
+ def test_study_addresses(self):
+  from scripts.content import study_href
+  from scripts import build
+  data={k:json.loads((ROOT/f'data/{k}.json').read_text()) for k in ('publications','research')}
+  for record in data['publications']:
+   href=study_href(data,record,'../'); theme=href.split('/')[2]
+   with self.subTest(record=record['id']):
+    self.assertEqual(href,f'../research/{theme}/#paper-{record["id"]}')
+    self.assertEqual(theme,next(t for t in record['themes'] if t!='stellar-binaries'))
+    self.assertIn(f'id="paper-{record["id"]}"',build.render('research/'+theme))
+    self.assertIn(f'href="{href[3:]}" data-paper-detail="{record["id"]}"',build.render('home'))
+  self.assertIsNone(study_href(data,dict(data['publications'][0],themes=['stellar-binaries'])))
+ def test_theme_page_order(self):
+  from scripts import build
+  from scripts.content import related_themes
+  data={k:json.loads((ROOT/f'data/{k}.json').read_text()) for k in ('publications','research')}
+  h=build.render('research/circumstellar-planets')
+  parts=['<h1>','id="studies"','class="study-index"','class="theme-postcards"','Software and projects','Research guides and methods','Related themes']
+  places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places)); self.assertNotIn('study-filter',h)
+  self.assertEqual([t['id'] for t in related_themes(data,'exomoons')],['circumstellar-planets'])
+  self.assertEqual(related_themes(data,'solar-system-dynamics'),[])
+  h=build.render('research/solar-system-dynamics')
+  for absent in ('Browse studies','Software and projects','Related themes'): self.assertNotIn(absent,h)
+ def test_study_filter_threshold(self):
+  from scripts.content import browse_studies, STUDY_FILTER_MIN
+  def page(count,videos=0):
+   rows=[dict(self.record,id=f'fixture-{i}',story=self.story(),**({'video':self.video()} if i<videos else {})) for i in range(count)]
+   return browse_studies(rows)
+  self.assertNotIn('study-filter',page(STUDY_FILTER_MIN-1)); self.assertNotIn('study-index',page(1))
+  h=page(STUDY_FILTER_MIN); self.assertIn('class="study-filter" role="search" aria-label="Studies on this page" hidden',h); self.assertNotIn('study-video',h)
+  self.assertIn('study-video',page(STUDY_FILTER_MIN,1)); self.assertNotIn('study-video',page(STUDY_FILTER_MIN,STUDY_FILTER_MIN))
  def test_author_terminology(self):
   """Published titles stay as printed; the site's own text follows DESIGN_PRINCIPLES.md."""
   import re

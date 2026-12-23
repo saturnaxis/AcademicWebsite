@@ -494,3 +494,15 @@ Still required: a hosted run of this version and author visual review.
 - Over real HTTP at 390px, a stand-in player received the site's origin as its referrer and no page path.
 - Screenshots reviewed: figure with video, video only, and the enlarged figure at 1440px light; the preview image and enlarged figure at 390px dark. The published figures were reviewed on the landing page at 1440px in both themes and 390px dark, and on a theme page at 1440px light.
 - Not verified: playback from YouTube itself, which this environment cannot reach; any real video; author review of the four captions; and the hosted run.
+
+## v0.3.03.17 — Theme pages
+
+- Baseline: commit ffcccfe on `main`, identical to the .16 package.
+- Preflight passed with 134 Python tests and three optional skips. New tests cover study addresses, section order, the filter threshold, unconfirmed captions and the published video. The design check now validates all six theme pages and rejects software placed first, a wrong index entry, a missing anchor or shareable link, an early filter and undersized index links.
+- All nine browser suites passed locally on Chromium 143.0.7499.4. In the first full run (259.49 s, four workers) eight suites passed. The HTTP suite failed at all four sizes on one line of a new check, which read a new tab's address before the tab had navigated. The check now waits for that exact address. The HTTP suite then passed in full at all four sizes, up to 110.9 s each in parallel. The site files did not change between the runs, so the other eight suites were not repeated. `tests/postcard_browser.py` also passed.
+- The HTTP suite checks every theme page at four sizes in both themes: section order, index links by keyboard, Back, target size and contrast.
+- With a private list of eight studies at each size it also checks a shared address on first load, focus, accent-insensitive search, no match, an address for a filtered study, the video choice, Back with filters and scroll position kept, a modified click on "View research", and all links without JavaScript.
+- Homepage screenshots at 1440px light and 390px light match .16 pixel for pixel above the footer.
+- Screenshots reviewed: Exomoons at 1440px light and 390px dark, Circumstellar planets at 1440px dark, and Solar System dynamics, which has no studies, at 390px light.
+- Not verified: playback, content and captions of the Patel et al. interview, because this environment cannot open YouTube; author review of the video description; and the hosted run.
+- Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .21 script review.

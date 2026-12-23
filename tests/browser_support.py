@@ -420,3 +420,31 @@ def verify_story_postcard(card, record, *, figure=False):
         expect(card.locator('figcaption')).to_be_visible()
     assert state['links']['t']>=max(state['finding']['b'],side['b'])-1,(context,'links last',state)
     return state['inner']>=POSTCARD_COLUMNS_MIN
+
+def verify_readable(locator, minimum=4.5):
+    """Text contrast against the nearest painted background."""
+    ratio=locator.evaluate("""e=>{const rgb=c=>c.match(/[\\d.]+/g).map(Number),lum=c=>{const v=c.slice(0,3).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+        let p=e;while(p&&rgb(getComputedStyle(p).backgroundColor)[3]===0)p=p.parentElement;
+        const a=lum(rgb(getComputedStyle(e).color)),b=p?lum(rgb(getComputedStyle(p).backgroundColor)):1;return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
+    assert ratio>=minimum,(locator.inner_text(),ratio)
+
+def verify_study_index(page, papers):
+    """Each index entry reaches its study by keyboard in one step, and Back returns to the index."""
+    from playwright.sync_api import expect
+    index=page.get_by_role('navigation',name='Studies on this page',exact=True)
+    expect(index).to_have_count(int(len(papers)>1))
+    if len(papers)<2: return
+    links=index.get_by_role('link')
+    expect(links).to_have_text([p['story']['headline'] if 'story' in p else p['title'] for p in papers])
+    # Without the animation each position is final when it is read; Back may otherwise interrupt a moving page.
+    page.emulate_media(reduced_motion='reduce')
+    for link,paper in zip(links.all(),papers):
+        verify_target(page,link,page.viewport_size['width'],'study index'); verify_readable(link)
+        link.focus(); link.press('Enter')
+        card=page.locator('#paper-'+paper['id'])
+        page.wait_for_function('id=>location.hash==="#"+id&&document.activeElement?.id===id',arg='paper-'+paper['id'])
+        expect(card).to_be_in_viewport()
+        assert card.bounding_box()['y']>=-1,(paper['id'],card.bounding_box())
+        page.go_back(); page.wait_for_function('()=>!location.hash')
+        expect(link).to_be_in_viewport()
+    page.emulate_media(reduced_motion='no-preference')

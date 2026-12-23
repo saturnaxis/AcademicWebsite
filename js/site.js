@@ -97,16 +97,14 @@ $$('dialog').forEach(d=>{
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d);}});
 });
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
-// Delegation also supports previews inserted by the research visualizations.
-function enablePaperDetails(scope=document){
-  scope.querySelectorAll('[data-paper-detail]').forEach(b=>{b.hidden=false;});
-}
-enablePaperDetails();
+// Compact cards link to the full study. With scripting, a plain activation opens it in place.
+const plainClick=event=>event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-paper-detail]');
-  if(!button || document.querySelector('dialog[open]'))return;
+  if(!button || !plainClick(event) || document.querySelector('dialog[open]'))return;
   const template=document.getElementById('paper-detail-'+button.dataset.paperDetail);
   if(!template)return;
+  event.preventDefault();
   $('#paper-dialog-body').replaceChildren(template.content.cloneNode(true));
   enableVideos($('#paper-dialog-body'));
   openDialog($('#paper-dialog'),button);
@@ -114,7 +112,7 @@ document.addEventListener('click',event=>{
 // Enlarge a figure in place. Without scripting, or from inside a dialog, the ordinary link opens the file.
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[data-figure]');
-  if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  if(!link || event.defaultPrevented || !plainClick(event))return;
   const source=link.querySelector('img');
   if(document.querySelector('dialog[open]') || !source.complete || !source.naturalWidth)return;
   event.preventDefault();
@@ -373,4 +371,56 @@ document.addEventListener('keydown',event=>{
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   markCurrent();
+})();
+
+// Theme pages: filter studies, and always reveal the one named in a shared address.
+(() => {
+  const studies = document.querySelector('.theme-postcards');
+  if (!studies) return;
+  const cards = [...studies.children];
+  const controls = document.querySelector('.study-filter');
+  const search = document.querySelector('#study-search');
+  const video = document.querySelector('#study-video');
+  const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const text = card => plain(['.postcard-headline', '.postcard-title', '.postcard-authors']
+    .map(part => card.querySelector(part)?.textContent || '').join(' '));
+  function apply() {
+    if (!controls) return;
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach(card => {
+      const content = text(card);
+      card.hidden = !words.every(word => content.includes(word)) || Boolean(video?.checked && !card.querySelector('.postcard-video'));
+      const entry = document.querySelector('.study-index a[href="#' + card.id + '"]');
+      if (entry) entry.parentElement.hidden = card.hidden;
+      shown += Number(!card.hidden);
+    });
+    document.querySelector('#study-count').textContent = shown === cards.length ? cards.length + ' studies'
+      : shown ? shown + ' of ' + cards.length + ' studies' : 'No studies match. Clear the search to see all ' + cards.length + '.';
+  }
+  function reveal() {
+    const card = cards.find(item => '#' + item.id === location.hash);
+    if (!card) return;
+    if (card.hidden) {
+      search.value = '';
+      if (video) video.checked = false;
+      apply();
+      card.scrollIntoView();
+    }
+    // Continue keyboard navigation from the study without moving the page again.
+    card.tabIndex = -1;
+    card.focus({preventScroll:true});
+  }
+  if (controls) {
+    controls.hidden = false;
+    search.addEventListener('input', apply);
+    video?.addEventListener('change', apply);
+  }
+  apply();
+  window.addEventListener('hashchange', reveal);
+  window.addEventListener('pageshow', event => {
+    apply(); // Browsers restore field values on Back; match the list to them.
+    const back = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (!back) reveal();
+  });
 })();

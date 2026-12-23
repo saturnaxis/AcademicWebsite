@@ -38,5 +38,5 @@ No architecture blockers identified in the targeted review. Owner accepts these 
 
 - Source matched `main` at commit 5469909 file for file before the version change. The `development` branch is gone from GitHub.
 - No generated output, caches, traces or stray archives are in the source. No files need deleting.
-- Six focused Research browser scripts are not run by any workflow: postcard, research acceptance, credit, projects, routes and visual. They are kept for the .15 to .17 postcard and theme-page work; review them at .21.
+- Six focused Research browser scripts are not run by any workflow: postcard, research acceptance, credit, projects, routes and visual. They are kept for the .15 to .17 postcard and theme-page work; review them at .21, together with the `--offline` mode of `tests/http_browser.py`, which cannot check published figure links.
 - Privacy and rights are unchanged: no private email, no analytics identifier, no contact endpoint, and no scientific figure published.

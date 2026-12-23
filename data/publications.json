@@ -85,6 +85,19 @@
       "headline": "Can planets around the most common stars keep large moons?",
       "overview": "Red dwarfs are the most common stars, and a planet must orbit close to one to be warm enough for liquid water. That closeness has a cost. The star slows the planet’s spin through tides, and a large moon can drift outward until the planet loses its hold. This study simulated Luna-mass companions of rocky planets around three types of red dwarf. The results help astronomers choose where to search for moons, and suggest that a sky like ours may be uncommon.",
       "finding": "Around the smallest stars modeled, Luna-mass companions were typically lost within 10 million years. Around the largest, they could last about a billion years with Earth-like tides. Lasting beyond five billion years may require smaller moons or weaker tides."
+    },
+    "video": {
+      "youtube_id": "eJvsEVhTSzw",
+      "title": "AAS Journal Author Series: Billy Quarles on 2026AJ....171...11P",
+      "creator": "American Astronomical Society",
+      "kind": "interview",
+      "source": "publisher",
+      "description": "Billy Quarles discusses this study in a series of conversations between journal editors and authors.",
+      "start": null,
+      "captions": "unconfirmed",
+      "poster": null,
+      "review_evidence": "Billy Quarles matched this video to the study on 2026-12-23. Title and channel (AAS) confirmed through YouTube oEmbed; the AAS Journal Author Series listing links the same video to 2026AJ....171...11P.",
+      "review_date": "2026-12-23"
     }
   },
   {

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.03.17 — Theme pages (in development)
+- Open each research theme with its studies, followed by software, guides and related themes.
+- Add a study list that leads straight to each article, and a shareable link for every study.
+- Link homepage and featured studies to the full study, including when JavaScript is off.
+- Add the American Astronomical Society interview about Patel et al. (2026), which loads only on request.
+- Prepare a title and author search with a video filter for themes with six or more studies.
+
 ## v0.3.03.16 — Figures, simulations and video (in development)
 - Show a published figure with each of the four studies, with a short explanation, credit and links to the license and paper.
 - Enlarge a figure in place at a readable size on phones and desktops.

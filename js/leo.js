@@ -64,7 +64,6 @@
     const template=document.getElementById('paper-preview-'+id);
     if (!template) return;
     const card=template.content.cloneNode(true);
-    card.querySelectorAll('[data-paper-detail]').forEach(b=>{b.hidden=false;});
     parent.append(card);
   }
   function section(label, entries, empty, render) {

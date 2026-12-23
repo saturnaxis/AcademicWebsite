@@ -119,3 +119,9 @@ Implemented on the landing page, all six theme pages and the details dialog thro
 The four approved figures are public with CC BY 4.0 credits and enlarge in place. Click-to-load video is tested with private fixtures and waits for a confirmed video; see SCIENTIFIC_POSTCARDS.md.
 
 **Next: v0.3.03.17, theme pages.** Add a study index and shareable anchors, move related software below the studies, and verify keyboard navigation, Back and direct URLs on all six pages.
+
+## v0.3.03.17 — Theme pages
+
+All six theme pages lead with their studies. Each study has one shareable address, used by the index, featured studies and homepage cards. Search and the video choice are ready for themes with six or more studies; no theme has that many yet, so private fixtures cover them. The Patel et al. (2026) study has the first public video.
+
+**Next: v0.3.03.18, curated stories and the landing page.** Migrate selected stories from the original research page, choose three complementary studies, and add local simulations and the Kipping et al. (2022) video. SCIENTIFIC_POSTCARDS.md lists the available files and their rights.

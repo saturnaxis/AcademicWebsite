@@ -42,10 +42,10 @@ Acquisition URL and reuse authority may differ. Record license authority URL and
 | `youtube_id` | 11-character YouTube ID |
 | `title`, `creator` | As shown on YouTube |
 | `kind` | `simulation`, `explanation`, `interview` or `coverage` |
-| `source` | `authors` or `independent` |
+| `source` | `authors`, `publisher` or `independent` |
 | `description` | What to watch for |
 | `start` | Start time in seconds, or null |
-| `captions` | `available`, `automatic` or `none` |
+| `captions` | `available`, `automatic`, `none` or `unconfirmed`. Unconfirmed captions show no caption statement until a person checks YouTube. |
 | `poster` | Null, or `path`, `credit`, `permission_status` (`approved` only) and `review_evidence` |
 | `review_evidence`, `review_date` | How a person confirmed that the video belongs to this study, and when |
 

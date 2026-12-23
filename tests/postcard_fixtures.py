@@ -151,3 +151,23 @@ def check_without_script(browser, html, css, inline):
                 expect(card.locator('a[data-figure]')).to_have_attribute('target', '_blank')
     finally:
         page.close()
+
+def study_records():
+    """Eight private studies, enough to need the search and video filter."""
+    base = json.loads((ROOT/'data/publications.json').read_text())[0]
+    result = []
+    for number, name in enumerate(('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'), 1):
+        record = copy.deepcopy(base)
+        record.update(id=f'fixture-study-{number}', title=f'Fixture publication {name}', figure=None,
+                      story=dict(headline=f'Fixture study {name} '+words(6), overview=words(75), finding=words(35)))
+        if number % 3 == 0 or number == 8:
+            record['video'] = video()
+        result.append(record)
+    return result
+
+def theme_document():
+    """The generated Exomoons page with its studies replaced by the private list."""
+    from scripts.content import browse_studies
+    source = (ROOT/'_site/research/exomoons/index.html').read_text()
+    start = source.index('<h2 id="studies">')
+    return source[:start]+browse_studies(study_records())+source[source.index('<h2>', start):]

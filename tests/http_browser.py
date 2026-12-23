@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, strip_local_scripts
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_study_index, verify_readable, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -39,17 +39,27 @@ def check_research(page, base, name, theme):
     assert urljoin(base+name,nav.get_by_role('link',name='Research',exact=True).get_attribute('href'))==base+'research/'
     verify_research_navigation(page,page.viewport_size['width'],[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
     main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
-    expect(main.get_by_role('heading',level=2)).to_have_text([title for key,title in [('projects','Related research projects'),('references','Research guides and methods')] if record.get(key)] + (['Selected recent publications'] if any(ident in p['themes'] for p in PAPERS) else []))
-    expected=[]
-    for key in ('projects','references'):
-        expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
+    from scripts.content import related_themes
+    from scripts.publication_merge import scholarly_links, scix_url
     papers=[p for p in PAPERS if ident in p['themes']]
+    data=dict(research=json.loads((ROOT/'data/research.json').read_text()),publications=PAPERS)
+    related=[(r['title'],'../'+r['id']+'/') for r in related_themes(data,ident)]
+    # Reading order: studies first, then software, guides and related themes. Empty groups are omitted.
+    expect(main.get_by_role('heading',level=2)).to_have_text((['Browse studies'] if papers else [])+[title for key,title in [('projects','Software and projects'),('references','Research guides and methods')] if record.get(key)]+(['Related themes'] if related else []))
+    expected=[]
     for p in papers:
-        from scripts.publication_merge import scholarly_links, scix_url
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if key in scholarly_links(p))
+        expected.append(('Link to this study','#paper-'+p['id']))
+    for key in ('projects','references'):
+        expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
     actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards .postcard-title a, .theme-postcards .postcard-links a').all()]
     assert actual==expected,(ident,actual,expected)
+    links=main.locator('.related-themes a')
+    assert [(a.inner_text(),a.get_attribute('href')) for a in links.all()]==related,(ident,related)
+    for link in links.all(): verify_target(page,link,page.viewport_size['width'],'related theme'); verify_readable(link)
+    expect(main.locator('.study-filter')).to_have_count(0)
+    verify_study_index(page,papers)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     if papers:
         grid=main.locator('.theme-postcards')
@@ -402,8 +412,68 @@ def run(base,viewports=VIEWPORTS,focused=None):
                 finish_trace(page,label,True);raise
             else:finish_trace(page,label)
             finally:context.close()
+            if focused is None: check_study_links(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
         browser.close()
+def check_study_links(browser,base,width,height):
+    """Shared addresses, filters, Back and pages without scripting, using a private long list."""
+    from postcard_fixtures import theme_document, study_records
+    from scripts.publication_merge import scholarly_links
+    records=study_records(); address=base+'research/exomoons/'; selector=lambda r:'#paper-'+r['id']
+    def serve(context):
+        def route(r):
+            if r.request.url.split('#')[0]==address: r.fulfill(content_type='text/html',body=theme_document())
+            elif r.request.url.startswith(base): r.continue_()
+            else: r.abort()
+        context.route('**/*',route)
+    def in_view(page,record):
+        page.wait_for_function('''s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return !e.hidden&&r.top>=0&&r.top<innerHeight/2}''',arg=selector(record))
+    context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce'); serve(context)
+    page=context.new_page(); cards=page.locator('.theme-postcards > article:visible'); entries=page.locator('.study-index li:visible')
+    count=page.locator('#study-count'); search=page.get_by_role('searchbox',name='Search titles and authors'); video=page.get_by_role('checkbox',name='Has video')
+    try:
+        # A shared address works on first load and keyboard reading continues from the study.
+        page.goto(address+selector(records[6]),wait_until='load')
+        in_view(page,records[6]); expect(page.locator(selector(records[6]))).to_be_focused()
+        page.keyboard.press('Tab')
+        assert page.evaluate('s=>document.querySelector(s).contains(document.activeElement)',selector(records[6]))
+        expect(cards).to_have_count(len(records)); expect(count).to_have_text(f'{len(records)} studies')
+        verify_target(page,search,width,'study search')
+        # Search ignores accents and case, and keeps the index in step.
+        search.fill('BRISENO seven')
+        expect(cards).to_have_count(1); expect(entries).to_have_count(1); expect(count).to_have_text(f'1 of {len(records)} studies')
+        search.fill('zz-no-match'); expect(cards).to_have_count(0); expect(count).to_contain_text('No studies match')
+        # An address for a filtered study shows it again.
+        page.evaluate('h=>{location.hash=h}',selector(records[1]))
+        in_view(page,records[1]); expect(search).to_have_value(''); expect(cards).to_have_count(len(records))
+        with_video=[r for r in records if 'video' in r]
+        video.check(); expect(cards).to_have_count(len(with_video)); expect(entries).to_have_count(len(with_video))
+        # Leaving and returning keeps the filter and the reading position.
+        last=page.locator(selector(with_video[-1])); last.scroll_into_view_if_needed()
+        page.evaluate('s=>document.querySelector(s).scrollIntoView()',selector(with_video[-1]))
+        position=page.evaluate('scrollY'); assert position>0
+        page.evaluate('u=>{location.href=u}',base+'publications/'); page.wait_for_url(base+'publications/')
+        page.go_back(wait_until='load'); expect(video).to_be_checked(); expect(cards).to_have_count(len(with_video))
+        page.wait_for_function('y=>Math.abs(scrollY-y)<=2',arg=position)
+        # The compact Home card opens in place; a modified click opens the study page.
+        page.goto(base,wait_until='load')
+        opener=page.locator('[data-paper-detail]').first; target=opener.evaluate('a=>a.href')
+        with context.expect_page() as opened: opener.click(modifiers=['ControlOrMeta'])
+        opened.value.wait_for_url(target); opened.value.close(); expect(page.locator('#paper-dialog')).not_to_be_visible()
+        opener.click(); expect(page.locator('#paper-dialog')).to_be_visible(); assert page.url==base
+        assert page.locator('#paper-dialog').get_by_role('link',name=re.compile('^Study page')).evaluate('a=>a.href')==target
+    finally: context.close()
+    context=browser.new_context(viewport={'width':width,'height':height},java_script_enabled=False); serve(context); page=context.new_page()
+    try:
+        page.goto(address,wait_until='load')
+        expect(page.locator('.study-filter')).not_to_be_visible()
+        expect(page.locator('.theme-postcards > article:visible')).to_have_count(len(records))
+        page.locator('.study-index a').nth(4).click(); expect(page).to_have_url(address+selector(records[4]))
+        context.unroute_all(); context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        page.goto(base,wait_until='load'); opener=page.locator('[data-paper-detail]').first; ident=opener.get_attribute('data-paper-detail')
+        opener.click(); page.wait_for_url('**/research/*/#paper-'+ident); expect(page.locator('#paper-'+ident)).to_be_in_viewport()
+    finally: context.close()
+    print('PASS study links',width,flush=True)
 def check_player_referrer(browser,base,width,height):
     """YouTube rejects players without a referrer (error 153); send the origin, never the page path."""
     from postcard_fixtures import PLAYER, insert, records

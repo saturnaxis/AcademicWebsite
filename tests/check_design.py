@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from design_contract import (GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
     RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
     CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT,
-    POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, VIDEO_MIN_PX)
+    POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, VIDEO_MIN_PX, THEME_SECTIONS, STUDY_FILTER_MIN)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,7 +60,7 @@ def check_css(css):
         found = declarations(selector, 'min-height')
         if not found or not any(not ctx for ctx, _ in found) or any(not re.fullmatch(r'\d+(?:\.\d+)?px', v) or float(v[:-2]) < MIN_TARGET_PX for _, v in found):
             errors.append(f'{selector}: min-height must be at least {MIN_TARGET_PX}px; found {found}')
-    for selector in ('.header #theme-toggle', '.header .nav-contact', '.postcard-links a', '.research-contents a', '.research-contents button', *SHARED_TARGETS):
+    for selector in ('.header #theme-toggle', '.header .nav-contact', '.postcard-links a', '.study-index a', '.related-themes a', '.research-contents a', '.research-contents button', *SHARED_TARGETS):
         exact(selector, 'min-width', f'{MIN_TARGET_PX}px')
     expected = {(f'@media(max-width:{width}px)',) if width else ():
                 f'repeat({cols},minmax(0,1fr))' if cols > 1 else 'minmax(0,1fr)' for width, cols in RESEARCH_GRID}
@@ -201,6 +201,24 @@ def check_html(html, theme_ids, featured_ids):
         if n[0]=='iframe' or n[1].get('src','').startswith(('http:','https:','//')): errors.append(f'Third-party content before a reader request: {n[0]}')
     return errors
 
+def check_theme_page(html, study_ids):
+    """Theme pages lead with readable studies, each reachable from one index and one shareable address."""
+    nodes=Markup(html).nodes; errors=[]
+    def require(ok, message):
+        if not ok: errors.append(message)
+    main=html[html.index('<main'):html.index('</main>')]
+    headings=re.findall(r'<h2[^>]*>(.*?)</h2>',main)
+    require(headings==[h for h in THEME_SECTIONS if h in headings],f'Theme section order: {headings}')
+    require(('Browse studies' in headings)==bool(study_ids),'Browse studies must match the available studies')
+    cards=[n[1].get('id') for n in nodes if n[0]=='article' and 'theme-postcards' in n[2][-1][1].get('class','')]
+    require(cards==['paper-'+i for i in study_ids],'Study anchors/order')
+    index=[n[1].get('href') for n in nodes if n[0]=='a' and any('study-index' in p[1].get('class','').split() for p in n[2])]
+    require(index==(['#paper-'+i for i in study_ids] if len(study_ids)>1 else []),'Study index must link to each study in order')
+    for ident in study_ids:
+        require(any(n[0]=='a' and n[1].get('href')=='#paper-'+ident and any(p[1].get('id')=='paper-'+ident for p in n[2]) for n in nodes),f'{ident}: missing shareable link')
+    require(('class="study-filter"' in main)==(len(study_ids)>=STUDY_FILTER_MIN),'Study filter threshold')
+    return errors
+
 # Specific retired UI strings only. Scientific terminology, source data, and
 # provenance disclosures remain legitimate content.
 RETIRED_COPY = (
@@ -300,6 +318,10 @@ def main():
     featured=json.loads((ROOT/'data/research-featured.json').read_text())
     errors=check_css((ROOT/'css/site.css').read_text())+check_html((ROOT/'_site/research/index.html').read_text(),themes,featured)
     out=ROOT/'_site'
+    papers=json.loads((ROOT/'data/publications.json').read_text())
+    for theme in themes:
+        errors.extend(f'research/{theme}: {error}' for error in
+                      check_theme_page((out/'research'/theme/'index.html').read_text(),[p['id'] for p in papers if theme in p['themes']]))
     errors += check_assets(out)+check_images(out)
     for path in [*out.rglob('*.html'), *(out/'js').glob('*.js')]:
         errors.extend(f'{path.relative_to(out)}: {error}' for error in

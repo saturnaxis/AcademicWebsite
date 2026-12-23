@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from check_design import check_css, check_html, check_copy, check_images, ROOT
+from check_design import check_css, check_html, check_copy, check_images, check_theme_page, ROOT
 from scripts.build import render, load, load_content
 
 class DesignCompliance(unittest.TestCase):
@@ -24,6 +24,25 @@ class DesignCompliance(unittest.TestCase):
                        '@media(max-width:500px){.research-landing #research-themes .research-grid{grid-template-columns:1fr}}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
         self.assertTrue(check_css(self.css.replace('@media(max-width:900px){.research-landing #research-themes', '@media(max-width:850px){.research-landing #research-themes')))
+    def test_theme_page_regressions(self):
+        from design_contract import STUDY_FILTER_MIN
+        from scripts import content
+        self.assertEqual(content.STUDY_FILTER_MIN,STUDY_FILTER_MIN)
+        papers=json.loads((ROOT/'data/publications.json').read_text())
+        for theme in self.themes:
+            ids=[p['id'] for p in papers if theme in p['themes']]
+            self.assertEqual(check_theme_page(render('research/'+theme),ids),[])
+        ids=[p['id'] for p in papers if 'exomoons' in p['themes']]; html=render('research/exomoons')
+        studies=html[html.index('<h2 id="studies">'):html.index('<h2>Software and projects')]
+        software=html[html.index('<h2>Software and projects'):html.index('<h2>Related themes')]
+        for name,broken in (('software first',html.replace(studies+software,software+studies)),
+                            ('index entry',html.replace(f'href="#paper-{ids[1]}"','href="#studies"',1)),
+                            ('anchor',html.replace(f'id="paper-{ids[0]}"','id="moved"')),
+                            ('shareable link',html.replace('Link to this study','').replace(f'href="#paper-{ids[0]}"','href="#"')),
+                            ('early filter',html.replace('<div class="theme-postcards">','<div class="study-filter"></div><div class="theme-postcards">'))):
+            with self.subTest(name=name): self.assertNotEqual(broken,html); self.assertTrue(check_theme_page(broken,ids))
+        for suffix in ('.study-index a{min-height:30px}','.related-themes a{min-height:30px}'):
+            with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
     def test_postcard_regressions(self):
         from design_contract import POSTCARD_WORDS
         from scripts.content import STORY_WORDS

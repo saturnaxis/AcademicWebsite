@@ -38,8 +38,8 @@ def validate_figure(f, root=ROOT):
     validate_image_path(f['path'],root,'figure')
 
 VIDEO_KINDS = {'simulation':'Simulation','explanation':'Explanation','interview':'Interview','coverage':'News coverage'}
-VIDEO_SOURCES = {'authors':'From the study authors','independent':'Independent source'}
-VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions'}
+VIDEO_SOURCES = {'authors':'From the study authors','publisher':'From the journal publisher','independent':'Independent source'}
+VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions','unconfirmed':''}
 VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','poster','review_evidence','review_date'}
 POSTER_FIELDS = {'path','credit','permission_status','review_evidence'}
 
@@ -201,17 +201,25 @@ def postcard_video(video, root='', heading=4):
     watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={video["start"]}s' if video['start'] else '')
     poster=video['poster']
     image=f'<img src="{e(root+poster["path"])}" alt="" loading="lazy" decoding="async">' if poster else ''
+    captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
     credit=f' · Preview image: {e(poster["credit"])}' if poster else ''
     return (f'<div class="postcard-video" data-youtube="{e(video["youtube_id"])}" data-start="{video["start"] or 0}" data-title="{e(video["title"])}">'
             f'<h{heading}>{VIDEO_KINDS[video["kind"]]}: {e(video["title"])}</h{heading}><p>{e(video["description"])}</p>'
             f'<div class="video-frame" hidden>{image}<button type="button" class="video-load" aria-label="Load YouTube player: {e(video["title"])}"><span aria-hidden="true">▶</span> Load YouTube player</button></div>'
             f'<p class="video-note" hidden>YouTube receives data about your visit only after you load the player.</p>'
             f'<p class="video-status" role="status"></p>'
-            f'<p class="video-source">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]} · {VIDEO_CAPTIONS[video["captions"]]}{credit}</p>'
+            f'<p class="video-source">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}{credit}</p>'
             f'<p class="video-link"><a href="{e(watch)}" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: {e(video["title"])} (opens in new tab)">Watch on YouTube</a></p></div>')
 
-def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True):
+def study_href(data, record, root=''):
+    """One shareable address per study: its first leaf theme page and publication ID."""
+    leaves={r['id'] for r in data['research'] if 'children' not in r}
+    theme=next((t for t in record['themes'] if t in leaves),None)
+    return f'{root}research/{theme}/#paper-{record["id"]}' if theme else None
+
+def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True, study=None):
     """Render a validated publication. Compact cards never include a figure or video.
+    study is the address of the full study; scripting opens compact cards in place.
 
     A record with a reviewed story uses the in-depth layout in its full variant.
     Other full records keep the three guiding questions.
@@ -236,7 +244,11 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
             for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
         parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
     links=[scholarly_anchor(label,href) for k,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if (href:=scholarly_links(r).get(k))]
-    if variant!='full': links.append(f'<button type="button" data-paper-detail="{e(r["id"])}" aria-label="View research: {e(r["title"])}" hidden>View research</button>')
+    if variant!='full':
+        if study: links.append(f'<a href="{e(study)}" data-paper-detail="{e(r["id"])}" aria-label="View research: {e(r["title"])}">View research</a>')
+    elif study:
+        label='Link to this study' if study.startswith('#') else 'Study page'
+        links.append(f'<a href="{e(study)}" aria-label="{label}: {e(story["headline"] if story else r["title"])}">{label}</a>')
     if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
     return ''.join(parts)+'</article>'
 
@@ -250,7 +262,7 @@ def recent_activity(data, projects, root=''):
     papers=[]; other=[]
     for h in data['highlights']:
         if h['kind']=='publications':
-            papers.append(postcard(pubs[h['target']],root,compact=True))
+            papers.append(postcard(pubs[h['target']],root,compact=True,study=study_href(data,pubs[h['target']],root)))
         else:
             key=resources[h['target']]['project'] if h['kind']=='resources' else h['target']
             p=catalog[key]; label={'education':'Teaching','games':'Games','research':'Research'}[p['category']]
@@ -318,7 +330,7 @@ def featured_research(data, root='../', selection=None):
     check(isinstance(selection,list) and len(selection)==3 and all(isinstance(i,str) for i in selection) and len(set(selection))==3,'Expected three distinct featured studies')
     check(all(i in records and leaves.intersection(records[i]['themes']) for i in selection),'Featured study must reference a canonical themed publication')
     check(all('story' in records[i] for i in selection),'Featured study requires a reviewed story')
-    cards=''.join(postcard(records[i],root) for i in selection)
+    cards=''.join(postcard(records[i],root,study=study_href(data,records[i],root)) for i in selection)
     return '<section id="featured-research" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
 
 
@@ -332,6 +344,28 @@ def research_navigation(data, current=None):
     return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections"><a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details></aside>'
 
 
+STUDY_FILTER_MIN = 6  # A short list is quicker to read than to search.
+
+def browse_studies(papers, root='../../'):
+    """Study index and complete postcards. Filters appear only when scripting can apply them."""
+    e=lambda v:escape(str(v),quote=True)
+    items=''.join(f'<li><a href="#paper-{e(p["id"])}">{e(p["story"]["headline"] if "story" in p else p["title"])}</a> <span>{e(p["year"])}</span></li>' for p in papers)
+    index=f'<nav class="study-index" aria-label="Studies on this page"><ul>{items}</ul></nav>' if len(papers)>1 else ''
+    controls=''
+    if len(papers)>=STUDY_FILTER_MIN:
+        videos=sum('video' in p for p in papers)
+        video='<label class="study-video"><input type="checkbox" id="study-video"> Has video</label>' if 0<videos<len(papers) else ''
+        controls=f'<div class="study-filter" role="search" aria-label="Studies on this page" hidden><label for="study-search">Search titles and authors</label><input type="search" id="study-search">{video}<p id="study-count" role="status"></p></div>'
+    cards=''.join(postcard(p,root,study='#paper-'+p['id']) for p in papers)
+    return f'<h2 id="studies">Browse studies</h2>{controls}{index}<div class="theme-postcards">{cards}</div>'
+
+def related_themes(data, theme_id):
+    """Leaf themes that share a study, project or guide with this one; nothing is inferred."""
+    leaves=[r for r in data['research'] if 'children' not in r]
+    def shared(r): return {('paper',p['id']) for p in data['publications'] if r['id'] in p['themes']}|{(k,i) for k in ('projects','references') for i in r.get(k,[])}
+    own=shared(next(r for r in leaves if r['id']==theme_id))
+    return [r for r in leaves if r['id']!=theme_id and shared(r)&own]
+
 def research_theme_page(data, projects, theme_id):
     """Render a leaf route from canonical records; no inferred umbrella inheritance."""
     r=next(x for x in data['research'] if x['id']==theme_id and 'children' not in x)
@@ -340,15 +374,16 @@ def research_theme_page(data, projects, theme_id):
     parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"></figure></div>'
-    for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
+    papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
+    parts.append(browse_studies(papers) if papers else '<p>For more work on this topic, browse my publications.</p>')
+    for key,title in [('projects','Software and projects'),('references','Research guides and methods')]:
         if not r.get(key): continue
         parts.append(f'<h2>{title}</h2><div class="research-resource-grid">')
         for ref in r[key]:
             p=catalog[ref]; parts.append(f'<article><h3><a href="{e(p["homepage"] or p["repo"])}">{e(p["title"])}</a></h3><p>{e(p["description"])}</p></article>')
         parts.append('</div>')
-    papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
-    if papers:
-        parts.append('<h2>Selected recent publications</h2><div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
-    else: parts.append('<p>For more work on this topic, browse my publications.</p>')
+    related=related_themes(data,theme_id)
+    if related:
+        parts.append('<h2>Related themes</h2><ul class="related-themes">'+''.join(f'<li><a href="../{e(t["id"])}/">{e(t["title"])}</a></li>' for t in related)+'</ul>')
     parts.append('<p><a href="../../publications/">View publications</a></p></div></section>')
     return ''.join(parts)

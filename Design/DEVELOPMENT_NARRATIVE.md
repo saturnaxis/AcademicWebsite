@@ -430,3 +430,15 @@ The video button says "Load YouTube player" instead of "Play". Autoplay is ruled
 The layout fixtures moved to their own module so that the injected and real HTTP suites share them.
 
 The owner then confirmed CC BY 4.0 reuse of the four selected figures, before .16 was uploaded, so they joined the same release. Published copies were used where available because they settle the earlier question of whether the arXiv artwork matches the journal version. Compact cards previously showed any approved figure; they now omit it, which keeps the approved homepage unchanged.
+
+## v0.3.03.17 — Theme pages
+
+The baseline is commit ffcccfe on `main`, which matches the .16 package.
+
+"View research" was a button that JavaScript revealed, so readers without it had no route from the homepage to a study. It is now a link to the study's address and still opens in place. The homepage renders the same, pixel for pixel above the footer.
+
+The current themes hold three studies at most, so a search box would add clutter now. The threshold of six and the "Has video" choice are proposals based on the roadmap's scale goals, not owner decisions. Related themes are derived from shared records rather than written by hand, which is why some pages have none.
+
+Screenshots exposed index links that were white on white in light mode: they had inherited the header's navigation color, and no check measured them. The links now use the reading color, and the HTTP suite measures contrast on every theme page in both themes. The new check fails on the earlier styles.
+
+The video record gained a journal publisher source and an "unconfirmed" caption value. The first avoids calling an AAS production an author's or independent video. The second avoids a claim about captions that nobody has checked.

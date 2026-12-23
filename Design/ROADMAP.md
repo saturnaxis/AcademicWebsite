@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.16, figures, simulations and YouTube, is implemented. The four approved figures are public; video waits for a confirmed source. v0.3.03.15 is on `main`. Next is v0.3.03.17, the theme pages. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.17, the six theme pages, is implemented and includes the first public video. v0.3.03.16 is on `main` (ffcccfe). Next is v0.3.03.18, curated stories and the landing page. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -21,7 +21,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.14 | Simplify the Research landing page | **Consolidated December 23, 2026.** A compact introduction and six direct theme links precede the existing interactive. No duplicate theme directory. Preserve existing links while moving sections. |
 | v0.3.03.15 | Build one responsive Scientific Postcard | **Uploaded to `main`.** One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
 | v0.3.03.16 | Integrate figures, simulations and YouTube | **Implemented; four figures public, video tested with private fixtures.** Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
-| v0.3.03.17 | Apply the template to all six theme pages | Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
+| v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
 | v0.3.03.18 | Migrate selected stories and curate the landing page | Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
 | v0.3.03.19 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
 | v0.3.03.20 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
