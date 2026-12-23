@@ -158,3 +158,55 @@ def verify_artwork_states(page, scope, width):
         info.click()
         dismiss.click()
         expect(panel).not_to_be_visible()
+
+
+def verify_research_navigation(page, width, themes, *, prefix=''):
+    """Exercise the native disclosure in both states; restore its initial state."""
+    from playwright.sync_api import expect
+    sidebar = page.locator('#research-themes')
+    disclosure = sidebar.locator('details')
+    summary = disclosure.locator('summary')
+    expect(disclosure).to_have_count(1)
+    expect(summary).to_have_text('Research themes')
+    expect(summary).to_be_visible()
+    verify_target(page, summary, width, 'Research disclosure summary')
+    expected = (
+        ('Research themes', [('Research overview', prefix or './')] +
+         [(title, prefix + ident + '/') for ident, title in themes]),
+        ('Research sections', [('Heart of the Lion', prefix + '#research-constellation'),
+                               ('Software and resources', prefix + '#research-resources')]),
+    )
+
+    def assert_state(opened):
+        expect(disclosure).to_have_js_property('open', opened)
+        for label, entries in expected:
+            # DOM lookup works even when inaccessible; verify both inventory and
+            # accessibility-tree exposure rather than confusing the two.
+            dom = disclosure.locator(f'nav[aria-label="{label}"]')
+            expect(dom).to_have_count(1)
+            links = dom.locator('a')
+            expect(links).to_have_count(len(entries))
+            assert links.evaluate_all('es=>es.map(e=>[e.textContent.trim(),e.getAttribute("href")])') == [list(e) for e in entries], label
+            accessible = sidebar.get_by_role('navigation', name=label, exact=True)
+            expect(accessible).to_have_count(int(opened))
+            if opened:
+                expect(dom).to_be_visible()
+                expect(accessible.get_by_role('link')).to_have_text([title for title, _ in entries])
+                for link in links.all():
+                    expect(link).to_be_visible()
+                    verify_target(page, link, width, label + ' expanded')
+            else:
+                expect(dom).not_to_be_visible()
+                for link in links.all():
+                    expect(link).not_to_be_visible()
+
+    initial = width > 900
+    assert_state(initial)
+    summary.focus()
+    expect(summary).to_be_focused()
+    summary.press('Enter')
+    assert_state(not initial)
+    expect(summary).to_be_focused()
+    # A real pointer action also has to toggle the native control.
+    summary.click()
+    assert_state(initial)

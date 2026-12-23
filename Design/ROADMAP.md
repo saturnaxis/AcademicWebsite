@@ -179,3 +179,6 @@ Hosted run 138362174618 passed eight of nine suites; HTTP failed at 320×568 lig
 
 ## v0.3.03.12.01–.04 — Research interface optimization
 Serial implementation following the live .11.07 audit: compact heading/intro/navigation; adjacent publication and topic context plus visualization density; bounded software cards and two-column scholarly exhibits; regression contract and cumulative patch. See RESEARCH_VISUAL_AUDIT.md and VERIFICATION.md. Hosted nine-suite success and new author visual review are required before v0.3.03 minor consolidation. Preserve all four private author-approved figure candidates with separate reuse gates and text-only public fallbacks. No automatic publication or live SciX enablement.
+
+## v0.3.03.12.05 and proposed v0.3.03.13
+Responsive sidebar regression synchronization (.12.05) precedes renewed hosted and author acceptance. Proposed .13 development: .13.01 common preflight contracts and targeted smallest-first checks; .13.02 non-deploying branch/PR validation with exact-candidate promotion safeguards; .13.03 demonstrate complete nine-suite success and failure isolation, review performance and owner acceptance. See DEVELOPMENT_WORKFLOW.md. No workflow changes in .12.05; no consolidation until approved. All existing release and figure reuse rules remain.

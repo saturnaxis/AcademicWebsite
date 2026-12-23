@@ -48,3 +48,34 @@ class LayoutTests(unittest.TestCase):
             self.assertIn('aria-label="Research themes"',leaf)
         css=build.read('css/site.css')
         self.assertIn('.research-layout .theme-postcards,#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:repeat(2,minmax(0,1fr))',css)
+
+    def test_research_sidebar_native_fallback_contract(self):
+        """No-JS markup keeps both named nav landmarks inside open details."""
+        from html.parser import HTMLParser
+        class Sidebar(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.sidebar=False; self.open=False; self.inside=False; self.navs={}; self.nav=None
+            def handle_starttag(self,tag,attrs):
+                a=dict(attrs)
+                if tag=='aside' and a.get('id')=='research-themes': self.sidebar=True
+                if not self.sidebar: return
+                if tag=='details': self.open='open' in a; self.inside=True
+                if tag=='nav' and self.inside:
+                    self.nav=a['aria-label']; self.navs[self.nav]=[]
+                if tag=='a' and self.nav: self.navs[self.nav].append(a['href'])
+            def handle_endtag(self,tag):
+                if tag=='nav': self.nav=None
+                if tag=='details': self.inside=False
+                if tag=='aside': self.sidebar=False
+        from scripts.build import load_content
+        projects,_=build.load()
+        themes=[r['id'] for r in load_content(projects)['research'] if 'children' not in r]
+        for route in ('research',*build.research_routes(projects)):
+            with self.subTest(route=route):
+                p=Sidebar();p.feed(build.render(route))
+                prefix='' if route=='research' else '../'
+                self.assertTrue(p.open)
+                self.assertEqual(p.navs,{
+                    'Research themes':[prefix or './']+[prefix+i+'/' for i in themes],
+                    'Research sections':[prefix+'#research-constellation',prefix+'#research-resources'],
+                })

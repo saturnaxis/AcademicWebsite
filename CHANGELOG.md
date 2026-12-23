@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.12.05 — Responsive browser navigation contract (in development)
+- Exercise native Research sidebar disclosure states before checking accessible navigation and 44px targets; strengthen filtered visualization checks. Document proposed non-deploying preflight. No frontend or workflow changes.
+
 ## v0.3.03.12.04 — Research UI regression contract (in development)
 - Verify new navigation, contextual panel, network endpoints, timeline filtering and card dimensions in existing regression gates; retain full scientific content and reuse safeguards.
 

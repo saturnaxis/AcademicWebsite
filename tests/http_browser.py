@@ -13,7 +13,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -37,6 +37,7 @@ def check_research(page, base, name, theme):
     nav=page.get_by_role('navigation',name='Main navigation',exact=True)
     expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
     assert urljoin(base+name,nav.get_by_role('link',name='Research',exact=True).get_attribute('href'))==base+'research/'
+    verify_research_navigation(page,page.viewport_size['width'],[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
     main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
     expect(main.get_by_role('heading',level=2)).to_have_text([title for key,title in [('projects','Related research projects'),('references','Research guides and methods')] if record.get(key)] + (['Selected recent publications'] if any(ident in p['themes'] for p in PAPERS) else []))
     expected=[]
@@ -95,6 +96,24 @@ def verify_leo_transitions(controls, data):
         assert geometry()==baseline, ('selection shifted selector geometry',ident)
 
 
+def verify_network_geometry(page, papers):
+    expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in papers))
+    # Wait on actual endpoint geometry rather than sleeping or forcing an action.
+    page.wait_for_function('''() => {
+            const graph=document.querySelector('#leo-mode-graph');
+            const edges=[...graph.querySelectorAll('.leo-mode-edge')];
+            return edges.length>0 && edges.every(e=>{
+                const m=e.getScreenCTM();
+                const a=graph.querySelector('button[data-paper="'+e.dataset.paper+'"]').getBoundingClientRect();
+                const b=graph.querySelector('button[data-topic="'+e.dataset.topic+'"]').getBoundingClientRect();
+                const p1=new DOMPoint(+e.getAttribute('x1'),+e.getAttribute('y1')).matrixTransform(m);
+                const p2=new DOMPoint(+e.getAttribute('x2'),+e.getAttribute('y2')).matrixTransform(m);
+                return Math.hypot(p1.x-a.right,p1.y-a.top-a.height/2)<=4 &&
+                       Math.hypot(p2.x-b.left,p2.y-b.top-b.height/2)<=4;
+            });
+        }''')
+
+
 def check_page(page,base,name,width,theme,offline=False):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -129,6 +148,7 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
     if name=='research/':
+        verify_research_navigation(page,width,[(ident,r['title']) for ident,r in RESEARCH.items()])
         controls=page.locator('#leo-controls'); expect(controls).to_be_visible()
         expect(controls.locator('#leo-selectors button')).to_have_count(7)
         anchors=page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
@@ -172,16 +192,15 @@ def check_page(page,base,name,width,theme,offline=False):
         verify_leo_transitions(controls,data)
         # The sidebar remains ordinary navigation; the adjacent glance panel is a
         # progressive enhancement, with complete previews still below the graph.
-        section_nav=page.get_by_role('navigation',name='Research sections',exact=True)
-        expect(section_nav.locator('a')).to_have_count(2)
-        assert section_nav.locator('a').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==['#research-constellation','#research-resources']
         assert page.locator('main h1').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')<=52
         assert page.locator('.research-main').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>=18
         catalog={p['id']:p for p in PROJECTS.values() if p['category']=='research'}
         assert page.locator('.project-card[data-category=research]').count()==len(catalog)==8
         actions=page.locator('.project-card[data-category=research] a[data-launch]')
+        expect(actions).to_have_count(len(catalog))
         assert {a.get_attribute('data-launch'):a.get_attribute('href') for a in actions.all()}=={i:p['homepage'] or p['repo'] for i,p in catalog.items()}
         for card in page.locator('.project-card[data-category=research]').all():
+            expect(card).to_be_visible()
             assert card.bounding_box()['width']<=361, card.bounding_box()
         glance=page.locator('#leo-glance')
         if width==1440:
@@ -208,21 +227,8 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(page.locator('#leo-visualization')).not_to_be_visible()
         # Offline checks reuse the document across themes; reset the retained filter.
         page.locator('#leo-year').select_option('all')
-        expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in data['papers']))
         expect(page.locator('#leo-mode-instruction')).to_contain_text('publication or topic')
-        # Wait on actual endpoint geometry rather than sleeping or forcing an action.
-        page.wait_for_function('''() => {
-            const edges=[...document.querySelectorAll('.leo-mode-edge')];
-            return edges.length>0 && edges.every(e=>{
-                const m=e.getScreenCTM();
-                const a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]').getBoundingClientRect();
-                const b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]').getBoundingClientRect();
-                const p1=new DOMPoint(+e.getAttribute('x1'),+e.getAttribute('y1')).matrixTransform(m);
-                const p2=new DOMPoint(+e.getAttribute('x2'),+e.getAttribute('y2')).matrixTransform(m);
-                return Math.hypot(p1.x-a.right,p1.y-a.top-a.height/2)<=4 &&
-                       Math.hypot(p2.x-b.left,p2.y-b.top-b.height/2)<=4;
-            });
-        }''')
+        verify_network_geometry(page,data['papers'])
         network_paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
         network_paper.click()
         expect(page.locator('#leo-publication-details .scientific-postcard')).to_have_count(1)
@@ -230,20 +236,25 @@ def check_page(page,base,name,width,theme,offline=False):
         verify_open(page,page.locator('#paper-dialog'),opener,'network postcard')
         page.keyboard.press('Escape'); verify_closed(page,page.locator('#paper-dialog'),opener,'network postcard')
         page.locator('#leo-year').select_option(str(data['years'][0]))
+        verify_network_geometry(page,[p for p in data['papers'] if p['year']==data['years'][0]])
         count=sum(p['year']==data['years'][0] for p in data['papers'])
         expect(page.locator('#leo-mode-status')).to_contain_text(f'{count} of {data["publication_total"]}')
         modes.locator('[data-mode="evolution"]').click()
         expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
         expect(page.locator('#leo-mode-instruction')).to_contain_text('year, topic or publication')
         lane_filter=page.locator('#leo-populated-only')
+        expect(lane_filter).to_be_visible()
         expect(lane_filter).not_to_be_checked()
         verify_target(page,page.locator('#leo-active-lanes'),width,'populated timeline lane filter')
         lane_filter.check()
+        expect(lane_filter).to_be_checked()
         expected_topics={t for p in data['papers'] if p['year']==data['years'][0] for t in p['themes']}
         assert set(page.locator('.leo-time-lane [data-topic]').evaluate_all('es=>es.map(e=>e.dataset.topic)'))==expected_topics
         expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
         lane_filter.uncheck()
+        expect(lane_filter).not_to_be_checked()
         expect(page.locator('.leo-time-lane')).to_have_count(6)
+        expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
         paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
         paper.focus(); paper.press('Enter')
         expect(paper).to_have_attribute('aria-pressed','true')
