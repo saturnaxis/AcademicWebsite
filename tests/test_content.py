@@ -87,7 +87,8 @@ class ContentTests(unittest.TestCase):
   self.assertEqual(cards.count('<article '),6)
   self.assertNotIn('id="theme-stellar-binaries"',cards)
   nav=research_navigation(data)
-  self.assertIn(nav,build.render('research'))
+  self.assertIn(cards,build.render('research'))
+  self.assertNotIn(nav,build.render('research'))
   self.assertEqual(nav.count('id="theme-'),6)
   for r in data['research']:
    if 'children' not in r: self.assertIn(research_navigation(data,r['id']),build.render('research/'+r['id']))

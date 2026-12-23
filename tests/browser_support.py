@@ -164,6 +164,19 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
     """Exercise the native disclosure in both states; restore its initial state."""
     from playwright.sync_api import expect
     sidebar = page.locator('#research-themes')
+    if not prefix:
+        expect(sidebar.locator('details')).to_have_count(0)
+        links=sidebar.get_by_role('navigation',name='Research themes',exact=True).get_by_role('link')
+        expect(links).to_have_text([title for _,title in themes])
+        for link,(ident,title) in zip(links.all(),themes):
+            expect(link).to_have_attribute('href',ident+'/')
+            verify_target(page,link,width,'Direct research theme')
+        shortcuts=sidebar.get_by_role('navigation',name='Research sections',exact=True).get_by_role('link')
+        expect(shortcuts).to_have_text(['Heart of the Lion','Software and resources'])
+        for link,target in zip(shortcuts.all(),['#research-constellation','#research-resources']):
+            expect(link).to_have_attribute('href',target)
+            verify_target(page,link,width,'Research section shortcut')
+        return
     disclosure = sidebar.locator('details')
     summary = disclosure.locator('summary')
     expect(disclosure).to_have_count(1)

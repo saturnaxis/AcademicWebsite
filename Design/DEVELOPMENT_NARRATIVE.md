@@ -350,3 +350,9 @@ Reconstructed .12.05 from archived incremental updates; hosted baseline run 1384
 Added a read-only development push and main-target PR workflow with exact checkout SHA and VERSION diagnostics, shared static preflight, optional manual focused checks, all nine full suites with two workers, and a separate fail-closed full promotion check. Production Pages/release/sync workflows and frontend remain unchanged. Focused manual runs deliberately cannot pass the promotion check. Branch protection configuration and hosted positive/negative workflow evidence remain owner-controlled .13.03 acceptance requirements. See DEVELOPMENT_WORKFLOW.md for setup and bootstrap instructions.
 
 Local verification: static preflight passed (104 Python tests), YAML parsed with BaseLoader; focused 320px Research browser launch failed because Playwright Chromium executable is missing. Hosted workflow execution and branch protection remain unverified.
+
+## v0.3.03.13.03 — conditional hosted acceptance
+Owner approved conditional acceptance. Runs 138423470651 and 138761136655: nine suites each, two workers; browser gate 274.90 vs 280.28 s (+1.96%), cumulative 548.05 vs 559.47 s. Candidate exact-source and comprehensive promotion passed; no candidate deployment. Actual focused rejection, intentional failure isolation, PR validation and branch protection evidence remain mandatory before main promotion. No workflow changes authorized.
+
+## v0.3.03.14.01–.02
+Reconciled reader-first design and replaced landing sidebar with direct canonical theme tiles. Existing theme pages, constellation and catalog remain intact; featured stories are next.

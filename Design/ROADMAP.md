@@ -1,6 +1,85 @@
 # Roadmap
 0.0.01 prototype; 0.0.02 multipage architecture; 0.0.03 artwork; 0.0.04 architecture corrections; 0.1.00 architecture acceptance; 0.2.00 Teaching; 0.3.00 research; 0.4.00 games; 0.5.00 publications and CV; 0.6.00 contact and analytics; 0.7.00 SEO/accessibility/performance; 0.8.00 migration audit; 0.9.00 beta; 1.0.00 launch. Target May 15, 2027; Wix expires June 20, 2027.
 
+## Current Research development map — 23 December 2026
+
+**Planning baseline** — v0.3.03.13.02. v0.3.03.13.03 is conditionally accepted by the owner. v0.3.03.14.01 establishes the reader-experience contract; remaining infrastructure evidence is mandatory before promotion to main. No milestone acceptance or publication is implied.
+
+**Reader goal** — Someone asking “What do you research?” can see the question, evidence and main finding by scrolling. Someone looking for a particular paper can go directly to its postcard. The constellation is an optional way to explore connections.
+
+This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
+
+**Implementation checkpoint:** .14.01 documentation reconciliation and .14.02 landing directory implemented locally; .14.03 featured studies next. Hosted promotion prerequisites remain outstanding.
+
+### Delivery order
+
+The numbers below are proposed work packages. Complete each in order with a reviewable change and focused checks. Preserve the existing validation and release policies.
+
+| Stage | Scope | Ready for review when |
+|---|---|---|
+| v0.3.03.13.03 | Verify the development and PR workflow before UI work | Conditionally accepted: exact source, nine suites, two workers, full promotion gate and no candidate deployment verified. Actual focused rejection, intentional failure isolation, PR validation and branch protection remain mandatory before main promotion. |
+| v0.3.03.14 | Simplify the Research landing page | A compact introduction and six direct theme links precede the existing interactive. No duplicate theme directory. Preserve existing links while moving sections. |
+| v0.3.03.15 | Build one responsive Scientific Postcard | One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
+| v0.3.03.16 | Integrate figures, simulations and YouTube | Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
+| v0.3.03.17 | Apply the template to all six theme pages | Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
+| v0.3.03.18 | Migrate selected stories and curate the landing page | Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
+| v0.3.03.19 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
+| v0.3.03.20 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
+| v0.3.03.21 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
+
+### Research landing page
+
+1. **Research** — Answer the central question in a few sentences. Keep the wizard portrait in a stable desktop rail and compact on phones. Retain the Tatooine portrait on Circumbinary planets.
+2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar system dynamics. Use two columns on phones only when labels fit comfortably. Fall back to one. Keep the sidebar on theme pages.
+3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
+4. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Use the optional explorer for network and timeline controls. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
+5. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
+
+### Theme pages and direct access
+
+Start with a brief theme introduction, then **Browse studies**, complete postcards, related software and resources, and related themes. Omit empty groups. Keep the desktop theme sidebar compact. Use an accessible jump-to-study control on phones. Provide title search and a **Has video** filter when useful. Keep ordinary links available without JavaScript.
+
+Give each study a stable primary theme URL and publication-ID fragment. An illustrative pattern is `/research/exomoons/#study-<publication-id>`. Render the same record on other relevant theme pages. Links from Home, Publications, featured stories and the explorer should reach the study directly. A shared URL must work on first load and reveal the target even when filters would hide it. Preserve scroll position and filters on Back.
+
+| Starting on Research | Maximum activations, excluding scrolling |
+|---|---|
+| Read a featured overview, finding or available figure | 0 |
+| Activate a featured video or open a theme with readable studies | 1 |
+| Reach a named study in a theme, open a paper from its inline card or activate its video | 2 for each independent task |
+
+Keep the study index visible or directly actionable on mobile so opening navigation does not consume an extra step. Count access to the video player separately from any play gesture required by the browser.
+
+### Scientific Postcard standard
+
+- Lead with an approachable question or headline of 6–14 words. Retain the complete publication title, year, journal and abbreviated author credit. Keep full authors and citations in the publication record.
+- Write a 60–90 word overview covering the question, astronomical significance and relevance to the reader. Use the three questions as an editorial checklist. Present a 25–45 word main finding with the study's limitations and uncertainty intact.
+- Show one legible primary figure with a 30–50 word explanation of what to compare and what the comparison reveals. Keep meaningful alternative text, source, figure number and credit visible. Offer enlargement and optional secondary figures. Treat word counts as editorial targets.
+- Use subtle paper borders, theme-aware depth and existing blue/gold hierarchy. On desktop place text and figure side by side within a single wide card. Stack on narrow screens in reading order, with the figure immediately following the overview and finding. Never shrink axes to force a second column.
+- Provide descriptive actions only when available, such as Read paper, Enlarge figure, Watch video, Explore software or Listen. Reserve dialogs for optional detail. The core explanation must remain visible without interaction.
+
+### Media and migration
+
+| Available material | Presentation |
+|---|---|
+| Figure only | Visible figure and interpretation beside or below the story |
+| Simulation or video only | Prominent preview with a centered play control and a sentence on what to watch for |
+| Figure and video | Keep the figure visible and place the video preview directly below the main story. Avoid tabs and carousels. |
+| No cleared media | Publish the reviewed text and source link without empty frames or inactive controls |
+
+Start with the [original Research page](https://www.billyquarles.com/latest-research). Pilot the Alpha Centauri obliquity comparison, early Solar System instability simulation and Kepler-1708 b-i candidate explanation. Match each to a verified paper before migration. Preserve the distinction between simulations, candidates and confirmed observations.
+
+Attach reviewed video references to the publication ID. Record title, creator, URL, relationship to the study, optional timestamp, caption availability and preview rights. Prefer the authors' explanation or simulation. Label interviews and third-party coverage clearly. Use a local authorized poster or a text play control. Load a privacy-enhanced YouTube player only after explicit activation, with no autoplay or initial third-party thumbnail requests. Keep an ordinary YouTube link, a text alternative and a fallback for blocked playback. Preserve persistent media and archive exclusions.
+
+Author approval of the four existing figure candidates covers selection and appearance only. Keep private candidates out of public builds until reuse is documented. Public figure integration may remain deferred beyond v0.3.03. Record each exception explicitly and retain useful text-only versions.
+
+### Acceptance and later milestones
+
+Check Research and all six theme routes at 1440, 768, 390 and 320 CSS pixels in both themes. Verify direct access, readable plots and captions, 44 px controls, keyboard order, Escape and focus restoration, touch, contrast, reduced motion, no-JavaScript links and zero unsolicited video requests. Confirm optional media loads only as needed. Update superseded layout assertions with equivalent reader-task checks. Preserve privacy, Teaching and the full two-worker hosted gate.
+
+Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
+
+## Historical roadmap and implementation notes
+
 ## v0.0.03 — visual identity and project presentation
 
 | Subrelease | Scope | Status |
@@ -191,3 +270,22 @@ Reconstructed .12.05 from archived incremental updates; hosted baseline run 1384
 ### v0.3.03.13.02 — Isolated candidate validation
 
 Added a read-only development push and main-target PR workflow with exact checkout SHA and VERSION diagnostics, shared static preflight, optional manual focused checks, all nine full suites with two workers, and a separate fail-closed full promotion check. Production Pages/release/sync workflows and frontend remain unchanged. Focused manual runs deliberately cannot pass the promotion check. Branch protection configuration and hosted positive/negative workflow evidence remain owner-controlled .13.03 acceptance requirements. See DEVELOPMENT_WORKFLOW.md for setup and bootstrap instructions.
+
+
+## v0.3.03.13.03 — Conditional hosted acceptance (owner approved)
+
+Runs 138423470651 (main) and 138761136655 (candidate) each passed nine suites with two workers. Browser wall times 274.90 and 280.28 seconds respectively (+5.38 s, +1.96%). Summed reported suite times 548.05 and 559.47 seconds. Candidate run had no deployment. Retain two workers; two observations do not establish a trend. Actual focused rejection, intentional failure isolation, main-target PR validation and branch protection evidence remain outstanding and mandatory before main promotion. No gate waiver.
+
+## v0.3.03.14.01 — Reader experience contract
+
+The current map above is normative for future Research work; historical conflicting decisions are superseded, not erased. The three-question framework is editorial rather than three mandatory visible headings. Full postcards are inline, with complete titles, accessible overview, qualified main finding and cleared figure interpretation. Related video is prominent, optional, explicitly activated and never a prerequisite for understanding. Keep canonical publication IDs and direct anchors; no nested interfaces for core content. Use one theme directory per page, readable mobile stacking and 44px controls. Preserve all nine suites and exact-source comprehensive promotion.
+
+| Subrelease | Scope |
+|---|---|
+| .14.01 | Documentation and acceptance contract (this patch) |
+| .14.02 | Compact introduction and six direct theme links |
+| .14.03 | Three curated featured-study slots and direct access; text fallback until media cleared |
+| .14.04 | Reposition existing constellation and opportunities; defer advanced explorer migration to .20 |
+| .14.05 | Responsive, accessibility and regression review |
+
+Documentation-only patch: no executable files or workflow changes. Hosted evidence applies to .13.02, not a new candidate. Full baseline source unavailable in this session; reconcile this map against other Design documents before .14.02 and run preflight on the applied repository. Public VERSION unchanged pending repository reconciliation.

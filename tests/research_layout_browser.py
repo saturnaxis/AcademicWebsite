@@ -23,14 +23,14 @@ with sync_playwright() as p:
         for theme in ('light','dark'):
             page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
             page.evaluate('t=>document.documentElement.dataset.theme=t',theme)
-            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==7;assert nav.locator('nav[aria-label="Research sections"] a').count()==2
+            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==6;assert nav.locator('nav[aria-label="Research sections"] a').count()==2
             assert nav.bounding_box()['y']<=page.locator('#leo-visualization').bounding_box()['y']
             assert page.locator('.research-layout').bounding_box()['width']>=w*.89
             assert float(main.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=18
             verify_research_navigation(page,w,THEMES)
             if w==1440:
-                assert nav.bounding_box()['x']<main.bounding_box()['x'];assert main.bounding_box()['width']>900
-                assert nav.evaluate('e=>getComputedStyle(e).position')=='sticky'
+                assert main.bounding_box()['width']>900
+                assert len(nav.locator('.research-grid').evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))==3
             data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)');star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
             cards=page.locator('#leo-topic-content .scientific-postcard');expect(cards).to_have_count(3)
             for c in cards.all():

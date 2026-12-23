@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scholarly_links, scix_url
-from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_page, postcard
+from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
@@ -227,7 +227,9 @@ def render(page='home'):
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
             body=body.replace('class="wrap section" id="projects"','class="wrap section research-layout" id="projects"',1)
-            start=body.index('<section id="research"'); body=body[:body.index('<p class="eyebrow dark">')]+research_navigation(load_content(projects))+'<div class="research-main">'+body[start:]
+            start=body.index('<section id="research"'); body=body[:body.index('<p class="eyebrow dark">')]+'<div class="research-main">'+body[start:]
+            body=body.replace('class="wrap section research-layout" id="projects"','class="wrap section research-layout research-landing" id="projects"',1)
+            body=body.replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects)))
             body=body[:-len('</section>')]+'</div></section>'
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]

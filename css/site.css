@@ -615,3 +615,16 @@ main .catalog-group>h2{color:var(--heading-major)}
  .research-layout .theme-postcards,#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:minmax(0,1fr)}
  .research-layout .theme-postcards .scientific-postcard{padding:14px}
 }
+
+/* .14.02: direct landing directory; leaf sidebars remain unchanged. */
+.research-landing.research-layout{grid-template-columns:minmax(0,1fr)}
+.research-landing #research-themes .research-grid{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;align-items:stretch}
+.research-landing #research-themes article{min-width:0;position:relative}
+.research-landing #research-themes h3{margin:0;font-size:1.2rem}
+.research-landing #research-themes h3 a{display:flex;min-height:44px;align-items:center}
+.research-landing #research-themes h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.research-landing #research-themes h3 a:focus-visible{outline:3px solid var(--heading-minor);outline-offset:3px}
+.research-landing-shortcuts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px}
+.research-landing-shortcuts a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.research-landing #research-themes .research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.research-landing #research-themes .research-grid{grid-template-columns:minmax(0,1fr)}.research-landing #research-themes article{padding:12px}}

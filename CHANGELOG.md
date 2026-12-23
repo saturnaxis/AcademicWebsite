@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.14.02 — Direct Research navigation (in development)
+- Replace landing sidebar with six direct theme tiles; preserve leaf sidebars and existing content. Reconcile .14.01 design and conditional acceptance.
+
 ## v0.3.03.13.02 — Isolated candidate validation (in development)
 
 - Add read-only development branch and PR validation, exact SHA diagnostics, optional focused checks and a distinct full promotion gate. Production workflows unchanged.

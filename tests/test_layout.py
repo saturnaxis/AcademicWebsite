@@ -70,7 +70,7 @@ class LayoutTests(unittest.TestCase):
         from scripts.build import load_content
         projects,_=build.load()
         themes=[r['id'] for r in load_content(projects)['research'] if 'children' not in r]
-        for route in ('research',*build.research_routes(projects)):
+        for route in build.research_routes(projects):
             with self.subTest(route=route):
                 p=Sidebar();p.feed(build.render(route))
                 prefix='' if route=='research' else '../'
