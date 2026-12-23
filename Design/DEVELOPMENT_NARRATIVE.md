@@ -378,3 +378,7 @@ Reconciled shared browser constraints with existing principles; extended static 
 
 ### v0.3.03.14.08 — Shared layout and asset consistency
 Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.
+
+### v0.3.03.14.09 — Research navigation and public language
+
+The smaller portrait left the introduction visually disconnected. Restored its original proportions and used the right side for persistent navigation. The landing template now owns the complete section structure so changes to visible search text cannot break its closing markup. Updated copy across the generated site, including dynamic exploration, contact and privacy states. Kept research and publication records unchanged. See VERIFICATION.md for the distinction between simulated navigation and actual browser acceptance.

@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Implementation checkpoint:** .14.01 documentation reconciliation and .14.02 landing directory implemented locally; .14.03 featured studies implemented locally; .14.04 supporting sections next. Hosted promotion prerequisites remain outstanding.
+**Current checkpoint** — v0.3.03.14.09 is a local candidate. Regression reliability work follows in .14.10 before hosted and visual acceptance. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -29,11 +29,12 @@ The numbers below are proposed work packages. Complete each in order with a revi
 
 ### Research landing page
 
-1. **Research** — Answer the central question in a few sentences. Keep the wizard portrait in a stable desktop rail and compact on phones. Retain the Tatooine portrait on Circumbinary planets.
-2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar system dynamics. Use two columns on phones only when labels fit comfortably. Fall back to one. Keep the sidebar on theme pages.
+1. **Research** — Answer the central question in a few sentences. Pair the introduction with the 220px wizard portrait and center it below the text at up to 180px on phones. Use a sticky section index on the right and a sticky On this page menu at 900px and below. Retain the Tatooine portrait on Circumbinary planets.
+2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar system dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
 3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
-4. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Use the optional explorer for network and timeline controls. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
-5. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
+4. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
+5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Keep all three modes together until .20. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
+6. **Software and resources** — Keep the searchable project catalog directly accessible.
 
 ### Theme pages and direct access
 

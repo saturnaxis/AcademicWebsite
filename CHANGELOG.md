@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.14.09 — Research navigation and reader-facing copy (in development)
+- Restore the larger wizard portrait beside the introduction, add persistent section links and a mobile menu, and clarify page and dialog text.
+
 ## v0.3.03.14.08 — Layout and asset consistency (in development)
 - Restore shared Research container, inherit tile heading typography, fingerprint built CSS and JS, and enforce layout and asset contracts.
 

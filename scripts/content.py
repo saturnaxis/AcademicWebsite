@@ -171,7 +171,7 @@ def teaching_portfolio(data, projects):
     """Render institutional course records; resource destinations remain canonical."""
     resources={r['id']:r for r in data['resources']}
     catalog={p['id']:p for p in projects}
-    parts=['<p class="lead">Related resources are suggested references, not a record of historical textbook adoption.</p>']
+    parts=['<p class="lead">I recommend these resources for extra practice and reference. Materials used in past classes may differ.</p>']
     for institution in dict.fromkeys(c['institution'] for c in data['courses']):
         courses=[c for c in data['courses'] if c['institution']==institution]
         section_id='institution-'+courses[0]['id']
@@ -243,7 +243,7 @@ def research_theme_page(data, projects, theme_id):
     catalog={p['id']:p for p in projects}
     parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
     if theme_id == 'circumbinary-planets':
-        parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"><figcaption>Tatooine-inspired creative portrait; not a scientific visualization.</figcaption></figure></div>'
+        parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"></figure></div>'
     for key,title in [('projects','Related research projects'),('references','Research guides and methods')]:
         if not r.get(key): continue
         parts.append(f'<h2>{title}</h2><div class="research-resource-grid">')
@@ -253,6 +253,6 @@ def research_theme_page(data, projects, theme_id):
     papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
     if papers:
         parts.append('<h2>Selected recent publications</h2><div class="theme-postcards">'+''.join(postcard(p,'../../') for p in papers)+'</div>')
-    else: parts.append('<p>No papers from the current recent-publication selection are assigned to this theme yet.</p>')
-    parts.append('<p><a href="../../publications/">Publications and bibliographic resources</a></p></div></section>')
+    else: parts.append('<p>For more work on this topic, browse my publications.</p>')
+    parts.append('<p><a href="../../publications/">View publications</a></p></div></section>')
     return ''.join(parts)

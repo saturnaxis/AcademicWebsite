@@ -43,7 +43,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         projects,_=build.load(); data=content.load(projects)
         html=build.render('teaching')
         for label in content.RESOURCE_ROLES.values(): self.assertIn(label,html)
-        self.assertIn('not a record of historical textbook adoption',html)
+        self.assertIn('Materials used in past classes may differ.',html)
         for c in data['courses']:
             self.assertEqual(set(c['resources']),set(c.get('resource_roles',{})))
             if not c['id'].startswith('etamu-'): self.assertFalse(c['resources'] or c.get('resource_roles'))

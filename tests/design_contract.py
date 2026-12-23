@@ -2,6 +2,13 @@
 Do not change values to make an implementation pass without author approval.
 """
 RESEARCH_SECTIONS = ('research-themes', 'featured-research', 'research-opportunities', 'research-constellation', 'research-resources')
+SECTION_LABELS = ('Research themes', 'Featured research', 'Research opportunities',
+                  'Heart of the Lion', 'Software and resources')
+CONTENTS_BREAKPOINT = 900
+CONTENTS_WIDTH = 180
+WIZARD_WIDTH = 220
+WIZARD_MOBILE_WIDTH = 180
+WIZARD_BREAKPOINT = 600
 RESEARCH_THEME_COUNT = 6
 FEATURED_COUNT = 3
 MIN_TARGET_PX = 44
@@ -16,7 +23,7 @@ GRID_SELECTOR = '.research-landing #research-themes .research-grid'
 TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
                     '.postcard-links a', '.research-sidebar nav a',
                     '.research-landing #research-themes h3 a',
-                    '.research-landing-shortcuts a', '.research-opportunity-actions a',
+                    '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
                     '.research-opportunity-actions button')
 
 SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')

@@ -1,20 +1,40 @@
+<section class="wrap section research-layout research-landing" id="projects">
+<aside class="research-contents" aria-label="On this page">
+ <strong>On this page</strong>
+ <button type="button" id="contents-toggle" hidden aria-expanded="false" aria-controls="research-links"><span aria-hidden="true">☰</span> On this page</button>
+ <nav id="research-links" aria-label="Research sections">
+  <a href="#research-themes">Research themes</a>
+  <a href="#featured-research">Featured research</a>
+  <a href="#research-opportunities">Research opportunities</a>
+  <a href="#research-constellation">Heart of the Lion</a>
+  <a href="#research-resources">Software and resources</a>
+ </nav>
+</aside>
+<div class="research-main">
 <section id="research" class="research-overview">
- <div class="research-intro"><div><h1>Research</h1><h2>Planetary systems &amp; their evolution</h2><p class="lead">I study how planets and moons form, survive and evolve. Using computer simulations and gravitational dynamics, I explore how interactions between stars, planets and moons shape their orbits and the environments that might support life.</p></div><figure><img src="../assets/images/wizard-portrait.webp" width="320" height="480" alt="Creative portrait of Billy Quarles as a wizard holding a glowing nebula" decoding="async"><figcaption>Wizard-inspired creative portrait.</figcaption></figure></div>
- <section id="research-themes" aria-labelledby="research-themes-title"><h2 id="research-themes-title">Explore my research</h2><nav class="research-grid" aria-label="Research themes">@@RESEARCH_THEMES@@</nav><nav class="research-landing-shortcuts" aria-label="Research sections"><a href="#featured-research">Featured research</a><a href="#research-opportunities">Research opportunities</a><a href="#research-constellation">Heart of the Lion</a><a href="#research-resources">Software and resources</a></nav></section>
+ <div class="research-intro"><div><h1>Research</h1><h2>Planetary systems &amp; their evolution</h2><p class="lead">I use computer simulations to study how planets and moons form and evolve. I explore how the gravitational pull of nearby stars, planets and moons changes their orbits and shapes the conditions that might support life.</p></div><figure><img src="../assets/images/wizard-portrait.webp" width="320" height="480" alt="Creative portrait of Billy Quarles as a wizard holding a glowing nebula" decoding="async"></figure></div>
+ <section id="research-themes" aria-labelledby="research-themes-title"><h2 id="research-themes-title">Explore my research</h2><nav class="research-grid" aria-label="Research themes">@@RESEARCH_THEMES@@</nav></section>
  @@FEATURED_RESEARCH@@
  <section id="research-opportunities" aria-labelledby="opportunities-title"><h2 id="opportunities-title">Research opportunities</h2><p>Interested in computational planetary dynamics? Students can begin by exploring the research methods in my binary systems guide. Contact me to discuss possible research projects or collaboration.</p><div class="research-opportunity-actions"><a href="@@BINARY_GUIDE@@">Explore the binary systems research guide</a><button type="button" data-contact>Contact about research</button></div></section>
  <section id="research-constellation" aria-labelledby="constellation-title">
- <p class="eyebrow dark">Optional research exploration</p><h2 id="constellation-title">The Heart of the Lion</h2><p>Inspired by Leo and the East Texas A&amp;M Lions, this constellation connects my research around one question, represented by Regulus, the heart of the lion.</p>
+ <h2 id="constellation-title">The Heart of the Lion</h2><p>Six stars in Leo represent my research interests. Regulus, the heart of the lion, marks the question that brings them together and honors the Lions of East Texas A&amp;M.</p>
  <p class="research-question">How do gravitational interactions shape the formation, evolution, and habitability of planetary systems?</p>
  <p id="leo-mode-instruction" class="leo-instruction">Select a star or research topic to explore its connections.</p>
  <div id="leo-modes" hidden role="group" aria-label="Research visualization view"><button type="button" data-mode="constellation" aria-pressed="true">Constellation</button><button type="button" data-mode="network" aria-pressed="false">Connected research</button><button type="button" data-mode="evolution" aria-pressed="false">Research through time</button></div>
  <div class="leo-workspace">
- <div id="leo-visualization" aria-label="Research constellation framework">@@LEO_PREVIEW@@</div>
- <section id="leo-alternative" hidden aria-labelledby="leo-mode-title"><h3 id="leo-mode-title"></h3><p>Explore publications with explicitly curated research theme associations, rather than my full publication history.</p><label for="leo-year">Publication year</label> <select id="leo-year"><option value="all">All recorded years</option></select><p id="leo-mode-status" role="status"></p><label id="leo-active-lanes" hidden><input type="checkbox" id="leo-populated-only"> Show topics with featured papers only</label><div id="leo-mode-graph"></div><p id="leo-mode-list" class="constellation-note"></p><button type="button" id="leo-clear-selection">Clear selection</button><div id="leo-publication-details" aria-live="polite"></div></section>
+ <div id="leo-visualization" aria-label="Research constellation">@@LEO_PREVIEW@@</div>
+ <section id="leo-alternative" hidden aria-labelledby="leo-mode-title"><h3 id="leo-mode-title"></h3><p>See which topics my papers have in common. These views cover a selection of my publications.</p><label for="leo-year">Publication year</label> <select id="leo-year"><option value="all">All years</option></select><p id="leo-mode-status" role="status"></p><label id="leo-active-lanes" hidden><input type="checkbox" id="leo-populated-only"> Only show topics with papers in this view</label><div id="leo-mode-graph"></div><p id="leo-mode-list" class="constellation-note"></p><button type="button" id="leo-clear-selection">Clear selection</button><div id="leo-publication-details" aria-live="polite"></div></section>
  <aside id="leo-glance" hidden aria-label="Selected research at a glance"></aside>
  </div>
  <div id="leo-controls" hidden><p id="leo-star-hint" class="leo-instruction"></p><div id="leo-selectors" role="group" aria-label="Select a research theme"></div><div id="leo-details" aria-labelledby="leo-detail-title"><div aria-live="polite"><h3 id="leo-detail-title"></h3><p id="leo-detail-text"></p></div><a id="leo-detail-link" hidden>Explore theme</a><div id="leo-topic-content" hidden></div></div></div>
  <script type="application/json" id="leo-data">@@LEO_DATA@@</script><script defer src="js/vendor/d3.min.js"></script><script defer src="js/leo.js"></script>
- <p class="constellation-note">Solid lines trace Leo. Dashed lines connect the selected topic to others that share publications. Counts reflect explicitly associated papers, not my complete publication history. Unassigned bibliography records do not create research connections.</p>
+ <p class="constellation-note">Solid lines trace Leo. Dashed lines connect topics that share a paper. The counts and connections cover only the papers shown here.</p>
  </section>
+</section>
+<section id="research-resources" aria-labelledby="research-resources-title">
+ <h2 id="research-resources-title">Research software and resources</h2>
+ <p>Find software, tutorials and guides for studying planetary systems.</p>
+ @@RESEARCH_CATALOG@@
+</section>
+</div>
 </section>

@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -56,8 +56,8 @@ def check_research(page, base, name, theme):
         assert len(grid.evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))<=2
         assert grid.evaluate('e=>getComputedStyle(e).alignItems')=='stretch'
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
-    expect(main.get_by_text('No papers from the current recent-publication selection are assigned to this theme yet.',exact=True)).to_have_count(int(not papers))
-    for label,target in [('← All research themes','research/'),('Publications and bibliographic resources','publications/')]:
+    expect(main.get_by_text('For more work on this topic, browse my publications.',exact=True)).to_have_count(int(not papers))
+    for label,target in [('← All research themes','research/'),('View publications','publications/')]:
         link=main.get_by_role('link',name=label,exact=True)
         assert urljoin(base+name,link.get_attribute('href'))==base+target
         link.focus();expect(link).to_be_focused()
@@ -119,10 +119,7 @@ def check_page(page,base,name,width,theme,offline=False):
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
     if not offline: assert page.evaluate('window.initialTheme')==theme
     if name=='research/':
-        outer=page.locator('.research-layout').bounding_box(); header=page.locator('.header-inner').bounding_box(); inner=page.locator('.research-main').bounding_box()
-        assert abs(outer['x']-header['x'])<=1 and abs(outer['width']-header['width'])<=1
-        assert abs(inner['width']-outer['width'])<=1
-        assert page.locator('#research-themes h3 a').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>page.locator('#research-themes article p').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')
+        verify_research_layout(page,width)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     nav=page.get_by_role('navigation',name='Main navigation',exact=True)
     expect(nav).to_have_count(1)

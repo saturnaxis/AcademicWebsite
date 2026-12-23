@@ -31,7 +31,7 @@ function enableAnalytics(){
   document.head.append(script);analyticsLoaded=true;
 }
 function analyticsStatus(){
-  $('#analytics-status').textContent=!analyticsValid?'Analytics is not configured in this prototype.':analyticsConsent?'Optional analytics is enabled.':'Optional analytics is off.';
+  $('#analytics-status').textContent=!analyticsValid?'Analytics is currently unavailable.':analyticsConsent?'Optional analytics is enabled.':'Optional analytics is off.';
   $('#allow-analytics').disabled=!analyticsValid;
   $('#deny-analytics').disabled=!analyticsValid;
 }
@@ -157,7 +157,7 @@ document.addEventListener('click',e=>{
 });
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));
 $$('[data-privacy]').forEach(b=>b.addEventListener('click',()=>openDialog($('#privacy-dialog'),b)));
-if(endpointValid){$('#contact-note').textContent='Send a message using our contact form. Your details will be submitted to the form provider for delivery.';$('#send-button').textContent='Send message';}
+if(endpointValid){$('#contact-note').textContent='A separate service will deliver your message and contact details to me.';$('#send-button').textContent='Send message';}
 $('#contact-form').addEventListener('submit',async e=>{
   e.preventDefault();const form=e.currentTarget;const status=$('#form-status');const submit=$('#send-button');
   if(!form.reportValidity())return;
@@ -259,4 +259,74 @@ document.addEventListener('keydown',event=>{
  const narrow=matchMedia('(max-width:900px)');
  const update=()=>{if (!menu.contains(document.activeElement)) menu.open=!narrow.matches;};
  update(); narrow.addEventListener('change',update);
+})();
+
+// One set of ordinary fragment links remains available without scripting.
+(() => {
+  const contents = document.querySelector('.research-contents');
+  if (!contents) return;
+  const toggle = contents.querySelector('#contents-toggle');
+  const nav = contents.querySelector('#research-links');
+  const narrow = matchMedia('(max-width:900px)');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const setOpen = open => {
+    nav.hidden = narrow.matches && !open;
+    toggle.setAttribute('aria-expanded', String(!nav.hidden));
+  };
+  function resize() {
+    const active = document.activeElement;
+    toggle.hidden = !narrow.matches;
+    setOpen(false);
+    if (narrow.matches && nav.contains(active)) toggle.focus({preventScroll:true});
+    if (!narrow.matches && active === toggle) links[0].focus({preventScroll:true});
+  }
+  contents.classList.add('enhanced');
+  resize();
+  narrow.addEventListener('change', resize);
+  toggle.addEventListener('click', () => setOpen(nav.hidden));
+  contents.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && narrow.matches && !nav.hidden) {
+      e.preventDefault();
+      setOpen(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('click', e => {
+    if (narrow.matches && !contents.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (narrow.matches && !contents.contains(e.target)) setOpen(false);
+  });
+  links.forEach((link, i) => {
+    const target = sections[i];
+    target.tabIndex = -1;
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      setOpen(false);
+      target.focus({preventScroll:true});
+      // Keep native fragment navigation, history and Back behavior.
+    });
+  });
+  function markCurrent() {
+    const edge = (narrow.matches ? toggle.offsetHeight : 0) + 32;
+    let current = -1;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= edge) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  let pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; markCurrent(); });
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  markCurrent();
 })();

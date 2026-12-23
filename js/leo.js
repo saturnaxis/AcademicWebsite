@@ -100,7 +100,7 @@
     if(!paper&&!item){paragraph('Select a star, research topic or publication to see its connections here.');}
     else {
       const papers=paper?[paper]:visible.filter(p=>p.themes.includes(item.theme));
-      paragraph(paper?paper.title.replace(/:.*$/, ''):papers.length+' featured publication'+(papers.length===1?'':'s'));
+      paragraph(paper?paper.title.replace(/:.*$/, ''):papers.length+' selected publication'+(papers.length===1?'':'s'));
       if(paper)paragraph(paper.result);
       if(item) {
         const a=document.createElement('a'); a.href=item.href; a.textContent='Explore theme'; glance.append(a);
@@ -136,9 +136,9 @@
     section('Related research themes', detail.related, 'Explore the other research topics above.', (li,r) => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = r.title;
       button.addEventListener('click', () => { const next = items.find(s => s.theme === r.id); select(next); buttons.get(next.id).focus(); });
-      li.append(button, document.createTextNode(r.shared ? ` — ${r.shared} shared selected paper${r.shared===1?'':'s'}` : ' — planets in binary stars'));
+      li.append(button, document.createTextNode(r.shared ? ` — ${r.shared} shared paper${r.shared===1?'':'s'}` : ' — planets in binary stars'));
     });
-    const all = document.createElement('a'); all.href = '../publications/'; all.textContent = 'All publications and bibliographic resources'; content.append(all);
+    const all = document.createElement('a'); all.href = '../publications/'; all.textContent = 'View publications'; content.append(all);
   }
   function select(item) {
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === item.id));
@@ -210,8 +210,11 @@
       preview(details,p.id);
       paragraph(p.themes.map(t => data.details[t].title).join(' · '));
     } else if (t) {
-      paragraph(t.description); paragraph(`${data.papers.filter(p=>p.themes.includes(t.theme) && (year.value==='all' || String(p.year)===year.value)).length} explicitly associated papers in the current selection.`); addLink(details,'Explore '+t.label,t.href);
-      for (const paper of data.papers.filter(p=>p.themes.includes(t.theme) && (year.value==='all' || String(p.year)===year.value))) preview(details,paper.id);
+      const matches = data.papers.filter(p=>p.themes.includes(t.theme) && (year.value==='all' || String(p.year)===year.value));
+      paragraph(t.description);
+      paragraph(`Papers shown for this topic: ${matches.length}`);
+      addLink(details,'Explore '+t.label,t.href);
+      for (const paper of matches) preview(details,paper.id);
     } else paragraph('Choose a publication or research topic to see its details.');
   }
   function updateSelection() {
@@ -234,7 +237,7 @@
     const overview = mode === 'constellation';
     root.hidden = !overview; controls.hidden = !overview; alternative.hidden = overview;
     for (const button of modes.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    document.getElementById('leo-mode-instruction').textContent=overview?'Select a star or research topic to explore its connections.':mode==='network'?'Select a publication or topic to highlight its connections.':'Select a year, topic or publication to explore the featured research.';
+    document.getElementById('leo-mode-instruction').textContent=overview?'Select a star or research topic to explore its connections.':mode==='network'?'Select a publication or topic to highlight its connections.':'Select a year, topic or publication to explore these studies.';
     document.getElementById('leo-active-lanes').hidden=mode!=='evolution';
     if (overview) return;
     const papers = data.papers.filter(p => year.value === 'all' || String(p.year) === year.value);
@@ -264,12 +267,12 @@
         if(onlyPopulated && !papers.some(p=>p.themes.includes(t.theme)))continue;
         const lane=document.createElement('section');lane.className='leo-time-lane';lane.append(node(t.label,'topic',t.theme));
         const associated=papers.filter(p=>p.themes.includes(t.theme));
-        if(!associated.length){const empty=document.createElement('p');empty.className='leo-time-empty';empty.textContent='No featured papers in this selection.';lane.append(empty);}
+        if(!associated.length){const empty=document.createElement('p');empty.className='leo-time-empty';empty.textContent='No papers shown for this topic.';lane.append(empty);}
         else {const years=document.createElement('div');years.className='leo-time-years';years.style.setProperty('--leo-years',String(Math.max(1,shownYears.length)));for(const y of shownYears){const cell=document.createElement('div');const h=document.createElement('strong');h.textContent=y;cell.append(h);for(const p of associated.filter(p=>p.year===y)){const slot=document.createElement('div');slot.append(node(shortTitle(p),'paper',p.id));cell.append(slot);}years.append(cell);}lane.append(years);}
         graph.append(lane);
       }
     }
-    list.textContent=mode==='network'?'Lines connect featured publications to their research topics. Highlighted nodes and lines show the current selection.':'Each lane represents a research topic. A paper can appear in multiple lanes; empty lanes do not imply an absence of research.';
+    list.textContent=mode==='network'?'Lines connect papers to topics. Select a paper or a topic to highlight its connections.':'Each row shows one topic. A paper can appear in more than one row. An empty row means no papers in this selection cover that topic.';
     updateSelection();
   }
   let networkObserver;

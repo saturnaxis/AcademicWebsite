@@ -161,8 +161,89 @@ def verify_artwork_states(page, scope, width):
         expect(panel).not_to_be_visible()
 
 
+def verify_research_layout(page, width):
+    from design_contract import (CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH,
+                                 WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT, research_columns)
+    outer, header, inner, rail, intro, image = [
+        page.locator(s).bounding_box() for s in (
+            '.research-landing', '.header-inner', '.research-main', '.research-contents',
+            '.research-intro > div', '.research-intro img')]
+    assert all((outer, header, inner, rail, intro, image)), (width, outer, header, inner, rail, intro, image)
+    assert abs(outer['x']-header['x'])<=1 and abs(outer['width']-header['width'])<=1, (outer,header)
+    assert abs(inner['x']-outer['x'])<=1, (outer,inner)
+    if width > CONTENTS_BREAKPOINT:
+        assert abs(rail['width']-CONTENTS_WIDTH)<=1 and rail['x']>inner['x']+inner['width'], (rail,inner)
+        gap=page.locator('.research-landing').evaluate('e=>parseFloat(getComputedStyle(e).columnGap)')
+        assert abs(inner['width']+gap+rail['width']-outer['width'])<=1, (outer,inner,rail,gap)
+    else:
+        assert all(abs(box['width']-outer['width'])<=1 for box in (inner,rail)), (inner,rail,outer)
+    assert abs(rail['x']+rail['width']-outer['x']-outer['width'])<=1, (outer,rail)
+    expected = WIZARD_WIDTH if width > WIZARD_BREAKPOINT else min(WIZARD_MOBILE_WIDTH,inner['width'])
+    assert abs(image['width']-expected)<=1 and abs(image['height']-expected*1.5)<=1, (width,image)
+    if width > WIZARD_BREAKPOINT:
+        assert image['x']>=intro['x']+intro['width'], (intro,image)
+        assert abs(intro['y']+intro['height']/2-image['y']-image['height']/2)<=1, (intro,image)
+    else:
+        assert image['y']>=intro['y']+intro['height'], (intro,image)
+        assert abs(image['x']+image['width']/2-inner['x']-inner['width']/2)<=1, (inner,image)
+    tiles = page.locator('#research-themes')
+    assert tiles.locator('h3 a').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>tiles.locator('article p').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')
+    assert tiles.locator('.research-grid').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==research_columns(width)
+
+
+def verify_research_contents(page, width):
+    from design_contract import CONTENTS_BREAKPOINT, RESEARCH_SECTIONS, SECTION_LABELS
+    from playwright.sync_api import expect
+    page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+    rail=page.locator('.research-contents')
+    expect(rail).to_have_css('position','sticky')
+    toggle=rail.locator('#contents-toggle')
+    nav=rail.get_by_role('navigation',name='Research sections',exact=True)
+    mobile=width<=CONTENTS_BREAKPOINT
+    if mobile:
+        expect(toggle).to_have_accessible_name('On this page')
+        expect(toggle).to_have_attribute('aria-expanded','false')
+        expect(nav).to_have_count(0)
+        verify_target(page,toggle,width,'Collapsed section menu')
+        toggle.focus()
+        page.keyboard.press('Enter')
+        expect(toggle).to_have_attribute('aria-expanded','true')
+    else:
+        expect(toggle).to_be_hidden()
+    links=nav.get_by_role('link')
+    expect(links).to_have_text(list(SECTION_LABELS))
+    for link,ident in zip(links.all(),RESEARCH_SECTIONS):
+        expect(link).to_have_attribute('href','#'+ident)
+        verify_target(page,link,width,'Open section menu')
+    touch=page.evaluate('navigator.maxTouchPoints>0')
+    if mobile:
+        page.keyboard.press('Tab')
+        expect(links.first).to_be_focused()
+        page.keyboard.press('Escape')
+        expect(toggle).to_be_focused()
+        expect(nav).to_have_count(0)
+        toggle.tap() if touch else toggle.click()
+    featured=links.nth(1)
+    if touch:
+        featured.tap()
+    else:
+        featured.focus()
+        page.keyboard.press('Enter')
+    target=page.locator('#featured-research')
+    expect(target).to_be_focused()
+    if mobile:
+        expect(toggle).to_have_attribute('aria-expanded','false')
+        expect(nav).to_have_count(0)
+    page.wait_for_function("""() => location.hash === '#featured-research' &&
+        document.querySelector('#research-links [aria-current=location]')?.hash === location.hash &&
+        document.querySelector('#featured-research').getBoundingClientRect().top < innerHeight""")
+    box=rail.bounding_box()
+    assert 0<=box['y']<=17, box
+    assert target.bounding_box()['y'] >= (box['y']+box['height'] if mobile else 0), (target.bounding_box(),box)
+
+
 def verify_research_navigation(page, width, themes, *, prefix=''):
-    """Exercise the native disclosure in both states; restore its initial state."""
+    """Exercise the landing section menu or a theme page’s native disclosure."""
     from playwright.sync_api import expect
     sidebar = page.locator('#research-themes')
     if not prefix:
@@ -172,11 +253,7 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
         for link,(ident,title) in zip(links.all(),themes):
             expect(link).to_have_attribute('href',ident+'/')
             verify_target(page,link,width,'Direct research theme')
-        shortcuts=sidebar.get_by_role('navigation',name='Research sections',exact=True).get_by_role('link')
-        expect(shortcuts).to_have_text(['Featured research','Research opportunities','Heart of the Lion','Software and resources'])
-        for link,target in zip(shortcuts.all(),['#featured-research','#research-opportunities','#research-constellation','#research-resources']):
-            expect(link).to_have_attribute('href',target)
-            verify_target(page,link,width,'Research section shortcut')
+        verify_research_contents(page,width)
         return
     disclosure = sidebar.locator('details')
     summary = disclosure.locator('summary')

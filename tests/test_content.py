@@ -117,4 +117,4 @@ class ContentTests(unittest.TestCase):
    self.assertNotIn('@@',h)
   self.assertIn('Worlds Next Door',build.render('research/circumstellar-planets'))
   self.assertNotIn('Worlds Next Door',build.render('research/circumbinary-planets'))
-  self.assertIn('No papers from the current recent-publication selection',build.render('research/solar-system-dynamics'))
+  self.assertIn('For more work on this topic, browse my publications.',build.render('research/solar-system-dynamics'))

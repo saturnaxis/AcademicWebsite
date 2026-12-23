@@ -81,3 +81,11 @@ Browser assertion reconciliation implemented; hosted Research acceptance remains
 
 ### v0.3.03.14.08 — Shared layout and asset consistency
 Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.
+
+### v0.3.03.14.09 — Research navigation and public language
+
+The landing page now pairs the introduction with the restored portrait. One set of section links serves the desktop sidebar and mobile menu. The order is research themes, featured research, opportunities, Heart of the Lion, and software and resources. The six topic routes and direct study anchors remain available.
+
+**Next, v0.3.03.14.10** will investigate the earlier HTTP image decoding failure using the exact failed asset and browser state, audit fingerprinted script handling in injected tests, and strengthen diagnostics and reproducibility. Require the existing nine suites on two workers, including genuine HTTP, before promotion. Confirm both themes at 1440, 768, 390 and 320px and request owner visual review. Keep the outstanding infrastructure checks in ROADMAP.md.
+
+The in-depth postcard work remains scheduled for .15, followed by figures and video in .16, theme pages in .17, curated stories in .18, scale testing in .19 and Explorer redesign in .20.

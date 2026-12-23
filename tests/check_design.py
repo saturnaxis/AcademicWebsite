@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from design_contract import (GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
-    RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS)
+    RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
+    CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +58,7 @@ def check_css(css):
         found = declarations(selector, 'min-height')
         if not found or not any(not ctx for ctx, _ in found) or any(not re.fullmatch(r'\d+(?:\.\d+)?px', v) or float(v[:-2]) < MIN_TARGET_PX for _, v in found):
             errors.append(f'{selector}: min-height must be at least {MIN_TARGET_PX}px; found {found}')
-    for selector in ('.header #theme-toggle', '.header .nav-contact', '.postcard-links a', *SHARED_TARGETS):
+    for selector in ('.header #theme-toggle', '.header .nav-contact', '.postcard-links a', '.research-contents a', '.research-contents button', *SHARED_TARGETS):
         exact(selector, 'min-width', f'{MIN_TARGET_PX}px')
     expected = {(f'@media(max-width:{width}px)',) if width else ():
                 f'repeat({cols},minmax(0,1fr))' if cols > 1 else 'minmax(0,1fr)' for width, cols in RESEARCH_GRID}
@@ -67,7 +68,46 @@ def check_css(css):
     for selector in ('.research-layout', '.research-landing.research-layout'):
         if declarations(selector, 'width') or declarations(selector, 'max-width'):
             errors.append(f'{selector}: must inherit shared wrap width')
-    exact('.research-landing.research-layout', 'grid-template-columns', 'minmax(0,1fr)')
+    def responsive(selector, prop, expected):
+        actual = [(tuple(compact(c) for c in ctx), compact(v)) for ctx,v in declarations(selector, prop)]
+        if actual != expected:
+            errors.append(f'{selector}: {prop} expected {expected}, found {actual}')
+    mobile = (f'@media(max-width:{CONTENTS_BREAKPOINT}px)',)
+    phone = (f'@media(max-width:{WIZARD_BREAKPOINT}px)',)
+    responsive('.research-landing.research-layout', 'grid-template-columns',
+               [((), f'minmax(0,1fr){CONTENTS_WIDTH}px')])
+    responsive('.research-landing.research-layout','display',[(mobile,'block')])
+    responsive('.research-landing > .research-main', 'grid-area', [((), '1/1')])
+    responsive('.research-contents', 'grid-area', [((), '1/2')])
+    exact('.research-layout','display','grid')
+    exact('.research-contents','top','16px')
+    exact('.research-contents','align-self','start')
+    responsive('.research-contents', 'position', [((), 'sticky'), (mobile, 'static')])
+    responsive('.research-contents.enhanced', 'position', [(mobile, 'sticky')])
+    responsive('.research-contents.enhanced', 'top', [(mobile, '0')])
+    responsive('.research-intro', 'grid-template-columns',
+               [((), f'minmax(0,1fr)minmax(0,{WIZARD_WIDTH}px)'), (phone, '1fr')])
+    responsive('.research-intro figure','max-width',[(phone,f'{WIZARD_MOBILE_WIDTH}px')])
+    exact('.research-intro','display','grid')
+    responsive('.research-intro figure','margin-inline',[(phone,'auto')])
+    exact('.research-intro', 'align-items', 'center')
+    exact('.research-intro img', 'width', '100%')
+    exact('.research-intro img', 'height', 'auto')
+    exact('.research-overview > .research-intro figure', 'width', '100%')
+    for _, selector, props in parsed:
+        for part in selector.split(','):
+            part = part.strip()
+            if '.research-intro' not in part: continue
+            if part.endswith('.research-intro') and part != '.research-intro' and {'grid-template-columns','align-items'} & props.keys():
+                errors.append('Conflicting introduction grid: '+part)
+            if part.endswith((' img',' figure')) and part not in ('.research-intro img', '.research-intro figure', '.research-overview > .research-intro figure') and {'height','width','max-width'} & props.keys():
+                errors.append('Conflicting portrait sizing: '+part)
+    for selector in ('.research-intro img','.research-intro figure','.research-overview > .research-intro figure'):
+        if declarations(selector, 'max-height') or declarations(selector, 'inline-size'):
+            errors.append('Unexpected portrait size override: '+selector)
+    if declarations('.research-intro img','max-width') or declarations('.research-overview > .research-intro figure','max-width'):
+        errors.append('Use shared mobile portrait limit')
+    exact('.research-landing #research-themes h3 a','color','var(--heading-minor)')
     exact('.research-landing #research-themes h3 a', 'font-size', 'inherit')
     exact('.research-landing #research-themes h3', 'font-size', '1.2rem')
     exact('.featured-research-studies' , 'grid-template-columns', 'minmax(0,1fr)')
@@ -97,7 +137,28 @@ def check_html(html, theme_ids, featured_ids):
         if not ok: errors.append(message)
     landing=[n for n in nodes if classes(n,'research-landing')]
     require(len(landing)==1 and classes(landing[0],'wrap') and classes(landing[0],'research-layout'), 'Research landing must use shared wrap')
-    require(not any(classes(n,'research-sidebar') and live(n) for n in nodes), 'Landing must not allocate sidebar')
+    require(not any(classes(n,'research-sidebar') and live(n) for n in nodes), 'Do not duplicate the theme directory on the landing page')
+    rails=[n for n in nodes if classes(n,'research-contents')]
+    mains=[n for n in nodes if classes(n,'research-main')]
+    require(len(rails)==len(mains)==1 and nodes.index(rails[0])<nodes.index(mains[0]) and all(live(n) and n[2][-1:]==tuple(landing) for n in rails+mains),
+            'Section navigation and main content must share the landing grid')
+    navs=[n for n in nodes if n[0]=='nav' and n[1].get('aria-label')=='Research sections']
+    require(len(navs)==1 and navs[0][1].get('id')=='research-links' and live(navs[0])
+            and any(classes(parent,'research-contents') for parent in navs[0][2]),
+            'Provide one section index visible without JavaScript')
+    toggles=[n for n in nodes if n[0]=='button' and n[1].get('id')=='contents-toggle']
+    require(len(toggles)==1 and toggles[0][1].get('type')=='button' and toggles[0][1].get('aria-controls')=='research-links'
+            and toggles[0][1].get('aria-expanded')=='false' and 'hidden' in toggles[0][1]
+            and any(classes(parent,'research-contents') for parent in toggles[0][2]), 'Invalid contents disclosure')
+    require([n[1].get('href') for n in nodes if n[0]=='a' and within(n,'research-links') and live(n)]
+            == ['#'+i for i in RESEARCH_SECTIONS], 'Section index must link to each section in order')
+    for ident in RESEARCH_SECTIONS:
+        require(any(n[0]=='section' and n[1].get('id')==ident and n[1].get('aria-labelledby')==h[1].get('id')
+                    for h in nodes if h[0]=='h2' and h[1].get('id') and within(h,ident) and live(h)
+                    for n in h[2]), 'Missing named jump section: '+ident)
+    portraits=[n for n in nodes if n[0]=='img' and n[1].get('src','').endswith('/wizard-portrait.webp')]
+    require(len(portraits)==1 and live(portraits[0]) and portraits[0][1].get('alt')
+            and any(classes(parent,'research-intro') for parent in portraits[0][2]), 'Missing wizard portrait or alternative text')
     sections=[n[1].get('id') for n in nodes if n[1].get('id') in RESEARCH_SECTIONS and live(n)]
     require(tuple(sections)==RESEARCH_SECTIONS, f'Research section order/count: {sections}')
     require(len(theme_ids)==RESEARCH_THEME_COUNT and len(set(theme_ids))==RESEARCH_THEME_COUNT,'Canonical theme count')
@@ -116,6 +177,38 @@ def check_html(html, theme_ids, featured_ids):
         require(not any('data-paper-detail' in n[1] for n in children),f'{ident}: dialog-first control')
     require(any(n[0]=='button' and 'data-contact' in n[1] and within(n,'research-opportunities') and live(n) for n in nodes),'Missing research contact action')
     return errors
+
+# Specific retired UI strings only. Scientific terminology, source data, and
+# provenance disclosures remain legitimate content.
+RETIRED_COPY = (
+    'optional research exploration', 'research constellation framework',
+    'explicitly curated research theme associations', 'explicitly associated papers',
+    'unassigned bibliography records', 'current recent-publication selection',
+    'during the migration', 'not configured in this prototype', 'prototype: delivery',
+    'in this source-only copy', 'latest development information',
+    'record of historical textbook adoption',
+)
+
+class PublicCopy(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ignored=False
+        self.parts=[]
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script','style'): self.ignored=True
+        self.parts.extend(v for k,v in attrs if k in ('title','alt','placeholder','aria-label') and v)
+    def handle_endtag(self, tag):
+        if tag in ('script','style'): self.ignored=False
+    def handle_data(self, data):
+        if not self.ignored: self.parts.append(data)
+
+def check_copy(source, *, javascript=False):
+    if not javascript:
+        parser=PublicCopy()
+        parser.feed(source)
+        source=' '.join(parser.parts)
+    text=' '.join(source.lower().split())
+    return ['Retired interface wording: '+phrase for phrase in RETIRED_COPY if phrase in text]
 
 def check_assets(out):
     from scripts.build import version_assets
@@ -138,10 +231,14 @@ def main():
     themes=[r['id'] for r in load_content(projects)['research'] if 'children' not in r]
     featured=json.loads((ROOT/'data/research-featured.json').read_text())
     errors=check_css((ROOT/'css/site.css').read_text())+check_html((ROOT/'_site/research/index.html').read_text(),themes,featured)
-    errors += check_assets(ROOT/'_site')
+    out=ROOT/'_site'
+    errors += check_assets(out)
+    for path in [*out.rglob('*.html'), *(out/'js').glob('*.js')]:
+        errors.extend(f'{path.relative_to(out)}: {error}' for error in
+                      check_copy(path.read_text(), javascript=path.suffix=='.js'))
     if errors:
         raise SystemExit('DESIGN FAIL:\n'+'\n'.join(errors))
-    print('DESIGN PASS: declared CSS constraints and generated Research structure (not rendered acceptance)')
+    print('DESIGN PASS: CSS, Research structure, asset hashes and retired wording across HTML and first-party JS. Rendered acceptance is separate.')
 
 if __name__=='__main__':
     import sys

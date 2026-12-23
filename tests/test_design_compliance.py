@@ -1,6 +1,6 @@
 import json
 import unittest
-from check_design import check_css, check_html, ROOT
+from check_design import check_css, check_html, check_copy, ROOT
 from scripts.build import render, load, load_content
 
 class DesignCompliance(unittest.TestCase):
@@ -44,3 +44,35 @@ class DesignCompliance(unittest.TestCase):
         for asset in ('css/site.css','js/site.js'):
             self.assertIn(asset+'?v='+hashlib.sha256((ROOT/asset).read_bytes()).hexdigest(),result)
         self.assertEqual(version_assets(raw),result)
+
+    def test_sidebar_and_portrait_regressions(self):
+        for suffix in ('.research-landing.research-layout{grid-template-columns:1fr}',
+                       '@media(max-width:900px){.research-landing.research-layout{display:grid}}',
+                       '.research-contents{align-self:stretch}', '.research-intro img{max-width:108px}',
+                       '.research-contents{position:static}', '.research-contents a{min-height:24px}',
+                       '.research-contents button{min-height:36px}',
+                       '.research-overview > .research-intro{grid-template-columns:1fr 108px}',
+                       '.research-overview > .research-intro figure{width:108px}',
+                       '@media(max-width:600px){.research-overview > .research-intro img{width:72px}}'):
+            with self.subTest(suffix=suffix):
+                self.assertTrue(check_css(self.css+suffix))
+        for old,new in [('aria-controls="research-links"', 'aria-controls="missing"'),
+                        ('aria-labelledby="featured-research-title"', 'aria-labelledby="missing"'),
+                        ('href="#research-themes"', 'href="#featured-research"'),
+                        ('id="research-links"', 'hidden id="research-links"'),
+                        ('class="research-contents"', 'class="wrong"'),
+                        ('wizard-portrait.webp', 'other.webp')]:
+            with self.subTest(old=old):
+                self.assertTrue(self.html_errors(self.html.replace(old,new,1)))
+
+    def test_reader_copy(self):
+        self.assertTrue(check_copy('<p>Optional <b>research</b> exploration</p>'))
+        self.assertTrue(check_copy('<span aria-label="Research constellation framework"></span>'))
+        self.assertTrue(check_copy("node.textContent='explicitly associated papers'",javascript=True))
+        self.assertFalse(check_copy('<script type="application/json">"during the migration"</script>'))
+        self.assertIn('only the papers shown here',self.html)
+        self.assertIn('This form cannot send messages',self.html)
+        self.assertIn('Contact information and message text are never sent to analytics',self.html)
+        self.assertIn('wizard-inspired creative artwork',self.html)
+        for page in ('research','home','teaching','teaching/dashboard','publications','games','about'):
+            self.assertEqual(check_copy(render(page)),[],page)
