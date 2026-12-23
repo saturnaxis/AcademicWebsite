@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.03.12.04 — Research UI regression contract (in development)
+- Verify new navigation, contextual panel, network endpoints, timeline filtering and card dimensions in existing regression gates; retain full scientific content and reuse safeguards.
+
+## v0.3.03.12.03 — Research density optimization (in development)
+- Bound software tile widths, reduce redundant spacing and limit full postcards to two columns; retain every project, summary and action.
+
+## v0.3.03.12.02 — Research interactive optimization (in development)
+- Add an immediate contextual desktop panel, mode-specific instructions, compact network nodes with edge-aligned lines, and an optional populated-lane timeline filter.
+
+## v0.3.03.12.01 — Research hierarchy (in development)
+- Compact introduction and heading sizes, retain 18px body type, enlarge sidebar labels and add section shortcuts.
+
 ## v0.3.03.11.07 — Stabilize Research selector geometry (in development)
 - Reserve wrapped hint height and keep selector border and font metrics constant; retain selected underline, color and accessible state.
 - Assert exclusive selection, contextual visibility, shared connections and repeated transitions in the existing HTTP gate.

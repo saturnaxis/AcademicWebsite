@@ -17,7 +17,7 @@ def load(page,route,d3=False):
  if route=='research':
   if d3:page.add_script_tag(content=(R/'js/vendor/d3.min.js').read_text())
   page.add_script_tag(content=(R/'js/leo.js').read_text())
-errjs='''es=>Math.max(0,...es.map(e=>{let m=e.getScreenCTM(),a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]' ).getBoundingClientRect(),b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]' ).getBoundingClientRect();return Math.max(...[[a,'1'],[b,'2']].map(([r,i])=>{let p=new DOMPoint(+e.getAttribute('x'+i),+e.getAttribute('y'+i)).matrixTransform(m);return Math.hypot(p.x-r.x-r.width/2,p.y-r.y-r.height/2)}))}))'''
+errjs='''es=>Math.max(0,...es.map(e=>{let m=e.getScreenCTM(),a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]' ).getBoundingClientRect(),b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]' ).getBoundingClientRect();return Math.max(...[[a,'1'],[b,'2']].map(([r,i])=>{let p=new DOMPoint(+e.getAttribute('x'+i),+e.getAttribute('y'+i)).matrixTransform(m);return Math.hypot(p.x-(i==='1'?r.right:r.left),p.y-r.y-r.height/2)}))}))'''
 contrast='''es=>es.map(e=>{let s=getComputedStyle(e),bg=e.parentElement;while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;let lum=c=>{let v=c.match(/[\\d.]+/g).slice(0,3).map(x=>+x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};let a=lum(s.stroke),b=lum(getComputedStyle(bg).backgroundColor);return [(Math.max(a,b)+.05)/(Math.min(a,b)+.05),parseFloat(s.strokeWidth),s.strokeOpacity]})'''
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options());page=b.new_page(viewport={'width':1440,'height':900});page.route('**/*',lambda r:r.abort());page.set_default_timeout(3000)

@@ -227,7 +227,7 @@ def render(page='home'):
         if page=='research':
             marker=body.index('<div class="toolbar">'); body=body[:marker]+intro+body[marker:]
             body=body.replace('class="wrap section" id="projects"','class="wrap section research-layout" id="projects"',1)
-            start=body.index('<section id="research"'); body=body[:start]+research_navigation(load_content(projects))+'<div class="research-main">'+body[start:]
+            start=body.index('<section id="research"'); body=body[:body.index('<p class="eyebrow dark">')]+research_navigation(load_content(projects))+'<div class="research-main">'+body[start:]
             body=body[:-len('</section>')]+'</div></section>'
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]

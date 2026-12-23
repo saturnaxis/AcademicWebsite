@@ -221,7 +221,7 @@ def research_navigation(data, current=None):
         if 'children' in r: continue
         active=' aria-current="page"' if r['id']==current else ''
         items.append(f'<div id="theme-{escape(r["id"])}"><h3><a href="{prefix}{escape(r["id"])}/"{active}>{escape(r["title"])}</a></h3><p class="sr-only">{escape(r["overview"])}</p></div>')
-    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav></details></aside>'
+    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections"><a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details></aside>'
 
 
 def research_theme_page(data, projects, theme_id):

@@ -15,7 +15,7 @@ with sync_playwright() as p:
     assert page.locator('#leo-visualization text').evaluate_all('(es)=>es.filter(e=>e.textContent==="Regulus"&&getComputedStyle(e).visibility==="visible").length')==1
     page.locator('[data-mode=network]').click();page.wait_for_timeout(100)
     assert page.locator('.leo-mode-edge').count()==5
-    err=page.locator('.leo-mode-edge').evaluate_all('''es=>Math.max(...es.map(e=>{let m=e.getScreenCTM(),a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]' ).getBoundingClientRect(),b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]' ).getBoundingClientRect();return Math.max(...[[a,'1'],[b,'2']].map(([r,i])=>{let p=new DOMPoint(+e.getAttribute('x'+i),+e.getAttribute('y'+i)).matrixTransform(m);return Math.hypot(p.x-r.x-r.width/2,p.y-r.y-r.height/2)}))}))''')
+    err=page.locator('.leo-mode-edge').evaluate_all('''es=>Math.max(...es.map(e=>{let m=e.getScreenCTM(),a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]' ).getBoundingClientRect(),b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]' ).getBoundingClientRect();return Math.max(...[[a,'1'],[b,'2']].map(([r,i])=>{let p=new DOMPoint(+e.getAttribute('x'+i),+e.getAttribute('y'+i)).matrixTransform(m);return Math.hypot(p.x-(i==='1'?r.right:r.left),p.y-r.y-r.height/2)}))}))''')
     assert err<=4,err
     assert page.locator('.leo-mode-edge').first.evaluate('e=>parseFloat(getComputedStyle(e).strokeWidth)')==2
     page.locator('[data-mode=evolution]').click();page.locator('#leo-year').select_option(index=1)

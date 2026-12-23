@@ -22,7 +22,7 @@ with sync_playwright() as p:
         for theme in ('light','dark'):
             page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
             page.evaluate('t=>document.documentElement.dataset.theme=t',theme)
-            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav a').count()==7
+            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==7;assert nav.locator('nav[aria-label="Research sections"] a').count()==2
             assert nav.bounding_box()['y']<=page.locator('#leo-visualization').bounding_box()['y']
             assert page.locator('.research-layout').bounding_box()['width']>=w*.89
             assert float(main.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=18
@@ -32,7 +32,7 @@ with sync_playwright() as p:
                 assert nav.bounding_box()['x']<main.bounding_box()['x'];assert main.bounding_box()['width']>900
                 assert nav.evaluate('e=>getComputedStyle(e).position')=='sticky'
             else:
-                nav.locator('summary').click();expect(nav.locator('nav')).not_to_be_visible();nav.locator('summary').click();expect(nav.locator('nav')).to_be_visible()
+                nav.locator('summary').click();expect(nav.locator('nav[aria-label="Research themes"]')).not_to_be_visible();nav.locator('summary').click();expect(nav.locator('nav[aria-label="Research themes"]')).to_be_visible()
             data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)');star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
             cards=page.locator('#leo-topic-content .scientific-postcard');expect(cards).to_have_count(3)
             for c in cards.all():

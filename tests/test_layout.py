@@ -31,3 +31,20 @@ class LayoutTests(unittest.TestCase):
             ident=theme['id']
             self.assertIn('id="theme-'+ident+'"',html[start:end])
             self.assertIn('href="'+ident+'/"',html[start:end])
+
+    def test_research_optimization_static_contract(self):
+        html=build.render('research')
+        self.assertEqual(html.count('id="leo-glance" hidden'),1)
+        self.assertEqual(html.count('id="leo-populated-only"'),1)
+        self.assertIn('id="leo-mode-instruction"',html)
+        self.assertIn('href="#research-constellation"',html)
+        self.assertIn('href="#research-resources"',html)
+        self.assertIn('id="research-resources"',html)
+        self.assertEqual(html.count('class="project-card" data-category="research"'),8)
+        for route in build.research_routes(build.load()[0]):
+            leaf=build.render(route)
+            self.assertIn('href="../#research-constellation"',leaf)
+            self.assertIn('href="../#research-resources"',leaf)
+            self.assertIn('aria-label="Research themes"',leaf)
+        css=build.read('css/site.css')
+        self.assertIn('.research-layout .theme-postcards,#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:repeat(2,minmax(0,1fr))',css)

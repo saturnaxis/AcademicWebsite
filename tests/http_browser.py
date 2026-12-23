@@ -50,6 +50,10 @@ def check_research(page, base, name, theme):
     actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards a').all()]
     assert actual==expected,(ident,actual,expected)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
+    if papers:
+        grid=main.locator('.theme-postcards')
+        assert len(grid.evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))<=2
+        assert grid.evaluate('e=>getComputedStyle(e).alignItems')=='stretch'
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('No papers from the current recent-publication selection are assigned to this theme yet.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← All research themes','research/'),('Publications and bibliographic resources','publications/')]:
@@ -166,6 +170,38 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(0)
         expect(controls.locator('#leo-topic-content')).not_to_be_visible()
         verify_leo_transitions(controls,data)
+        # The sidebar remains ordinary navigation; the adjacent glance panel is a
+        # progressive enhancement, with complete previews still below the graph.
+        section_nav=page.get_by_role('navigation',name='Research sections',exact=True)
+        expect(section_nav.locator('a')).to_have_count(2)
+        assert section_nav.locator('a').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==['#research-constellation','#research-resources']
+        assert page.locator('main h1').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')<=52
+        assert page.locator('.research-main').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>=18
+        catalog={p['id']:p for p in PROJECTS.values() if p['category']=='research'}
+        assert page.locator('.project-card[data-category=research]').count()==len(catalog)==8
+        actions=page.locator('.project-card[data-category=research] a[data-launch]')
+        assert {a.get_attribute('data-launch'):a.get_attribute('href') for a in actions.all()}=={i:p['homepage'] or p['repo'] for i,p in catalog.items()}
+        for card in page.locator('.project-card[data-category=research]').all():
+            assert card.bounding_box()['width']<=361, card.bounding_box()
+        glance=page.locator('#leo-glance')
+        if width==1440:
+            expect(glance).to_be_visible()
+            graph=page.locator('#leo-visualization')
+            assert graph.evaluate('e=>e.getBoundingClientRect().top+scrollY')<=700
+            assert glance.bounding_box()['x']>=graph.bounding_box()['x']+graph.bounding_box()['width']
+            item=next(s for s in data['stars'] if s.get('theme')=='exomoons')
+            controls.locator('[data-leo-select="'+item['id']+'"]').click()
+            expect(glance.locator('h3')).to_have_text(RESEARCH['exomoons']['title'])
+            expect(glance.locator('[data-paper-detail]')).to_have_count(data['counts']['exomoons'])
+            assert set(glance.locator('[data-paper-detail]').evaluate_all('es=>es.map(e=>e.dataset.paperDetail)'))=={p['id'] for p in data['papers'] if 'exomoons' in p['themes']}
+            opener=glance.locator('[data-paper-detail]').first
+            verify_target(page,opener,width,'contextual rail publication')
+            verify_open(page,page.locator('#paper-dialog'),opener,'contextual rail publication')
+            page.keyboard.press('Escape');verify_closed(page,page.locator('#paper-dialog'),opener,'contextual rail publication')
+            controls.locator('[data-leo-select="regulus"]').click()
+            expect(glance.locator('[data-paper-detail]')).to_have_count(0)
+        else:
+            expect(glance).not_to_be_visible()
         modes=page.locator('#leo-modes')
         modes.locator('[data-mode="network"]').click()
         expect(page.locator('#leo-alternative')).to_be_visible()
@@ -173,6 +209,20 @@ def check_page(page,base,name,width,theme,offline=False):
         # Offline checks reuse the document across themes; reset the retained filter.
         page.locator('#leo-year').select_option('all')
         expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in data['papers']))
+        expect(page.locator('#leo-mode-instruction')).to_contain_text('publication or topic')
+        # Wait on actual endpoint geometry rather than sleeping or forcing an action.
+        page.wait_for_function('''() => {
+            const edges=[...document.querySelectorAll('.leo-mode-edge')];
+            return edges.length>0 && edges.every(e=>{
+                const m=e.getScreenCTM();
+                const a=document.querySelector('button[data-paper="'+e.dataset.paper+'"]').getBoundingClientRect();
+                const b=document.querySelector('button[data-topic="'+e.dataset.topic+'"]').getBoundingClientRect();
+                const p1=new DOMPoint(+e.getAttribute('x1'),+e.getAttribute('y1')).matrixTransform(m);
+                const p2=new DOMPoint(+e.getAttribute('x2'),+e.getAttribute('y2')).matrixTransform(m);
+                return Math.hypot(p1.x-a.right,p1.y-a.top-a.height/2)<=4 &&
+                       Math.hypot(p2.x-b.left,p2.y-b.top-b.height/2)<=4;
+            });
+        }''')
         network_paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
         network_paper.click()
         expect(page.locator('#leo-publication-details .scientific-postcard')).to_have_count(1)
@@ -184,6 +234,16 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(page.locator('#leo-mode-status')).to_contain_text(f'{count} of {data["publication_total"]}')
         modes.locator('[data-mode="evolution"]').click()
         expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
+        expect(page.locator('#leo-mode-instruction')).to_contain_text('year, topic or publication')
+        lane_filter=page.locator('#leo-populated-only')
+        expect(lane_filter).not_to_be_checked()
+        verify_target(page,page.locator('#leo-active-lanes'),width,'populated timeline lane filter')
+        lane_filter.check()
+        expected_topics={t for p in data['papers'] if p['year']==data['years'][0] for t in p['themes']}
+        assert set(page.locator('.leo-time-lane [data-topic]').evaluate_all('es=>es.map(e=>e.dataset.topic)'))==expected_topics
+        expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
+        lane_filter.uncheck()
+        expect(page.locator('.leo-time-lane')).to_have_count(6)
         paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
         paper.focus(); paper.press('Enter')
         expect(paper).to_have_attribute('aria-pressed','true')
