@@ -110,9 +110,19 @@ def check_page(page,base,name,width,theme,offline=False):
             expect(controls.locator('#leo-detail-link')).to_have_attribute('href',t+'/')
             expect(controls.locator('#leo-detail-text')).to_contain_text('Selected papers: '+str(sum(t in p['themes'] for p in PAPERS)))
             detail=controls.locator('#leo-topic-content'); expect(detail).to_be_visible()
-            for key,index in [('projects',0),('references',1)]:
-                expected=[PROJECTS[i]['title'] for i in record.get(key,[])]
-                expect(detail.locator('section').nth(index).locator('li a')).to_have_text(expected)
+            for key,heading in [('projects','Research projects'),('references','Research guides and methods')]:
+                expected=[(PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[])]
+                section=detail.locator('section').filter(has=page.get_by_role('heading',name=heading,exact=True))
+                expect(section).to_have_count(int(bool(expected)))
+                links=section.locator('li a')
+                expect(links).to_have_count(len(expected))
+                if expected:
+                    expect(links).to_have_text([title for title,_ in expected])
+                for link,(title,href) in zip(links.all(),expected):
+                    expect(link).to_have_attribute('href',href)
+                    expect(link).to_have_attribute('target','_blank')
+                    expect(link).to_have_attribute('rel','noopener noreferrer')
+                    expect(link).to_have_accessible_name(title+' (opens in new tab)')
             expect(detail.locator('.scientific-postcard[data-postcard-variant="contextual"]')).to_have_count(sum(t in p['themes'] for p in PAPERS))
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         controls.locator('[data-leo-select="algieba"]').click()

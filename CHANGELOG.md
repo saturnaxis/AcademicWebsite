@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.11.06 — Research browser selector hotfix (in development)
+- Locate contextual resources by semantic headings and verify exact links, accessible names and empty-section suppression.
+
 ## v0.3.03.11.05 — Research redesign (in development)
 - Local acceptance and cumulative packaging; hosted and author acceptance pending.
 
