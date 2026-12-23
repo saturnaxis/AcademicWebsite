@@ -339,3 +339,14 @@ Hosted run 138362174618 passed eight of nine suites; HTTP failed at 320×568 lig
 
 ### v0.3.03.12.01–.04 — Research usability pass
 After successful hosted run 138389542546 and author acceptance of .11.07, the live desktop review identified excessive heading height, a constellation below the first screen, variable resource card widths and narrow full postcards. Implemented the owner-authorized four subreleases serially, adding compact navigation shortcuts, an adjacent desktop context panel, visible network endpoints, optional populated-year lanes and bounded software/postcard grids. Preserve the earlier selector-state regression, all canonical data, accessibility alternatives, figure deferral and existing CI. No consolidation/deployment. See verification for browser executable limitations and outstanding hosted/author review.
+
+
+### v0.3.03.13.01 — Preflight candidate
+
+Reconstructed .12.05 from archived incremental updates; hosted baseline run 138423470651 accepted. Run `python scripts/preflight.py` for static build, required media integrity, JS syntax and unit tests without installing browser dependencies. Add `--page research/` for real HTTP checks of the landing and all six theme routes at 320, 390, 768 and 1440 pixels in both themes. Add `--full` for the existing nine-suite two-worker gate. Focused checks are not comprehensive acceptance. No production workflow or site appearance changes. Chromium executable unavailable locally; hosted browser acceptance pending. .13.02 will introduce isolated branch/PR validation; .13.03 requires hosted evidence before .14 UI redesign. Portraits will occupy a stable right rail, duplicate theme navigation will be removed while retaining accessible alternatives, and contextual overlays must preserve focus and scroll.
+
+### v0.3.03.13.02 — Isolated candidate validation
+
+Added a read-only development push and main-target PR workflow with exact checkout SHA and VERSION diagnostics, shared static preflight, optional manual focused checks, all nine full suites with two workers, and a separate fail-closed full promotion check. Production Pages/release/sync workflows and frontend remain unchanged. Focused manual runs deliberately cannot pass the promotion check. Branch protection configuration and hosted positive/negative workflow evidence remain owner-controlled .13.03 acceptance requirements. See DEVELOPMENT_WORKFLOW.md for setup and bootstrap instructions.
+
+Local verification: static preflight passed (104 Python tests), YAML parsed with BaseLoader; focused 320px Research browser launch failed because Playwright Chromium executable is missing. Hosted workflow execution and branch protection remain unverified.

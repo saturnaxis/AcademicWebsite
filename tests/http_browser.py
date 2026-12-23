@@ -17,9 +17,8 @@ from browser_support import choose_theme, chromium_options, verify_open, verify_
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
-PAGES=('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
+from preflight_contract import PAGES, VIEWPORTS, focused_viewports, focused_routes
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
-VIEWPORTS=((1440,900),(768,1024),(390,844),(320,568))
 # Six leaf routes, checked once per theme at complementary viewport sizes.
 # Existing seven-page coverage is unchanged; shared dialog tests are not repeated.
 RESEARCH = {r['id']:r for r in json.loads((ROOT/'data/research.json').read_text()) if 'children' not in r}
@@ -356,7 +355,7 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
         verify_home_artwork(page, theme, embedded=offline)
 
-def run(base,viewports=VIEWPORTS):
+def run(base,viewports=VIEWPORTS,focused=None):
     with sync_playwright() as p:
         browser=p.chromium.launch(**chromium_options())
         for width,height in viewports:
@@ -374,7 +373,7 @@ def run(base,viewports=VIEWPORTS):
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
                 for theme in ('light','dark'):
                     choose_theme(page,theme)
-                    for name in (*PAGES,*research_cases(width,theme)):
+                    for name in (focused_routes(focused, tuple('research/'+i+'/' for i in RESEARCH)) if focused is not None else (*PAGES,*research_cases(width,theme))):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
@@ -414,8 +413,11 @@ def offline_run(viewports=VIEWPORTS):
         browser.close()
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');args=parser.parse_args()
     viewports=tuple(v for v in VIEWPORTS if (not args.routine or v[0] in (1440,390)) and (args.width is None or v[0]==args.width))
+    if args.page is not None:
+        if args.offline or args.routine: parser.error("--page requires real HTTP and full viewport coverage")
+        viewports=focused_viewports(args.width)
     started=time.monotonic()
     if args.offline:offline_run(viewports)
     else:
@@ -423,6 +425,6 @@ if __name__=='__main__':
             (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
             server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
             thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports)
+            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page)
             finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

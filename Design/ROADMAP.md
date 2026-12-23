@@ -182,3 +182,12 @@ Serial implementation following the live .11.07 audit: compact heading/intro/nav
 
 ## v0.3.03.12.05 and proposed v0.3.03.13
 Responsive sidebar regression synchronization (.12.05) precedes renewed hosted and author acceptance. Proposed .13 development: .13.01 common preflight contracts and targeted smallest-first checks; .13.02 non-deploying branch/PR validation with exact-candidate promotion safeguards; .13.03 demonstrate complete nine-suite success and failure isolation, review performance and owner acceptance. See DEVELOPMENT_WORKFLOW.md. No workflow changes in .12.05; no consolidation until approved. All existing release and figure reuse rules remain.
+
+
+### v0.3.03.13.01 — Preflight candidate
+
+Reconstructed .12.05 from archived incremental updates; hosted baseline run 138423470651 accepted. Run `python scripts/preflight.py` for static build, required media integrity, JS syntax and unit tests without installing browser dependencies. Add `--page research/` for real HTTP checks of the landing and all six theme routes at 320, 390, 768 and 1440 pixels in both themes. Add `--full` for the existing nine-suite two-worker gate. Focused checks are not comprehensive acceptance. No production workflow or site appearance changes. Chromium executable unavailable locally; hosted browser acceptance pending. .13.02 will introduce isolated branch/PR validation; .13.03 requires hosted evidence before .14 UI redesign. Portraits will occupy a stable right rail, duplicate theme navigation will be removed while retaining accessible alternatives, and contextual overlays must preserve focus and scroll.
+
+### v0.3.03.13.02 — Isolated candidate validation
+
+Added a read-only development push and main-target PR workflow with exact checkout SHA and VERSION diagnostics, shared static preflight, optional manual focused checks, all nine full suites with two workers, and a separate fail-closed full promotion check. Production Pages/release/sync workflows and frontend remain unchanged. Focused manual runs deliberately cannot pass the promotion check. Branch protection configuration and hosted positive/negative workflow evidence remain owner-controlled .13.03 acceptance requirements. See DEVELOPMENT_WORKFLOW.md for setup and bootstrap instructions.

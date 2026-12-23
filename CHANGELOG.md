@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.03.13.02 — Isolated candidate validation (in development)
+
+- Add read-only development branch and PR validation, exact SHA diagnostics, optional focused checks and a distinct full promotion gate. Production workflows unchanged.
+
+## v0.3.03.13.01 — Shared preflight validation (in development)
+
+- Add dependency-free selection contracts and a static preflight command; focused real HTTP checks run smallest viewport first, using existing assertions.
+- Keep comprehensive browser and deployment workflows unchanged.
+
 ## v0.3.03.12.05 — Responsive browser navigation contract (in development)
 - Exercise native Research sidebar disclosure states before checking accessible navigation and 44px targets; strengthen filtered visualization checks. Document proposed non-deploying preflight. No frontend or workflow changes.
 
