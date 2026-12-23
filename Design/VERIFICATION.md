@@ -468,3 +468,9 @@ Same four-core machine, Chromium 143.0.7499.4, complete nine-suite runs:
 All suites passed in both. The .14.12 run printed the same 112 pass results as the .14.10 nine-suite run, including all 68 HTTP results. Two earlier four-worker runs with the first ordering also passed. Preflight passed with 119 Python tests and three optional skips. These are single timings on a local machine; the hosted time is not yet measured.
 
 Still required: a hosted run of this version and author visual review.
+
+## v0.3.03.14 — Research landing page (consolidated)
+
+- Preflight passed with 119 Python tests and three optional skips.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 with four workers in 184.85 s.
+- The owner accepted the page after .14.12 (commit 5469909) on `main`. The hosted log for that run was not supplied, so its timing is not recorded.

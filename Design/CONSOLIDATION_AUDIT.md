@@ -33,3 +33,10 @@ Owner explicitly approved acceptance after the targeted read-only v0.0.11 audit.
 Live desktop (1363 × 936) showed both integrated astronomical scenes, updated square portrait, both suns, readable introduction, credits and no horizontal overflow. Theme persistence Home/Teaching verified; computed placeholder contrast light 6.81:1, dark 9.21:1. Retain v0.0.11 local evidence (31 static tests, 48 offline cases, eight intro contrast samples) and historical v0.0.09 eligibility audit (22/22). Exact narrow live viewports, comprehensive WCAG/physical devices, full canonical tree checksum comparison, individual asset rights and exhaustive bibliographic recency were not independently verified. Scientific figures, content expansion, future portraits, external profile configuration, contact/analytics activation and custom-domain migration deferred. Portrait README statement corrected; RPG naming deferred.
  
 No architecture blockers identified in the targeted review. Owner accepts these limitations. Packaging does not commit, deploy, publish or tag; hosted acceptance evidence applies to v0.0.11, not a new v0.1.00 run. Direct canonical Git fetch failed TLS certificate validation; the full-source package is reconstructed from the retained initial source and cumulative patches through v0.0.11, with known obsolete files removed. It is not a verified byte-identical git archive. The changed-files ZIP is recommended for the existing canonical repository.
+
+## v0.3.03.14 — Research landing page (consolidated)
+
+- Source matched `main` at commit 5469909 file for file before the version change. The `development` branch is gone from GitHub.
+- No generated output, caches, traces or stray archives are in the source. No files need deleting.
+- Six focused Research browser scripts are not run by any workflow: postcard, research acceptance, credit, projects, routes and visual. They are kept for the .15 to .17 postcard and theme-page work; review them at .21.
+- Privacy and rights are unchanged: no private email, no analytics identifier, no contact endpoint, and no scientific figure published.

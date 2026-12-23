@@ -1,40 +1,12 @@
 # Changelog
 
-## v0.3.03.14.12 — Faster browser checks (in development)
-- Run the HTTP suite as one process per screen size and use four workers, keeping every page, theme, screen size and assertion.
-
-## v0.3.03.14.11 — Single-branch release checks (in development)
-- Retire the development branch: uploads go to main, which deploys only after every check passes. Pull request and manual checks remain available.
-- Run the full design, asset fingerprint and image checks on main before the browser suites, so these failures stop the run early.
-
-## v0.3.03.14.10 — Regression reliability (in development)
-- Wait for each image to load before checking its decoding, which resolves the hosted Research failure at 390px without retries or delays.
-- Report the exact image, loading state, dimensions, fallback, viewport and theme on failure; treat dropped local requests and displayed fallback artwork as failures.
-- Check every local image reference and image file before packaging, and make injected browser fixtures handle fingerprinted scripts strictly.
-
-## v0.3.03.14.09 — Research navigation and reader-facing copy (in development)
-- Restore the larger wizard portrait beside the introduction, add persistent section links and a mobile menu, and clarify page and dialog text.
-
-## v0.3.03.14.08 — Layout and asset consistency (in development)
-- Restore shared Research container, inherit tile heading typography, fingerprint built CSS and JS, and enforce layout and asset contracts.
-
-## v0.3.03.14.07 — Shared browser design constraints (in development)
-- Reuse approved target dimensions, viewport matrix and Research grid rules in browser checks; extend static checks to shared navigation, footer and dialog controls. Preserve independent rendered checks and hosted gates.
-
-## v0.3.03.14.06 — Automated design compliance (in development)
-- Add dependency-free CSS and generated Research HTML checks, positive and negative tests, and mandatory shared static preflight validation. Preserve hosted browser gates.
-
-## v0.3.03.14.05 — Design-first validation (in development)
-- Reuse existing design principles, establish initial executable Research constraints and replace obsolete constellation position assertion with approved hierarchy. Preserve hosted gates.
-
-## v0.3.03.14.04 — Research opportunities and supporting exploration (in development)
-- Add a student research starting point and contact action before the optional constellation; group the complete software catalog under its own section. Preserve existing explorer modes and direct links.
-
-## v0.3.03.14.03 — Featured research (in development)
-- Render three independently curated canonical studies inline on Research, with stable paper anchors and text fallback pending figure clearance.
-
-## v0.3.03.14.02 — Direct Research navigation (in development)
-- Replace landing sidebar with six direct theme tiles; preserve leaf sidebars and existing content. Reconcile .14.01 design and conditional acceptance.
+## v0.3.03.14 — Research landing page (in development)
+- Open Research with a short introduction, the wizard portrait, six direct theme tiles and three featured studies readable without opening dialogs.
+- Add research opportunities with a contact action, keep Heart of the Lion as an optional exploration, and group software and resources in one section.
+- Add a persistent section menu on desktop and an accessible "On this page" menu on smaller screens, with reader-facing wording across the site.
+- Check approved layout, typography, target sizes, script versions and image files automatically before packaging and deployment.
+- Fix the image loading race that failed hosted checks, and report full image details on any failure.
+- Release from main alone, with all nine browser suites on four workers.
 
 ## v0.3.03.13.02 — Isolated candidate validation (in development)
 

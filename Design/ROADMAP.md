@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.14.11 retires the development branch and completes the static checks on main. All nine browser suites passed on GitHub for .14.10. v0.3.03.14.12 shortens the browser checks. A hosted run of the latest version and author visual acceptance remain. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.14, the Research landing page, is accepted by the owner and consolidated. Next is v0.3.03.15, the Scientific Postcard. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -18,7 +18,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | Stage | Scope | Ready for review when |
 |---|---|---|
 | v0.3.03.13.03 | Verify the development and PR workflow before UI work | Conditionally accepted: exact source, nine suites, two workers, full promotion gate and no candidate deployment verified. Actual focused rejection, intentional failure isolation, PR validation and branch protection remain mandatory before main promotion. |
-| v0.3.03.14 | Simplify the Research landing page | A compact introduction and six direct theme links precede the existing interactive. No duplicate theme directory. Preserve existing links while moving sections. |
+| v0.3.03.14 | Simplify the Research landing page | **Consolidated December 23, 2026.** A compact introduction and six direct theme links precede the existing interactive. No duplicate theme directory. Preserve existing links while moving sections. |
 | v0.3.03.15 | Build one responsive Scientific Postcard | One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
 | v0.3.03.16 | Integrate figures, simulations and YouTube | Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |

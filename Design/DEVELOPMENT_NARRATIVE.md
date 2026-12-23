@@ -402,3 +402,9 @@ A review found that `main` did not run the generated asset fingerprint and image
 ### v0.3.03.14.12 — Faster browser checks
 
 The HTTP suite took 214 of 277 seconds on GitHub, so extra workers alone could not finish sooner than that. Splitting it by screen size removed that limit. A first ordering ran all four HTTP parts before the footer and responsive suites and took 224 and 205 seconds. Starting the longest suites first reduced this to 176.
+
+## v0.3.03.14 — Research landing page (consolidated)
+
+Combined the twelve planned subreleases into one changelog entry; their details remain in this file and VERIFICATION.md. The owner uploaded .14.12 to `main` (commit 5469909), removed the `development` branch and accepted the page. No interface, content or script changed at consolidation.
+
+The owner also asked to update through minor releases instead of subreleases. Later planned versions therefore ship whole.

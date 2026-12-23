@@ -1,8 +1,8 @@
 # Instant-first development workflow
 
 ## Scope and approval
-- Default to Instant. Divide each release into at least four small, independently verifiable subreleases; subdivide further when needed.
-- Implement only the requested subrelease. If additional capabilities are needed, ask for explicit permission before initiating any agentic handoff. Do not interpret approval of a release as approval of a handoff.
+- Default to Instant. Deliver each planned roadmap version as one complete, verified release (owner decision, December 23, 2026). Do not divide it into nested subreleases unless the owner asks.
+- Implement only the requested release. If additional capabilities are needed, ask for explicit permission before initiating any agentic handoff. Do not interpret approval of a release as approval of a handoff.
 - Preserve prior changes and verify the baseline before editing. Record blockers and unverified checks; never report them as passed.
 
 ## Versioning and delivery
@@ -14,7 +14,7 @@
 - Every successful main-branch push deploys the development preview; official tags and releases require explicit milestone approval. Never change production DNS without approval.
 
 ## Verification gates
-Run the static build, Python regression tests and JavaScript syntax check for each subrelease. Add focused checks for the changed scope. Visual or interaction changes require browser checks on desktop, tablet and mobile before acceptance. Record unavailable checks as pending. Review privacy, asset rights, public repository status and legacy routes at milestones.
+Run the static build, Python regression tests and JavaScript syntax check for each release. Add focused checks for the changed scope. Visual or interaction changes require browser checks on desktop, tablet and mobile before acceptance. Record unavailable checks as pending. Review privacy, asset rights, public repository status and legacy routes at milestones.
 
 A successful push to main automatically publishes a completed X.Y.00 milestone after deployment; owner approval to advance VERSION is the release approval. Minor releases and subreleases deploy only. Manual recovery accepts the exact historical commit SHA and matching milestone VERSION. Verification uses read-only permissions; publication alone receives contents write. The exact verified commit is archived, existing tags are rejected, and only the matching completed changelog section is published. Main-branch deployment is independent of release publication.
 
@@ -105,3 +105,7 @@ After installing this version, delete the branch on GitHub under Branches. All i
 The owner approved four workers in place of two on December 23, 2026. This supersedes earlier two-worker instructions, including the one in .14.11. `ci_browser.py` runs the HTTP suite as four processes, one per screen size, and starts the longest suites first. The nine suites and their assertions are unchanged. Any failed process still fails the gate.
 
 Use `python tests/ci_browser.py --full --workers 1` when checking whether a failure depends on machine load. Manual historical release verification in `release.yml` remains sequential.
+
+## Release cadence (from v0.3.03.15)
+
+Supersedes earlier nested-subrelease instructions. Each planned version, such as v0.3.03.15, is built, checked, documented and packaged once. Its ZIP contains the files changed since the previous planned version. If hosted checks or owner review find a problem, correct it under a five-component version such as v0.3.03.15.01, so two different uploads never share a version. Planned versions keep the development marker until v0.3.03 consolidates. Milestone rules are unchanged.

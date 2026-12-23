@@ -99,3 +99,11 @@ The hosted Research failure was a race in the test, not a damaged image. Image c
 ### v0.3.03.14.12 — Faster browser checks
 
 Implemented with full coverage retained. **Next:** after a successful hosted run and author visual acceptance, consolidate v0.3.03.14, then begin the Scientific Postcard in .15.
+
+## v0.3.03.14 — Research landing page (consolidated)
+
+The owner accepted the Research landing page on December 23, 2026. Subreleases .14.01 to .14.12 are combined under this version. It remains part of v0.3.03, which consolidates after the .21 review, so the changelog heading keeps its development marker.
+
+From .15 on, each planned version is one complete release without nested subreleases; see DEVELOPMENT_WORKFLOW.md.
+
+**Next: v0.3.03.15, the Scientific Postcard.** One full-width article per study, with the overview, main finding and representative figure visible without a dialog. Verify a long title, a text-only study and approved test media, and keep the compact homepage variant. Public figures still need reuse clearance; see FIGURE_ACCEPTANCE.md.
