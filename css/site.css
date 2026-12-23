@@ -519,3 +519,10 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-sidebar nav{align-items:stretch}
 .research-sidebar nav a:focus-visible,.research-sidebar summary:focus-visible{outline:3px solid var(--heading-minor);outline-offset:2px}
 .research-layout .project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+
+/* .11.07: focus and selection must not move constellation selector hit targets. */
+#leo-star-hint{display:grid}
+#leo-star-hint>span{grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+.leo-hint-sizer{display:grid;visibility:hidden;pointer-events:none}
+.leo-hint-sizer>span{grid-area:1/1}
+#leo-selectors button,#leo-selectors button[aria-pressed=true]{border-width:2px;font-weight:600}

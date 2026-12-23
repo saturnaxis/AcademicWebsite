@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.03.11.07 — Stabilize Research selector geometry (in development)
+- Reserve wrapped hint height and keep selector border and font metrics constant; retain selected underline, color and accessible state.
+- Assert exclusive selection, contextual visibility, shared connections and repeated transitions in the existing HTTP gate.
+
 ## v0.3.03.11.06 — Research browser selector hotfix (in development)
 - Locate contextual resources by semantic headings and verify exact links, accessible names and empty-section suppression.
 

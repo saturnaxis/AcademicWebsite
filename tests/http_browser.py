@@ -62,6 +62,35 @@ def check_research(page, base, name, theme):
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
+def verify_leo_selection(controls, ident, data):
+    button=controls.locator(f'[data-leo-select="{ident}"]')
+    expect(button).to_have_attribute('aria-pressed','true')
+    expect(controls.locator('#leo-selectors button[aria-pressed=true]')).to_have_count(1)
+    star=next(s for s in data['stars'] if s['id']==ident)
+    theme=star.get('theme')
+    expect(controls.locator('#leo-detail-title')).to_have_text(button.inner_text())
+    expect(controls.page.locator('.leo-shared[visibility=visible]')).to_have_count(sum(bool(theme) and theme in (e['source'],e['target']) for e in data['shared']))
+    if theme:
+        expect(controls.locator('#leo-topic-content')).to_be_visible()
+    else:
+        expect(controls.locator('#leo-topic-content')).not_to_be_visible()
+
+
+def verify_leo_transitions(controls, data):
+    selectors=controls.locator('#leo-selectors button')
+    geometry=lambda: selectors.evaluate_all("es=>es.map(e=>[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight])")
+    baseline=geometry()
+    ids=selectors.evaluate_all('es=>es.map(e=>e.dataset.leoSelect)')
+    for ident in ids+list(reversed(ids)):
+        button=controls.locator(f'[data-leo-select="{ident}"]')
+        button.focus()
+        assert geometry()==baseline, ('focus shifted selector geometry',ident)
+        button.evaluate("e=>e.blur()")
+        button.click()
+        verify_leo_selection(controls,ident,data)
+        assert geometry()==baseline, ('selection shifted selector geometry',ident)
+
+
 def check_page(page,base,name,width,theme,offline=False):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -133,8 +162,10 @@ def check_page(page,base,name,width,theme,offline=False):
         controls.locator('[data-leo-select="algenubi"]').click()
         expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(sum('habitability-climate' in (e['source'],e['target']) for e in data['shared']))
         controls.locator('[data-leo-select="regulus"]').click()
+        verify_leo_selection(controls,"regulus",data)
         expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(0)
         expect(controls.locator('#leo-topic-content')).not_to_be_visible()
+        verify_leo_transitions(controls,data)
         modes=page.locator('#leo-modes')
         modes.locator('[data-mode="network"]').click()
         expect(page.locator('#leo-alternative')).to_be_visible()

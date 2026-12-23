@@ -44,6 +44,16 @@
     layer.append(halo);
   }
   const hint = document.getElementById("leo-star-hint");
+  // Reserve the tallest wrapped hint without exposing duplicate labels to assistive technology.
+  const hintSizer = document.createElement('span');
+  hintSizer.className = 'leo-hint-sizer';
+  hintSizer.setAttribute('aria-hidden', 'true');
+  const hintText = document.createElement('span');
+  hintText.className = 'leo-hint-text';
+  for (const item of items) {
+    const sample = document.createElement('span'); sample.textContent = item.label; hintSizer.append(sample);
+  }
+  hint.replaceChildren(hintSizer, hintText);
   let selectedTheme = null;
   let selectedLabel = "Heart of the Lion";
   const buttons = new Map();
@@ -94,7 +104,7 @@
     for (const [id, mark] of marks) mark.classList.toggle('leo-selected', id === item.id);
     for (const {edge,line} of sharedLines) line.setAttribute("visibility", item.theme && [edge.source,edge.target].includes(item.theme) ? "visible" : "hidden");
     selectedTheme = item.theme || null;
-    selectedLabel = item.label; hint.textContent = selectedLabel;
+    selectedLabel = item.label; hintText.textContent = selectedLabel;
     title.textContent = item.label;
     text.textContent = item.description + (item.theme ? ` Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : ` Explore the stars to discover connections across my research.`);
     link.hidden = !item.href;
@@ -117,8 +127,8 @@
     // Short star names fit even at the edge; full topic name is shown below.
     attributes(label,{x,y:y-21,'text-anchor':'middle',class:'leo-context-label'});
     label.textContent = item.name;
-    group.addEventListener("pointerenter", () => { hint.textContent = item.label; });
-    group.addEventListener("pointerleave", () => { hint.textContent = selectedLabel; });
+    group.addEventListener("pointerenter", () => { hintText.textContent = item.label; });
+    group.addEventListener("pointerleave", () => { hintText.textContent = selectedLabel; });
     group.append(hit, tip);
     if (item.role !== 'center') group.append(label);
     svg.append(group);
@@ -127,8 +137,8 @@
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = item.label; button.dataset.leoSelect = item.id; button.setAttribute('aria-controls','leo-details');
     button.addEventListener('click', () => select(item));
-    button.addEventListener('focus', () => { group.classList.add('leo-focused'); hint.textContent = item.label; });
-    button.addEventListener('blur', () => { group.classList.remove('leo-focused'); hint.textContent = selectedLabel; });
+    button.addEventListener('focus', () => { group.classList.add('leo-focused'); hintText.textContent = item.label; });
+    button.addEventListener('blur', () => { group.classList.remove('leo-focused'); hintText.textContent = selectedLabel; });
     selectors.append(button); buttons.set(item.id, button);
   }
   select(items.find(s => s.role === 'center'));
