@@ -1,4 +1,5 @@
 """Exercise actual generated homepage postcards in both themes."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 import re
 from playwright.sync_api import sync_playwright, expect
@@ -6,12 +7,12 @@ from browser_support import choose_theme, chromium_options
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
- for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+ for width,height in DESIGN_VIEWPORTS:
   page=b.new_page(viewport={'width':width,'height':height})
   page.route('**/*',lambda route:route.abort())
   page.set_content(re.sub(r'<script defer src="[^"]+"></script>','',(ROOT/'_site/index.html').read_text()))
   page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
-  for theme in ('light','dark'):
+  for theme in THEMES:
    choose_theme(page,theme)
    expect(page.locator('html')).to_have_attribute('data-theme',theme)
    cards=page.locator('#recent-activity article');expect(cards).to_have_count(6)
@@ -19,7 +20,7 @@ with sync_playwright() as p:
    for card in cards.all():
     r=card.bounding_box();assert r['x']>=0 and r['x']+r['width']<=width+.5
     for a in card.locator('a').all():
-     assert a.bounding_box()['height']>=44
+     assert a.bounding_box()['height']>=MIN_TARGET_PX
      a.focus();expect(a).to_be_focused()
    papers=page.locator('#recent-activity .scientific-postcard')
    expect(papers).to_have_count(4)

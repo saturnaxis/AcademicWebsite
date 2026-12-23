@@ -1,5 +1,6 @@
 """Use Playwright-managed Chromium by default; optional explicit local override."""
 import os
+from design_contract import MIN_TARGET_PX
 
 def chromium_options():
     path = os.environ.get('CHROMIUM_PATH')
@@ -123,7 +124,7 @@ def verify_home_artwork(page, theme, *, embedded=False):
 def verify_target(page, target, width, state):
     """Measure a control only in its intended active state, with useful diagnostics."""
     rect = target.bounding_box()
-    assert rect and rect['width'] >= 44 and rect['height'] >= 44 and rect['x'] >= 0 and rect['x'] + rect['width'] <= width + .5, (
+    assert rect and rect['width'] >= MIN_TARGET_PX and rect['height'] >= MIN_TARGET_PX and rect['x'] >= 0 and rect['x'] + rect['width'] <= width + .5, (
         f'{state}: viewport={page.viewport_size}; selector={target}; visible={target.is_visible()}; '
         f'box={rect}; element={target.evaluate("e=>e.outerHTML.slice(0,500)")}')
 
@@ -172,8 +173,8 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
             expect(link).to_have_attribute('href',ident+'/')
             verify_target(page,link,width,'Direct research theme')
         shortcuts=sidebar.get_by_role('navigation',name='Research sections',exact=True).get_by_role('link')
-        expect(shortcuts).to_have_text(['Heart of the Lion','Software and resources'])
-        for link,target in zip(shortcuts.all(),['#research-constellation','#research-resources']):
+        expect(shortcuts).to_have_text(['Featured research','Research opportunities','Heart of the Lion','Software and resources'])
+        for link,target in zip(shortcuts.all(),['#featured-research','#research-opportunities','#research-constellation','#research-resources']):
             expect(link).to_have_attribute('href',target)
             verify_target(page,link,width,'Research section shortcut')
         return

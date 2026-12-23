@@ -1,4 +1,5 @@
 """Verify theme behavior on every page, using offline browser fixtures."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 import re
 from playwright.sync_api import sync_playwright, expect
@@ -9,7 +10,7 @@ with sync_playwright() as p:
  for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=ROOT/'_site'/('index.html' if name=='home' else name+'/index.html')
   html=re.sub(r'<script defer src="[^\"]+"></script>','',path.read_text())
-  for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+  for width,height in DESIGN_VIEWPORTS:
    page=b.new_page(viewport={'width':width,'height':height},color_scheme='dark')
    page.route('**/*',lambda route:route.abort())
    page.set_content(html);page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
@@ -17,7 +18,7 @@ with sync_playwright() as p:
    for theme in ('dark','light'):
     choose_theme(page,theme);expect(page.locator('html')).to_have_attribute('data-theme',theme)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
-    assert select.bounding_box()['height']>=44
+    assert select.bounding_box()['height']>=MIN_TARGET_PX
     if name=='home':
      verify_home_artwork(page, theme)
     page.locator('[data-contact]').first.click();expect(page.locator('#contact-dialog')).to_be_visible();page.keyboard.press('Escape');expect(page.locator('#contact-dialog')).not_to_be_visible()

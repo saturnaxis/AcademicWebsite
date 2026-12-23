@@ -1,4 +1,5 @@
 """Focused offline UNK layout and overlay state regression."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from course_contract import course_groups
@@ -6,8 +7,8 @@ from browser_support import chromium_options, verify_open, verify_closed
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
     browser=p.chromium.launch(**chromium_options())
-    for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
-        for theme in ('light','dark'):
+    for width,height in DESIGN_VIEWPORTS:
+        for theme in THEMES:
             page=browser.new_page(viewport={'width':width,'height':height})
             page.route('**/*',lambda route:route.abort())
             page.set_content((ROOT/'_site/teaching/index.html').read_text())

@@ -4,6 +4,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
 from browser_support import chromium_options, verify_research_navigation
+from design_contract import RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, RESEARCH_BODY_PX, VIEWPORT_WIDTHS, THEMES as DESIGN_THEMES, research_columns
 from playwright.sync_api import sync_playwright,expect
 from bs4 import BeautifulSoup
 import json
@@ -18,19 +19,25 @@ def load(page,route):
 
 with sync_playwright() as p:
     b=p.chromium.launch(**chromium_options())
-    for w in (1440,768,390,320):
+    for w in VIEWPORT_WIDTHS:
         page=b.new_page(viewport={'width':w,'height':900});page.route('**/*',lambda r:r.abort());load(page,'research')
-        for theme in ('light','dark'):
+        for theme in DESIGN_THEMES:
             page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
             page.evaluate('t=>document.documentElement.dataset.theme=t',theme)
-            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==6;assert nav.locator('nav[aria-label="Research sections"] a').count()==2
-            assert nav.bounding_box()['y']<=page.locator('#leo-visualization').bounding_box()['y']
+            nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==RESEARCH_THEME_COUNT;assert nav.locator('nav[aria-label="Research sections"] a').count()==4
+            positions=[page.locator('#'+ident).bounding_box()['y'] for ident in RESEARCH_SECTIONS]
+            assert all(a<b for a,b in zip(positions,positions[1:])),positions
             assert page.locator('.research-layout').bounding_box()['width']>=w*.89
-            assert float(main.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=18
+            assert float(main.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=RESEARCH_BODY_PX
             verify_research_navigation(page,w,THEMES)
+            opportunity=page.locator("#research-opportunities")
+            assert opportunity.bounding_box()["y"]<page.locator("#research-constellation").bounding_box()["y"]
+            from browser_support import verify_target
+            for action in opportunity.locator("a,button").all(): verify_target(page,action,w,"Research opportunity")
+            opener=opportunity.locator("[data-contact]");opener.click();expect(page.locator("#contact-dialog")).to_be_visible();page.keyboard.press("Escape");expect(opener).to_be_focused()
+            assert len(nav.locator('.research-grid').evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))==research_columns(w)
             if w==1440:
                 assert main.bounding_box()['width']>900
-                assert len(nav.locator('.research-grid').evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))==3
             data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)');star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
             cards=page.locator('#leo-topic-content .scientific-postcard');expect(cards).to_have_count(3)
             for c in cards.all():

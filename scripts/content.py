@@ -214,6 +214,18 @@ def research_theme_cards(data):
     return "".join(f'<article id="theme-{escape(r["id"])}"><h3><a href="{escape(r["id"])}/">{escape(r["title"])}</a></h3><p>{escape(r["overview"])}</p></article>' for r in data["research"] if "children" not in r)
 
 
+def featured_research(data, root='../', selection=None):
+    """Independent editorial selection; full inline cards use canonical records."""
+    if selection is None:
+        selection=json.loads((ROOT/'data/research-featured.json').read_text())
+    records={p['id']:p for p in data['publications']}
+    leaves={r['id'] for r in data['research'] if 'children' not in r}
+    check(isinstance(selection,list) and len(selection)==3 and all(isinstance(i,str) for i in selection) and len(set(selection))==3,'Expected three distinct featured studies')
+    check(all(i in records and leaves.intersection(records[i]['themes']) for i in selection),'Featured study must reference a canonical themed publication')
+    cards=''.join(postcard(records[i],root) for i in selection)
+    return '<section id="featured-research" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
+
+
 def research_navigation(data, current=None):
     prefix='../' if current else ''
     items=[]

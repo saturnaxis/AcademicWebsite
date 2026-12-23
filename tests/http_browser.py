@@ -1,4 +1,5 @@
 """Real HTTP regression and offline DOM checks using shared assertions."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -192,7 +193,7 @@ def check_page(page,base,name,width,theme,offline=False):
         # The sidebar remains ordinary navigation; the adjacent glance panel is a
         # progressive enhancement, with complete previews still below the graph.
         assert page.locator('main h1').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')<=52
-        assert page.locator('.research-main').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>=18
+        assert page.locator('.research-main').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>=RESEARCH_BODY_PX
         catalog={p['id']:p for p in PROJECTS.values() if p['category']=='research'}
         assert page.locator('.project-card[data-category=research]').count()==len(catalog)==8
         actions=page.locator('.project-card[data-category=research] a[data-launch]')
@@ -201,11 +202,13 @@ def check_page(page,base,name,width,theme,offline=False):
         for card in page.locator('.project-card[data-category=research]').all():
             expect(card).to_be_visible()
             assert card.bounding_box()['width']<=361, card.bounding_box()
+        from design_contract import RESEARCH_SECTIONS
+        positions=[page.locator('#'+ident).evaluate('e=>e.getBoundingClientRect().top+scrollY') for ident in RESEARCH_SECTIONS]
+        assert all(a<b for a,b in zip(positions,positions[1:])), positions
         glance=page.locator('#leo-glance')
         if width==1440:
             expect(glance).to_be_visible()
             graph=page.locator('#leo-visualization')
-            assert graph.evaluate('e=>e.getBoundingClientRect().top+scrollY')<=700
             assert glance.bounding_box()['x']>=graph.bounding_box()['x']+graph.bounding_box()['width']
             item=next(s for s in data['stars'] if s.get('theme')=='exomoons')
             controls.locator('[data-leo-select="'+item['id']+'"]').click()
@@ -319,7 +322,7 @@ def check_page(page,base,name,width,theme,offline=False):
             expect(page.locator('.project-card:visible')).to_have_count(count)
             expect(page.locator('#result-count')).to_have_text(f'{count} project'+('' if count==1 else 's'))
             expect(button).to_have_attribute('aria-pressed','true')
-            r=button.bounding_box();assert r and r['height']>=44 and r['width']>=44
+            r=button.bounding_box();assert r and r['height']>=MIN_TARGET_PX and r['width']>=MIN_TARGET_PX
         filters.first.click();search=page.locator('#search');search.fill('zz-no-results');expect(page.locator('#empty')).to_be_visible();search.fill('');expect(page.locator('.project-card:visible')).to_have_count(14)
         opener=cards.last.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'cross-listed game');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'cross-listed game')
     if name=='games/':
@@ -327,7 +330,7 @@ def check_page(page,base,name,width,theme,offline=False):
         expect(grid).to_have_count(1)
         expect(grid.locator('.project-card')).to_have_count(3)
         columns=grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-        assert columns==(3 if width>900 else 2 if width>600 else 1),columns
+        assert columns==research_columns(width),columns
         cards=grid.locator('.project-card').all()
         rows={}
         for card in cards:
@@ -371,7 +374,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             start_trace(page)
             try:
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
-                for theme in ('light','dark'):
+                for theme in THEMES:
                     choose_theme(page,theme)
                     for name in (focused_routes(focused, tuple('research/'+i+'/' for i in RESEARCH)) if focused is not None else (*PAGES,*research_cases(width,theme))):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
@@ -405,7 +408,7 @@ def offline_run(viewports=VIEWPORTS):
                 page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
                 if name=='research/':
                     for script in ('js/vendor/d3.min.js','js/leo.js'): page.add_script_tag(content=(ROOT/script).read_text())
-                for theme in ('light','dark'):
+                for theme in THEMES:
                     choose_theme(page,theme)
                     check_page(page,'https://academicwebsite.test/AcademicWebsite/',name,width,theme,offline=True)
                     print('PASS offline',name or 'home',width,theme,flush=True)

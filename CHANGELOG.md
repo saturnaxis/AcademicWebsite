@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.03.14.07 — Shared browser design constraints (in development)
+- Reuse approved target dimensions, viewport matrix and Research grid rules in browser checks; extend static checks to shared navigation, footer and dialog controls. Preserve independent rendered checks and hosted gates.
+
+## v0.3.03.14.06 — Automated design compliance (in development)
+- Add dependency-free CSS and generated Research HTML checks, positive and negative tests, and mandatory shared static preflight validation. Preserve hosted browser gates.
+
+## v0.3.03.14.05 — Design-first validation (in development)
+- Reuse existing design principles, establish initial executable Research constraints and replace obsolete constellation position assertion with approved hierarchy. Preserve hosted gates.
+
+## v0.3.03.14.04 — Research opportunities and supporting exploration (in development)
+- Add a student research starting point and contact action before the optional constellation; group the complete software catalog under its own section. Preserve existing explorer modes and direct links.
+
+## v0.3.03.14.03 — Featured research (in development)
+- Render three independently curated canonical studies inline on Research, with stable paper anchors and text fallback pending figure clearance.
+
 ## v0.3.03.14.02 — Direct Research navigation (in development)
 - Replace landing sidebar with six direct theme tiles; preserve leaf sidebars and existing content. Reconcile .14.01 design and conditional acceptance.
 

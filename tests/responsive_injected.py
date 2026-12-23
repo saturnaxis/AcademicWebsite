@@ -1,4 +1,5 @@
 """Offline Chromium layout and interaction checks with local artwork embedded."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 import base64,re,mimetypes
 from playwright.sync_api import sync_playwright, expect
@@ -22,7 +23,7 @@ with sync_playwright() as p:
   html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
   html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
   css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
-  for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+  for width,height in DESIGN_VIEWPORTS:
    page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    start_trace(page)
    try:
@@ -38,7 +39,7 @@ with sync_playwright() as p:
       opener=page.locator(selector).first
       if not opener.count():continue
       d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog","[data-course-detail]":"#course-dialog"}[selector]);verify_open(page,d,opener,f"{name} {width}x{height} {selector}");r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
-      assert d.locator('.close').bounding_box()['height']>=44
+      assert d.locator('.close').bounding_box()['height']>=MIN_TARGET_PX
       for key in ("Tab", "Shift+Tab"):
        for _ in range(8):
         page.keyboard.press(key);assert d.evaluate("x=>x.contains(document.activeElement)"),(name,width,selector,key)
@@ -46,7 +47,7 @@ with sync_playwright() as p:
       verify_closed(page, d, opener, f"{name} {width}x{height} {selector}")
     if name in ('research','games','teaching/dashboard'):
      links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
-     assert all(x['height']>=44 for x in [link.bounding_box() for link in links.all()])
+     assert all(x['height']>=MIN_TARGET_PX for x in [link.bounding_box() for link in links.all()])
      assert page.locator('.catalog-group h2').count()>0
      page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
      page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0

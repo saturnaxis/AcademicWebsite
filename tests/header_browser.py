@@ -1,4 +1,5 @@
 """Verify theme behavior on every page, using offline browser fixtures."""
+from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 import re
 from playwright.sync_api import sync_playwright, expect
@@ -9,7 +10,7 @@ with sync_playwright() as p:
  for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=ROOT/'_site'/('index.html' if name=='home' else name+'/index.html')
   html=re.sub(r'<script defer src="[^\"]+"></script>','',path.read_text())
-  for width,height in ((1440,900),(768,1024),(390,844),(320,568)):
+  for width,height in DESIGN_VIEWPORTS:
    page=b.new_page(viewport={'width':width,'height':height},color_scheme='dark')
    page.route('**/*',lambda route:route.abort())
    page.set_content(html);page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
@@ -20,7 +21,7 @@ with sync_playwright() as p:
     links=page.locator('.header nav a');assert links.count()==6
     contact=page.locator('.header [data-contact]');brand=page.locator('.brand')
     rects=[x.bounding_box() for x in [brand,contact,select,*links.all()]]
-    assert all(r['width']>=44 and r['height']>=44 and r['x']>=0 and r['x']+r['width']<=width+.5 for r in rects),rects
+    assert all(r['width']>=MIN_TARGET_PX and r['height']>=MIN_TARGET_PX and r['x']>=0 and r['x']+r['width']<=width+.5 for r in rects),rects
     assert (max(r['y'] for r in rects)<min(r['y']+r['height'] for r in rects) if width>1100 else max(r['y']+r['height'] for r in rects[:3])<=min(r['y'] for r in rects[3:])),rects
     assert abs(rects[1]['y']-rects[2]['y'])<1
     assert len(set(round(r['y']) for r in rects[3:]))==(2 if width<=900 else 1)

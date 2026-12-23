@@ -49,6 +49,15 @@ class LayoutTests(unittest.TestCase):
         css=build.read('css/site.css')
         self.assertIn('.research-layout .theme-postcards,#leo-topic-content ul:has(.scientific-postcard){grid-template-columns:repeat(2,minmax(0,1fr))',css)
 
+    def test_research_opportunities_and_supporting_sections(self):
+        html=build.render("research")
+        ids=["featured-research","research-opportunities","research-constellation","research-resources","project-grid"]
+        positions=[html.index(f'id="{ident}"') for ident in ids]
+        self.assertEqual(positions,sorted(positions))
+        self.assertIn('href="https://saturnaxis.github.io/exoplanet-binary/"',html)
+        self.assertIn('data-contact>Contact about research',html)
+        self.assertNotIn("@@BINARY_GUIDE@@",html)
+
     def test_research_sidebar_native_fallback_contract(self):
         """No-JS markup keeps both named nav landmarks inside open details."""
         from html.parser import HTMLParser

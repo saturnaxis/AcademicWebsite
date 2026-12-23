@@ -356,3 +356,21 @@ Owner approved conditional acceptance. Runs 138423470651 and 138761136655: nine 
 
 ## v0.3.03.14.01–.02
 Reconciled reader-first design and replaced landing sidebar with direct canonical theme tiles. Existing theme pages, constellation and catalog remain intact; featured stories are next.
+
+
+### v0.3.03.14.03 — Featured research
+Three editorial IDs in `data/research-featured.json` reference canonical publications: Briseño (moon packing), Patel (tidal survival), Beichman (nearby planetary systems). Full inline postcards and stable `paper-` anchors require no dialog or JavaScript. Existing figure permissions remain unchanged; no unapproved media or new video associations. Full visual redesign remains .15. Hosted acceptance and four infrastructure checks remain pending.
+
+
+### v0.3.03.14.04 — Supporting Research sections
+Research landing order: introduction, six themes, three featured studies, research opportunities, optional Heart of the Lion, complete software catalog. Opportunities use the canonical binary research guide and existing privacy-safe Contact dialog; no claim of funded openings. Existing constellation modes remain intact until .20. Students, Talks and Grants links await their actual routes. Hosted promotion safeguards remain mandatory.
+
+## v0.3.03.14.05 — Design-first validation
+Owner clarified DESIGN_PRINCIPLES.md is the existing authority. Reconstructed .14.04 from uploaded .13.02 and cumulative patch; previous temporary .05 workspace unavailable. Hosted run 138792699296 fails obsolete 700px constellation top assertion; replace with approved section order at all HTTP viewports and share order with targeted layout checks. No website appearance or workflow changes. Automated compliance expansion follows .06; full browser reconciliation follows .07.
+
+### v0.3.03.14.06
+.14.06 introduces dependency-free design compliance using DESIGN_PRINCIPLES.md as authority and the existing executable contract. No website CSS, content or workflows changed. The validator is deliberately not a browser cascade engine.
+
+
+### v0.3.03.14.07
+Reconciled shared browser constraints with existing principles; extended static target checks and corrected Research theme fixture shadowing. No production appearance changes.

@@ -390,3 +390,25 @@ Owner approved conditional acceptance. Runs 138423470651 and 138761136655: nine 
 
 ## v0.3.03.14.02 local candidate
 Static preflight (JS syntax, required media, build, 104 unit tests) passed. Injected Research layout passed at 1440/768/390/320 in both themes (8 cases). Real HTTP focused browser blocked by local Chromium policy (ERR_BLOCKED_BY_ADMINISTRATOR); full nine-suite hosted gate remains mandatory. Landing navigation checks now verify six visible direct links and section shortcuts; leaf disclosure checks unchanged. No workflow changes.
+
+
+### v0.3.03.14.03 — Featured research
+Three editorial IDs in `data/research-featured.json` reference canonical publications: Briseño (moon packing), Patel (tidal survival), Beichman (nearby planetary systems). Full inline postcards and stable `paper-` anchors require no dialog or JavaScript. Existing figure permissions remain unchanged; no unapproved media or new video associations. Full visual redesign remains .15. Hosted acceptance and four infrastructure checks remain pending.
+
+Local verification: 106 unittest tests passed; static build passed. Full hosted nine-suite run not performed.
+
+
+### v0.3.03.14.04 — Supporting sections
+Static preflight passed (JS syntax, required media, build, 107 unittest tests). Injected Research layout passed all eight viewport/theme combinations (1440/768/390/320), including opportunity action target sizes and Contact Escape focus restoration, using system Chromium. Comprehensive hosted nine-suite acceptance and four infrastructure checks remain outstanding.
+
+## v0.3.03.14.05 — Design-first validation
+Hosted run 138792699296 log confirms HTTP assertion failure at the obsolete 700px graph position. Existing Research layout, header, responsive and HTTP assertions inspected for related assumptions; no claim of exhaustive browser audit. Replace absolute position with ordered section geometry. Existing graph interactions remain. Local browser transport experiments from prior session are not recovered or included; hosted real HTTP gate unchanged. Full rendered acceptance remains pending.
+
+Actual local preflight: JavaScript syntax, required media, static build and 107 unit tests passed. No new rendered browser run performed in this documentation/assertion subrelease.
+
+### v0.3.03.14.06
+.14.06: static validator covers declared Research typography, named action dimensions, grid breakpoints, featured layout, canonical links/anchors and section hierarchy. Positive and mutation tests verify acceptance/rejection. Rendered verification and hosted acceptance remain separate.
+
+
+### v0.3.03.14.07
+Static preflight: 112 unit tests passed; local Chromium activity and Research layout each passed eight viewport/theme cases. Research layout theme-name shadowing corrected. All nine suites reviewed; dialog and privacy functional assertions retained. Comprehensive hosted acceptance pending; no genuine HTTP claim from injected tests.

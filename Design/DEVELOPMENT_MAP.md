@@ -59,3 +59,21 @@ Four architecture subreleases consolidated. Next v0.3.02.01: introduction and Le
 
 ## Reader-first Research contract (v0.3.03.14.01–.02)
 This supersedes earlier landing-sidebar, no-featured-studies, two-column full-postcard and dialog-first requirements. See ROADMAP.md. Retain compact portrait, six direct theme links (three columns desktop, two tablet, one narrow phone), leaf sidebars, and 18px reading text. Future three curated inline postcards expose overview, main finding and approved primary figure interpretation without dialogs. Stable publication anchors and at most two activations from Research, excluding scrolling. Canonical records; directly associated video uses explicit click-to-load, no autoplay or unsolicited third-party requests, captions and ordinary links. Missing or unapproved media have text fallbacks. Preserve 44px controls, both themes, no-JS navigation and figure reuse approval. Leo remains available; explorer separation is later work.
+
+
+### v0.3.03.14.03 — Featured research
+Three editorial IDs in `data/research-featured.json` reference canonical publications: Briseño (moon packing), Patel (tidal survival), Beichman (nearby planetary systems). Full inline postcards and stable `paper-` anchors require no dialog or JavaScript. Existing figure permissions remain unchanged; no unapproved media or new video associations. Full visual redesign remains .15. Hosted acceptance and four infrastructure checks remain pending.
+
+
+### v0.3.03.14.04 — Supporting Research sections
+Research landing order: introduction, six themes, three featured studies, research opportunities, optional Heart of the Lion, complete software catalog. Opportunities use the canonical binary research guide and existing privacy-safe Contact dialog; no claim of funded openings. Existing constellation modes remain intact until .20. Students, Talks and Grants links await their actual routes. Hosted promotion safeguards remain mandatory.
+
+## v0.3.03.14.05–.07 — Design-first validation
+.05 inventory and authoritative principles, initial executable Research constraints, correct obsolete 700px assertion; .06 automated source/generated HTML compliance and preflight integration; .07 reconcile remaining browser assertions and complete Research acceptance. Preserve existing hosted gates.
+
+### v0.3.03.14.06
+.14.06 implements bounded static design compliance and negative fixtures; .14.07 remains browser assertion reconciliation and Research acceptance.
+
+
+### v0.3.03.14.07
+Browser assertion reconciliation implemented; hosted Research acceptance remains pending.

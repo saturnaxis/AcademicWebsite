@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Implementation checkpoint:** .14.01 documentation reconciliation and .14.02 landing directory implemented locally; .14.03 featured studies next. Hosted promotion prerequisites remain outstanding.
+**Implementation checkpoint:** .14.01 documentation reconciliation and .14.02 landing directory implemented locally; .14.03 featured studies implemented locally; .14.04 supporting sections next. Hosted promotion prerequisites remain outstanding.
 
 ### Delivery order
 
@@ -286,6 +286,23 @@ The current map above is normative for future Research work; historical conflict
 | .14.02 | Compact introduction and six direct theme links |
 | .14.03 | Three curated featured-study slots and direct access; text fallback until media cleared |
 | .14.04 | Reposition existing constellation and opportunities; defer advanced explorer migration to .20 |
-| .14.05 | Responsive, accessibility and regression review |
+| .14.05 | Existing design principles and initial executable constraints |
+| .14.06 | Automated design compliance and preflight integration |
+| .14.07 | Browser assertion reconciliation and Research acceptance |
 
 Documentation-only patch: no executable files or workflow changes. Hosted evidence applies to .13.02, not a new candidate. Full baseline source unavailable in this session; reconcile this map against other Design documents before .14.02 and run preflight on the applied repository. Public VERSION unchanged pending repository reconciliation.
+
+
+### v0.3.03.14.03 — Featured research
+Three editorial IDs in `data/research-featured.json` reference canonical publications: Briseño (moon packing), Patel (tidal survival), Beichman (nearby planetary systems). Full inline postcards and stable `paper-` anchors require no dialog or JavaScript. Existing figure permissions remain unchanged; no unapproved media or new video associations. Full visual redesign remains .15. Hosted acceptance and four infrastructure checks remain pending.
+
+
+### v0.3.03.14.04 — Supporting Research sections
+Research landing order: introduction, six themes, three featured studies, research opportunities, optional Heart of the Lion, complete software catalog. Opportunities use the canonical binary research guide and existing privacy-safe Contact dialog; no claim of funded openings. Existing constellation modes remain intact until .20. Students, Talks and Grants links await their actual routes. Hosted promotion safeguards remain mandatory.
+
+### v0.3.03.14.06
+.14.06: static CSS/HTML design gate integrated into shared preflight; .14.07: reconcile remaining browser assertions and complete Research acceptance. No changes to promotion requirements.
+
+
+### v0.3.03.14.07
+Next: hosted candidate acceptance of .14.07 before Research landing consolidation; preserve all promotion gates.

@@ -1,0 +1,25 @@
+"""Approved Research landing constraints; authority: Design/DESIGN_PRINCIPLES.md.
+Do not change values to make an implementation pass without author approval.
+"""
+RESEARCH_SECTIONS = ('research-themes', 'featured-research', 'research-opportunities', 'research-constellation', 'research-resources')
+RESEARCH_THEME_COUNT = 6
+FEATURED_COUNT = 3
+MIN_TARGET_PX = 44
+RESEARCH_BODY_PX = 18
+RESEARCH_GRID = ((600, 1), (900, 2), (None, 3))
+VIEWPORTS = ((1440,900),(768,1024),(390,844),(320,568))
+VIEWPORT_WIDTHS = tuple(w for w, _ in VIEWPORTS)
+THEMES = ('light', 'dark')
+
+# Source-level contracts: exact shared selectors, not a CSS rendering engine.
+GRID_SELECTOR = '.research-landing #research-themes .research-grid'
+TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
+                    '.postcard-links a', '.research-sidebar nav a',
+                    '.research-landing #research-themes h3 a',
+                    '.research-landing-shortcuts a', '.research-opportunity-actions a',
+                    '.research-opportunity-actions button')
+
+SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')
+
+def research_columns(width):
+    return next(cols for limit, cols in RESEARCH_GRID if limit is None or width <= limit)

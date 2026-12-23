@@ -24,6 +24,7 @@ def main():
         run_step('JS syntax '+script.name,['node','--check',str(script)])
     run_step('media',[sys.executable,'scripts/media.py','--required'])
     run_step('build',[sys.executable,'scripts/build.py'])
+    run_step('design compliance',[sys.executable,'tests/check_design.py'])
     env=dict(os.environ,ACADEMICWEBSITE_PREBUILT='1')
     run_step('unit tests',[sys.executable,'-m','unittest','discover','-s','tests'],env)
     for path in sorted((ROOT/'assets/media').rglob('*.mp4')):

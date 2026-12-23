@@ -1,5 +1,5 @@
 """Shared, dependency-free focused browser selection contract."""
-VIEWPORTS = ((1440,900),(768,1024),(390,844),(320,568))
+from design_contract import VIEWPORTS
 PAGES = ('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
 
 def focused_viewports(width=None):

@@ -65,3 +65,13 @@ For .13.03, collect successful full development and PR logs, verify a deliberate
 
 ## v0.3.03.13.03 — conditional hosted acceptance
 Owner approved conditional acceptance. Runs 138423470651 and 138761136655: nine suites each, two workers; browser gate 274.90 vs 280.28 s (+1.96%), cumulative 548.05 vs 559.47 s. Candidate exact-source and comprehensive promotion passed; no candidate deployment. Actual focused rejection, intentional failure isolation, PR validation and branch protection evidence remain mandatory before main promotion. No workflow changes authorized.
+
+## Design-first pre-packaging gate (.14.05)
+Supersedes any requirement to run every local browser suite for every small patch. Consult DESIGN_PRINCIPLES.md and relevant component standards before editing; reconcile approved changes with dependent assertions. Run static build, unit tests, JS syntax and applicable design checks before packaging; .14.06 integrates the automated design gate. Run targeted browser checks for rendered or interaction changes where supported; comprehensive local runs when warranted. Report unavailable checks and withhold packages for known unresolved failures. Hosted nine-suite real HTTP verification, exact SHA and promotion gates remain unchanged.
+
+### v0.3.03.14.06
+Run `python scripts/preflight.py` before packaging: the build is followed by `tests/check_design.py` against generated HTML and source CSS, then unit tests. A nonzero design result blocks preflight. No browser dependency is needed. Targeted browser checks remain necessary for affected rendered behavior; all nine hosted suites remain mandatory.
+
+
+### v0.3.03.14.07
+Preflight design compliance mandatory; targeted browser checks when affected. Retain genuine HTTP and all nine hosted suites with two workers.
