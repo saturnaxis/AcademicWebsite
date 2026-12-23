@@ -506,3 +506,15 @@ Still required: a hosted run of this version and author visual review.
 - Screenshots reviewed: Exomoons at 1440px light and 390px dark, Circumstellar planets at 1440px dark, and Solar System dynamics, which has no studies, at 390px light.
 - Not verified: playback, content and captions of the Patel et al. interview, because this environment cannot open YouTube; author review of the video description; and the hosted run.
 - Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .21 script review.
+
+## v0.3.03.18 — Curated stories
+
+- Baseline: commit d2ffd48 on `main`, identical to the .17 package.
+- Preflight passed with 142 Python tests and three optional skips. New tests cover simulations, popup content, action order, new-tab paper links, both citation formats, the author rule, LaTeX accents and invalid citation data.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 (233.71 s, four workers). `tests/postcard_browser.py` also passed. An earlier full run passed before one spacing fix to the compact cards beside Heart of the Lion; the whole set was repeated afterwards.
+- At every checked size and theme the suites open each figure, simulation and citation popup by keyboard, and check that closing it returns to its button. They compare both copied entries with the generated text, and check that the entry is selected when the browser refuses to copy.
+- The private YouTube fixture confirms that nothing contacts YouTube before the popup opens, one request follows without a second click, no autoplay is set, and only the site's origin is sent.
+- Both simulations were played in Chromium outside the suites: nothing downloads before the popup opens, they wait for play, and closing stops them.
+- Citation details: volume, issue, page and date of all ten papers were read from the journals' Crossref records, and the arXiv class of all ten from arXiv. Not compared with an actual ADS or SciX download, because this environment cannot reach either; the identifiers follow the ADS pattern, and only Wagner et al. (2025) was confirmed on another site.
+- Screenshots reviewed: Home, Exomoons and the citation popup at 1440px light and 390px dark, and the landing page's featured studies and Heart of the Lion cards at 1440px light.
+- Not verified: playback, content and captions of the two YouTube videos; author review of the six stories and the simulation descriptions; and the hosted run.

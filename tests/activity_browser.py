@@ -2,9 +2,9 @@
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options, strip_local_scripts, embed_images, verify_story_postcard
-import json
-ROOT=Path(__file__).resolve().parents[1]
+from browser_support import choose_theme, chromium_options, strip_local_scripts, embed_images, verify_citation_popup, verify_story_postcard
+import json, sys
+ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 RECORDS=json.loads((ROOT/'data/publications.json').read_text())
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -41,10 +41,12 @@ with sync_playwright() as p:
    for paper in papers.all():
     expect(paper).to_have_attribute('data-postcard-variant','condensed')
     expect(paper.locator('.postcard-question')).to_have_count(1)
+    expect(paper.locator('.postcard-actions a').first).to_have_text('arXiv')
+    record=next(r for r in RECORDS if r['id']==paper.locator('[data-paper-detail]').get_attribute('data-paper-detail'))
+    verify_citation_popup(page,paper,record)
     opener=paper.locator('[data-paper-detail]'); opener.focus(); opener.press('Enter')
     dialog=page.locator('#paper-dialog'); expect(dialog).to_be_visible()
-    record=next(r for r in RECORDS if r['id']==opener.get_attribute('data-paper-detail'))
-    verify_story_postcard(dialog.locator('.scientific-postcard'),record,figure=record['figure'] is not None)
+    verify_story_postcard(dialog.locator('.scientific-postcard'),record)
     expect(dialog.locator('[data-close]')).to_be_focused()
     page.keyboard.press('Escape'); expect(dialog).not_to_be_visible(); expect(opener).to_be_focused()
    assert page.locator('#recent-activity [id^=paper-]').count()==4

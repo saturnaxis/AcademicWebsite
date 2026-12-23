@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.17, the six theme pages, is implemented and includes the first public video. v0.3.03.16 is on `main` (ffcccfe). Next is v0.3.03.18, curated stories and the landing page. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.18, curated stories and the landing page, is implemented. Ten studies are public and every theme has at least one. Next is v0.3.03.19, wider coverage and scale. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -22,7 +22,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.15 | Build one responsive Scientific Postcard | **Uploaded to `main`.** One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
 | v0.3.03.16 | Integrate figures, simulations and YouTube | **Implemented; four figures public, video tested with private fixtures.** Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
-| v0.3.03.18 | Migrate selected stories and curate the landing page | Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
+| v0.3.03.18 | Migrate selected stories and curate the landing page | **Implemented; six stories await author review.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
 | v0.3.03.19 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
 | v0.3.03.20 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
 | v0.3.03.21 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
@@ -44,8 +44,8 @@ Give each study a stable primary theme URL and publication-ID fragment. An illus
 
 | Starting on Research | Maximum activations, excluding scrolling |
 |---|---|
-| Read a featured overview, finding or available figure | 0 |
-| Activate a featured video or open a theme with readable studies | 1 |
+| Read a featured overview or finding | 0 |
+| Open a featured figure or video, or open a theme with readable studies | 1 |
 | Reach a named study in a theme, open a paper from its inline card or activate its video | 2 for each independent task |
 
 Keep the study index visible or directly actionable on mobile so opening navigation does not consume an extra step. Count access to the video player separately from any play gesture required by the browser.
@@ -56,7 +56,7 @@ Keep the study index visible or directly actionable on mobile so opening navigat
 - Write a 60–90 word overview covering the question, astronomical significance and relevance to the reader. Use the three questions as an editorial checklist. Present a 25–45 word main finding with the study's limitations and uncertainty intact.
 - Show one legible primary figure with a 30–50 word explanation of what to compare and what the comparison reveals. Keep meaningful alternative text, source, figure number and credit visible. Offer enlargement and optional secondary figures. Treat word counts as editorial targets.
 - Use subtle paper borders, theme-aware depth and existing blue/gold hierarchy. On desktop place text and figure side by side within a single wide card. Stack on narrow screens in reading order, with the figure immediately following the overview and finding. Never shrink axes to force a second column.
-- Provide descriptive actions only when available, such as Read paper, Enlarge figure, Watch video, Explore software or Listen. Reserve dialogs for optional detail. The core explanation must remain visible without interaction.
+- Provide descriptive actions only when available, in one action bar: arXiv, Journal, Main figure, YouTube video or Simulation, Software, Audio overview and Cite. Reserve dialogs for optional detail. The core explanation must remain visible without interaction.
 
 ### Media and migration
 
@@ -77,7 +77,7 @@ The owner confirmed CC BY 4.0 reuse of the four selected figures on December 23,
 
 Check Research and all six theme routes at 1440, 768, 390 and 320 CSS pixels in both themes. Verify direct access, readable plots and captions, 44 px controls, keyboard order, Escape and focus restoration, touch, contrast, reduced motion, no-JavaScript links and zero unsolicited video requests. Confirm optional media loads only as needed. Update superseded layout assertions with equivalent reader-task checks. Preserve privacy, Teaching and the full two-worker hosted gate.
 
-Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
+Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, is proposed for v0.3.03.19 ahead of wider coverage; the owner chooses the order. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
 
 ## Historical roadmap and implementation notes
 

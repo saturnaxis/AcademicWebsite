@@ -36,6 +36,13 @@
       "publication": "https://doi.org/10.3847/1538-4357/ae8c33",
       "software": "https://github.com/AlanB2006/Moon-Packing"
     },
+    "arxiv": "2607.14323",
+    "citation": {
+      "volume": 1007,
+      "number": 2,
+      "page": "136",
+      "month": "aug"
+    },
     "projects": [],
     "story": {
       "headline": "How many moons could an Earth-like planet keep?",
@@ -80,6 +87,13 @@
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/ae1b8c"
     },
+    "arxiv": "2511.03625",
+    "citation": {
+      "volume": 171,
+      "number": 1,
+      "page": "11",
+      "month": "jan"
+    },
     "projects": [],
     "story": {
       "headline": "Can planets around the most common stars keep large moons?",
@@ -95,7 +109,6 @@
       "description": "Billy Quarles discusses this study in a series of conversations between journal editors and authors.",
       "start": null,
       "captions": "unconfirmed",
-      "poster": null,
       "review_evidence": "Billy Quarles matched this video to the study on 2026-12-23. Title and channel (AAS) confirmed through YouTube oEmbed; the AAS Journal Author Series listing links the same video to 2026AJ....171...11P.",
       "review_date": "2026-12-23"
     }
@@ -143,6 +156,13 @@
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/ae0741",
       "software": "https://github.com/astrowagner/exomoonsim"
+    },
+    "arxiv": "2509.13513",
+    "citation": {
+      "volume": 991,
+      "number": 2,
+      "page": "L44",
+      "month": "oct"
     },
     "projects": [],
     "story": {
@@ -215,11 +235,287 @@
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/adf53f"
     },
+    "arxiv": "2508.03814",
+    "citation": {
+      "volume": 989,
+      "number": 2,
+      "page": "L22",
+      "month": "aug"
+    },
     "projects": [],
     "story": {
       "headline": "Did Webb see a giant planet around Alpha Centauri A?",
       "overview": "Alpha Centauri A is one of the nearest Sun-like stars, just over four light-years away. Its glare, and the light of its companion star, make any planets very hard to see. The James Webb Space Telescope blocked much of that light with its coronagraph to search for planets and dust. A planet this close would be an exceptional target for detailed study, and would show how worlds can exist beside a second star. It would also be a neighbor in one of the closest planetary systems to Earth.",
       "finding": "Webb recorded a point of light in August 2024 that is consistent with a giant planet. It did not reappear in February or April 2025, possibly because of its orbital motion. More observations are needed to confirm whether it is a planet."
+    }
+  },
+  {
+    "id": "kipping-2022-exomoon-survey",
+    "title": "An exomoon survey of 70 cool giant exoplanets and the new candidate Kepler-1708 b-i",
+    "authors": [
+      "David Kipping",
+      "Steve Bryson",
+      "Chris Burke",
+      "Jessie Christiansen",
+      "Kevin Hardegree-Ullman",
+      "Billy Quarles",
+      "Brad Hansen",
+      "Judit Szulágyi",
+      "Alex Teachey"
+    ],
+    "year": 2022,
+    "type": "Nature Astronomy",
+    "themes": [
+      "exomoons"
+    ],
+    "summary": {
+      "about": "A search of Kepler telescope data looks for moons around 70 giant planets on wide orbits.",
+      "importance": "Moons are common in our Solar System, but moons of planets around other stars are very hard to detect.",
+      "relevance": "Finding them would show whether moon systems like those of Jupiter and Saturn are ordinary."
+    },
+    "result": "One planet, Kepler-1708 b, showed a possible moon signal that remains a disputed candidate.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.1038/s41550-021-01539-1"
+    },
+    "arxiv": "2201.04643",
+    "citation": {
+      "volume": 6,
+      "number": 3,
+      "page": "367-380",
+      "month": "mar"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Could a giant planet beyond our Solar System have a moon?",
+      "overview": "Moons are common in our Solar System, but a moon of a planet around another star is very hard to detect. This study checked 70 giant planets on wide orbits observed by the Kepler telescope, looking for the small extra dimming that a moon would add as it crossed the star. Finding moons would show whether systems like those of Jupiter and Saturn are ordinary, and give us more kinds of worlds to explore.",
+      "finding": "One planet, Kepler-1708 b, showed a signal that a moon about 2.6 times as wide as Earth could explain. It remains a candidate. A later analysis disputed it, the authors defended the signal, and new observations are needed."
+    },
+    "video": {
+      "youtube_id": "Blej3YvveCI",
+      "title": "We Discovered a New Exomoon Candidate!!",
+      "creator": "Cool Worlds",
+      "kind": "explanation",
+      "source": "authors",
+      "description": "David Kipping, who led the study, presents the search and the candidate. The video dates from January 2022, before the later debate about the signal.",
+      "start": null,
+      "captions": "unconfirmed",
+      "review_evidence": "Billy Quarles supplied this video for the study on 2026-12-23. Title and channel confirmed through YouTube oEmbed; the video description links Kipping et al. (2022).",
+      "review_date": "2026-12-23"
+    }
+  },
+  {
+    "id": "quarles-2019-early-solar-system",
+    "title": "Instabilities in the Early Solar System Due to a Self-gravitating Disk",
+    "authors": [
+      "B. Quarles",
+      "N. Kaib"
+    ],
+    "year": 2019,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "solar-system-dynamics"
+    ],
+    "summary": {
+      "about": "Simulations follow the young giant planets and a disk of small icy bodies that pull on one another.",
+      "importance": "The timing of an early upheaval shapes explanations of how the planets reached their present orbits.",
+      "relevance": "The upheaval scattered small bodies across the young Solar System that Earth formed in."
+    },
+    "result": "Pulls among the small bodies usually limit the delay of the upheaval to a few tens of millions of years.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-3881/aafa71"
+    },
+    "arxiv": "1812.08710",
+    "citation": {
+      "volume": 157,
+      "number": 2,
+      "page": "67",
+      "month": "feb"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Did the early Solar System throw out a planet?",
+      "overview": "The giant planets may not have formed where we see them today. Many models describe an early upheaval, when their orbits became unstable and spread apart. This study simulated the planets together with a disk of small icy bodies, and let those bodies pull on one another, which earlier work often left out. The timing matters for our own history, because the upheaval scattered small bodies across the young Solar System and shaped the planetary orbits we live among.",
+      "finding": "Pulls among the small bodies stirred the disk and usually set off the upheaval within a few tens of millions of years. Longer delays needed a wide gap between the planets and the disk. In some simulations, a fifth giant planet was thrown out."
+    },
+    "simulation": {
+      "path": "assets/media/research/early-solar-system.mp4",
+      "poster": "assets/images/simulation-early-solar-system.webp",
+      "title": "Five giant planets become four",
+      "description": "Black circles are giant planets and small dots are icy bodies. Farther right means farther from the Sun, and higher means a more stretched orbit. Near 30 million years, one planet is thrown out and the others spread apart.",
+      "credit": "Quarles & Kaib (2019)",
+      "permission_status": "approved",
+      "modifications": "Reduced to 1280 × 720 and compressed",
+      "review_evidence": "Supplied by Billy Quarles, first author, from the original research page, which places it with this study. The disk edge at 26.197 AU and the loss of one planet near 30 million years match the example run in Figure 9.",
+      "review_date": "2026-12-23"
+    }
+  },
+  {
+    "id": "quarles-2019-obliquity-binaries",
+    "title": "Obliquity Evolution of Circumstellar Planets in Sun-like Stellar Binaries",
+    "authors": [
+      "Billy Quarles",
+      "Gongjie Li",
+      "Jack J. Lissauer"
+    ],
+    "year": 2019,
+    "type": "The Astrophysical Journal",
+    "themes": [
+      "habitability-climate",
+      "stellar-binaries",
+      "circumstellar-planets"
+    ],
+    "summary": {
+      "about": "Simulations track the axial tilt of Earth-like planets that orbit one star of a pair.",
+      "importance": "Large changes in tilt can bring severe climate swings, so tilt matters when judging habitable worlds.",
+      "relevance": "Our Moon helps keep Earth’s tilt steady, but a moon may do the opposite beside a second star."
+    },
+    "result": "A companion star can decide whether tilt stays steady, and a large moon can make it less stable.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-4357/ab46b5"
+    },
+    "arxiv": "1911.08431",
+    "citation": {
+      "volume": 886,
+      "number": 1,
+      "page": "56",
+      "month": "nov"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Would Earth keep steady seasons beside a second star?",
+      "overview": "Earth’s seasons come from the tilt of its axis, and our Moon helps keep that tilt nearly constant. Large changes in tilt can bring severe climate swings. This study asked what would happen to an Earth-like planet that circles one star of a pair, using simulations of Alpha Centauri and of many other Sun-like pairs. Steady seasons help make Earth comfortable, so the answer bears on where similar conditions might be found.",
+      "finding": "A companion star can decide whether the tilt stays steady. In simulations with neighboring planets, the tilt typically varied by less than 2° around Alpha Centauri A. Around Alpha Centauri B, adding a Luna-like moon raised the variation to roughly 30° to 50°."
+    }
+  },
+  {
+    "id": "quarles-2018-circumbinary-stability",
+    "title": "Stability Limits of Circumbinary Planets: Is There a Pile-up in the Kepler CBPs?",
+    "authors": [
+      "B. Quarles",
+      "S. Satyal",
+      "V. Kostov",
+      "N. Kaib",
+      "N. Haghighipour"
+    ],
+    "year": 2018,
+    "type": "The Astrophysical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumbinary-planets"
+    ],
+    "summary": {
+      "about": "About 150 million simulations map how close a planet can orbit a pair of stars.",
+      "importance": "The inner edge of stability helps explain where planets around two stars are found.",
+      "relevance": "These are the real counterparts of fictional worlds with double sunsets."
+    },
+    "result": "The Kepler planets that circle two stars show no strong evidence of crowding at the edge of stability.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/1538-4357/aab264",
+      "software": "https://github.com/saturnaxis/CBP_stability"
+    },
+    "arxiv": "1802.08868",
+    "citation": {
+      "volume": 856,
+      "number": 2,
+      "page": "150",
+      "month": "apr"
+    },
+    "projects": [],
+    "story": {
+      "headline": "How close can a planet orbit two stars at once?",
+      "overview": "Some planets circle two stars together, like the fictional Tatooine with its double sunset. Too close to the pair, the shifting pull of the stars throws a planet off course. Several planets found by the Kepler telescope seemed to sit just outside that danger zone, a possible clue to how they arrived there. This study ran about 150 million simulations to locate the edge precisely, so that newly found systems can be checked against it.",
+      "finding": "The Kepler planets show no strong evidence of crowding near the edge of stability. In five of the nine systems studied, a second planet of equal mass could survive on a closer orbit. That is a possibility, not a detection."
+    }
+  },
+  {
+    "id": "quarles-2017-trappist-1",
+    "title": "Plausible Compositions of the Seven TRAPPIST-1 Planets Using Long-term Dynamical Simulations",
+    "authors": [
+      "B. Quarles",
+      "E. V. Quintana",
+      "E. Lopez",
+      "J. E. Schlieder",
+      "T. Barclay"
+    ],
+    "year": 2017,
+    "type": "The Astrophysical Journal Letters",
+    "themes": [
+      "multiplanet-dynamics"
+    ],
+    "summary": {
+      "about": "Thousands of simulations test which masses let the seven TRAPPIST-1 planets stay in stable orbits.",
+      "importance": "Stable orbits narrow the possible masses, and so what each planet could be made of.",
+      "relevance": "Seven Earth-size planets around one nearby star offer a rare chance to compare worlds like ours."
+    },
+    "result": "Most of the planets are consistent with an Earth-like composition, while planet f is likely rich in water or gas.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/2041-8213/aa74bf"
+    },
+    "arxiv": "1704.02261",
+    "citation": {
+      "volume": 842,
+      "number": 1,
+      "page": "L5",
+      "month": "jun"
+    },
+    "projects": [],
+    "story": {
+      "headline": "What are the seven worlds of TRAPPIST-1 made of?",
+      "overview": "Seven planets about the size of Earth crowd around TRAPPIST-1, a small, cool star about 40 light-years away. In 2017 their masses were poorly known, which left open whether they are mostly rock or hold deep layers of water or gas. This study simulated thousands of possible versions of the system and kept those that stayed stable. Knowing what planets are made of is a first step toward asking which of them could resemble Earth.",
+      "finding": "Six of the seven planets could have compositions like Earth’s. TRAPPIST-1 f seemed too light for bare rock, which suggested a thick layer of water. In 2021, more precise measurements found similar densities for all seven planets."
+    }
+  },
+  {
+    "id": "quarles-2016-alpha-centauri",
+    "title": "Long-term Stability of Planets in the α Centauri System",
+    "authors": [
+      "B. Quarles",
+      "Jack J. Lissauer"
+    ],
+    "year": 2016,
+    "type": "The Astronomical Journal",
+    "themes": [
+      "stellar-binaries",
+      "circumstellar-planets"
+    ],
+    "summary": {
+      "about": "Simulations map where planets could last around the two Sun-like stars of Alpha Centauri.",
+      "importance": "Alpha Centauri is the nearest star system, so it is a natural place to look for planets.",
+      "relevance": "A planet there could see two suns, and the map shows which orbits would last."
+    },
+    "result": "Planets could persist in the habitable zone of either star, but orbits tilted near a right angle are lost quickly.",
+    "figure": null,
+    "links": {
+      "publication": "https://doi.org/10.3847/0004-6256/151/5/111"
+    },
+    "arxiv": "1604.04917",
+    "citation": {
+      "volume": 151,
+      "number": 5,
+      "page": "111",
+      "month": "may"
+    },
+    "projects": [],
+    "story": {
+      "headline": "Where could planets survive around Alpha Centauri?",
+      "overview": "The two Sun-like stars nearest to us, Alpha Centauri A and B, orbit each other. Each one tugs on any planet circling the other, and an orbit that would last around a lone star can stretch until the planet is lost. This study followed tens of thousands of test orbits to map where planets could last. The map tells astronomers where a search of our nearest neighbors could succeed, and where a world with two suns in its sky could last.",
+      "finding": "In the simulations, planets in the habitable zone of either star could persist, even on moderately tilted or stretched orbits. Orbits tilted near a right angle were lost quickly. Planets circling opposite to the stars’ motion had more room."
+    },
+    "simulation": {
+      "path": "assets/media/research/alpha-centauri-tilts.mp4",
+      "poster": "assets/images/simulation-alpha-centauri-tilts.webp",
+      "title": "How tilt changes an orbit around Alpha Centauri A",
+      "description": "Each panel shows an orbit seen from Earth, labeled with its tilt from the orbit of the two stars. The dashed line is the starting orbit and the red line is the current one. At 90°, the orbit stretches until it nearly reaches the star, and that simulation ends.",
+      "credit": "Quarles & Lissauer (2016)",
+      "permission_status": "approved",
+      "modifications": "Four animations cropped, relabeled and combined",
+      "review_evidence": "Supplied by Billy Quarles, first author, from the original research page and matched to this study by Billy Quarles on 2026-12-23. File names give a starting distance of 1.000 AU and tilts of 0, 45, 90 and 180 degrees.",
+      "review_date": "2026-12-23"
     }
   }
 ]

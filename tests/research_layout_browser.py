@@ -40,7 +40,7 @@ with sync_playwright() as p:
             if w==1440:
                 assert main.bounding_box()['width']>900
             data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)');star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
-            cards=page.locator('#leo-topic-content .scientific-postcard');expect(cards).to_have_count(3)
+            cards=page.locator('#leo-topic-content .scientific-postcard');expect(cards).to_have_count(data['counts']['exomoons'])
             for c in cards.all():
                 h=c.locator('.postcard-result :is(h4,h5,h6)').bounding_box();t=c.locator('.postcard-result p').bounding_box();assert 0<=t['y']-h['y']-h['height']<=8
             if w==1440:

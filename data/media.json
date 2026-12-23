@@ -6,5 +6,21 @@
     "poster": "assets/images/unk-lab-poster.webp",
     "source": "Owner-supplied Wix media archive",
     "required": true
+  },
+  "early-solar-system": {
+    "path": "assets/media/research/early-solar-system.mp4",
+    "sha256": "1299d31e2ebd3c0afe442b10d23788305d348182e724110f7fc03dcf3c008c83",
+    "bytes": 9350757,
+    "poster": "assets/images/simulation-early-solar-system.webp",
+    "source": "Owner-supplied Wix media archive: Nice_5pl[26.197].mp4, re-encoded",
+    "required": true
+  },
+  "alpha-centauri-tilts": {
+    "path": "assets/media/research/alpha-centauri-tilts.mp4",
+    "sha256": "adf7870f8bc1603b18f49891a0855c9d7d30f197fe8cde346124869f7474f72d",
+    "bytes": 576212,
+    "poster": "assets/images/simulation-alpha-centauri-tilts.webp",
+    "source": "Owner-supplied Wix media archive: alphaCenA_[1.000,000], [1.000,045], [1.000,090] and [1.000,180].mp4, combined",
+    "required": true
   }
 }

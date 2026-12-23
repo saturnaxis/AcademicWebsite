@@ -38,3 +38,6 @@ SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.fo
 
 def research_columns(width):
     return next(cols for limit, cols in RESEARCH_GRID if limit is None or width <= limit)
+# Every postcard ends with one action bar. Only available actions appear, always in this order.
+POSTCARD_ACTIONS = ('arXiv', 'Journal', 'Main figure', 'YouTube video', 'Simulation', 'Video', 'SciX', 'Software',
+                    'Audio overview', 'Cite', 'Study page', 'View research')

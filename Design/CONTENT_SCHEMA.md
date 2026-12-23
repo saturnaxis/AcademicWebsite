@@ -46,9 +46,14 @@ Acquisition URL and reuse authority may differ. Record license authority URL and
 | `description` | What to watch for |
 | `start` | Start time in seconds, or null |
 | `captions` | `available`, `automatic`, `none` or `unconfirmed`. Unconfirmed captions show no caption statement until a person checks YouTube. |
-| `poster` | Null, or `path`, `credit`, `permission_status` (`approved` only) and `review_evidence` |
 | `review_evidence`, `review_date` | How a person confirmed that the video belongs to this study, and when |
 
 The build checks structure. It cannot confirm that a video exists, belongs to the study or may be used. When any record has a video, the privacy dialog gains one sentence about YouTube.
 
-Simulations stored as local files are not supported yet. Add them in .18 with the first reviewed record; SCIENTIFIC_POSTCARDS.md lists the available files.
+## v0.3.03.18 publication simulation
+`simulation` is an optional publication object for a local, silent video. It requires a `story` and cannot be combined with `video` or `links.video`. The separate `poster` field of YouTube videos was removed in .18, because the player now loads with its popup. All simulation fields are required nonempty strings: `path`, `poster`, `title`, `description`, `credit`, `permission_status` (`approved` only), `modifications`, `review_evidence` and `review_date`. `path` and `poster` must match one required entry in `data/media.json`, which holds the file's size and SHA-256.
+
+## v0.3.03.18 arXiv number and citation
+`arxiv` is an optional publication string such as `2511.03625`, without a version, so the link opens the latest one. `citation` is an optional object with exactly `volume` and `number` (positive integers), `page` (the first page or article number, `L44` for Letters, or a range such as `367-380`) and `month` (`jan` to `dec`, the issue month). It requires a `https://doi.org/` publication link. Every public study currently has both, and the design check requires them.
+
+`scripts/citation.py` builds the ADS identifier and both entries from the record. `type` selects the journal name and macro; add new journals to `JOURNALS` there. Entries assume the arXiv class `astro-ph.EP`, which was checked for all ten papers. A character without a known LaTeX form stops the build; add it to `LATEX`. Do not enter whole entries by hand. These stored values become the fallback when deployments start reading SciX; see PUBLICATION_SYNC.md.

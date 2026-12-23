@@ -8,9 +8,9 @@ class ContentTests(unittest.TestCase):
   self.data['publications']=[self.record]
  def test_valid(self): self.assertEqual(validate(self.data,self.projects),self.data)
  def test_render(self):
-  h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main result',h); self.assertNotIn('Audio overview',h); self.assertNotIn('<figure>',h); self.assertIn('Main result',postcard(self.record,compact=True))
+  h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main result',h); self.assertNotIn('Audio overview',h); self.assertNotIn('data-media',h); self.assertIn('Main result',postcard(self.record,compact=True))
  def test_optional(self):
-  self.record['links']['audio']='https://example.org/audio'; self.record['figure']=self.approved_figure(); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('<figcaption>',h)
+  self.record['links']['audio']='https://example.org/audio'; self.record['figure']=self.approved_figure(); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('Fixture caption',h)
  def approved_figure(self):
   return dict(path='assets/images/kepler16-dark.webp',alt='Fixture alt',caption='Fixture caption',credit='Fixture credit',source_url='https://example.org/paper',source_figure='Figure 2',license='CC-BY-4.0',license_url='https://creativecommons.org/licenses/by/4.0/',permission_status='approved',modifications='None',review_evidence='Synthetic test only',review_date='2026-12-22')
  def test_figure_provenance(self):
@@ -25,18 +25,17 @@ class ContentTests(unittest.TestCase):
  def test_figure_credit(self):
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
   for value in ['CC BY 4.0</a>','href="https://creativecommons.org/licenses/by/4.0/"','href="https://example.org/paper"','Changes: None','Figure 2']: self.assertIn(value,h)
-  for variant in ('condensed','contextual'): self.assertNotIn('<figure>',postcard(self.record,variant=variant))
+  self.assertIn('<noscript><p class="postcard-credit">Figure. Credit: Fixture credit',h)
+  for variant in ('condensed','contextual'): self.assertEqual(postcard(self.record,variant=variant).count('<template data-media="figure"'),1)
   self.record['figure']=None; h=postcard(self.record)
-  self.assertNotIn('<figure>',h); self.assertIn('Fixture result',h)
+  self.assertNotIn('data-media',h); self.assertIn('Fixture result',h)
  def video(self,**changes):
-  return dict(dict(youtube_id='abcDEF_-123',title='Fixture <video>',creator='Fixture creator',kind='simulation',source='authors',description='Fixture description',start=None,captions='available',poster=None,review_evidence='Synthetic test only',review_date='2026-12-23'),**changes)
+  return dict(dict(youtube_id='abcDEF_-123',title='Fixture <video>',creator='Fixture creator',kind='simulation',source='authors',description='Fixture description',start=None,captions='available',review_evidence='Synthetic test only',review_date='2026-12-23'),**changes)
  def test_video_validation(self):
-  poster=dict(path='assets/images/kepler16-dark.webp',credit='Fixture',permission_status='approved',review_evidence='Synthetic test only')
   self.record['story']=self.story()
-  for good in (self.video(),self.video(start=75),self.video(source='publisher',captions='unconfirmed'),self.video(poster=poster)):
+  for good in (self.video(),self.video(start=75),self.video(source='publisher',captions='unconfirmed')):
    self.record['video']=good; self.assertEqual(validate(self.data,self.projects),self.data)
-  bad=[self.video(**{k:v}) for k,v in [('youtube_id','short'),('youtube_id','abc/../?x=1'),('youtube_id',None),('title',' '),('creator',''),('description',''),('kind','advert'),('kind',[]),('source','unknown'),('captions',True),('start',0),('start',True),('start','75'),('review_date','2026-02-30'),('review_evidence',''),('extra','x'),
-   ('poster',{}),('poster',dict(poster,permission_status='pending')),('poster',dict(poster,path='assets/images/missing.webp')),('poster',dict(poster,path='https://i.ytimg.com/vi/x.jpg'))]]+[None,'https://youtu.be/x']
+  bad=[self.video(**{k:v}) for k,v in [('youtube_id','short'),('youtube_id','abc/../?x=1'),('youtube_id',None),('title',' '),('creator',''),('description',''),('kind','advert'),('kind',[]),('source','unknown'),('captions',True),('start',0),('start',True),('start','75'),('review_date','2026-02-30'),('review_evidence',''),('extra','x'),('poster',None)]]+[None,'https://youtu.be/x']
   for value in bad:
    self.record['video']=value
    with self.subTest(value=value),self.assertRaises(ValueError): validate(self.data,self.projects)
@@ -46,29 +45,52 @@ class ContentTests(unittest.TestCase):
   with self.assertRaises(ValueError): validate(self.data,self.projects)
  def test_video_postcard(self):
   self.record['story']=self.story(); self.record['video']=self.video(start=75); self.record['links']['software']='https://github.com/example/code'; h=postcard(self.record)
-  self.assertIn('data-has-video',h); self.assertIn('&lt;video&gt;',h); self.assertIn('watch?v=abcDEF_-123&amp;t=75s',h)
-  for absent in ('<iframe','<img','ytimg','youtube-nocookie','autoplay'): self.assertNotIn(absent,h)
-  self.assertIn('class="video-frame" hidden',h)
-  self.assertLess(h.index('postcard-result'),h.index('postcard-video'))
-  for variant in ('condensed','contextual'): self.assertNotIn('postcard-video',postcard(self.record,variant=variant))
+  self.assertIn('&lt;video&gt;',h); self.assertIn('href="https://www.youtube.com/watch?v=abcDEF_-123&amp;t=75s" data-media-open="video"',h)
+  card,popup=h.split('<template data-media="video"'); popup,bar=popup.split('</template>',1); card+=bar  # Nothing inside a template loads until the reader opens it.
+  for absent in ('<iframe','<img','ytimg','youtube-nocookie'): self.assertNotIn(absent,card)
+  self.assertEqual(popup.count('<iframe'),1); self.assertIn('src="https://www.youtube-nocookie.com/embed/abcDEF_-123?rel=0&amp;start=75"',popup); self.assertNotIn('autoplay',h)
+  for variant in ('condensed','contextual'): self.assertEqual(postcard(self.record,variant=variant).count('<template data-media="video"'),1)
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
-  self.assertIn('data-has-figure',h); self.assertNotIn('data-has-video',h)
-  self.assertLess(h.index('</figure>'),h.index('postcard-video')); self.assertLess(h.index('postcard-video'),h.index('postcard-links'))
+  places=[h.index(x) for x in ('>Journal</a>','>Main figure</a>','>YouTube video</a>','>Software</a>') if x in h]; self.assertEqual(places,sorted(places)); self.assertGreaterEqual(len(places),3)
  def test_unconfirmed_captions_make_no_claim(self):
   from scripts.content import postcard_video
-  self.assertIn('Captions available',postcard_video(self.video()))
-  h=postcard_video(self.video(source='publisher',captions='unconfirmed'))
+  self.assertIn('Captions available',''.join(postcard_video(self.video(),'Fixture')))
+  h=''.join(postcard_video(self.video(source='publisher',captions='unconfirmed'),'Fixture'))
   self.assertIn('Fixture creator · From the journal publisher</p>',h); self.assertNotIn('aptions',h)
  def test_published_videos(self):
   from scripts import build
   records={r['id']:r['video'] for r in json.loads((ROOT/'data/publications.json').read_text()) if 'video' in r}
-  self.assertEqual({k:v['youtube_id'] for k,v in records.items()},{'patel-2026-tidally-torn':'eJvsEVhTSzw'})
-  h=build.render('research/exomoons'); self.assertIn('watch?v=eJvsEVhTSzw',h); self.assertNotIn('<iframe',h)
-  self.assertIn('connect to YouTube only after you load the player',h)
+  self.assertEqual({k:v['youtube_id'] for k,v in records.items()},{'patel-2026-tidally-torn':'eJvsEVhTSzw','kipping-2022-exomoon-survey':'Blej3YvveCI'})
+  h=build.render('research/exomoons'); self.assertIn('watch?v=eJvsEVhTSzw',h)
+  self.assertIn('only when you open one of its videos',h)
+ def test_simulation_validation(self):
+  from scripts.content import load
+  published=next(r for r in json.loads((ROOT/'data/publications.json').read_text()) if r['id']=='quarles-2016-alpha-centauri')['simulation']
+  self.record['story']=self.story(); self.record['simulation']=published; self.assertEqual(validate(self.data,self.projects),self.data)
+  bad=[dict(published,**{k:v}) for k,v in [('path','assets/media/research/missing.mp4'),('path','https://example.org/a.mp4'),('poster','assets/images/portrait.jpg'),('title',''),('credit',None),('permission_status','pending'),('review_date','2026-02-30'),('extra','x')]]+[None,{}]
+  for value in bad:
+   self.record['simulation']=value
+   with self.subTest(value=value),self.assertRaises(ValueError): validate(self.data,self.projects)
+  self.record['simulation']=published; self.record['video']=self.video()
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+  del self.record['video'],self.record['story']
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_published_simulations(self):
+  from scripts import build
+  records={r['id']:r for r in json.loads((ROOT/'data/publications.json').read_text()) if 'simulation' in r}
+  self.assertEqual(set(records),{'quarles-2016-alpha-centauri','quarles-2019-early-solar-system'})
+  for ident,theme in (('quarles-2016-alpha-centauri','circumstellar-planets'),('quarles-2019-early-solar-system','solar-system-dynamics')):
+   s=records[ident]['simulation']; h=build.render('research/'+theme)
+   self.assertNotIn('CC',s['credit']+s['modifications'])  # Both papers predate the AAS open license.
+   for value in ('<video class="media-player" controls playsinline preload="metadata"','>Simulation</a>','src="../../'+s['path']+'"','width="1280" height="720"','No sound'): self.assertIn(value,h)
+   for absent in ('autoplay','<iframe'): self.assertNotIn(absent,h)
+   for variant in ('condensed','contextual'): self.assertEqual(postcard(records[ident],variant=variant).count('<video'),1)
  def test_published_figures(self):
   records=json.loads((ROOT/'data/publications.json').read_text())
+  self.assertEqual(sum(r['figure'] is not None for r in records),4)
   for record in records:
    figure=record['figure']
+   if figure is None: continue
    with self.subTest(record=record['id']):
     self.assertTrue(30<=len(figure['caption'].split())<=50)
     self.assertEqual(figure['license'],'CC-BY-4.0'); self.assertEqual(figure['source_url'],record['links']['publication'])
@@ -89,7 +111,9 @@ class ContentTests(unittest.TestCase):
     self.assertEqual(href,f'../research/{theme}/#paper-{record["id"]}')
     self.assertEqual(theme,next(t for t in record['themes'] if t!='stellar-binaries'))
     self.assertIn(f'id="paper-{record["id"]}"',build.render('research/'+theme))
-    self.assertIn(f'href="{href[3:]}" data-paper-detail="{record["id"]}"',build.render('home'))
+  home=build.render('home'); highlights=[h['target'] for h in json.loads((ROOT/'data/highlights.json').read_text()) if h['kind']=='publications']
+  for record in (r for r in data['publications'] if r['id'] in highlights):
+   self.assertIn(f'href="{study_href(data,record)}" data-paper-detail="{record["id"]}"',home)
   self.assertIsNone(study_href(data,dict(data['publications'][0],themes=['stellar-binaries'])))
  def test_theme_page_order(self):
   from scripts import build
@@ -100,7 +124,10 @@ class ContentTests(unittest.TestCase):
   places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places)); self.assertNotIn('study-filter',h)
   self.assertEqual([t['id'] for t in related_themes(data,'exomoons')],['circumstellar-planets'])
   self.assertEqual(related_themes(data,'solar-system-dynamics'),[])
-  h=build.render('research/solar-system-dynamics')
+  from scripts.content import research_theme_page
+  projects=json.loads((ROOT/'data/projects.json').read_text())
+  h=research_theme_page(dict(data,publications=[]),projects,'solar-system-dynamics')
+  self.assertIn('browse my publications',h)
   for absent in ('Browse studies','Software and projects','Related themes'): self.assertNotIn(absent,h)
  def test_study_filter_threshold(self):
   from scripts.content import browse_studies, STUDY_FILTER_MIN
@@ -138,14 +165,15 @@ class ContentTests(unittest.TestCase):
  def test_story_postcard(self):
   self.record['story']=dict(self.story(),headline='A headline with <markup> to escape here'); self.record['links']['software']='https://github.com/example/code'
   h=postcard(self.record)
-  parts=['postcard-headline','postcard-title','postcard-meta','postcard-authors','postcard-overview','postcard-result','postcard-links']
+  parts=['postcard-headline','postcard-title','postcard-meta','postcard-authors','postcard-overview','postcard-result','postcard-links postcard-actions']
   self.assertEqual([h.count(f'class="{p}"') for p in parts],[1]*len(parts))
   places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places))
   self.assertIn('&lt;markup&gt;',h); self.assertIn('Main finding',h)
-  for absent in ('<figure>','<img','postcard-question','data-has-figure'): self.assertNotIn(absent,h)
+  for absent in ('<figure>','<img','postcard-question','data-media'): self.assertNotIn(absent,h)
   self.record['figure']=self.approved_figure(); h=postcard(self.record,'../')
-  self.assertIn('data-has-figure',h); self.assertIn('href="../assets/images/kepler16-dark.webp"',h)
-  self.assertLess(h.index('postcard-result'),h.index('<figure>'))
+  self.assertIn('href="../assets/images/kepler16-dark.webp" data-media-open="figure"',h)
+  self.assertLess(h.index('<img'),h.index('</template>')); self.assertLess(h.index('</template>'),h.index('postcard-actions'))
+  self.assertTrue(h.endswith('</a></div></article>'))  # The action bar closes the card.
   self.record['figure']['permission_status']='pending'
   with self.assertRaises(ValueError): postcard(self.record)
  def test_story_leaves_compact_cards_unchanged(self):
@@ -242,4 +270,4 @@ class ContentTests(unittest.TestCase):
    self.assertNotIn('@@',h)
   self.assertIn('Worlds Next Door',build.render('research/circumstellar-planets'))
   self.assertNotIn('Worlds Next Door',build.render('research/circumbinary-planets'))
-  self.assertIn('For more work on this topic, browse my publications.',build.render('research/solar-system-dynamics'))
+  for route in routes: self.assertNotIn('For more work on this topic',build.render(route))

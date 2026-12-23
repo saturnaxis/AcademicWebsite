@@ -357,10 +357,10 @@ def embed_images(html, page_path):
     def inline(match):
         path=(page_path.parent/match[2]).resolve()
         return f'{match[1]}="data:{mimetypes.guess_type(path)[0]};base64,{base64.b64encode(path.read_bytes()).decode()}"'
-    return re.sub(r'\b(src|href)="([^":]+/figure-[^":]+\.(?:webp|jpg|png))"',inline,html)
+    return re.sub(r'\b(src)="([^":]+/figure-[^":]+\.(?:webp|jpg|png))"',inline,html)
 
-def verify_story_postcard(card, record, *, figure=False):
-    """Check one rendered in-depth postcard: complete text, reading order, columns and legibility."""
+def verify_story_postcard(card, record):
+    """Check one rendered in-depth postcard: complete text, reading order, columns, legibility and media buttons."""
     from playwright.sync_api import expect
     from design_contract import POSTCARD_COLUMNS_MIN, RESEARCH_BODY_PX
     context=record['id']
@@ -369,57 +369,112 @@ def verify_story_postcard(card, record, *, figure=False):
     expect(card.locator('.postcard-title')).to_have_text(record['title'])
     expect(card.locator('.postcard-overview')).to_have_text(story['overview'])
     expect(card.locator('.postcard-result p')).to_have_text(story['finding'])
-    expect(card.locator('figure')).to_have_count(int(figure))
     for name in ('headline','title','overview','result','links'):
         expect(card.locator('.postcard-'+name)).to_be_visible()
-    if figure:
-        # Layout is measured after the deferred image has loaded; a failed image fails here.
-        card.locator('figure img').scroll_into_view_if_needed()
-        card.page.wait_for_function('i=>i.complete&&i.naturalWidth>0',arg=card.locator('figure img').element_handle())
+    # Media stay out of the card: one button each, and nothing embedded.
+    expect(card.locator('img,figure,iframe,video')).to_have_count(0)
+    labels=[label for label,present in (('Main figure',record['figure']),('YouTube video',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
+    expect(card.locator('a[data-media-open]')).to_have_text(labels)
     state=card.evaluate("""card=>{
       const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}, one=s=>card.querySelector(s), style=getComputedStyle(card);
-      const image=one('.postcard-story figure img');
       return {inner:card.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
-        card:box(card), headline:box(one('.postcard-headline')), title:box(one('.postcard-title')), overview:box(one('.postcard-overview')),
-        finding:box(one('.postcard-result')), video:one('.postcard-video')&&box(one('.postcard-video')),
-        frame:one('.video-frame')&&box(one('.video-frame')), links:box(one('.postcard-links')), figure:one('figure')&&box(one('figure')),
-        overflow:[...card.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>card.getBoundingClientRect().right+1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className||e.tagName),
+        headline:box(one('.postcard-headline')), title:box(one('.postcard-title')), overview:box(one('.postcard-overview')),
+        card:box(card), finding:box(one('.postcard-result')), links:box(one('.postcard-links')),
+        overflow:[...card.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>card.getBoundingClientRect().right+1||e.scrollWidth>e.clientWidth+1&&!['inline','none'].includes(getComputedStyle(e).display)).map(e=>e.className||e.tagName),
         fonts:['.postcard-overview','.postcard-result p'].map(s=>parseFloat(getComputedStyle(one(s)).fontSize)),
-        targets:[...card.querySelectorAll('.postcard-links a,a[data-figure],.video-link a,.video-load')].map(e=>e.getBoundingClientRect().height),
-        image:image&&{natural:image.naturalWidth/image.naturalHeight,shown:image.clientWidth/image.clientHeight,width:image.clientWidth}}}""")
+        targets:[...card.querySelectorAll('.postcard-links a')].map(e=>e.getBoundingClientRect().height)}}""")
     assert not state['overflow'],(context,state)
     assert all(size>=RESEARCH_BODY_PX for size in state['fonts']),(context,state)
     assert state['targets'] and all(height>=MIN_TARGET_PX-.01 for height in state['targets']),(context,state)
     assert state['headline']['b']<=state['title']['t']+1 and state['title']['b']<=state['overview']['t']+1,(context,state)
-    side=state['figure'] if figure else state['video'] or state['finding']
+    assert abs(state['links']['b']-state['card']['b'])<=2 and state['links']['r']-state['links']['l']>=state['card']['r']-state['card']['l']-3,(context,'bar closes the card',state)
     if state['inner']>=POSTCARD_COLUMNS_MIN:
-        assert side['l']>=state['overview']['r'] and abs(side['t']-state['overview']['t'])<=1,(context,'columns',state)
+        assert state['finding']['l']>=state['overview']['r'] and abs(state['finding']['t']-state['overview']['t'])<=1,(context,'columns',state)
     else:
         assert state['finding']['t']>=state['overview']['b']-1 and abs(state['finding']['l']-state['overview']['l'])<=1,(context,'stack',state)
-    video=record.get('video')
-    expect(card.locator('.postcard-video')).to_have_count(int(video is not None))
-    if video:
-        expect(card.locator('.video-load')).to_be_visible()
-        expect(card.locator('.postcard-video')).to_contain_text(video['description'])
-        expect(card.locator('.postcard-video')).to_contain_text(video['creator'])
-        expect(card.locator('.video-note')).to_be_visible()
-        expect(card.locator('iframe')).to_have_count(0)
-        frame=state['frame']
-        assert frame['r']-frame['l']>=200 and frame['b']-frame['t']>=199.9,(context,'player size',frame)
-        if figure: assert state['video']['t']>=max(state['finding']['b'],state['figure']['b'])-1,(context,'video follows story',state)
-        elif state['inner']<POSTCARD_COLUMNS_MIN: assert state['video']['t']>=state['finding']['b']-1,(context,'video last',state)
-        side=max((side,state['video']),key=lambda b:b['b'])
-    if figure:
-        assert state['finding']['t']>=state['overview']['b']-1,(context,'finding follows overview',state)
-        if state['inner']<POSTCARD_COLUMNS_MIN: assert state['figure']['t']>=state['finding']['b']-1,(context,'figure last',state)
-        image=state['image']
-        assert abs(image['shown']/image['natural']-1)<.02,(context,'aspect ratio',image)
-        link=card.locator('a[data-figure]')
-        assert link.get_attribute('href')==card.locator('figure img').get_attribute('src')
-        expect(link).to_contain_text('Enlarge figure')
-        expect(card.locator('figcaption')).to_be_visible()
-    assert state['links']['t']>=max(state['finding']['b'],side['b'])-1,(context,'links last',state)
+    assert state['links']['t']>=max(state['finding']['b'],state['overview']['b'])-1,(context,'links last',state)
     return state['inner']>=POSTCARD_COLUMNS_MIN
+
+def verify_media_popups(page, card, record, *, youtube=False):
+    """Each button opens its own popup, complete and readable; closing it returns to the button and stops the player.
+    youtube=True opens YouTube players too, so the caller must answer or block those requests."""
+    from playwright.sync_api import expect
+    from design_contract import FIGURE_MIN_PX, VIDEO_MIN_PX
+    width=page.viewport_size['width']
+    def finish(dialog, opener, context):
+        box=dialog.bounding_box()
+        assert box['x']>=0 and box['x']+box['width']<=width and dialog.evaluate('d=>d.scrollWidth<=d.clientWidth'),(context,box)
+        assert dialog.locator('.close').bounding_box()['height']>=MIN_TARGET_PX,context
+        page.keyboard.press('Escape'); verify_closed(page,dialog,opener,context)
+    figure=record['figure']
+    if figure:
+        context=record['id']+' figure '+str(width)
+        opener=card.locator('a[data-media-open=figure]'); dialog=page.locator('#figure-dialog')
+        verify_open(page,dialog,opener,context)
+        expect(dialog.get_by_role('heading',level=2)).to_have_text('Figure: '+record['story']['headline'])
+        image=page.locator('#figure-image'); expect(image).to_have_count(1)
+        page.wait_for_function('()=>{const i=document.querySelector("#figure-image");return i.complete&&i.naturalWidth>0}')
+        state=image.evaluate('i=>({shown:i.clientWidth/i.clientHeight,natural:i.naturalWidth/i.naturalHeight,width:i.clientWidth,height:i.clientHeight,alt:i.alt,src:i.src})')
+        assert abs(state['shown']/state['natural']-1)<.02 and state['width']>=FIGURE_MIN_PX and state['alt']==figure['alt'],(context,state)
+        file=opener.evaluate('a=>a.href')
+        assert page.locator('#figure-original').evaluate('a=>a.href')==file and (state['src']==file or state['src'].startswith('data:')),context  # Injected pages embed the image.
+        height=page.viewport_size['height']
+        assert state['height']<=.7*height+1 or state['width']<=FIGURE_MIN_PX+1,(context,'whole figure visible',state)
+        for value in (figure['caption'],'Credit: '+figure['credit'],'Changes: '+figure['modifications']): expect(page.locator('#figure-caption')).to_contain_text(value)
+        expect(page.locator('#figure-caption').get_by_role('link',name=figure['source_figure'])).to_have_attribute('href',figure['source_url'])
+        expect(page.locator('.figure-hint')).to_be_visible(visible=width<850)
+        if width<FIGURE_MIN_PX:
+            page.locator('#figure-viewport').focus(); page.keyboard.press('ArrowRight')
+            page.wait_for_function('()=>document.querySelector("#figure-viewport").scrollLeft>0')
+        finish(dialog,opener,context)
+    media=record.get('simulation') or youtube and record.get('video')
+    if media:
+        context=record['id']+' video '+str(width)
+        opener=card.locator('a[data-media-open=video]'); dialog=page.locator('#video-dialog')
+        verify_open(page,dialog,opener,context)
+        expect(dialog.get_by_role('heading',level=2)).to_contain_text(media['title'])
+        player=dialog.locator('.media-player'); expect(player).to_be_visible(); box=player.bounding_box()
+        assert box['width']>=VIDEO_MIN_PX and box['height']>=VIDEO_MIN_PX-.1 and box['x']+box['width']<=width,(context,box)
+        expect(page.locator('#video-dialog-body')).to_contain_text(media['description'])
+        if 'youtube_id' in media:
+            start=media['start']
+            # The player is already requested: no second button, and no automatic playback.
+            expect(player).to_have_attribute('src',f'https://www.youtube-nocookie.com/embed/{media["youtube_id"]}?rel=0'+(f'&start={start}' if start else ''))
+            expect(player).to_have_attribute('referrerpolicy','strict-origin-when-cross-origin')
+            assert 'autoplay' not in player.get_attribute('allow'),context
+            expect(page.locator('#video-dialog-body')).to_contain_text(media['creator'])
+            expect(dialog.locator('button')).to_have_count(1)
+            assert dialog.get_by_role('link',name='watch on YouTube').get_attribute('href')==opener.get_attribute('href'),context
+        else:
+            state=player.evaluate('v=>({controls:v.controls,autoplay:v.autoplay,paused:v.paused,src:v.src,label:v.getAttribute("aria-label")})')
+            assert state['controls'] and state['paused'] and not state['autoplay'] and state['src']==opener.evaluate('a=>a.href') and state['label']=='Simulation: '+media['title'],(context,state)
+            for value in (media['credit'],'No sound'): expect(page.locator('#video-dialog-body')).to_contain_text(value)
+        finish(dialog,opener,context)
+        expect(page.locator('#video-dialog-body > *')).to_have_count(0)
+
+def verify_citation_popup(page, card, record):
+    """Both entries are complete, selectable and copied exactly, or selected when the browser refuses."""
+    from playwright.sync_api import expect
+    from scripts.citation import aastex, bibtex
+    context=record['id']+' citation '+str(page.viewport_size['width'])
+    opener=card.locator('a[data-media-open=citation]'); dialog=page.locator('#citation-dialog')
+    verify_open(page,dialog,opener,context)
+    expect(dialog.get_by_role('heading',level=2)).to_have_text('Export citation')
+    expect(dialog.locator('#citation-dialog-body > p').first).to_have_text(record['title'])
+    page.evaluate('()=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async t=>{if(window.refuseCopy)throw new Error("refused");window.copied=t}}})}')
+    for label,entry in (('BibTeX',bibtex(record)),('AASTeX',aastex(record))):
+        block=dialog.get_by_role('region',name=label,exact=True); button=dialog.get_by_role('button',name='Copy '+label,exact=True)
+        assert block.text_content()==entry,(context,label)
+        assert button.bounding_box()['height']>=MIN_TARGET_PX,context
+        verify_readable(button); verify_readable(block)
+        page.evaluate('()=>{window.refuseCopy=false;window.copied=null}'); button.click()
+        expect(dialog.get_by_role('status')).to_have_text(label+' entry copied.'); expect(dialog.get_by_role('status')).to_be_in_viewport()
+        assert page.evaluate('window.copied')==entry,(context,label)
+        page.evaluate('()=>{window.refuseCopy=true}'); button.click()
+        expect(dialog.get_by_role('status')).to_contain_text(label+' entry selected.')
+        assert page.evaluate('getSelection().toString()').strip()==entry,(context,label,'selection')
+    assert dialog.evaluate('d=>d.scrollWidth<=d.clientWidth') and dialog.bounding_box()['x']>=0,context
+    page.keyboard.press('Escape'); verify_closed(page,dialog,opener,context)
 
 def verify_readable(locator, minimum=4.5):
     """Text contrast against the nearest painted background."""

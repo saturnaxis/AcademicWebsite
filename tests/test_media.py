@@ -7,7 +7,7 @@ class MediaTests(unittest.TestCase):
     def test_manifest_and_fallback(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in ('data/media.json','assets/images/unk-lab-poster.webp'):
+            for name in ('data/media.json',*(m['poster'] for m in manifest().values())):
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,dest)
             verify(root)
             self.assertIn('Video unavailable',render_unk(root))

@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 from html.parser import HTMLParser
-from design_contract import (GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
+from design_contract import (POSTCARD_ACTIONS, GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
     RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
     CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT,
     POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, VIDEO_MIN_PX, THEME_SECTIONS, STUDY_FILTER_MIN)
@@ -117,12 +117,9 @@ def check_css(css):
     wide = (f'@containerpostcard(min-width:{POSTCARD_COLUMNS_MIN}px)',)
     responsive('.postcard-story', 'grid-template-columns',
                [((), 'minmax(0,1fr)'), (wide, 'minmax(0,3fr)minmax(0,2fr)')])
-    responsive('[data-has-figure] .postcard-story', 'grid-template-columns', [(wide, 'repeat(2,minmax(0,1fr))')])
-    responsive('[data-has-video] .postcard-story', 'grid-template-columns', [(wide, 'repeat(2,minmax(0,1fr))')])
     exact('#figure-image', 'min-width', f'{FIGURE_MIN_PX}px')
-    exact('.video-frame', 'min-height', f'{VIDEO_MIN_PX}px')
+    exact('.media-player', 'min-height', f'{VIDEO_MIN_PX}px')
     exact('.scientific-postcard[data-postcard-story]', 'container', 'postcard/inline-size')
-    exact('.scientific-postcard .postcard-story img', 'max-height', 'none')
     for selector in ('.scientific-postcard .postcard-overview', '.postcard-story .postcard-result p'):
         exact(selector, 'font-size', f'{RESEARCH_BODY_PX/16:g}rem')
     return errors
@@ -193,16 +190,42 @@ def check_html(html, theme_ids, featured_ids):
             order.extend(found[:1])
         require(order==sorted(order),f'{ident}: postcard reading order')
         require(any(classes(n,'postcard-headline') and n[0]=='h3' for n in children),f'{ident}: headline must be the card heading')
-        images=[n for n in children if n[0]=='img' and any(p[0]=='figure' for p in n[2])]; figures=[n for n in children if n[0]=='figure']
-        require(len(images)==len(figures)<=1,f'{ident}: a figure frame needs one image')
         require(not any('data-paper-detail' in n[1] for n in children),f'{ident}: dialog-first control')
     require(any(n[0]=='button' and 'data-contact' in n[1] and within(n,'research-opportunities') and live(n) for n in nodes),'Missing research contact action')
     for n in nodes:
-        if n[0]=='iframe' or n[1].get('src','').startswith(('http:','https:','//')): errors.append(f'Third-party content before a reader request: {n[0]}')
+        if live(n) and n[0]=='iframe' or n[0]!='iframe' and n[1].get('src','').startswith(('http:','https:','//')): errors.append(f'Third-party content before a reader request: {n[0]}')
+    return errors
+
+def check_postcard_media(html):
+    """Cards stay compact: one ordered action bar; figures, videos and citations wait in templates, and nothing autoplays."""
+    errors=[]; nodes=Markup(html).nodes
+    for card in (n for n in nodes if n[0]=='article' and 'scientific-postcard' in n[1].get('class','').split()):
+        inside=[n for n in nodes if any(p is card for p in n[2])]
+        def stored(n): return any(p[0]=='template' and 'data-media' in p[1] for p in n[2])
+        name=card[1].get('id') or card[1].get('data-postcard-variant')
+        if any(n[0] in ('img','figure','iframe','video') and not stored(n) for n in inside): errors.append(f'{name}: media must open in a popup')
+        buttons=[n[1]['data-media-open'] for n in inside if n[0]=='a' and n[1].get('href') and 'data-media-open' in n[1]]
+        templates=[n[1]['data-media'] for n in inside if n[0]=='template' and 'data-media' in n[1]]
+        if buttons!=templates or len(set(buttons))!=len(buttons) or not set(buttons)<={'figure','video','citation'}: errors.append(f'{name}: one button and one popup per figure, video or citation')
+        bars=[n for n in inside if 'postcard-actions' in n[1].get('class','').split()]
+        direct=[n for n in inside if n[2][-1] is card]
+        if len(bars)!=1 or direct[-1] is not bars[0] or bars[0][1].get('role')!='group' or not bars[0][1].get('aria-label'): errors.append(f'{name}: one named action bar must close the card'); continue
+        links=[n for n in inside if n[0]=='a' and n[2][-1] is bars[0]]
+        labels=[re.split(r': | \(opens',n[1].get('aria-label',''))[0] for n in links]
+        order=[POSTCARD_ACTIONS.index(label) if label in POSTCARD_ACTIONS else -1 for label in labels]
+        if -1 in order or order!=sorted(set(order)): errors.append(f'{name}: action order {labels}')
+        if not {'arXiv','Journal','Cite'}<=set(labels): errors.append(f'{name}: arXiv, Journal and Cite are required')
+        if any(n[1].get('target')!='_blank' for n,label in zip(links,labels) if label in ('arXiv','Journal')): errors.append(f'{name}: papers open in a new tab')
+        if 'figure' in buttons and not any('postcard-credit' in n[1].get('class','') and any(p[0]=='noscript' for p in n[2]) for n in inside): errors.append(f'{name}: figure credit without scripting')
+        for tag,attrs,_ in inside:
+            if tag=='iframe' and (not attrs.get('src','').startswith('https://www.youtube-nocookie.com/embed/') or 'autoplay' in attrs.get('src','')+attrs.get('allow','') or attrs.get('referrerpolicy')!='strict-origin-when-cross-origin' or not attrs.get('title')):
+                errors.append(f'{name}: YouTube player privacy or playback')
+            if tag=='video' and ('autoplay' in attrs or 'controls' not in attrs or not attrs.get('poster') or not attrs.get('aria-label') or ':' in attrs.get('src',':')):
+                errors.append(f'{name}: local player must be labeled, reader-started and have a preview')
     return errors
 
 def check_theme_page(html, study_ids):
-    """Theme pages lead with readable studies, each reachable from one index and one shareable address."""
+    """Theme pages lead with readable studies, each reachable from one index and a stable address."""
     nodes=Markup(html).nodes; errors=[]
     def require(ok, message):
         if not ok: errors.append(message)
@@ -214,8 +237,6 @@ def check_theme_page(html, study_ids):
     require(cards==['paper-'+i for i in study_ids],'Study anchors/order')
     index=[n[1].get('href') for n in nodes if n[0]=='a' and any('study-index' in p[1].get('class','').split() for p in n[2])]
     require(index==(['#paper-'+i for i in study_ids] if len(study_ids)>1 else []),'Study index must link to each study in order')
-    for ident in study_ids:
-        require(any(n[0]=='a' and n[1].get('href')=='#paper-'+ident and any(p[1].get('id')=='paper-'+ident for p in n[2]) for n in nodes),f'{ident}: missing shareable link')
     require(('class="study-filter"' in main)==(len(study_ids)>=STUDY_FILTER_MIN),'Study filter threshold')
     return errors
 
@@ -323,6 +344,7 @@ def main():
         errors.extend(f'research/{theme}: {error}' for error in
                       check_theme_page((out/'research'/theme/'index.html').read_text(),[p['id'] for p in papers if theme in p['themes']]))
     errors += check_assets(out)+check_images(out)
+    for path in out.rglob('*.html'): errors.extend(f'{path.relative_to(out)}: {error}' for error in check_postcard_media(path.read_text()))
     for path in [*out.rglob('*.html'), *(out/'js').glob('*.js')]:
         errors.extend(f'{path.relative_to(out)}: {error}' for error in
                       check_copy(path.read_text(), javascript=path.suffix=='.js'))

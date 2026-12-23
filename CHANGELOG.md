@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.03.18 — Curated stories (in development)
+- Add stories for six studies from the original research page, so every research theme now has at least one.
+- Close every postcard with one action bar: the arXiv version, the journal version, the main figure, the video or simulation, software and a citation.
+- Copy a BibTeX or AASTeX entry for any study from its citation popup.
+- Keep postcards compact: figures and videos now open in popups, and the YouTube player loads as its popup opens without playing by itself.
+- Remove the "Link to this study" button; the study list and existing shared links lead to the same place.
+- Play two simulations directly on the site: an early Solar System that loses a planet, and planet orbits around Alpha Centauri A at four tilts.
+- Add David Kipping's video about the exomoon candidate Kepler-1708 b-i, with a note on the later debate.
+- Feature a figure, a simulation and a collaborator's explanation on the Research page.
+
 ## v0.3.03.17 — Theme pages (in development)
 - Open each research theme with its studies, followed by software, guides and related themes.
 - Add a study list that leads straight to each article, and a shareable link for every study.

@@ -5,6 +5,7 @@ from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
 from scripts.publication_merge import scholarly_links, scix_url, research_projection
+from scripts.citation import ARXIV, aastex, bibcode, bibtex, validate_citation
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
  'research': ('id','title','overview'),
@@ -40,8 +41,9 @@ def validate_figure(f, root=ROOT):
 VIDEO_KINDS = {'simulation':'Simulation','explanation':'Explanation','interview':'Interview','coverage':'News coverage'}
 VIDEO_SOURCES = {'authors':'From the study authors','publisher':'From the journal publisher','independent':'Independent source'}
 VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions','unconfirmed':''}
-VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','poster','review_evidence','review_date'}
-POSTER_FIELDS = {'path','credit','permission_status','review_evidence'}
+VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','review_evidence','review_date'}
+
+SIMULATION_FIELDS = {'path','poster','title','description','credit','permission_status','modifications','review_evidence','review_date'}
 
 def validate_review_date(value, label):
     try: check(text(value) and date.fromisoformat(value).isoformat()==value,f'Invalid {label} review date')
@@ -59,11 +61,15 @@ def validate_video(v, root=ROOT):
         check(isinstance(v[key],str) and v[key] in allowed,f'Invalid video {key}')
     check(v['start'] is None or (type(v['start']) is int and 0<v['start']<86400),'Invalid video start time')
     validate_review_date(v['review_date'],'video')
-    poster=v['poster']
-    if poster is not None:
-        check(isinstance(poster,dict) and set(poster)==POSTER_FIELDS and all(text(x) for x in poster.values()),'Invalid video poster')
-        check(poster['permission_status']=='approved','Video poster permission must be approved')
-        validate_image_path(poster['path'],root,'video poster')
+
+def validate_simulation(s, root=ROOT):
+    """One reviewed simulation stored with the site; data/media.json holds its checksum."""
+    check(isinstance(s,dict) and set(s)==SIMULATION_FIELDS and all(text(v) for v in s.values()),'Invalid simulation')
+    check(s['permission_status']=='approved','Simulation permission must be approved')
+    validate_review_date(s['review_date'],'simulation')
+    validate_image_path(s['poster'],root,'simulation poster')
+    entries=json.loads((root/'data/media.json').read_text()).values()
+    check(any(m['path']==s['path'] and m['poster']==s['poster'] and m['required'] is True for m in entries),'Simulation must match a required media record')
 
 # Editorial lengths approved in Design/ROADMAP.md, in words.
 STORY_WORDS = {'headline':(6,14), 'overview':(60,90), 'finding':(25,45)}
@@ -80,7 +86,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','video'} if group=='publications' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','video','simulation','arxiv','citation'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -130,8 +136,15 @@ def validate(data, projects, root=ROOT):
         if 'video' in r:
             check('story' in r and 'video' not in r['links'],f"Publication {r['id']}: a video requires a story and replaces the video link")
             validate_video(r['video'],root)
+        if 'simulation' in r:
+            check('story' in r and 'video' not in r and 'video' not in r['links'],f"Publication {r['id']}: a simulation requires a story and replaces a video")
+            validate_simulation(r['simulation'],root)
         check('bibcode' not in r or scix_url(r['bibcode']) is not None,'Invalid bibcode')
         links=r['links']; check(isinstance(links,dict) and set(links)<= {'publication','software','audio','video'} and all(url(v) for v in links.values()),'Invalid links')
+        check('arxiv' not in r or isinstance(r['arxiv'],str) and ARXIV.fullmatch(r['arxiv']),'Invalid arXiv number')
+        if 'citation' in r:
+            check(links.get('publication','').startswith('https://doi.org/'),'A citation requires a DOI')
+            validate_citation(r['citation'],r); bibtex(r); aastex(r)
     for r in data['highlights']:
         check(r['kind'] in ('publications','resources','projects'),'Invalid highlight kind')
         check(r['target'] in (project_ids if r['kind']=='projects' else ids[r['kind']]),'Invalid highlight target')
@@ -158,8 +171,9 @@ def postcard_authors(authors):
     return ', '.join(formatted)+(', et al.' if len(authors)>4 else '')
 
 
-def scholarly_anchor(label, href):
-    return f'<a href="{escape(href,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label,quote=True)} (opens in new tab)">{escape(label)}</a>'
+def scholarly_anchor(label, href, name='', attributes=''):
+    spoken=f'{label}: {name}' if name else label
+    return f'<a href="{escape(href,quote=True)}"{attributes} target="_blank" rel="noopener noreferrer" aria-label="{escape(spoken,quote=True)} (opens in new tab)">{escape(label)}</a>'
 
 def publication_title(record):
     href=scix_url(record.get('bibcode'))
@@ -182,34 +196,63 @@ def image_size(path):
             at+=2+int.from_bytes(data[at+2:at+4],'big')
     return None  # SVG files carry their own proportions.
 
-def postcard_figure(figure, root=''):
-    """Approved figures only. The enlargement link works without JavaScript."""
+def media_popup(kind, title, link, content, credit=''):
+    """A button-like link and the content its popup shows. The browser requests nothing inside a template.
+    Without scripting the link opens the file or YouTube page, and a noscript credit stays with the card."""
+    e=lambda v:escape(str(v),quote=True)
+    label,href,name=link
+    anchor=f'<a href="{e(href)}" data-media-open="{kind}" aria-label="{e(label)}: {e(name)}">{e(label)}</a>'
+    return anchor,f'<template data-media="{kind}" data-title="{e(title)}">{content}</template>'+(f'<noscript><p class="postcard-credit">{credit}</p></noscript>' if credit else '')
+
+def postcard_figure(figure, name, root=''):
+    """Approved figures only. The caption, credit, license and source travel with the image."""
     validate_figure(figure)
     e=lambda v:escape(str(v),quote=True)
     src=e(root+figure['path'])
-    name=figure['license'].replace('-',' ') if figure['license'].startswith('CC-') else figure['license']
-    license=scholarly_anchor(name,figure['license_url']) if figure['license_url'] else e(name)
+    label=figure['license'].replace('-',' ') if figure['license'].startswith('CC-') else figure['license']
+    license=scholarly_anchor(label,figure['license_url']) if figure['license_url'] else e(label)
     size=image_size(ROOT/figure['path']); reserve=f' width="{size[0]}" height="{size[1]}"' if size else ''
-    return (f'<figure><a href="{src}" data-figure target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: {e(figure["alt"])} (opens in new tab)">'
-            f'<img src="{src}" alt="{e(figure["alt"])}"{reserve} loading="lazy" decoding="async"><span class="postcard-enlarge">Enlarge figure</span></a>'
-            f'<figcaption>{e(figure["caption"])} <span>Credit: {e(figure["credit"])} · {license} · Changes: {e(figure["modifications"])}</span><span>Source: {scholarly_anchor(figure["source_figure"],figure["source_url"])}</span></figcaption></figure>')
+    credit=f'Credit: {e(figure["credit"])} · {license} · Changes: {e(figure["modifications"])}'
+    source=f'Source: {scholarly_anchor(figure["source_figure"],figure["source_url"])}'
+    return media_popup('figure','Figure: '+name,('Main figure',root+figure['path'],name),
+        f'<img src="{src}" alt="{e(figure["alt"])}"{reserve} decoding="async"><div>{e(figure["caption"])} <span>{credit}</span><span>{source}</span></div>',
+        f'Figure. {credit} · {source}')
 
-def postcard_video(video, root='', heading=4):
-    """Request nothing from YouTube until a reader chooses to load the player."""
+def postcard_video(video, name, root=''):
+    """The YouTube player loads when the reader opens the popup, and waits there for play."""
     validate_video(video)
     e=lambda v:escape(str(v),quote=True)
-    watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={video["start"]}s' if video['start'] else '')
-    poster=video['poster']
-    image=f'<img src="{e(root+poster["path"])}" alt="" loading="lazy" decoding="async">' if poster else ''
+    title=f'{VIDEO_KINDS[video["kind"]]}: {video["title"]}'; start=video['start']
+    watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={start}s' if start else '')
+    player='https://www.youtube-nocookie.com/embed/'+video['youtube_id']+'?rel=0'+(f'&start={start}' if start else '')
     captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
-    credit=f' · Preview image: {e(poster["credit"])}' if poster else ''
-    return (f'<div class="postcard-video" data-youtube="{e(video["youtube_id"])}" data-start="{video["start"] or 0}" data-title="{e(video["title"])}">'
-            f'<h{heading}>{VIDEO_KINDS[video["kind"]]}: {e(video["title"])}</h{heading}><p>{e(video["description"])}</p>'
-            f'<div class="video-frame" hidden>{image}<button type="button" class="video-load" aria-label="Load YouTube player: {e(video["title"])}"><span aria-hidden="true">▶</span> Load YouTube player</button></div>'
-            f'<p class="video-note" hidden>YouTube receives data about your visit only after you load the player.</p>'
-            f'<p class="video-status" role="status"></p>'
-            f'<p class="video-source">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}{credit}</p>'
-            f'<p class="video-link"><a href="{e(watch)}" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: {e(video["title"])} (opens in new tab)">Watch on YouTube</a></p></div>')
+    # YouTube rejects players that send no referrer (error 153). Send the site origin only.
+    return media_popup('video',title,('YouTube video',watch,name),
+        f'<iframe class="media-player" src="{e(player)}" title="YouTube video: {e(video["title"])}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        f'<p>{e(video["description"])}</p><p class="media-credit">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}</p>'
+        f'<p>If the player does not appear, {scholarly_anchor("watch on YouTube",watch)}.</p>')
+
+def postcard_simulation(simulation, name, root=''):
+    """A local, silent simulation with the browser's own controls."""
+    validate_simulation(simulation)
+    e=lambda v:escape(str(v),quote=True)
+    title='Simulation: '+simulation['title']; path=root+simulation['path']
+    size=image_size(ROOT/simulation['poster']); reserve=f' width="{size[0]}" height="{size[1]}"' if size else ''
+    credit=f'Credit: {e(simulation["credit"])} · No sound · Changes: {e(simulation["modifications"])}'
+    return media_popup('video',title,('Simulation',path,name),
+        f'<video class="media-player" controls playsinline preload="metadata" poster="{e(root+simulation["poster"])}"{reserve} aria-label="{e(title)}" src="{e(path)}"></video>'
+        f'<p>{e(simulation["description"])}</p><p class="media-credit">{credit}</p>'
+        f'<p>If the player does not appear, {scholarly_anchor("open the video file",path)}.</p>',
+        f'Simulation. {credit}')
+
+def postcard_citation(record, name):
+    """Both entries are ready to copy. Without scripting the link opens the paper's SciX record."""
+    e=lambda v:escape(str(v),quote=True)
+    blocks=''.join(f'<section><h3>{label}</h3><button type="button" data-copy="{label}">Copy {label}</button>'
+                   f'<pre tabindex="0" role="region" aria-label="{label}"><code>{e(entry(record))}</code></pre></section>'
+                   for label,entry in (("BibTeX",bibtex),("AASTeX",aastex)))
+    return media_popup('citation','Export citation',('Cite',scix_url(bibcode(record)),name),
+        f'<p>{e(record["title"])}</p>{blocks}<p class="copy-status" role="status"></p>')
 
 def study_href(data, record, root=''):
     """One shareable address per study: its first leaf theme page and publication ID."""
@@ -218,7 +261,7 @@ def study_href(data, record, root=''):
     return f'{root}research/{theme}/#paper-{record["id"]}' if theme else None
 
 def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True, study=None):
-    """Render a validated publication. Compact cards never include a figure or video.
+    """Render a validated publication. Every variant ends with the same action bar; its popups wait in templates.
     study is the address of the full study; scripting opens compact cards in place.
 
     A record with a reviewed story uses the in-depth layout in its full variant.
@@ -231,25 +274,31 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
     story=r.get('story') if variant=='full' else None
     meta=f'<p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p>'
     authors=f'<p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>'
-    figure=postcard_figure(f,root) if f is not None and variant=='full' else ''
+    name=story['headline'] if story else r['title']
     if story:
-        video=postcard_video(r['video'],root,heading+1) if 'video' in r else ''
-        # A video without a figure takes the prominent place beside the text.
-        media=' data-has-figure' if figure else ' data-has-video' if video else ''
-        parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{media}{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{publication_title(r)}</p>{meta}{authors}'
-               f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div>{figure or video}</div>{video if figure else ""}']
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{publication_title(r)}</p>{meta}{authors}'
+               f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div></div>']
     else:
-        parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}{figure}']
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}']
         if variant=='full':
             for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
         parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
-    links=[scholarly_anchor(label,href) for k,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if (href:=scholarly_links(r).get(k))]
-    if variant!='full':
-        if study: links.append(f'<a href="{e(study)}" data-paper-detail="{e(r["id"])}" aria-label="View research: {e(r["title"])}">View research</a>')
-    elif study:
-        label='Link to this study' if study.startswith('#') else 'Study page'
-        links.append(f'<a href="{e(study)}" aria-label="{label}: {e(story["headline"] if story else r["title"])}">{label}</a>')
-    if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
+    bar=[]; popups=[]; links=scholarly_links(r)
+    def popup(pair): bar.append(pair[0]); popups.append(pair[1])
+    def link(label,href,attributes=''):
+        if href: bar.append(scholarly_anchor(label,href,name,attributes))
+    link('arXiv','https://arxiv.org/abs/'+r['arxiv'] if 'arxiv' in r else None,' data-paper-link')
+    link('Journal',links.get('publication'),' data-paper-link')
+    if f is not None: popup(postcard_figure(f,name,root))
+    if 'video' in r: popup(postcard_video(r['video'],name,root))
+    if 'simulation' in r: popup(postcard_simulation(r['simulation'],name,root))
+    for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')]: link(label,links.get(key))
+    if 'citation' in r: popup(postcard_citation(r,name))
+    if study:
+        label,detail=('Study page','') if variant=='full' else ('View research',f' data-paper-detail="{e(r["id"])}"')
+        bar.append(f'<a href="{e(study)}"{detail} aria-label="{label}: {e(name)}">{label}</a>')
+    parts.extend(popups)
+    if bar: parts.append('<div class="postcard-links postcard-actions" role="group" aria-label="Paper, media and citation">'+''.join(bar)+'</div>')
     return ''.join(parts)+'</article>'
 
 
@@ -353,10 +402,10 @@ def browse_studies(papers, root='../../'):
     index=f'<nav class="study-index" aria-label="Studies on this page"><ul>{items}</ul></nav>' if len(papers)>1 else ''
     controls=''
     if len(papers)>=STUDY_FILTER_MIN:
-        videos=sum('video' in p for p in papers)
+        videos=sum('video' in p or 'simulation' in p for p in papers)
         video='<label class="study-video"><input type="checkbox" id="study-video"> Has video</label>' if 0<videos<len(papers) else ''
         controls=f'<div class="study-filter" role="search" aria-label="Studies on this page" hidden><label for="study-search">Search titles and authors</label><input type="search" id="study-search">{video}<p id="study-count" role="status"></p></div>'
-    cards=''.join(postcard(p,root,study='#paper-'+p['id']) for p in papers)
+    cards=''.join(postcard(p,root) for p in papers)
     return f'<h2 id="studies">Browse studies</h2>{controls}{index}<div class="theme-postcards">{cards}</div>'
 
 def related_themes(data, theme_id):

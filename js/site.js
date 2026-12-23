@@ -65,22 +65,25 @@ $$('.category[data-category]').forEach(b=>b.addEventListener('click',()=>choose(
 $$('[data-go-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.goCategory)));
 $('#search')?.addEventListener('input',()=>filter(active));
 const dialogOpeners=new WeakMap();
+// A popup may open from the page, or from a control inside the details dialog that is already open.
+const aboveOpenDialogs=opener=>$$('dialog[open]').every(dialog=>dialog.contains(opener));
 function restoreDialogFocus(dialog){
   const opener=dialogOpeners.get(dialog);
   dialogOpeners.delete(dialog);
-  if(!dialog.open && !document.querySelector('dialog[open]') && opener?.isConnected)opener.focus({preventScroll:true});
+  if(!dialog.open && opener?.isConnected && aboveOpenDialogs(opener))opener.focus({preventScroll:true});
 }
 function closeDialog(dialog){
   if(!dialog.open)return;
   dialog.close();
-  dialog.querySelectorAll('.postcard-video').forEach(resetVideo); // Closing the dialog also stops playback.
+  if(dialog.id==='video-dialog')$('#video-dialog-body').replaceChildren(); // Removing the player stops playback.
   restoreDialogFocus(dialog);
 }
 function openDialog(dialog, opener=document.activeElement){
-  if(dialog.open || document.querySelector('dialog[open]'))return;
+  if(dialog.open || !aboveOpenDialogs(opener))return false;
   dialogOpeners.set(dialog,opener);
   dialog.showModal();
   dialog.querySelector('[data-close]').focus({preventScroll:true});
+  return true;
 }
 $$('dialog').forEach(d=>{
   d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d);});
@@ -106,50 +109,40 @@ document.addEventListener('click',event=>{
   if(!template)return;
   event.preventDefault();
   $('#paper-dialog-body').replaceChildren(template.content.cloneNode(true));
-  enableVideos($('#paper-dialog-body'));
   openDialog($('#paper-dialog'),button);
 });
-// Enlarge a figure in place. Without scripting, or from inside a dialog, the ordinary link opens the file.
+// Figures, videos and citations open in a popup. Their content is requested only now, and YouTube waits for play.
 document.addEventListener('click',event=>{
-  const link=event.target.closest('a[data-figure]');
-  if(!link || event.defaultPrevented || !plainClick(event))return;
-  const source=link.querySelector('img');
-  if(document.querySelector('dialog[open]') || !source.complete || !source.naturalWidth)return;
+  const link=event.target.closest('a[data-media-open]');
+  if(!link || !plainClick(event))return;
+  const kind=link.dataset.mediaOpen, dialog=$(`#${kind}-dialog`);
+  const template=link.closest('.scientific-postcard').querySelector(`template[data-media="${kind}"]`);
+  if(!template)return;
   event.preventDefault();
-  const image=$('#figure-image');
-  image.src=source.src;image.alt=source.alt;
-  $('#figure-caption').replaceChildren(...link.parentElement.querySelector('figcaption').cloneNode(true).childNodes);
-  $('#figure-original').href=link.href;
-  openDialog($('#figure-dialog'),link);
+  if(!openDialog(dialog,link))return;
+  const content=document.importNode(template.content,true);
+  $(`#${kind}-dialog-title`).textContent=template.dataset.title;
+  if(kind!=='figure'){$(`#${kind}-dialog-body`).replaceChildren(content);return;}
+  const image=content.querySelector('img');
+  image.id='figure-image';
+  image.style.setProperty('--ratio',image.getAttribute('width')/image.getAttribute('height')); // Fit the window height.
+  $('#figure-viewport').replaceChildren(image);
   $('#figure-viewport').scrollTo(0,0);
+  $('#figure-caption').replaceChildren(...content.querySelector('div').childNodes);
+  $('#figure-original').href=link.href;
 });
-// YouTube is contacted only from the reader's own request for the player.
-function enableVideos(scope=document){
-  scope.querySelectorAll('.video-frame,.video-note').forEach(node=>{node.hidden=false;});
-}
-function resetVideo(card){
-  const player=card.querySelector('iframe');
-  if(!player)return;
-  player.remove();
-  card.querySelector('.video-load').hidden=false;
-  card.querySelector('.video-status').textContent='';
-}
-enableVideos();
-document.addEventListener('click',event=>{
-  const button=event.target.closest('.video-load');
+// Copy an entry; if the browser refuses, select it so that one keystroke copies it.
+$('#citation-dialog').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-copy]');
   if(!button)return;
-  const card=button.closest('.postcard-video'), player=document.createElement('iframe');
-  const start=Number(card.dataset.start);
-  player.title='YouTube video: '+card.dataset.title;
-  player.allow='encrypted-media; fullscreen; picture-in-picture';
-  player.allowFullscreen=true;
-  // YouTube rejects players that send no referrer (error 153). Send the site origin only.
-  player.referrerPolicy='strict-origin-when-cross-origin';
-  player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(card.dataset.youtube)+'?rel=0'+(start?'&start='+start:'');
-  button.hidden=true;
-  button.parentElement.append(player);
-  card.querySelector('.video-status').textContent='Player requested. If it does not appear, use the YouTube link below.';
-  player.focus();
+  const entry=button.parentElement.querySelector('pre'), status=$('#citation-dialog .copy-status');
+  try{
+    await navigator.clipboard.writeText(entry.textContent);
+    status.textContent=button.dataset.copy+' entry copied.';
+  }catch{
+    getSelection().selectAllChildren(entry);
+    status.textContent=button.dataset.copy+' entry selected. Press Ctrl+C or Command+C to copy it.';
+  }
 });
 $$('[data-course-detail]').forEach(button=>button.addEventListener('click',()=>{
   const dialog=$('#course-dialog'), template=document.getElementById('course-detail-'+button.dataset.courseDetail);
@@ -390,7 +383,7 @@ document.addEventListener('keydown',event=>{
     let shown = 0;
     cards.forEach(card => {
       const content = text(card);
-      card.hidden = !words.every(word => content.includes(word)) || Boolean(video?.checked && !card.querySelector('.postcard-video'));
+      card.hidden = !words.every(word => content.includes(word)) || Boolean(video?.checked && !card.querySelector('[data-media-open=video]'));
       const entry = document.querySelector('.study-index a[href="#' + card.id + '"]');
       if (entry) entry.parentElement.hidden = card.hidden;
       shown += Number(!card.hidden);

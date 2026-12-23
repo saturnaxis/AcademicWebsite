@@ -7,7 +7,7 @@ from browser_support import chromium_options, verify_closed, verify_open, start_
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 sys.path.insert(0,str(ROOT))
-from postcard_fixtures import check_layouts, check_enlargement, check_video_request, check_dialog_video, check_without_script
+from postcard_fixtures import check_layouts, check_nested_popups, check_popups, check_without_script
 def inline(markup):
  return re.sub(r'(src|href)="\.\./(assets/[^"]+)"',lambda m:m[1]+'="'+uri(ROOT/m[2])+'"',markup)
 def uri(path):
@@ -60,8 +60,8 @@ with sync_playwright() as p:
      page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")
     if name=='research':
      requests=[];page.on('request',lambda r:requests.append(r.url))
-     check_layouts(page,width,inline);check_enlargement(page,width);check_video_request(page,requests,width);check_dialog_video(page,requests)
-     if width==390: check_without_script(b,html,css,inline)
+     check_layouts(page,width,inline);check_popups(page,requests,width);check_nested_popups(page)
+     if width==390: check_without_script(b,html,css)
     assert not errors,errors
    except BaseException:
     finish_trace(page,f"responsive-{name}-{width}-{height}",True);raise

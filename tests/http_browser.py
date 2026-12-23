@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_study_index, verify_readable, strip_local_scripts
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -40,6 +40,7 @@ def check_research(page, base, name, theme):
     verify_research_navigation(page,page.viewport_size['width'],[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
     main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
     from scripts.content import related_themes
+    from scripts.citation import bibcode
     from scripts.publication_merge import scholarly_links, scix_url
     papers=[p for p in PAPERS if ident in p['themes']]
     data=dict(research=json.loads((ROOT/'data/research.json').read_text()),publications=PAPERS)
@@ -49,8 +50,11 @@ def check_research(page, base, name, theme):
     expected=[]
     for p in papers:
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
-        expected.extend((label,scholarly_links(p)[key]) for key,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if key in scholarly_links(p))
-        expected.append(('Link to this study','#paper-'+p['id']))
+        expected.extend((('arXiv','https://arxiv.org/abs/'+p['arxiv']),('Journal',p['links']['publication'])))
+        for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube video','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
+            if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
+        expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')] if key in scholarly_links(p))
+        expected.append(('Cite',scix_url(bibcode(p))))
     for key in ('projects','references'):
         expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
     actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards .postcard-title a, .theme-postcards .postcard-links a').all()]
@@ -67,7 +71,7 @@ def check_research(page, base, name, theme):
         for paper in papers:
             card=main.locator('#paper-'+paper['id'])
             assert abs(card.bounding_box()['width']-grid.bounding_box()['width'])<=1,(ident,paper['id'],'full width')
-            verify_story_postcard(card,paper,figure=paper['figure'] is not None)
+            verify_story_postcard(card,paper); verify_media_popups(page,card,paper); verify_citation_popup(page,card,paper)
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('For more work on this topic, browse my publications.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← All research themes','research/'),('View publications','publications/')]:
@@ -79,6 +83,11 @@ def check_research(page, base, name, theme):
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+    def copyfile(self,source,outputfile):
+        # Closing a popup stops the simulation download part way; that is the expected behavior.
+        try: super().copyfile(source,outputfile)
+        except (ConnectionResetError,BrokenPipeError):
+            if not self.path.endswith('.mp4'): raise
 
 def verify_leo_selection(controls, ident, data):
     button=controls.locator(f'[data-leo-select="{ident}"]')
@@ -220,7 +229,7 @@ def check_page(page,base,name,width,theme,offline=False):
         assert all(a<b for a,b in zip(positions,positions[1:])), positions
         featured=json.loads((ROOT/'data/research-featured.json').read_text())
         for paper in (next(p for p in PAPERS if p['id']==i) for i in featured):
-            columns=verify_story_postcard(page.locator('#paper-'+paper['id']),paper,figure=paper['figure'] is not None)
+            columns=verify_story_postcard(page.locator('#paper-'+paper['id']),paper)
             if width in (1440,390,320): assert columns==(width==1440),(paper['id'],width,'columns')
         glance=page.locator('#leo-glance')
         if width==1440:
@@ -487,11 +496,12 @@ def check_player_referrer(browser,base,width,height):
     context.route('**/*',route)
     try:
         page.goto(base+'research/',wait_until='load')
-        insert(page,postcard(next(r for r in records() if r['id']=='fixture-video-poster'),'../'))
-        page.evaluate('()=>enableVideos()')
+        record=next(r for r in records() if r['id']=='fixture-video-only')
+        insert(page,postcard(record,'../'))
         assert not external,external
-        page.locator('#paper-fixture-video-poster .video-load').click()
-        expect(page.frame_locator('#paper-fixture-video-poster iframe').get_by_text('Fixture player')).to_be_visible()
+        # One activation opens the popup and requests the player.
+        page.locator('#paper-fixture-video-only a[data-media-open=video]').click()
+        expect(page.frame_locator('#video-dialog iframe').get_by_text('Fixture player')).to_be_visible()
         assert external==[(PLAYER,base.split('AcademicWebsite')[0])],external
         print('PASS video player request and referrer',width,flush=True)
     finally: context.close()

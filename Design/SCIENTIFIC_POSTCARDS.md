@@ -148,3 +148,19 @@ The video component is tested with private fixtures in `tests/postcard_fixtures.
 **Kipping video.** The owner supplied https://www.youtube.com/watch?v=Blej3YvveCI: "We Discovered a New Exomoon Candidate!!", Cool Worlds, January 13, 2022, 29:16, presented by David Kipping. Its description links Kipping et al. (2022), "An Exomoon Survey of 70 Cool Giant Exoplanets and the New Candidate Kepler-1708 b-i" (2022NatAs...6..367K). Use `kind` `explanation` and `source` `authors` in .18. Check caption availability on YouTube first, and present the moon as a candidate.
 
 **Rights for the two older simulations.** Both papers predate the CC BY 4.0 policy of October 2021. [AAS Journals](https://journals.aas.org/article-charges-and-copyright) leave control of reproduction with the original authors, and the owner is the first author of both. Record the owner's approval and the citation; do not label these files CC BY 4.0.
+
+## v0.3.03.18 — Stories from the original research page
+Facts come from the papers themselves (arXiv versions), and titles, authors, journals and DOIs from Crossref. Stories await author review.
+
+| Study | Main support | Media |
+|---|---|---|
+| Kipping et al. (2022) | [arXiv 2201.04643](https://arxiv.org/abs/2201.04643): 70 planets, one candidate, about 2.6 Earth radii. Disputed by [Heller & Hippke (2024)](https://ui.adsabs.harvard.edu/abs/2024NatAs...8..193H/abstract); defended in [arXiv 2401.10333](https://arxiv.org/abs/2401.10333) | Cool Worlds video, captions unconfirmed |
+| Quarles & Kaib (2019) | [arXiv 1812.08710](https://arxiv.org/abs/1812.08710): delays limited to a few tens of millions of years; 8 of 32 five-planet runs lost an ice giant within 50 million years | `early-solar-system.mp4`, which matches the example run in Figure 9 |
+| Quarles, Li & Lissauer (2019) | [arXiv 1911.08431](https://arxiv.org/abs/1911.08431): median variation 1.43° around alpha Centauri A with three neighboring planets; roughly 30° to 50° around B with a Luna-like moon | None |
+| Quarles et al. (2018) | [arXiv 1802.08868](https://arxiv.org/abs/1802.08868): about 150 million simulations; no strong evidence for a pile-up; room for an interior planet in five of nine systems | None |
+| Quarles et al. (2017) | [arXiv 1704.02261](https://arxiv.org/abs/1704.02261): 18,527 simulations; planet f likely rich in volatiles. The 2021 sentence rests on [Agol et al.](https://arxiv.org/abs/2010.01074) | None |
+| Quarles & Lissauer (2016) | [arXiv 1604.04917](https://arxiv.org/abs/1604.04917): habitable-zone orbits persist; broad instability at 75° to 105°; larger retrograde region | `alpha-centauri-tilts.mp4` |
+
+**Prepared files.** `early-solar-system.mp4` is the full 68 s original at 1280 × 720, 9.4 MB instead of 35.6 MB, and decodes without errors. `alpha-centauri-tilts.mp4` places the four original clips side by side in step, crops empty space and replaces the small tilt labels with larger ones. The 90° original ends at 77.5 stellar orbits, so its last frame stays on screen while the others run to 100. No orbit was redrawn. Older figures from the original page stay unpublished until their reuse is approved.
+
+**Citation details.** Volume, issue, page and issue month come from each journal's Crossref record, read on December 23, 2026. The formats follow the [ADS export help](https://ui.adsabs.harvard.edu/help/actions/export): all authors in BibTeX, and in AASTeX all authors up to five, otherwise the first three and "et al." Two differences from an ADS download are deliberate: the keywords and the ADS credit note are omitted. Author names are written as in the study record, which can differ slightly from ADS. The month and issue number of Kipping et al. (2022) are those of the journal issue, March 2022.

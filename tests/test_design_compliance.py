@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from check_design import check_css, check_html, check_copy, check_images, check_theme_page, ROOT
+from check_design import check_css, check_html, check_copy, check_images, check_theme_page, check_postcard_media, ROOT
 from scripts.build import render, load, load_content
 
 class DesignCompliance(unittest.TestCase):
@@ -38,19 +38,27 @@ class DesignCompliance(unittest.TestCase):
         for name,broken in (('software first',html.replace(studies+software,software+studies)),
                             ('index entry',html.replace(f'href="#paper-{ids[1]}"','href="#studies"',1)),
                             ('anchor',html.replace(f'id="paper-{ids[0]}"','id="moved"')),
-                            ('shareable link',html.replace('Link to this study','').replace(f'href="#paper-{ids[0]}"','href="#"')),
                             ('early filter',html.replace('<div class="theme-postcards">','<div class="study-filter"></div><div class="theme-postcards">'))):
             with self.subTest(name=name): self.assertNotEqual(broken,html); self.assertTrue(check_theme_page(broken,ids))
         for suffix in ('.study-index a{min-height:30px}','.related-themes a{min-height:30px}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
+    def test_postcard_media_regressions(self):
+        for theme in self.themes: self.assertEqual(check_postcard_media(render('research/'+theme)),[])
+        moons=render('research/exomoons'); solar=render('research/solar-system-dynamics')
+        for html,old,new in ((moons,'<template data-media="figure"','<div data-media="figure"'),(moons,' data-media-open="video"',''),(moons,'youtube-nocookie.com','youtube.com'),
+                             (moons,'?rel=0','?rel=0&amp;autoplay=1'),(moons,'allow="encrypted-media','allow="autoplay; encrypted-media'),(moons,'strict-origin-when-cross-origin','no-referrer'),
+                             (moons,'class="postcard-credit"',''),(moons,'<div class="postcard-links','<img src="a.webp" alt="a"><div class="postcard-links'),
+                             (moons,'</div></article>','</div><p>after</p></article>'),(moons,' data-media-open="citation"',''),(moons,'aria-label="Journal: ','aria-label="Read paper: '),
+                             (moons,'data-paper-link target="_blank"','data-paper-link'),(moons,'<template data-media="citation"','<template data-media="other"'),
+                             (solar,' controls ',' '),(solar,' playsinline ',' autoplay playsinline '),(solar,'src="../../assets/media','src="https://example.org/media'),(solar,' poster="',' data-poster="')):
+            with self.subTest(new=new): self.assertIn(old,html); self.assertTrue(check_postcard_media(html.replace(old,new)))
     def test_postcard_regressions(self):
         from design_contract import POSTCARD_WORDS
         from scripts.content import STORY_WORDS
         self.assertEqual(STORY_WORDS,POSTCARD_WORDS)
         for suffix in ('.theme-postcards{grid-template-columns:1fr 1fr}', '.postcard-story{grid-template-columns:1fr 1fr}',
                        '.scientific-postcard .postcard-overview{font-size:1rem}',
-                       '.scientific-postcard .postcard-story img{max-height:200px}',
-                       '#figure-image{min-width:0}', '.video-frame{min-height:120px}'):
+                       '#figure-image{min-width:0}', '.media-player{min-height:120px}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
         self.assertTrue(check_css(self.css.replace('@container postcard (min-width:640px)','@container postcard (min-width:300px)')))
         for name in ('postcard-headline','postcard-title','postcard-overview','postcard-result','postcard-links'):
@@ -59,8 +67,6 @@ class DesignCompliance(unittest.TestCase):
             with self.subTest(name=name): self.assertTrue(self.html_errors(broken))
         for extra in ('<iframe></iframe>','<img src="https://i.ytimg.com/vi/x/hqdefault.jpg" alt="">'):
             with self.subTest(extra=extra): self.assertTrue(self.html_errors(self.html.replace('</main>',extra+'</main>')))
-        framed=self.html.replace('<div class="postcard-links">','<figure></figure><div class="postcard-links">')
-        self.assertTrue(self.html_errors(framed))
     def test_markup_regressions(self):
         for old,new in [('id="research-opportunities"','id="wrong"'),
                         ('href="'+self.themes[0]+'/"','href="#"'),

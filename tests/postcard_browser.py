@@ -18,13 +18,13 @@ with sync_playwright() as p:
    page.locator('[data-mode="constellation"]').click()
    data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)')
    star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
-   expect(page.locator('#leo-topic-content .scientific-postcard')).to_have_count(3)
+   expect(page.locator('#leo-topic-content .scientific-postcard')).to_have_count(sum('exomoons' in p['themes'] for p in PAPERS))
    for mode in ('constellation','network','evolution'):
     page.locator('[data-mode="'+mode+'"]').click()
     if mode!='constellation':
      page.locator('#leo-year').select_option('all');page.locator('#leo-mode-graph [data-paper]:visible').first.click();opener=page.locator('#leo-publication-details [data-paper-detail]')
     else: opener=page.locator('#leo-topic-content [data-paper-detail]').first
-    opener.click();expect(page.locator('#paper-dialog')).to_be_visible();record=next(r for r in PAPERS if r['id']==opener.get_attribute('data-paper-detail'));verify_story_postcard(page.locator('#paper-dialog .scientific-postcard'),record,figure=record['figure'] is not None);page.keyboard.press('Escape');expect(opener).to_be_focused();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    opener.click();expect(page.locator('#paper-dialog')).to_be_visible();record=next(r for r in PAPERS if r['id']==opener.get_attribute('data-paper-detail'));verify_story_postcard(page.locator('#paper-dialog .scientific-postcard'),record);page.keyboard.press('Escape');expect(opener).to_be_focused();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    print('PASS research modes',width,theme,flush=True)
   for ident in RESEARCH:
    page.close();page=b.new_page(viewport={'width':width,'height':900});page.route('**/*',lambda r:r.abort())

@@ -442,3 +442,17 @@ The current themes hold three studies at most, so a search box would add clutter
 Screenshots exposed index links that were white on white in light mode: they had inherited the header's navigation color, and no check measured them. The links now use the reading color, and the HTTP suite measures contrast on every theme page in both themes. The new check fails on the earlier styles.
 
 The video record gained a journal publisher source and an "unconfirmed" caption value. The first avoids calling an AAS production an author's or independent video. The second avoids a claim about captions that nobody has checked.
+
+## v0.3.03.18 — Curated stories
+
+The original page holds thirteen stories. The six chosen ones give every theme a study and use all confirmed media; the rest move to .19. Kipping et al. (2022) needed care because the candidate was disputed two years later, so the finding, compact result and video description all say so.
+
+The four alpha Centauri clips make their point only in comparison, so they became one video. The Solar System video was re-encoded because the original is large, uses a color format that many browsers cannot play, and shows errors when a reader jumps ahead.
+
+During this release the owner asked for compact postcards with separate figure and video popups, and for the YouTube player to load without a second click. Opening the popup is now the reader's request, so the page still contacts nobody beforehand. Popup content sits in a template inside each card: the browser requests nothing there, and the homepage's details dialog works with the same markup. The figure on a desktop first ran past the bottom of the window, so it now fits the height.
+
+The owner also questioned "Link to this study", which only moved to the top of the same card. It was removed; addresses did not change.
+
+A last request replaced the row of links with a dedicated action bar. "Read paper" became arXiv and Journal, since not every reader can open the journal version. Citations are generated from a few checked numbers instead of pasted text, so a wrong page or an accent that LaTeX cannot read is caught by the build. The homepage cards received the same bar, which ends the earlier rule that compact cards have no media buttons.
+
+The owner then pointed out that these details were always meant to come from SciX during deployment. The earlier plan had put retrieval in a separate monthly job, so the plan was corrected. The checked values in this release stay useful as the fallback for a day when SciX cannot be reached.
