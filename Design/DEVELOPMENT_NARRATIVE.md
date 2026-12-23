@@ -374,3 +374,7 @@ Owner clarified DESIGN_PRINCIPLES.md is the existing authority. Reconstructed .1
 
 ### v0.3.03.14.07
 Reconciled shared browser constraints with existing principles; extended static target checks and corrected Research theme fixture shadowing. No production appearance changes.
+
+
+### v0.3.03.14.08 — Shared layout and asset consistency
+Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.

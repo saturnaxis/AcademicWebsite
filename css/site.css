@@ -475,7 +475,7 @@ main .catalog-group>h2{color:var(--heading-major)}
 @media(max-width:600px){.research-overview > .research-intro .artwork-info{left:44px;right:auto}.research-overview > .research-intro .artwork-overlay{left:0;right:auto;width:min(280px,100%)}}
 
 /* .11.01: Research-only wide layout; visualization has its own width. */
-.research-layout{width:min(1800px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start}
+.research-layout{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start}
 .research-layout>.eyebrow,.research-layout>h1,.research-layout>.lead{grid-column:1/-1;margin:0}
 .research-main{min-width:0;container-type:inline-size}
 .research-sidebar{position:sticky;top:16px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:calc(100vh - 32px);overflow:auto}
@@ -485,7 +485,7 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-sidebar nav a{display:flex;align-items:center;min-height:44px;padding:7px 9px;border-radius:5px;overflow-wrap:anywhere;color:var(--accent-text);font-size:1rem}
 .research-sidebar a[aria-current=page]{background:var(--surface-alt,var(--paper));font-weight:700;text-decoration:underline}
 #leo-controls,#leo-alternative{max-width:none}
-@media(max-width:900px){.research-layout{grid-template-columns:minmax(0,1fr);width:calc(100% - 32px);gap:12px}.research-sidebar{position:static;max-height:none}.research-sidebar nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+@media(max-width:900px){.research-layout{grid-template-columns:minmax(0,1fr);gap:12px}.research-sidebar{position:static;max-height:none}.research-sidebar nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 
 /* .11.02: readable text and compact cards, without shrinking touch targets. */
 .research-layout{font-size:1.125rem;line-height:1.55}
@@ -621,7 +621,7 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-landing #research-themes .research-grid{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;align-items:stretch}
 .research-landing #research-themes article{min-width:0;position:relative}
 .research-landing #research-themes h3{margin:0;font-size:1.2rem}
-.research-landing #research-themes h3 a{display:flex;min-height:44px;align-items:center}
+.research-landing #research-themes h3 a{font-size:inherit;line-height:inherit;display:flex;min-height:44px;align-items:center}
 .research-landing #research-themes h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
 .research-landing #research-themes h3 a:focus-visible{outline:3px solid var(--heading-minor);outline-offset:3px}
 .research-landing-shortcuts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px}

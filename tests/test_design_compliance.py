@@ -16,7 +16,7 @@ class DesignCompliance(unittest.TestCase):
         self.assertEqual(check_css(self.css),[])
         self.assertEqual(self.html_errors(self.html),[])
     def test_css_regressions(self):
-        for suffix in ('.footer-inner a{min-width:30px}', '.close{min-height:32px}', '.header nav a{min-height:32px}', '.research-layout{font-size:1rem}', '.header #theme-toggle{min-height:32px}',
+        for suffix in ('.research-layout{width:100%}', '.research-landing.research-layout{grid-template-columns:220px 1fr}', '.research-landing #research-themes h3 a{font-size:12px}', '.footer-inner a{min-width:30px}', '.close{min-height:32px}', '.header nav a{min-height:32px}', '.research-layout{font-size:1rem}', '.header #theme-toggle{min-height:32px}',
                        '@media(max-width:390px){.research-opportunity-actions button{min-height:30px}}',
                        '.featured-research-studies{grid-template-columns:repeat(2,1fr)}',
                        '@media(max-width:500px){.research-landing #research-themes .research-grid{grid-template-columns:1fr}}'):
@@ -35,3 +35,12 @@ class DesignCompliance(unittest.TestCase):
     def test_grid_boundaries(self):
         from design_contract import research_columns
         self.assertEqual([research_columns(w) for w in (320,600,601,900,901,1440)], [1,1,2,2,3,3])
+
+    def test_asset_fingerprint(self):
+        from scripts.build import version_assets
+        import hashlib
+        raw='<link href="../css/site.css"><script src="../js/site.js"></script>'
+        result=version_assets(raw)
+        for asset in ('css/site.css','js/site.js'):
+            self.assertIn(asset+'?v='+hashlib.sha256((ROOT/asset).read_bytes()).hexdigest(),result)
+        self.assertEqual(version_assets(raw),result)

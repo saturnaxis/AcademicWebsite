@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the static portfolio, with relative links for project Pages hosting."""
-import argparse, html, json, shutil, re, math
+import argparse, html, json, shutil, re, math, hashlib
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -264,6 +264,15 @@ def render(page='home'):
     current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else 'research/' if theme else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
     require('@@' not in result, 'Unresolved template token')
     return result
+def version_assets(markup):
+    """Fingerprint local stylesheet/script references, preserving relative routes."""
+    def fingerprint(match):
+        prefix, relative = match.groups()
+        path = ROOT / relative.lstrip('./')
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        return prefix + relative + '?v=' + digest + '"'
+    return re.sub(r'(\b(?:href|src)=")((?:\.\./)*(?:css|js)/[^"?]+\.(?:css|js))"', fingerprint, markup)
+
 def build(out):
     out = Path(out)
     if out.is_symlink():
@@ -280,7 +289,7 @@ def build(out):
     verify(ROOT)
     projects,_=load()
     for page in (*PAGES,*research_routes(projects)):
-        directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(render(page),encoding='utf-8')
+        directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(version_assets(render(page)),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)
     (out/'.nojekyll').touch()
     for page,target in {'latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():

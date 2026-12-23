@@ -412,3 +412,7 @@ Actual local preflight: JavaScript syntax, required media, static build and 107 
 
 ### v0.3.03.14.07
 Static preflight: 112 unit tests passed; local Chromium activity and Research layout each passed eight viewport/theme cases. Research layout theme-name shadowing corrected. All nine suites reviewed; dialog and privacy functional assertions retained. Comprehensive hosted acceptance pending; no genuine HTTP claim from injected tests.
+
+
+### v0.3.03.14.08 — Shared layout and asset consistency
+Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.

@@ -27,7 +27,10 @@ with sync_playwright() as p:
             nav=page.locator('#research-themes');main=page.locator('.research-main');assert nav.locator('nav[aria-label="Research themes"] a').count()==RESEARCH_THEME_COUNT;assert nav.locator('nav[aria-label="Research sections"] a').count()==4
             positions=[page.locator('#'+ident).bounding_box()['y'] for ident in RESEARCH_SECTIONS]
             assert all(a<b for a,b in zip(positions,positions[1:])),positions
-            assert page.locator('.research-layout').bounding_box()['width']>=w*.89
+            outer=page.locator('.research-layout').bounding_box(); header=page.locator('.header-inner').bounding_box(); inner=main.bounding_box()
+            assert abs(outer['x']-header['x'])<=1 and abs(outer['width']-header['width'])<=1, (outer,header)
+            assert abs(inner['width']-outer['width'])<=1, (inner,outer)
+            assert nav.locator('h3 a').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>nav.locator('article p').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')
             assert float(main.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'))>=RESEARCH_BODY_PX
             verify_research_navigation(page,w,THEMES)
             opportunity=page.locator("#research-opportunities")

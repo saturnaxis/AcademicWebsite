@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.14.08 — Layout and asset consistency (in development)
+- Restore shared Research container, inherit tile heading typography, fingerprint built CSS and JS, and enforce layout and asset contracts.
+
 ## v0.3.03.14.07 — Shared browser design constraints (in development)
 - Reuse approved target dimensions, viewport matrix and Research grid rules in browser checks; extend static checks to shared navigation, footer and dialog controls. Preserve independent rendered checks and hosted gates.
 

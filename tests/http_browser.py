@@ -118,6 +118,11 @@ def check_page(page,base,name,width,theme,offline=False):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
     if not offline: assert page.evaluate('window.initialTheme')==theme
+    if name=='research/':
+        outer=page.locator('.research-layout').bounding_box(); header=page.locator('.header-inner').bounding_box(); inner=page.locator('.research-main').bounding_box()
+        assert abs(outer['x']-header['x'])<=1 and abs(outer['width']-header['width'])<=1
+        assert abs(inner['width']-outer['width'])<=1
+        assert page.locator('#research-themes h3 a').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')>page.locator('#research-themes article p').first.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     nav=page.get_by_role('navigation',name='Main navigation',exact=True)
     expect(nav).to_have_count(1)

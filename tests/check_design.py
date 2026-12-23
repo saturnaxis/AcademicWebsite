@@ -64,7 +64,13 @@ def check_css(css):
     found = declarations(GRID_SELECTOR, 'grid-template-columns')
     if {tuple(compact(c) for c in ctx) for ctx, _ in found} != set(expected) or any(expected.get(tuple(compact(c) for c in ctx)) != compact(v) for ctx,v in found):
         errors.append(f'{GRID_SELECTOR}: grid/breakpoint contract mismatch: {found}')
-    exact('.featured-research-studies', 'grid-template-columns', 'minmax(0,1fr)')
+    for selector in ('.research-layout', '.research-landing.research-layout'):
+        if declarations(selector, 'width') or declarations(selector, 'max-width'):
+            errors.append(f'{selector}: must inherit shared wrap width')
+    exact('.research-landing.research-layout', 'grid-template-columns', 'minmax(0,1fr)')
+    exact('.research-landing #research-themes h3 a', 'font-size', 'inherit')
+    exact('.research-landing #research-themes h3', 'font-size', '1.2rem')
+    exact('.featured-research-studies' , 'grid-template-columns', 'minmax(0,1fr)')
     return errors
 
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -89,6 +95,9 @@ def check_html(html, theme_ids, featured_ids):
     def classes(node, name): return name in node[1].get('class','').split()
     def require(ok, message):
         if not ok: errors.append(message)
+    landing=[n for n in nodes if classes(n,'research-landing')]
+    require(len(landing)==1 and classes(landing[0],'wrap') and classes(landing[0],'research-layout'), 'Research landing must use shared wrap')
+    require(not any(classes(n,'research-sidebar') and live(n) for n in nodes), 'Landing must not allocate sidebar')
     sections=[n[1].get('id') for n in nodes if n[1].get('id') in RESEARCH_SECTIONS and live(n)]
     require(tuple(sections)==RESEARCH_SECTIONS, f'Research section order/count: {sections}')
     require(len(theme_ids)==RESEARCH_THEME_COUNT and len(set(theme_ids))==RESEARCH_THEME_COUNT,'Canonical theme count')
@@ -108,12 +117,28 @@ def check_html(html, theme_ids, featured_ids):
     require(any(n[0]=='button' and 'data-contact' in n[1] and within(n,'research-opportunities') and live(n) for n in nodes),'Missing research contact action')
     return errors
 
+def check_assets(out):
+    from scripts.build import version_assets
+    from urllib.parse import urlsplit
+    import hashlib
+    errors=[]
+    for path in out.rglob('index.html'):
+        for tag, attrs, _ in Markup(path.read_text()).nodes:
+            url=attrs.get('href' if tag=='link' else 'src','') if tag in ('link','script') else ''
+            parsed=urlsplit(url)
+            if parsed.scheme or parsed.netloc or not parsed.path.endswith(('.css','.js')): continue
+            asset=(path.parent/parsed.path).resolve()
+            if not asset.is_relative_to(out.resolve()) or not asset.is_file() or parsed.query!='v='+hashlib.sha256(asset.read_bytes()).hexdigest():
+                errors.append(f'{path.relative_to(out)}: invalid asset fingerprint {url}')
+    return errors
+
 def main():
     from scripts.build import load, load_content
     projects,_=load()
     themes=[r['id'] for r in load_content(projects)['research'] if 'children' not in r]
     featured=json.loads((ROOT/'data/research-featured.json').read_text())
     errors=check_css((ROOT/'css/site.css').read_text())+check_html((ROOT/'_site/research/index.html').read_text(),themes,featured)
+    errors += check_assets(ROOT/'_site')
     if errors:
         raise SystemExit('DESIGN FAIL:\n'+'\n'.join(errors))
     print('DESIGN PASS: declared CSS constraints and generated Research structure (not rendered acceptance)')
