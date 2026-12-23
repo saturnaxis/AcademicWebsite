@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, strip_local_scripts
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -53,8 +53,11 @@ def check_research(page, base, name, theme):
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     if papers:
         grid=main.locator('.theme-postcards')
-        assert len(grid.evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))<=2
-        assert grid.evaluate('e=>getComputedStyle(e).alignItems')=='stretch'
+        assert len(grid.evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ")'))==1
+        for paper in papers:
+            card=main.locator('#paper-'+paper['id'])
+            assert abs(card.bounding_box()['width']-grid.bounding_box()['width'])<=1,(ident,paper['id'],'full width')
+            verify_story_postcard(card,paper,figure=paper['figure'] is not None)
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('For more work on this topic, browse my publications.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← All research themes','research/'),('View publications','publications/')]:
@@ -205,6 +208,10 @@ def check_page(page,base,name,width,theme,offline=False):
         from design_contract import RESEARCH_SECTIONS
         positions=[page.locator('#'+ident).evaluate('e=>e.getBoundingClientRect().top+scrollY') for ident in RESEARCH_SECTIONS]
         assert all(a<b for a,b in zip(positions,positions[1:])), positions
+        featured=json.loads((ROOT/'data/research-featured.json').read_text())
+        for paper in (next(p for p in PAPERS if p['id']==i) for i in featured):
+            columns=verify_story_postcard(page.locator('#paper-'+paper['id']),paper,figure=paper['figure'] is not None)
+            if width in (1440,390,320): assert columns==(width==1440),(paper['id'],width,'columns')
         glance=page.locator('#leo-glance')
         if width==1440:
             expect(glance).to_be_visible()

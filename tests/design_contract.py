@@ -14,6 +14,9 @@ FEATURED_COUNT = 3
 MIN_TARGET_PX = 44
 RESEARCH_BODY_PX = 18
 RESEARCH_GRID = ((600, 1), (900, 2), (None, 3))
+# In-depth Scientific Postcard: one study per row; its own width sets its columns.
+POSTCARD_COLUMNS_MIN = 640
+POSTCARD_WORDS = {'headline': (6, 14), 'overview': (60, 90), 'finding': (25, 45)}
 VIEWPORTS = ((1440,900),(768,1024),(390,844),(320,568))
 VIEWPORT_WIDTHS = tuple(w for w, _ in VIEWPORTS)
 THEMES = ('light', 'dark')

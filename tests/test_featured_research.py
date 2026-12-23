@@ -9,6 +9,9 @@ class FeaturedResearchTests(unittest.TestCase):
   self.assertEqual(html.count('data-postcard-variant="full"'),3)
   for i in ids: self.assertIn('id="paper-'+i+'"',html)
   self.assertNotIn('data-paper-detail',html)
+  self.assertEqual(html.count('data-postcard-story'),3)
+  papers=[{k:v for k,v in p.items() if k!='story'} if p['id']==ids[0] else p for p in data['publications']]
+  with self.assertRaises(ValueError): featured_research({**data,'publications':papers})
   for invalid in [ids[:2],[ids[0]]*3,ids[:2]+['unknown']]:
    with self.assertRaises(ValueError): featured_research(data,selection=invalid)
  def test_landing(self):

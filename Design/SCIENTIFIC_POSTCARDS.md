@@ -116,3 +116,17 @@ Wagner Figure 3 is historical only. Retain Beichman JPEG diagnostics in provenan
 
 ## Reader-first Research contract (v0.3.03.14.01–.02)
 This supersedes earlier landing-sidebar, no-featured-studies, two-column full-postcard and dialog-first requirements. See ROADMAP.md. Retain compact portrait, six direct theme links (three columns desktop, two tablet, one narrow phone), leaf sidebars, and 18px reading text. Future three curated inline postcards expose overview, main finding and approved primary figure interpretation without dialogs. Stable publication anchors and at most two activations from Research, excluding scrolling. Canonical records; directly associated video uses explicit click-to-load, no autoplay or unsolicited third-party requests, captions and ordinary links. Missing or unapproved media have text fallbacks. Preserve 44px controls, both themes, no-JS navigation and figure reuse approval. Leo remains available; explorer separation is later work.
+
+## v0.3.03.15 — In-depth postcard
+The full variant uses the optional `story` in each publication record (see CONTENT_SCHEMA.md) and the layout in DESIGN_PRINCIPLES.md. A record without a story keeps the earlier three-question layout; featured studies must have one. Condensed and contextual cards still use `summary` and `result`.
+
+All four current records have stories, written from the versioned manuscripts below. The author corrected the terminology and the coronagraph sentence on December 23, 2026; approval of the complete text is not yet recorded.
+
+| Study | Statement checked | Limit kept in the text |
+|---|---|---|
+| Briseño, arXiv 2607.14323v1 | At most two Luna-mass, three Pluto-mass or five Ceres-mass satellites | Simulation; long survival needs tides weaker than the present Earth–Moon system |
+| Patel, arXiv 2511.03625v1 | M4 lifetimes typically under 10 million years; M0 up to about a billion | Simulation of Luna-mass companions; survival beyond five billion years needs smaller moons or weaker tides |
+| Wagner, arXiv 2509.13513v1 | About 0.2 Earth masses at 0.1 mas, hourly, for five years | Forecast for a hypothetical planet, not a detection |
+| Beichman, arXiv 2508.03814v1 | Source seen in August 2024, not in February or April 2025 | Candidate only; more observations needed |
+
+The figure layout is tested with approved site artwork as a private fixture. No scientific figure is public. All four selected figures still await reuse clearance; see FIGURE_ACCEPTANCE.md.

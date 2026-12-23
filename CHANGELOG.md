@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.03.15 — Scientific Postcard (in development)
+- Present each in-depth study as one full-width article with a plain-language headline, the original paper title, a short overview and the main finding, all readable without opening a dialog.
+- Place the overview beside the finding or figure on wide screens and stack them in reading order on phones.
+- Add short stories for the four current studies, with word limits checked on every build.
+- Prepare a figure area with its natural proportions, caption, credit and an enlargement link. No scientific figure is published yet.
+- Keep the compact homepage cards, study links and paper actions unchanged.
+
 ## v0.3.03.14 — Research landing page (in development)
 - Open Research with a short introduction, the wizard portrait, six direct theme tiles and three featured studies readable without opening dialogs.
 - Add research opportunities with a contact action, keep Heart of the Lion as an optional exploration, and group software and resources in one section.

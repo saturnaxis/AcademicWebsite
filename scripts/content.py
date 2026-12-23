@@ -41,13 +41,22 @@ def validate_figure(f, root=ROOT):
         raise ValueError('Invalid figure review date') from None
     check(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',f['path']) and (root/f['path']).resolve().is_relative_to((root/'assets/images').resolve()) and (root/f['path']).is_file(),'Invalid figure path')
 
+# Editorial lengths approved in Design/ROADMAP.md, in words.
+STORY_WORDS = {'headline':(6,14), 'overview':(60,90), 'finding':(25,45)}
+
+def validate_story(story, ident):
+    check(isinstance(story,dict) and set(story)==set(STORY_WORDS) and all(text(v) for v in story.values()),f'Publication {ident}: invalid story')
+    for key,(low,high) in STORY_WORDS.items():
+        count=len(story[key].split())
+        check(low<=count<=high,f'Publication {ident}: {key} must contain {low}–{high} words, found {count}')
+
 def validate(data, projects, root=ROOT):
     check(isinstance(data,dict) and set(data)==set(FIELDS),'Invalid content collections')
     ids={}
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode'} if group=='publications' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -90,6 +99,7 @@ def validate(data, projects, root=ROOT):
         refs(r['themes'],ids['research'],f"Publication {r['id']} themes"); refs(r['projects'],project_ids,f"Publication {r['id']} projects")
         s=r['summary']; check(isinstance(s,dict) and set(s)=={'about','importance','relevance'} and all(text(v) for v in s.values()),'Invalid summary')
         check(text(r['result']),'Missing result')
+        if 'story' in r: validate_story(r['story'],r['id'])
         f=r['figure']
         if f is not None:
             validate_figure(f, root)
@@ -128,18 +138,38 @@ def publication_title(record):
     href=scix_url(record.get('bibcode'))
     return scholarly_anchor(record['title'],href) if href else escape(record['title'])
 
+def postcard_figure(figure, root=''):
+    """Approved figures only. The enlargement link works without JavaScript."""
+    validate_figure(figure)
+    e=lambda v:escape(str(v),quote=True)
+    src=e(root+figure['path'])
+    return (f'<figure><a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure: {e(figure["alt"])} (opens in new tab)">'
+            f'<img src="{src}" alt="{e(figure["alt"])}" loading="lazy" decoding="async"><span class="postcard-enlarge">Enlarge figure</span></a>'
+            f'<figcaption>{e(figure["caption"])} <span>Credit: {e(figure["credit"])} · {e(figure["license"])} · Changes: {e(figure["modifications"])}</span><span>Source: {e(figure["source_figure"])}</span></figcaption></figure>')
+
 def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=True):
-    """Render a validated publication; optional media are ordinary links, never embeds."""
+    """Render a validated publication; optional media are ordinary links, never embeds.
+
+    A record with a reviewed story uses the in-depth layout in its full variant.
+    Other full records keep the three guiding questions.
+    """
     e=lambda v:escape(str(v),quote=True)
     variant=variant or ('condensed' if compact else 'full')
     check(variant in ('condensed','contextual','full') and heading in (3,4,5),'Invalid postcard presentation')
     r=record; s=r['summary']; f=r['figure']; ident_attr=f' id="paper-{e(r["id"])}"' if anchor else ''
-    parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}><p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p><h{heading} class="postcard-title">{publication_title(r)}</h{heading}><p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>']
-    if f is not None: validate_figure(f)
-    if f: parts.append(f'<figure><img src="{e(root+f["path"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async"><figcaption>{e(f["caption"])} <span>Credit: {e(f["credit"])} · {e(f["license"])} · Changes: {e(f["modifications"])}</span><span>Source: {e(f["source_figure"])}</span></figcaption></figure>')
-    if variant=='full':
-        for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
-    parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
+    story=r.get('story') if variant=='full' else None
+    meta=f'<p class="postcard-meta">{e(r["year"])} · {e(r["type"])}</p>'
+    authors=f'<p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>'
+    figure=postcard_figure(f,root) if f is not None else ''
+    if story:
+        media=' data-has-figure' if figure else ''
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{media}{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{publication_title(r)}</p>{meta}{authors}'
+               f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div>{figure}</div>']
+    else:
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}{figure}']
+        if variant=='full':
+            for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
+        parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
     links=[scholarly_anchor(label,href) for k,label in [('publication','Read paper'),('scix','SciX'),('software','Software'),('audio','Audio overview'),('video','Video')] if (href:=scholarly_links(r).get(k))]
     if variant!='full': links.append(f'<button type="button" data-paper-detail="{e(r["id"])}" aria-label="View research: {e(r["title"])}" hidden>View research</button>')
     if links: parts.append('<div class="postcard-links">'+''.join(links)+'</div>')
@@ -222,6 +252,7 @@ def featured_research(data, root='../', selection=None):
     leaves={r['id'] for r in data['research'] if 'children' not in r}
     check(isinstance(selection,list) and len(selection)==3 and all(isinstance(i,str) for i in selection) and len(set(selection))==3,'Expected three distinct featured studies')
     check(all(i in records and leaves.intersection(records[i]['themes']) for i in selection),'Featured study must reference a canonical themed publication')
+    check(all('story' in records[i] for i in selection),'Featured study requires a reviewed story')
     cards=''.join(postcard(records[i],root) for i in selection)
     return '<section id="featured-research" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
 

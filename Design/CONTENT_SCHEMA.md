@@ -30,3 +30,6 @@ See PUBLICATION_SYNC.md for allowlisted facts, stable local IDs, bibcode/DOI rec
 
 ## Figure authorization clarification (.09.01)
 Acquisition URL and reuse authority may differ. Record license authority URL and correspondence evidence in review_evidence; source_url identifies actual acquired asset or versioned manuscript. Preserve original license distinctions. Pending candidates stay outside public records. No schema change.
+
+## v0.3.03.15 publication story
+`story` is an optional publication object with exactly `headline` (6–14 words), `overview` (60–90) and `finding` (25–45), all plain text. The build rejects other keys, empty text and lengths outside these limits. Words are counted between spaces. Records in `data/research-featured.json` require a story. `summary` and `result` remain required and supply the compact cards. The `figure` schema is unchanged.

@@ -24,6 +24,21 @@ class DesignCompliance(unittest.TestCase):
                        '@media(max-width:500px){.research-landing #research-themes .research-grid{grid-template-columns:1fr}}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
         self.assertTrue(check_css(self.css.replace('@media(max-width:900px){.research-landing #research-themes', '@media(max-width:850px){.research-landing #research-themes')))
+    def test_postcard_regressions(self):
+        from design_contract import POSTCARD_WORDS
+        from scripts.content import STORY_WORDS
+        self.assertEqual(STORY_WORDS,POSTCARD_WORDS)
+        for suffix in ('.theme-postcards{grid-template-columns:1fr 1fr}', '.postcard-story{grid-template-columns:1fr 1fr}',
+                       '.scientific-postcard .postcard-overview{font-size:1rem}',
+                       '.scientific-postcard .postcard-story img{max-height:200px}'):
+            with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
+        self.assertTrue(check_css(self.css.replace('@container postcard (min-width:640px)','@container postcard (min-width:300px)')))
+        for name in ('postcard-headline','postcard-title','postcard-overview','postcard-result','postcard-links'):
+            start=self.html.index('id="paper-'+self.featured[0]+'"')
+            broken=self.html[:start]+self.html[start:].replace(name,'wrong',1)
+            with self.subTest(name=name): self.assertTrue(self.html_errors(broken))
+        framed=self.html.replace('<div class="postcard-links">','<figure></figure><div class="postcard-links">')
+        self.assertTrue(self.html_errors(framed))
     def test_markup_regressions(self):
         for old,new in [('id="research-opportunities"','id="wrong"'),
                         ('href="'+self.themes[0]+'/"','href="#"'),

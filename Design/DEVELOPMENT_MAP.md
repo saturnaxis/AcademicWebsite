@@ -107,3 +107,9 @@ The owner accepted the Research landing page on December 23, 2026. Subreleases .
 From .15 on, each planned version is one complete release without nested subreleases; see DEVELOPMENT_WORKFLOW.md.
 
 **Next: v0.3.03.15, the Scientific Postcard.** One full-width article per study, with the overview, main finding and representative figure visible without a dialog. Verify a long title, a text-only study and approved test media, and keep the compact homepage variant. Public figures still need reuse clearance; see FIGURE_ACCEPTANCE.md.
+
+## v0.3.03.15 — Scientific Postcard
+
+Implemented on the landing page, all six theme pages and the details dialog through one shared component. Homepage cards are unchanged. Awaiting the author's review of the four stories and the layout, and a hosted run.
+
+**Next: v0.3.03.16, figures, simulations and YouTube.** Verify media associations, enlargement, click-to-load video, captions, source links and unavailable media. Use private fixtures where rights are pending. Theme page structure, including the study index, remains .17.

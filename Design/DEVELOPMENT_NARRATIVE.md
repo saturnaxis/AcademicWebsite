@@ -408,3 +408,13 @@ The HTTP suite took 214 of 277 seconds on GitHub, so extra workers alone could n
 Combined the twelve planned subreleases into one changelog entry; their details remain in this file and VERIFICATION.md. The owner uploaded .14.12 to `main` (commit 5469909), removed the `development` branch and accepted the page. No interface, content or script changed at consolidation.
 
 The owner also asked to update through minor releases instead of subreleases. Later planned versions therefore ship whole.
+
+## v0.3.03.15 — Scientific Postcard
+
+The first planned version delivered whole. The baseline is commit 1df7356 on `main`, which matches the .14 package.
+
+Full postcards answered three separate questions under repeated headings, and theme pages placed them in two narrow columns. Each study is now one article with a plain-language headline, the original title, an overview and the main finding. The earlier question text remains in the records and supplies the compact cards.
+
+Columns depend on the card's width instead of the screen's, because the same card appears beside the theme sidebar, on the landing page and inside a dialog. The finding is the side panel when no figure exists, so a text-only study fills the row without an empty frame.
+
+Assertions that required two columns or four question blocks described the superseded design. They were replaced by checks of the exact text, reading order, column position, full row width, type size, targets, overflow and image proportions.

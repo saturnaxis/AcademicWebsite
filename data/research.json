@@ -42,7 +42,7 @@
   {
     "id": "exomoons",
     "title": "Exomoons and tides",
-    "overview": "Satellite stability, tidal evolution, moon packing and detection beyond the solar system.",
+    "overview": "Satellite stability, tidal evolution, moon packing and detection beyond the Solar System.",
     "projects": [
       "exomoon-in-binaries",
       "exomoons-in-Mdwarfs"
@@ -71,7 +71,7 @@
   },
   {
     "id": "solar-system-dynamics",
-    "title": "Solar system dynamics",
+    "title": "Solar System dynamics",
     "overview": "Planet formation, early dynamical instabilities, planetesimal disks and small-body populations.",
     "projects": [],
     "references": []

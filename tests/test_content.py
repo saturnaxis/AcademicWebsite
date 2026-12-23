@@ -27,6 +27,48 @@ class ContentTests(unittest.TestCase):
   for value in ['CC-BY-4.0','Changes: None','Figure 2']: self.assertIn(value,h)
   self.record['figure']=None; h=postcard(self.record)
   self.assertNotIn('<figure>',h); self.assertIn('Fixture result',h)
+ def test_author_terminology(self):
+  """Published titles stay as printed; the site's own text follows DESIGN_PRINCIPLES.md."""
+  import re
+  def strings(value,key=''):
+   if isinstance(value,dict):
+    for k,v in value.items(): yield from strings(v,k)
+   elif isinstance(value,list):
+    for v in value: yield from strings(v,key)
+   elif isinstance(value,str): yield key,value
+  avoid=re.compile(r'\b(?:solar system|Solar system|[Mm]oon-(?:mass|sized?))\b')
+  for name in ('publications','research','courses','resources','highlights','projects'):
+   for key,value in strings(json.loads((ROOT/f'data/{name}.json').read_text())):
+    if name=='publications' and key=='title': continue
+    with self.subTest(file=name,key=key): self.assertIsNone(avoid.search(value),value)
+ def story(self,headline=8,overview=70,finding=30):
+  return {k:' '.join(['word']*n) for k,n in dict(headline=headline,overview=overview,finding=finding).items()}
+ def test_story_validation(self):
+  self.record['story']=self.story(); self.assertEqual(validate(self.data,self.projects),self.data)
+  for lengths in [(6,60,25),(14,90,45)]:
+   self.record['story']=self.story(*lengths); validate(self.data,self.projects)
+  bad=[self.story(*n) for n in [(5,70,30),(15,70,30),(8,59,30),(8,91,30),(8,70,24),(8,70,46)]]
+  bad+=[None,{},'text',dict(self.story(),extra='x'),dict(self.story(),finding=7)]
+  for value in bad:
+   self.record['story']=value
+   with self.subTest(value=value),self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_story_postcard(self):
+  self.record['story']=dict(self.story(),headline='A headline with <markup> to escape here'); self.record['links']['software']='https://github.com/example/code'
+  h=postcard(self.record)
+  parts=['postcard-headline','postcard-title','postcard-meta','postcard-authors','postcard-overview','postcard-result','postcard-links']
+  self.assertEqual([h.count(f'class="{p}"') for p in parts],[1]*len(parts))
+  places=[h.index(p) for p in parts]; self.assertEqual(places,sorted(places))
+  self.assertIn('&lt;markup&gt;',h); self.assertIn('Main finding',h)
+  for absent in ('<figure>','<img','postcard-question','data-has-figure'): self.assertNotIn(absent,h)
+  self.record['figure']=self.approved_figure(); h=postcard(self.record,'../')
+  self.assertIn('data-has-figure',h); self.assertIn('href="../assets/images/kepler16-dark.webp"',h)
+  self.assertLess(h.index('postcard-result'),h.index('<figure>'))
+  self.record['figure']['permission_status']='pending'
+  with self.assertRaises(ValueError): postcard(self.record)
+ def test_story_leaves_compact_cards_unchanged(self):
+  for variant in ('condensed','contextual'):
+   before=postcard(self.record,variant=variant); after=postcard(dict(self.record,story=self.story()),variant=variant)
+   self.assertEqual(before,after)
  def test_invalid(self):
   for key,value in [('themes',['missing']),('links',{'video':'javascript:alert(1)'}),('year',True),('figure',dict(path='../private.pdf',alt='a',caption='b',credit='c'))]:
    d=copy.deepcopy(self.data); d['publications'][0][key]=value

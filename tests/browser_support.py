@@ -349,3 +349,48 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
     # A real pointer action also has to toggle the native control.
     summary.click()
     assert_state(initial)
+
+
+def verify_story_postcard(card, record, *, figure=False):
+    """Check one rendered in-depth postcard: complete text, reading order, columns and legibility."""
+    from playwright.sync_api import expect
+    from design_contract import POSTCARD_COLUMNS_MIN, RESEARCH_BODY_PX
+    context=record['id']
+    story=record['story']
+    expect(card.locator('.postcard-headline')).to_have_text(story['headline'])
+    expect(card.locator('.postcard-title')).to_have_text(record['title'])
+    expect(card.locator('.postcard-overview')).to_have_text(story['overview'])
+    expect(card.locator('.postcard-result p')).to_have_text(story['finding'])
+    expect(card.locator('figure')).to_have_count(int(figure))
+    for name in ('headline','title','overview','result','links'):
+        expect(card.locator('.postcard-'+name)).to_be_visible()
+    state=card.evaluate("""card=>{
+      const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}, one=s=>card.querySelector(s), style=getComputedStyle(card);
+      const image=one('.postcard-story img');
+      return {inner:card.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
+        card:box(card), headline:box(one('.postcard-headline')), title:box(one('.postcard-title')), overview:box(one('.postcard-overview')),
+        finding:box(one('.postcard-result')), links:box(one('.postcard-links')), figure:one('figure')&&box(one('figure')),
+        overflow:[...card.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>card.getBoundingClientRect().right+1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className||e.tagName),
+        fonts:['.postcard-overview','.postcard-result p'].map(s=>parseFloat(getComputedStyle(one(s)).fontSize)),
+        targets:[...card.querySelectorAll('.postcard-links a,figure a')].map(e=>e.getBoundingClientRect().height),
+        image:image&&{natural:image.naturalWidth/image.naturalHeight,shown:image.clientWidth/image.clientHeight,width:image.clientWidth}}}""")
+    assert not state['overflow'],(context,state)
+    assert all(size>=RESEARCH_BODY_PX for size in state['fonts']),(context,state)
+    assert state['targets'] and all(height>=MIN_TARGET_PX-.01 for height in state['targets']),(context,state)
+    assert state['headline']['b']<=state['title']['t']+1 and state['title']['b']<=state['overview']['t']+1,(context,state)
+    side=state['figure'] if figure else state['finding']
+    if state['inner']>=POSTCARD_COLUMNS_MIN:
+        assert side['l']>=state['overview']['r'] and abs(side['t']-state['overview']['t'])<=1,(context,'columns',state)
+    else:
+        assert state['finding']['t']>=state['overview']['b']-1 and abs(state['finding']['l']-state['overview']['l'])<=1,(context,'stack',state)
+    if figure:
+        assert state['finding']['t']>=state['overview']['b']-1,(context,'finding follows overview',state)
+        if state['inner']<POSTCARD_COLUMNS_MIN: assert side['t']>=state['finding']['b']-1,(context,'figure last',state)
+        image=state['image']
+        assert abs(image['shown']/image['natural']-1)<.02,(context,'aspect ratio',image)
+        link=card.locator('figure a')
+        assert link.get_attribute('href')==card.locator('figure img').get_attribute('src')
+        expect(link).to_contain_text('Enlarge figure')
+        expect(card.locator('figcaption')).to_be_visible()
+    assert state['links']['t']>=max(state['finding']['b'],side['b'])-1,(context,'links last',state)
+    return state['inner']>=POSTCARD_COLUMNS_MIN

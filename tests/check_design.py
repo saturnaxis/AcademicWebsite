@@ -6,7 +6,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from design_contract import (GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
     RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
-    CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT)
+    CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT,
+    POSTCARD_COLUMNS_MIN)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -112,6 +113,15 @@ def check_css(css):
     exact('.research-landing #research-themes h3 a', 'font-size', 'inherit')
     exact('.research-landing #research-themes h3', 'font-size', '1.2rem')
     exact('.featured-research-studies' , 'grid-template-columns', 'minmax(0,1fr)')
+    exact('.theme-postcards', 'grid-template-columns', 'minmax(0,1fr)')
+    wide = (f'@containerpostcard(min-width:{POSTCARD_COLUMNS_MIN}px)',)
+    responsive('.postcard-story', 'grid-template-columns',
+               [((), 'minmax(0,1fr)'), (wide, 'minmax(0,3fr)minmax(0,2fr)')])
+    responsive('[data-has-figure] .postcard-story', 'grid-template-columns', [(wide, 'repeat(2,minmax(0,1fr))')])
+    exact('.scientific-postcard[data-postcard-story]', 'container', 'postcard/inline-size')
+    exact('.scientific-postcard .postcard-story img', 'max-height', 'none')
+    for selector in ('.scientific-postcard .postcard-overview', '.postcard-story .postcard-result p'):
+        exact(selector, 'font-size', f'{RESEARCH_BODY_PX/16:g}rem')
     return errors
 
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -173,8 +183,15 @@ def check_html(html, theme_ids, featured_ids):
     require([n[1].get('id') for n in cards]==['paper-'+i for i in featured_ids] and all(n[1].get('data-postcard-variant')=='full' for n in cards),'Featured full postcard anchors/order')
     for ident in featured_ids:
         children=[n for n in nodes if within(n,'paper-'+ident) and live(n)]
-        for name in ('postcard-title','postcard-question','postcard-result','postcard-links'):
-            require(any(classes(n,name) for n in children),f'{ident}: missing inline {name}')
+        order=[]
+        for name in ('postcard-headline','postcard-title','postcard-overview','postcard-result','postcard-links'):
+            found=[i for i,n in enumerate(children) if classes(n,name)]
+            require(len(found)==1,f'{ident}: expected one inline {name}')
+            order.extend(found[:1])
+        require(order==sorted(order),f'{ident}: postcard reading order')
+        require(any(classes(n,'postcard-headline') and n[0]=='h3' for n in children),f'{ident}: headline must be the card heading')
+        images=[n for n in children if n[0]=='img']; figures=[n for n in children if n[0]=='figure']
+        require(len(images)==len(figures)<=1,f'{ident}: a figure frame needs one image')
         require(not any('data-paper-detail' in n[1] for n in children),f'{ident}: dialog-first control')
     require(any(n[0]=='button' and 'data-contact' in n[1] and within(n,'research-opportunities') and live(n) for n in nodes),'Missing research contact action')
     return errors

@@ -14,16 +14,21 @@
     ],
     "summary": {
       "about": "Computer models explore whether several moons can share the space around a rocky planet.",
-      "importance": "Stable arrangements help guide searches for moons beyond our solar system.",
+      "importance": "Stable arrangements help guide searches for moons beyond our Solar System.",
       "relevance": "A world with several moons could have a very different night sky and tidal environment from Earth."
     },
-    "result": "The modeled systems accommodated two Moon-mass, three Pluto-mass or five Ceres-mass satellites; survival over billions of years requires sufficiently weak tidal dissipation.",
+    "result": "The modeled systems accommodated two Luna-mass, three Pluto-mass or five Ceres-mass satellites; survival over billions of years requires sufficiently weak tidal dissipation.",
     "figure": null,
     "links": {
       "publication": "https://doi.org/10.3847/1538-4357/ae8c33",
       "software": "https://github.com/AlanB2006/Moon-Packing"
     },
-    "projects": []
+    "projects": [],
+    "story": {
+      "headline": "How many moons could an Earth-like planet keep?",
+      "overview": "Earth has one large moon, but another rocky planet might keep several. Neighboring moons pull on one another, while tides raised on the planet slowly push them outward. This study used computer simulations to test how closely moons can orbit before the system becomes unstable. The answer helps astronomers judge what kinds of moon systems to look for beyond our Solar System. It is also a chance to imagine another sky, where several moons rise and tides follow a very different rhythm from ours.",
+      "finding": "In the simulations, an Earth-mass planet could hold at most two Luna-mass, three Pluto-mass or five Ceres-mass satellites. For such families to last billions of years, tides would need to be weaker than those between Earth and the Moon today."
+    }
   },
   {
     "id": "patel-2026-tidally-torn",
@@ -49,7 +54,12 @@
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/ae1b8c"
     },
-    "projects": []
+    "projects": [],
+    "story": {
+      "headline": "Can planets around the most common stars keep large moons?",
+      "overview": "Red dwarfs are the most common stars, and a planet must orbit close to one to be warm enough for liquid water. That closeness has a cost. The star slows the planet’s spin through tides, and a large moon can drift outward until the planet loses its hold. This study simulated Luna-mass companions of rocky planets around three types of red dwarf. The results help astronomers choose where to search for moons, and suggest that a sky like ours may be uncommon.",
+      "finding": "Around the smallest stars modeled, Luna-mass companions were typically lost within 10 million years. Around the largest, they could last about a billion years with Earth-like tides. Lasting beyond five billion years may require smaller moons or weaker tides."
+    }
   },
   {
     "id": "wagner-2025-astrometry",
@@ -82,7 +92,12 @@
       "publication": "https://doi.org/10.3847/2041-8213/ae0741",
       "software": "https://github.com/astrowagner/exomoonsim"
     },
-    "projects": []
+    "projects": [],
+    "story": {
+      "headline": "Finding a moon by watching its planet wobble",
+      "overview": "A moon and its planet circle a shared balance point, so an unseen moon makes its planet wobble. Precise images taken over several years could reveal that motion. This study simulated the method for a hypothetical Saturn-mass planet orbiting Alpha Centauri A, one of the nearest Sun-like stars. Many moon searches need a planet to pass in front of its star. This approach does not, so it could open more planetary systems to exploration, including the one next door to ours.",
+      "finding": "With hourly measurements over five years, each precise to 0.1 milliarcseconds, a dedicated space telescope could detect moons near 0.2 Earth masses. This is a forecast from simulations of a hypothetical planet, not the detection of a moon."
+    }
   },
   {
     "id": "beichman-2025-worlds-next-door",
@@ -135,6 +150,11 @@
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/adf53f"
     },
-    "projects": []
+    "projects": [],
+    "story": {
+      "headline": "Did Webb see a giant planet around Alpha Centauri A?",
+      "overview": "Alpha Centauri A is one of the nearest Sun-like stars, just over four light-years away. Its glare, and the light of its companion star, make any planets very hard to see. The James Webb Space Telescope blocked much of that light with its coronagraph to search for planets and dust. A planet this close would be an exceptional target for detailed study, and would show how worlds can exist beside a second star. It would also be a neighbor in one of the closest planetary systems to Earth.",
+      "finding": "Webb recorded a point of light in August 2024 that is consistent with a giant planet. It did not reappear in February or April 2025, possibly because of its orbital motion. More observations are needed to confirm whether it is a planet."
+    }
   }
 ]

@@ -474,3 +474,12 @@ Still required: a hosted run of this version and author visual review.
 - Preflight passed with 119 Python tests and three optional skips.
 - All nine browser suites passed locally on Chromium 143.0.7499.4 with four workers in 184.85 s.
 - The owner accepted the page after .14.12 (commit 5469909) on `main`. The hosted log for that run was not supplied, so its timing is not recorded.
+
+## v0.3.03.15 — Scientific Postcard
+
+- Baseline: commit 1df7356 on `main`, identical to the .14 package.
+- Preflight passed with 124 Python tests and three optional skips. New tests reject story lengths and keys outside the schema, a missing headline, title, overview, finding or link row, an empty figure frame, extra columns, smaller text and a changed column breakpoint.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 with four workers in 172.24 s, after the author's terminology corrections. `tests/postcard_browser.py`, which is not one of the nine, also passed.
+- The HTTP suite checks every rendered study on the landing page and six theme pages at 1440, 768, 390 and 320px in both themes. The responsive suite adds three private cases at the same sizes: a text-only study with a very long title, a wide image and a tall image, each with the longest permitted text.
+- Screenshots reviewed: landing page at 1440px in both themes and 390px dark, a theme page at 1440px light, the details dialog at 1440px light and 390px dark, and the homepage cards at 1440px light.
+- Not verified: the hosted run, the author's approval of the complete story text, and a real scientific figure. No figure has reuse clearance.

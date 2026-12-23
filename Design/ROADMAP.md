@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.14, the Research landing page, is accepted by the owner and consolidated. Next is v0.3.03.15, the Scientific Postcard. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.15, the Scientific Postcard, is implemented and awaits author review and a hosted run. v0.3.03.14, the Research landing page, is consolidated. Next is v0.3.03.16, figures, simulations and YouTube. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -19,7 +19,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 |---|---|---|
 | v0.3.03.13.03 | Verify the development and PR workflow before UI work | Conditionally accepted: exact source, nine suites, two workers, full promotion gate and no candidate deployment verified. Actual focused rejection, intentional failure isolation, PR validation and branch protection remain mandatory before main promotion. |
 | v0.3.03.14 | Simplify the Research landing page | **Consolidated December 23, 2026.** A compact introduction and six direct theme links precede the existing interactive. No duplicate theme directory. Preserve existing links while moving sections. |
-| v0.3.03.15 | Build one responsive Scientific Postcard | One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
+| v0.3.03.15 | Build one responsive Scientific Postcard | **Implemented; author review and hosted run pending.** One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
 | v0.3.03.16 | Integrate figures, simulations and YouTube | Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
 | v0.3.03.18 | Migrate selected stories and curate the landing page | Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
@@ -30,7 +30,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 ### Research landing page
 
 1. **Research** — Answer the central question in a few sentences. Pair the introduction with the 220px wizard portrait and center it below the text at up to 180px on phones. Use a sticky section index on the right and a sticky On this page menu at 900px and below. Retain the Tatooine portrait on Circumbinary planets.
-2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar system dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
+2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar System dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
 3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
 4. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
 5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Keep all three modes together until .20. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.

@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
 from playwright.sync_api import sync_playwright,expect
-from browser_support import choose_theme,chromium_options, strip_local_scripts
+from browser_support import choose_theme,chromium_options, strip_local_scripts, verify_story_postcard
 from http_browser import RESEARCH,PAPERS,check_research
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     if mode!='constellation':
      page.locator('#leo-year').select_option('all');page.locator('#leo-mode-graph [data-paper]:visible').first.click();opener=page.locator('#leo-publication-details [data-paper-detail]')
     else: opener=page.locator('#leo-topic-content [data-paper-detail]').first
-    opener.click();expect(page.locator('#paper-dialog')).to_be_visible();expect(page.locator('#paper-dialog .postcard-question')).to_have_count(4);page.keyboard.press('Escape');expect(opener).to_be_focused();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    opener.click();expect(page.locator('#paper-dialog')).to_be_visible();record=next(r for r in PAPERS if r['id']==opener.get_attribute('data-paper-detail'));verify_story_postcard(page.locator('#paper-dialog .scientific-postcard'),record,figure=record['figure'] is not None);page.keyboard.press('Escape');expect(opener).to_be_focused();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    print('PASS research modes',width,theme,flush=True)
   for ident in RESEARCH:
    page.close();page=b.new_page(viewport={'width':width,'height':900});page.route('**/*',lambda r:r.abort())
