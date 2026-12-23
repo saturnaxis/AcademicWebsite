@@ -86,6 +86,12 @@ Research uses the existing `.wrap` container (1160px maximum, existing responsiv
 
 The landing page now pairs the introduction with the restored portrait. One set of section links serves the desktop sidebar and mobile menu. The order is research themes, featured research, opportunities, Heart of the Lion, and software and resources. The six topic routes and direct study anchors remain available.
 
-**Next, v0.3.03.14.10** will investigate the earlier HTTP image decoding failure using the exact failed asset and browser state, audit fingerprinted script handling in injected tests, and strengthen diagnostics and reproducibility. Require the existing nine suites on two workers, including genuine HTTP, before promotion. Confirm both themes at 1440, 768, 390 and 320px and request owner visual review. Keep the outstanding infrastructure checks in ROADMAP.md.
+**Planned for v0.3.03.14.10** (implemented, see below): investigate the earlier HTTP image decoding failure using the exact failed asset and browser state, audit fingerprinted script handling in injected tests, and strengthen diagnostics and reproducibility. Require the existing nine suites on two workers, including genuine HTTP, before promotion. Confirm both themes at 1440, 768, 390 and 320px and request owner visual review. Keep the outstanding infrastructure checks in ROADMAP.md.
 
 The in-depth postcard work remains scheduled for .15, followed by figures and video in .16, theme pages in .17, curated stories in .18, scale testing in .19 and Explorer redesign in .20.
+
+### v0.3.03.14.10 — Regression reliability
+
+The hosted Research failure was a race in the test, not a damaged image. Image checks now wait for the load to finish, then decode once and report full state on failure. Preflight validates every local image reference and file. Injected fixtures remove fingerprinted scripts through one strict helper. All nine suites passed locally on the hosted Chromium build.
+
+**Next, v0.3.03.14.11** is hosted and author visual acceptance: a full `Candidate validation` run on the exact candidate, then author review of both themes at 1440, 768, 390 and 320px. Consolidate .14 only after both. The outstanding .13.03 infrastructure evidence in ROADMAP.md is still required before promotion to main.

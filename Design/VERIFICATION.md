@@ -424,3 +424,26 @@ Research uses the existing `.wrap` container (1160px maximum, existing responsiv
 - A local Python HTTP client compared 16 generated index responses (including three redirects), four content-fingerprinted assets and the wizard image with built bytes. A Node simulation exercised the actual menu logic against five generated links at 320, 390, 600, 601, 768, 900, 901 and 1440px. It checked disclosure state, Escape, selection, focus changes, outside dismissal, resize and current location. Neither check renders CSS or emulates a real touchscreen.
 - Both `python tests/http_browser.py --page research/` and `python tests/research_layout_browser.py` stopped before assertions at Chromium launch. The installed Playwright package was 1.62.0 (repository pin 1.57.0). Its Chromium binary was absent, download returned HTTP 403 and the separate browser could not reach the loopback preview. Mock HTTP dispatch output in unit tests is excluded from browser results.
 - Still required on the exact candidate: run the two commands above and `python scripts/preflight.py --full` in a browser-equipped environment. Check both themes at 1440×900, 768×1024, 390×844 and 320×568. Review portrait clarity, alignment, scrolling, touch, keyboard focus, no-script links, overlay placement, contrast and direct study links. No hosted pass is claimed. The prior .14.08 Research image decoding failure remains open for .14.10. All nine hosted suites, two workers, genuine HTTP and deployment gates remain required.
+
+### v0.3.03.14.10 — Regression reliability
+
+**Baseline.** The uploaded main archive and the .14.09 cumulative patch both contain .14.09; all patch files match commit 1a216f7. The .13.02 baseline is commit 0af287c.
+
+**Cause of the hosted failure** (log archive 138854843399, a push to main of .14.08). Chromium 143.0.7499.4 with Playwright 1.57.0, 390 × 844 dark, real HTTP, six parallel processes:
+
+| Check | Chromium | Image checks | Rejected |
+|---|---|---:|---:|
+| Original order, .14.08 | 143.0.7499.4 | 2,920 | 84 |
+| Original order, .14.08 | 159.0.8154.112 | 2,800 | 0 |
+| Load first, .14.10 | 143.0.7499.4 | 3,360 | 0 |
+
+The .14.10 row used three processes alongside the full browser gate. Every rejection was `tile-research-threebody-stability.svg`, the first lazy-loaded tile, with the hosted error text, no failed request and its fallback still unused. In some cases the browser had not yet assigned the image a current address. The hosted log does not name its image, so the match rests on the same error, browser version, page and clean request log.
+
+**Results on the .14.10 candidate**
+
+- Static preflight passed, including 117 Python tests. Three optional figure-tool tests were skipped.
+- All nine suites passed locally with two workers on Chromium 143.0.7499.4 (344.56 s with extra load running). This includes genuine HTTP on all seven main pages at four viewports in both themes, six theme pages, the 220px portrait and the section menu.
+- `tests/image_diagnostics_browser.py` passed normal, delayed, dropped and missing image cases. The two failure cases reported all required details.
+- Negative tests reject missing, truncated, mislabeled and wrongly cased images, SVG files without a namespace or size, and unresolved stylesheet images.
+
+**Still required.** Hosted verification on the exact candidate, author visual review, and the .13.03 infrastructure evidence. The local environment is not the GitHub runner. No workflow, scientific content, media or design value changed.

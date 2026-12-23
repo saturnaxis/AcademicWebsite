@@ -382,3 +382,13 @@ Research uses the existing `.wrap` container (1160px maximum, existing responsiv
 ### v0.3.03.14.09 — Research navigation and public language
 
 The smaller portrait left the introduction visually disconnected. Restored its original proportions and used the right side for persistent navigation. The landing template now owns the complete section structure so changes to visible search text cannot break its closing markup. Updated copy across the generated site, including dynamic exploration, contact and privacy states. Kept research and publication records unchanged. See VERIFICATION.md for the distinction between simulated navigation and actual browser acceptance.
+
+### v0.3.03.14.10 — Regression reliability
+
+The hosted failure on .14.08 (commit 2637fbf) named no image. Running the Research page repeatedly in the same Chromium build reproduced the exact error, always on the first lazy-loaded software tile. The file was sound and finished loading moments later. The test had called `decode()` while the browser was still starting the deferred load, and Chromium 143 rejects that pending call. Readers were not affected.
+
+Kept lazy loading and corrected the order of the check. The investigation also showed that a dropped image request could go unreported when the fallback appeared in time, so that case now fails explicitly. The site script marks an image showing its fallback, with no visible change.
+
+Two injected suites (dialog and privacy) still looked for unversioned script addresses after .14.08 introduced fingerprints, and the UNK suite left its script tag in place. Network blocking hid this. One strict helper now serves these fixtures.
+
+The uploaded main archive already contained .14.09 (commit 1a216f7), so the .13.02 baseline came from repository commit 0af287c.

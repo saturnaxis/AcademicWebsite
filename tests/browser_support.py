@@ -1,10 +1,57 @@
 """Use Playwright-managed Chromium by default; optional explicit local override."""
+import json
 import os
+import re
 from design_contract import MIN_TARGET_PX
 
 def chromium_options():
     path = os.environ.get('CHROMIUM_PATH')
     return {'executable_path': path} if path else {}
+
+
+def strip_local_scripts(html):
+    """Remove external script tags, versioned or not, so a fixture can inject its own copy.
+    Fails when nothing matches, so changed markup cannot silently leave a fixture stale.
+    """
+    result, count = re.subn(r'<script\b[^>]*\bsrc="[^"]*"[^>]*></script>', '', html)
+    assert count and not re.search(r'<script\b[^>]*\bsrc=', result), 'Unexpected script markup in injected fixture'
+    return result
+
+
+IMAGE_STATE = """i => { const r = i.getBoundingClientRect(); return {
+    url: i.currentSrc || i.src, source: i.getAttribute('src'),
+    complete: i.complete, loading: i.loading, decoding: i.decoding,
+    intrinsic: [i.naturalWidth, i.naturalHeight],
+    rendered: [r.x, r.y, r.width, r.height].map(Math.round),
+    fallback: i.dataset.fallbackUsed ? 'in use' : i.dataset.fallback ? 'available' : 'none',
+    viewport: [innerWidth, innerHeight], theme: document.documentElement.dataset.theme,
+    element: i.outerHTML.slice(0, 500)}; }"""
+
+
+def verify_image(page, image, context):
+    """Require the intended image to load and decode, and report its state otherwise.
+
+    decode() rejects if a lazy image's deferred request starts while it is pending
+    (seen in Chromium 143), so observe load completion first. This waits on image
+    state, not time. The decode is attempted once and every failure is fatal.
+    """
+    from playwright.sync_api import Error, expect
+    image.scroll_into_view_if_needed()
+    expect(image, context).to_be_visible()
+    handle = image.element_handle()
+    problem = None
+    try:
+        page.wait_for_function('i => i.complete && !!i.currentSrc', arg=handle, timeout=10000)
+        handle.evaluate('i => i.decode()')
+    except Error as exc:
+        problem = str(exc).splitlines()[0]
+    state = handle.evaluate(IMAGE_STATE)
+    if not problem and not (state['complete'] and all(state['intrinsic'])):
+        problem = 'no intrinsic dimensions'
+    if not problem and state['fallback'] == 'in use':
+        problem = 'intended artwork failed and its fallback is displayed'
+    if problem:
+        raise AssertionError(f'Image failed in {context}: {problem}\n{json.dumps(state, indent=2)}')
 
 
 def verify_closed(page, dialog, opener, context):
@@ -33,7 +80,6 @@ def start_trace(page):
 
 def finish_trace(page, label, failed=False):
     from pathlib import Path
-    import re
     folder = Path('test-results')
     if failed:
         folder.mkdir(exist_ok=True)
@@ -41,6 +87,8 @@ def finish_trace(page, label, failed=False):
         try:
             page.screenshot(path=str(folder / (name + '.png')), full_page=True)
             print('FAIL', label, page.evaluate('document.activeElement?.outerHTML'), flush=True)
+            states = page.locator('img').evaluate_all(f'images => images.map({IMAGE_STATE})')
+            (folder / (name + '-images.json')).write_text(json.dumps(states, indent=2))
         finally:
             page.context.tracing.stop(path=str(folder / (name + '.zip')))
     else:

@@ -79,3 +79,11 @@ Preflight design compliance mandatory; targeted browser checks when affected. Re
 
 ### v0.3.03.14.08 — Shared layout and asset consistency
 Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.
+
+### v0.3.03.14.10 — Regression reliability
+
+To match the hosted browser when Playwright's download is blocked, use the same Chromium version from Google's Chrome for Testing archive and set `CHROMIUM_PATH`. Playwright 1.57.0 uses 143.0.7499.4:
+
+`https://storage.googleapis.com/chrome-for-testing-public/143.0.7499.4/linux64/chrome-headless-shell-linux64.zip`
+
+The HTTP suite prints the Chromium version. A pass on a different version is weaker evidence: the .14.08 failure did not appear in Chromium 159. After changing image checks, also run `python tests/image_diagnostics_browser.py`. It is a focused check, not a tenth hosted suite. Failed HTTP checks now add an `-images.json` file beside the screenshot and trace.

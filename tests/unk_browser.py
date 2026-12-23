@@ -3,7 +3,7 @@ from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from course_contract import course_groups
-from browser_support import chromium_options, verify_open, verify_closed
+from browser_support import chromium_options, verify_open, verify_closed, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
     browser=p.chromium.launch(**chromium_options())
@@ -11,7 +11,7 @@ with sync_playwright() as p:
         for theme in THEMES:
             page=browser.new_page(viewport={'width':width,'height':height})
             page.route('**/*',lambda route:route.abort())
-            page.set_content((ROOT/'_site/teaching/index.html').read_text())
+            page.set_content(strip_local_scripts((ROOT/'_site/teaching/index.html').read_text()))
             page.add_style_tag(content=(ROOT/'css/site.css').read_text())
             page.locator(".unk-media video").evaluate("v=>{v.removeAttribute('src');v.load();Object.defineProperty(v,'error',{configurable:true,value:null})}")
             page.add_script_tag(content=(ROOT/'js/site.js').read_text())

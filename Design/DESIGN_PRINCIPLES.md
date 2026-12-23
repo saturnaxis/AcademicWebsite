@@ -180,3 +180,11 @@ This revision supersedes the .14.08 single-column desktop landing rule and earli
 - At 900px and below use one full-width reading column. With JavaScript, pin a labeled **On this page** button and expand its list below it. With scripts unavailable, show all five links in normal flow. Keep 44px targets, visible focus, named destinations, current-location feedback and native fragment history. Dismiss on selection, focus leaving, outside click or Escape. Restore focus to the button on Escape and to the chosen section on navigation.
 - Write headings, prompts, empty states, accessible names and dialog messages for readers. Explain what they can do and what the evidence covers. Keep implementation details in Design. Preserve publication limits, uncertainty, reuse disclosures, teaching dates, privacy information and unavailable service warnings.
 - Update the executable contract and real browser assertions together. Check the outer wrapper against the header, then account for the section column and gap when checking available reading width. Verify actual placement after scrolling and opening the menu.
+
+## Image verification (v0.3.03.14.10)
+
+- A rendered image check waits for the image to finish loading, decodes it once and treats any failure as fatal. Wait on observed state, never on elapsed time, and do not retry.
+- Displayed fallback artwork is correct behavior for readers but a failed check for the intended image. Dropped or truncated local requests also fail the HTTP suite.
+- Failure output names the image URL, element, loading state, intrinsic and rendered dimensions, fallback state, viewport and theme.
+- Before packaging, every local image, fallback, poster and stylesheet image must resolve with exact letter case, and each image file must be structurally complete.
+- Injected fixtures use `strip_local_scripts`, which fails if the expected script tags are absent. No design values changed.

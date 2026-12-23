@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.14.09 is a local candidate. Regression reliability work follows in .14.10 before hosted and visual acceptance. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.14.10 is a local candidate with all nine browser suites passing locally. Hosted and author visual acceptance follow in .14.11. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -311,3 +311,7 @@ Next: hosted candidate acceptance of .14.07 before Research landing consolidatio
 
 ### v0.3.03.14.08 — Shared layout and asset consistency
 Research uses the existing `.wrap` container (1160px maximum, existing responsive gutters); no independent Research width override. Landing uses one grid column without sidebar. Tile links inherit heading typography. Generated local CSS/JS URLs include full SHA-256 content fingerprints, checked against built bytes before packaging. Static negative tests reject width, grid and title overrides. Targeted Chromium Research checks passed 8/8 at 1440, 768, 390 and 320px in both themes, including header alignment, allocated width and heading hierarchy. Static preflight passed 113 tests. Hosted HTTP and author visual acceptance remain pending; no deployment or consolidation performed.
+
+### v0.3.03.14.10 — Regression reliability
+
+The hosted image decoding failure is reproduced and corrected. Next is .14.11, hosted and author visual acceptance, followed by Research landing consolidation as .14.

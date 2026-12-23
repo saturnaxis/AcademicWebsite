@@ -1,6 +1,8 @@
 import json
 import unittest
-from check_design import check_css, check_html, check_copy, ROOT
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from check_design import check_css, check_html, check_copy, check_images, ROOT
 from scripts.build import render, load, load_content
 
 class DesignCompliance(unittest.TestCase):
@@ -76,3 +78,41 @@ class DesignCompliance(unittest.TestCase):
         self.assertIn('wizard-inspired creative artwork',self.html)
         for page in ('research','home','teaching','teaching/dashboard','publications','games','about'):
             self.assertEqual(check_copy(render(page)),[],page)
+
+    def test_image_files_and_references(self):
+        svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>'
+        webp=(ROOT/'assets/images/wizard-portrait.webp').read_bytes()
+        jpg=(ROOT/'assets/images/portrait.jpg').read_bytes()
+        page='<img src="../assets/a.svg" data-fallback="../assets/b.webp"><video poster="../assets/c.jpg"></video>'
+        def errors(html=page, css='a{background:url("../assets/b.webp")}', **files):
+            contents={'a.svg':svg.encode(),'b.webp':webp,'c.jpg':jpg}
+            contents.update({name.replace('_','.'):data for name,data in files.items()})
+            with TemporaryDirectory() as tmp:
+                out=Path(tmp)
+                for name in ('assets','css','research'): (out/name).mkdir()
+                for name,data in contents.items():
+                    if data is not None: (out/'assets'/name).write_bytes(data)
+                (out/'research/index.html').write_text(html)
+                (out/'css/site.css').write_text(css)
+                return check_images(out)
+        self.assertEqual(errors(),[])
+        for case in (dict(a_svg=None), dict(b_webp=None), dict(c_jpg=None),
+                     dict(b_webp=webp[:-100]), dict(c_jpg=jpg[:-100]), dict(b_webp=jpg),
+                     dict(a_svg=svg[:-2].encode()), dict(a_svg=b'<svg viewBox="0 0 1 1"/>'),
+                     dict(a_svg=b'<svg xmlns="http://www.w3.org/2000/svg"/>'),
+                     dict(html=page.replace('a.svg','A.svg')), dict(html='<img src="">'),
+                     dict(html='<img src="../../outside.svg">'),
+                     dict(css='a{background:url(../assets/missing.webp)}')):
+            with self.subTest(case=list(case)): self.assertTrue(errors(**case))
+
+    def test_injected_fixtures_remove_fingerprinted_scripts(self):
+        from browser_support import strip_local_scripts
+        from scripts.build import version_assets
+        for page in ('home','teaching','research'):
+            html=version_assets(render(page))
+            self.assertIn('.js?v=',html)
+            result=strip_local_scripts(html)
+            self.assertNotIn('.js?v=',result)
+            self.assertIn('id="project-data"',result)
+        with self.assertRaises(AssertionError): strip_local_scripts('<p>No scripts</p>')
+        with self.assertRaises(AssertionError): strip_local_scripts('<script src="a.js"></script><script src=b.js></script>')

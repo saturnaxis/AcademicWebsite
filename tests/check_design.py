@@ -1,5 +1,6 @@
 """Dependency-free source/HTML design preflight. Not a computed-style or browser test."""
 import json
+import os
 import re
 from pathlib import Path
 from html.parser import HTMLParser
@@ -225,6 +226,51 @@ def check_assets(out):
                 errors.append(f'{path.relative_to(out)}: invalid asset fingerprint {url}')
     return errors
 
+def image_error(path):
+    """Detect a damaged or mislabeled image without a third-party decoder."""
+    data=path.read_bytes()
+    suffix=path.suffix.lower()
+    if suffix=='.svg':
+        import xml.etree.ElementTree as ET
+        try: root=ET.fromstring(data)
+        except ET.ParseError as exc: return f'invalid SVG ({exc})'
+        if root.tag!='{http://www.w3.org/2000/svg}svg': return 'missing SVG root or namespace'
+        if not root.get('viewBox') and not (root.get('width') and root.get('height')): return 'SVG has no intrinsic size'
+        return None
+    valid={'.webp': data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)==int.from_bytes(data[4:8],'little')+8,
+           '.jpg': data[:3]==b'\xff\xd8\xff' and data.rstrip(b'\0')[-2:]==b'\xff\xd9',
+           '.png': data[:8]==b'\x89PNG\r\n\x1a\n' and data[-8:-4]==b'IEND'}
+    if suffix not in valid: return 'unsupported image type'
+    return None if valid[suffix] else 'incomplete file or contents do not match extension'
+
+def check_images(out):
+    """Every local image, fallback, poster and stylesheet image must exist and be intact."""
+    from urllib.parse import unquote, urlsplit
+    errors=[]
+    out=out.resolve()
+    # Compare names exactly: the hosted server is case-sensitive even if this disk is not.
+    names={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
+    def reference(page, url):
+        parsed=urlsplit(url)
+        if parsed.scheme or parsed.netloc: return
+        target=Path(os.path.normpath(page.parent/unquote(parsed.path)))
+        if not target.is_relative_to(out) or target.relative_to(out).as_posix() not in names:
+            errors.append(f'{page.relative_to(out)}: missing image or media {url!r}')
+    for page in sorted(out.rglob('*.html')):
+        for tag, attrs, _ in Markup(page.read_text()).nodes:
+            for key in ('src','data-fallback','poster'):
+                # The project dialog image receives its source when opened.
+                if tag in ('img','video','source') and key in attrs and not (tag=='img' and attrs.get('id')=='project-image'):
+                    reference(page, attrs[key] or '')
+    for sheet in sorted((out/'css').glob('*.css')):
+        for url in re.findall(r'url\(\s*["\']?([^"\')]+)', sheet.read_text()):
+            if not url.startswith('#'): reference(sheet, url)
+    for path in sorted((out/'assets').rglob('*')):
+        if path.suffix.lower() in ('.svg','.webp','.jpg','.jpeg','.png','.gif','.avif'):
+            problem=image_error(path)
+            if problem: errors.append(f'{path.relative_to(out)}: {problem}')
+    return errors
+
 def main():
     from scripts.build import load, load_content
     projects,_=load()
@@ -232,13 +278,13 @@ def main():
     featured=json.loads((ROOT/'data/research-featured.json').read_text())
     errors=check_css((ROOT/'css/site.css').read_text())+check_html((ROOT/'_site/research/index.html').read_text(),themes,featured)
     out=ROOT/'_site'
-    errors += check_assets(out)
+    errors += check_assets(out)+check_images(out)
     for path in [*out.rglob('*.html'), *(out/'js').glob('*.js')]:
         errors.extend(f'{path.relative_to(out)}: {error}' for error in
                       check_copy(path.read_text(), javascript=path.suffix=='.js'))
     if errors:
         raise SystemExit('DESIGN FAIL:\n'+'\n'.join(errors))
-    print('DESIGN PASS: CSS, Research structure, asset hashes and retired wording across HTML and first-party JS. Rendered acceptance is separate.')
+    print('DESIGN PASS: CSS, Research structure, asset hashes, image references and files, and retired wording across HTML and first-party JS. Rendered acceptance is separate.')
 
 if __name__=='__main__':
     import sys

@@ -1,15 +1,14 @@
 """Verify theme behavior on every page, using offline browser fixtures."""
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
-import re
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options, verify_home_artwork
+from browser_support import choose_theme, chromium_options, verify_home_artwork, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
  for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=ROOT/'_site'/('index.html' if name=='home' else name+'/index.html')
-  html=re.sub(r'<script defer src="[^\"]+"></script>','',path.read_text())
+  html=strip_local_scripts(path.read_text())
   for width,height in DESIGN_VIEWPORTS:
    page=b.new_page(viewport={'width':width,'height':height},color_scheme='dark')
    page.route('**/*',lambda route:route.abort())

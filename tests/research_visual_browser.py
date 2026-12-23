@@ -1,8 +1,7 @@
-from browser_support import chromium_options
+from browser_support import chromium_options, strip_local_scripts
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import re
-r=Path(__file__).resolve().parents[1]/'_site';html=re.sub(r'<script defer src="[^"]+"></script>','',(r/'research/index.html').read_text())
+r=Path(__file__).resolve().parents[1]/'_site';html=strip_local_scripts((r/'research/index.html').read_text())
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
  for d3 in [False,True]:

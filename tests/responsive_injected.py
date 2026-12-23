@@ -3,7 +3,7 @@ from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES
 from pathlib import Path
 import base64,re,mimetypes
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace
+from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_site'
 def uri(path):
@@ -20,7 +20,7 @@ with sync_playwright() as p:
  descriptions=set()
  for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=SITE/'index.html' if name=='home' else SITE/name/'index.html'
-  html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
+  html=strip_local_scripts(path.read_text())
   html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
   css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
   for width,height in DESIGN_VIEWPORTS:

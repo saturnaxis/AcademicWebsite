@@ -2,9 +2,9 @@
 import json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from browser_support import chromium_options, start_trace, finish_trace
+from browser_support import chromium_options, start_trace, finish_trace, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
-source=(ROOT/'_site/index.html').read_text().replace('<script defer src="js/site.js"></script>','')
+source=strip_local_scripts((ROOT/'_site/index.html').read_text())
 js=(ROOT/'js/site.js').read_text()
 with sync_playwright() as p:
  browser=p.chromium.launch(**chromium_options())

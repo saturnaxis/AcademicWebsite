@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.03.14.10 — Regression reliability (in development)
+- Wait for each image to load before checking its decoding, which resolves the hosted Research failure at 390px without retries or delays.
+- Report the exact image, loading state, dimensions, fallback, viewport and theme on failure; treat dropped local requests and displayed fallback artwork as failures.
+- Check every local image reference and image file before packaging, and make injected browser fixtures handle fingerprinted scripts strictly.
+
 ## v0.3.03.14.09 — Research navigation and reader-facing copy (in development)
 - Restore the larger wizard portrait beside the introduction, add persistent section links and a mobile menu, and clarify page and dialog text.
 

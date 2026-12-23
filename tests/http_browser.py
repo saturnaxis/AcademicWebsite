@@ -14,7 +14,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout
+from browser_support import choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -141,9 +141,7 @@ def check_page(page,base,name,width,theme,offline=False):
         verify_target(page,target,width,'visible navigation or course control')
     # Explicitly trigger lazy loading before requiring successful decoding.
     for img in page.locator('img:visible').all():
-        img.scroll_into_view_if_needed()
-        expect(img).to_be_visible()
-        img.evaluate("async i=>{await i.decode();if(!i.complete || !i.naturalWidth) throw Error('Image failed: '+i.src)}")
+        verify_image(page,img,name or 'home')
     page.evaluate('window.scrollTo(0,0)')
     for selector,dialog in (('.header [data-contact]','#contact-dialog'),('footer [data-privacy]','#privacy-dialog'),('footer [data-contact]','#contact-dialog')):
         opener=page.locator(selector);d=page.locator(dialog)
@@ -363,6 +361,7 @@ def check_page(page,base,name,width,theme,offline=False):
 def run(base,viewports=VIEWPORTS,focused=None):
     with sync_playwright() as p:
         browser=p.chromium.launch(**chromium_options())
+        print('Chromium',browser.version,flush=True)
         for width,height in viewports:
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
@@ -373,6 +372,9 @@ def run(base,viewports=VIEWPORTS,focused=None):
             context.route('**/*',route)
             page.on('pageerror',lambda e: failures.append(str(e)))
             page.on('response',lambda r: failures.append(f'{r.status} {r.url}') if r.status>=400 else None)
+            # A dropped or truncated response has no HTTP error status. Navigation
+            # legitimately cancels unfinished loads, which Chromium reports as ERR_ABORTED.
+            page.on('requestfailed',lambda r: failures.append(f'{r.failure} {r.url}') if r.url.startswith(base) and r.failure!='net::ERR_ABORTED' else None)
             start_trace(page)
             try:
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
@@ -403,7 +405,7 @@ def offline_run(viewports=VIEWPORTS):
         for width,height in viewports:
             for name in PAGES:
                 path=ROOT/'_site'/name/'index.html'
-                html=re.sub(r'<script defer src="[^"]+"></script>','',path.read_text())
+                html=strip_local_scripts(path.read_text())
                 html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
                 page=browser.new_page(viewport={'width':width,'height':height},color_scheme='dark')
                 page.route('**/*',lambda r:r.abort())

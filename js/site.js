@@ -180,7 +180,7 @@ window.addEventListener('hashchange',openContactFromHash);
 openContactFromHash();
 // Optional project artwork falls back to the local category illustration on failure.
 $$('img[data-fallback]').forEach(img=>{
-  const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt='';delete img.dataset.fallback;const button=img.closest('.artwork-local')?.querySelector(':scope > .artwork-info');if(button){button.hidden=true;button.nextElementSibling.hidden=true;button.dataset.unavailable='true';}}};
+  const fallback=()=>{if(img.dataset.fallback){img.src=img.dataset.fallback;img.alt='';delete img.dataset.fallback;img.dataset.fallbackUsed='true';const button=img.closest('.artwork-local')?.querySelector(':scope > .artwork-info');if(button){button.hidden=true;button.nextElementSibling.hidden=true;button.dataset.unavailable='true';}}};
   img.addEventListener('error',fallback,{once:true});
   if(img.complete && !img.naturalWidth)fallback();
 });
