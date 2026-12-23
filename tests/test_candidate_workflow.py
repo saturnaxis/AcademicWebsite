@@ -23,7 +23,7 @@ class CandidateWorkflow(unittest.TestCase):
     def test_full_gate(self):
         text = (ROOT / '.github/workflows/validate.yml').read_text()
         self.assertIn('python scripts/preflight.py', text)
-        self.assertIn('python tests/ci_browser.py --full --workers 2', text)
+        self.assertIn('python tests/ci_browser.py --full --workers 4', text)
         self.assertIn("if: github.event_name != 'workflow_dispatch' || inputs.scope == 'full'", text)
         self.assertIn('name: Candidate full verification', text)
         self.assertIn('needs: validate', text)

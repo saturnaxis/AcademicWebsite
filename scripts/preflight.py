@@ -17,7 +17,7 @@ def run_step(label, command, env=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--page',choices=PAGES,help='Optional focused real HTTP browser check')
-    parser.add_argument('--full',action='store_true',help='All nine browser suites, two workers')
+    parser.add_argument('--full',action='store_true',help='All nine browser suites, four workers')
     args=parser.parse_args()
     print('VERSION:',(ROOT/'VERSION').read_text().strip(),flush=True)
     for script in sorted((ROOT/'js').glob('*.js')):
@@ -34,7 +34,7 @@ def main():
     if args.page is not None:
         run_step('focused browser',[sys.executable,'tests/http_browser.py','--page',args.page])
     if args.full:
-        run_step('comprehensive browser',[sys.executable,'tests/ci_browser.py','--full','--workers','2'])
+        run_step('comprehensive browser',[sys.executable,'tests/ci_browser.py','--full','--workers','4'])
     if not args.full:
         print('Candidate only: comprehensive browser acceptance outstanding.',flush=True)
 

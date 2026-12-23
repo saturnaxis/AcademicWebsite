@@ -7,15 +7,33 @@ from pathlib import Path
 FULL = ('responsive_injected','unk_browser','theme_browser','header_browser','footer_browser','activity_browser','http_browser','dialog_injected','privacy_browser')
 CORE = ('http_browser','privacy_browser','unk_browser')
 
-# Successful hosted run 137577181611 (v0.3.02.08), seconds per full suite.
-SUITE_SECONDS = {'footer_browser':122.74, 'http_browser':116.24,
-                 'responsive_injected':96.27, 'header_browser':27.83,
-                 'theme_browser':19.99, 'activity_browser':12.42,
-                 'unk_browser':4.89, 'dialog_injected':4.12, 'privacy_browser':1.54}
+# Successful hosted run of commit d738913 (v0.3.03.14.10), seconds per full suite.
+SUITE_SECONDS = {'http_browser':214.05, 'footer_browser':126.62,
+                 'responsive_injected':105.43, 'header_browser':42.29,
+                 'theme_browser':40.77, 'activity_browser':13.24,
+                 'dialog_injected':4.30, 'unk_browser':3.73, 'privacy_browser':1.54}
 
 def schedule(tasks):
     """Longest measured suite first; stable name tie-break, unknowns last."""
-    return sorted(tasks, key=lambda task: (-SUITE_SECONDS.get(task[0], 0), task[0]))
+    def order(task):
+        name, args = task
+        seconds = SUITE_SECONDS.get(name, 0)
+        if '--width' in args:
+            seconds /= 4  # One of four viewports, which take similar time.
+        return -seconds, name
+    return sorted(tasks, key=order)
+
+def split_http(tasks):
+    """Run the HTTP suite as one process per viewport; together they cover the same checks."""
+    from preflight_contract import VIEWPORTS
+    result = []
+    for name, args in tasks:
+        if name == 'http_browser':
+            widths = [w for w, _ in VIEWPORTS if '--routine' not in args or w in (1440, 390)]
+            result.extend((name, [*args, '--width', str(w)]) for w in widths)
+        else:
+            result.append((name, args))
+    return result
 
 def plan(paths, full=False):
     if full or paths is None:
@@ -41,7 +59,7 @@ def changed_paths():
     except (subprocess.CalledProcessError,UnicodeError):
         return None
 
-def execute(tasks, workers=2):
+def execute(tasks, workers=4):
     from concurrent.futures import ThreadPoolExecutor
     from time import monotonic
     import json
@@ -54,7 +72,9 @@ def execute(tasks, workers=2):
         return name, result.returncode, round(monotonic()-start,2), result.stdout
     results = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for name, code, seconds, output in pool.map(run, schedule(tasks)):
+        ordered = schedule(tasks)
+        for (_, args), (name, code, seconds, output) in zip(ordered, pool.map(run, ordered)):
+            name = ' '.join((name, *args))
             print(f'::group::{name} ({seconds}s, exit {code})', flush=True)
             print(output, flush=True)
             print('::endgroup::', flush=True)
@@ -72,9 +92,9 @@ if __name__=='__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true')
-    parser.add_argument('--workers', type=int, choices=(1,2,3,4), default=2)
+    parser.add_argument('--workers', type=int, choices=(1,2,3,4), default=4)
     args = parser.parse_args()
     full=args.full or bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
-    tasks=plan(changed_paths(),full)
+    tasks=split_http(plan(changed_paths(),full))
     print('Browser plan:', schedule(tasks), flush=True)
     sys.exit(execute(tasks,args.workers))

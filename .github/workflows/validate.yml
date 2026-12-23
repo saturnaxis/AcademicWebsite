@@ -61,7 +61,7 @@ jobs:
           echo 'Focused candidate only; full PR verification required.' >> "$GITHUB_STEP_SUMMARY"
       - name: Comprehensive browser gate
         if: github.event_name != 'workflow_dispatch' || inputs.scope == 'full'
-        run: python tests/ci_browser.py --full --workers 2
+        run: python tests/ci_browser.py --full --workers 4
       - name: Upload browser failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v6

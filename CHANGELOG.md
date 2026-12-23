@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.03.14.12 — Faster browser checks (in development)
+- Run the HTTP suite as one process per screen size and use four workers, keeping every page, theme, screen size and assertion.
+
 ## v0.3.03.14.11 — Single-branch release checks (in development)
 - Retire the development branch: uploads go to main, which deploys only after every check passes. Pull request and manual checks remain available.
 - Run the full design, asset fingerprint and image checks on main before the browser suites, so these failures stop the run early.

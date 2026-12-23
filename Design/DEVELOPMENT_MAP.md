@@ -95,3 +95,7 @@ The in-depth postcard work remains scheduled for .15, followed by figures and vi
 The hosted Research failure was a race in the test, not a damaged image. Image checks now wait for the load to finish, then decode once and report full state on failure. Preflight validates every local image reference and file. Injected fixtures remove fingerprinted scripts through one strict helper. All nine suites passed locally on the hosted Chromium build.
 
 **Next, v0.3.03.14.11** is hosted and author visual acceptance: a successful run of all nine suites on `main`, then author review of both themes at 1440, 768, 390 and 320px. Consolidate .14 only after both. The development branch is retired in this subrelease; see DEVELOPMENT_WORKFLOW.md.
+
+### v0.3.03.14.12 — Faster browser checks
+
+Implemented with full coverage retained. **Next:** after a successful hosted run and author visual acceptance, consolidate v0.3.03.14, then begin the Scientific Postcard in .15.

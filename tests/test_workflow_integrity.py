@@ -35,7 +35,7 @@ class WorkflowIntegrity(unittest.TestCase):
         from subprocess import CompletedProcess
         import io
         from contextlib import redirect_stdout
-        for workers in (1,2):
+        for workers in (1,2,4):
             with patch('ci_browser.subprocess.run', side_effect=lambda cmd, **kw: CompletedProcess(cmd, int(cmd[1].endswith('privacy_browser.py')), 'diagnostic')) as run, redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(execute([(n,[]) for n in FULL],workers),1)
                 self.assertEqual(run.call_count,len(FULL))
@@ -47,11 +47,24 @@ class WorkflowIntegrity(unittest.TestCase):
         tasks=plan(None)
         ordered=schedule(tasks)
         self.assertCountEqual(ordered,tasks)
-        self.assertEqual([n for n,a in ordered], ['footer_browser','http_browser','responsive_injected','header_browser','theme_browser','activity_browser','unk_browser','dialog_injected','privacy_browser'])
+        self.assertEqual([n for n,a in ordered], ['http_browser','footer_browser','responsive_injected','header_browser','theme_browser','activity_browser','dialog_injected','unk_browser','privacy_browser'])
         self.assertEqual(schedule(list(reversed(tasks))),ordered)
         for paths in (['VERSION'], ['data/courses.json']):
             self.assertCountEqual(schedule(plan(paths)),plan(paths))
         self.assertEqual(schedule([('z',[]),('a',[])]), [('a',[]),('z',[])])
+
+    def test_http_split_keeps_every_viewport(self):
+        from ci_browser import split_http
+        from design_contract import VIEWPORTS
+        widths=[str(w) for w,_ in VIEWPORTS]
+        full=split_http(plan(None))
+        self.assertEqual([a for n,a in full if n=='http_browser'],[['--width',w] for w in widths])
+        self.assertEqual([(n,a) for n,a in full if n!='http_browser'],[t for t in plan(None) if t[0]!='http_browser'])
+        self.assertEqual({n for n,_ in full},set(FULL))
+        from ci_browser import schedule
+        self.assertEqual([n for n,_ in schedule(full)][:6],['footer_browser','responsive_injected']+['http_browser']*4)
+        routine=split_http(plan(['VERSION']))
+        self.assertEqual([a for n,a in routine if n=='http_browser'],[['--routine','--width',w] for w in ('1440','390')])
 
     def test_dependency_stages(self):
         pages=(ROOT/'.github/workflows/pages.yml').read_text()

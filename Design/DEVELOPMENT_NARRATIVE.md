@@ -398,3 +398,7 @@ The uploaded main archive already contained .14.09 (commit 1a216f7), so the .13.
 The owner asked to remove the development branch once the image decoding fix worked, because the browser check is the slowest step and the usual failure. The branch had not received an upload since .13.02, while .14.02 and later went to `main`. Checking both would have run the same browser suites twice.
 
 A review found that `main` did not run the generated asset fingerprint and image checks that ran on candidates. They now run there, before the browser is installed.
+
+### v0.3.03.14.12 — Faster browser checks
+
+The HTTP suite took 214 of 277 seconds on GitHub, so extra workers alone could not finish sooner than that. Splitting it by screen size removed that limit. A first ordering ran all four HTTP parts before the footer and responsive suites and took 224 and 205 seconds. Starting the longest suites first reduced this to 176.

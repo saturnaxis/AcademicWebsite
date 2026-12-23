@@ -99,3 +99,9 @@ The owner retired the `development` branch on December 23, 2026. This section su
 Changes to shared code, tests or workflows still run all nine suites with two workers. `Candidate validation` remains for pull requests to `main` and for manual runs, including a single-page check. Neither is required for an ordinary upload. The .13.03 evidence for pull requests and branch protection applies only if that route is used again.
 
 After installing this version, delete the branch on GitHub under Branches. All its commits are already in `main`. First remove any branch rule that names it.
+
+### v0.3.03.14.12 — Faster browser checks
+
+The owner approved four workers in place of two on December 23, 2026. This supersedes earlier two-worker instructions, including the one in .14.11. `ci_browser.py` runs the HTTP suite as four processes, one per screen size, and starts the longest suites first. The nine suites and their assertions are unchanged. Any failed process still fails the gate.
+
+Use `python tests/ci_browser.py --full --workers 1` when checking whether a failure depends on machine load. Manual historical release verification in `release.yml` remains sequential.

@@ -192,3 +192,7 @@ This revision supersedes the .14.08 single-column desktop landing rule and earli
 ## Release checks on main (v0.3.03.14.11)
 
 Supersedes the requirement to validate on a non-deploying branch before promotion. `main` deploys only from a successful build job containing the complete static checks and the browser suites selected by `ci_browser.py`. Keep that dependency strict. A failed run never publishes. Coverage, two-worker scheduling and assertions are unchanged.
+
+## Browser check scheduling (v0.3.03.14.12)
+
+Supersedes the two-worker rule. Use four workers and split a long suite only along independent screen sizes. A split must keep every page, theme, screen size and assertion, with a test that proves the full set is present. Never shorten the gate by dropping coverage.

@@ -455,3 +455,16 @@ The .14.10 row used three processes alongside the full browser gate. Every rejec
 - `origin/development` is still 0af287c (.13.02) and is an ancestor of `main`, so deleting it loses no commits.
 - Site output differs from .14.10 only in the displayed version. The local nine-suite result for .14.10 was not repeated.
 - Still required: a hosted run of .14.11 with its added static checks, and author visual review at 1440, 768, 390 and 320px in both themes.
+
+### v0.3.03.14.12 — Faster browser checks
+
+Same four-core machine, Chromium 143.0.7499.4, complete nine-suite runs:
+
+| Version | Workers | Wall time |
+|---|---:|---:|
+| .14.11 | 2 | 298.22 s |
+| .14.12 | 4 | 176.42 s |
+
+All suites passed in both. The .14.12 run printed the same 112 pass results as the .14.10 nine-suite run, including all 68 HTTP results. Two earlier four-worker runs with the first ordering also passed. Preflight passed with 119 Python tests and three optional skips. These are single timings on a local machine; the hosted time is not yet measured.
+
+Still required: a hosted run of this version and author visual review.
