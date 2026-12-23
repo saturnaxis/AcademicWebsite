@@ -456,3 +456,9 @@ The owner also questioned "Link to this study", which only moved to the top of t
 A last request replaced the row of links with a dedicated action bar. "Read paper" became arXiv and Journal, since not every reader can open the journal version. Citations are generated from a few checked numbers instead of pasted text, so a wrong page or an accent that LaTeX cannot read is caught by the build. The homepage cards received the same bar, which ends the earlier rule that compact cards have no media buttons.
 
 The owner then pointed out that these details were always meant to come from SciX during deployment. The earlier plan had put retrieval in a separate monthly job, so the plan was corrected. The checked values in this release stay useful as the fallback for a day when SciX cannot be reached.
+
+## v0.3.03.19 — SciX connection
+
+The site now asks SciX for arXiv numbers and citations when it is deployed. The step never blocks a deployment: the checked values from .18 stay as a backup, and a warning names anything that needs review. This environment cannot reach SciX, so the step was tested against a local stand-in.
+
+SciX publishes the code that writes its citations. Running it on the ten stored records gave a direct comparison, which the help page alone could not. It exposed two small differences in the .18 entries: the help page's author limit was out of date, and initials such as "E. V." need a LaTeX tie. Both are fixed, and a test now holds the backup to that output.

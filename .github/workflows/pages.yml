@@ -28,6 +28,12 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-browser.txt
+      - name: Read arXiv numbers and citations from SciX
+        if: github.ref == 'refs/heads/main'
+        timeout-minutes: 5
+        env:
+          SCIX_API_TOKEN: ${{ secrets.SCIX_API_TOKEN }}
+        run: python -m scripts.scix_citations "$RUNNER_TEMP/scix-citations.json"
       - run: |
           node --check js/site.js
           node --check js/leo.js

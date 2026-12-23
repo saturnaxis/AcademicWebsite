@@ -455,14 +455,15 @@ def verify_media_popups(page, card, record, *, youtube=False):
 def verify_citation_popup(page, card, record):
     """Both entries are complete, selectable and copied exactly, or selected when the browser refuses."""
     from playwright.sync_api import expect
-    from scripts.citation import aastex, bibtex
+    from scripts.citation import citation_details
+    entries=citation_details(record)
     context=record['id']+' citation '+str(page.viewport_size['width'])
     opener=card.locator('a[data-media-open=citation]'); dialog=page.locator('#citation-dialog')
     verify_open(page,dialog,opener,context)
     expect(dialog.get_by_role('heading',level=2)).to_have_text('Export citation')
     expect(dialog.locator('#citation-dialog-body > p').first).to_have_text(record['title'])
     page.evaluate('()=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async t=>{if(window.refuseCopy)throw new Error("refused");window.copied=t}}})}')
-    for label,entry in (('BibTeX',bibtex(record)),('AASTeX',aastex(record))):
+    for label,entry in (('BibTeX',entries['bibtex']),('AASTeX',entries['aastex'])):
         block=dialog.get_by_role('region',name=label,exact=True); button=dialog.get_by_role('button',name='Copy '+label,exact=True)
         assert block.text_content()==entry,(context,label)
         assert button.bounding_box()['height']>=MIN_TARGET_PX,context

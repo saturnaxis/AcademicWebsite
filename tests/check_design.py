@@ -198,6 +198,8 @@ def check_html(html, theme_ids, featured_ids):
 
 def check_postcard_media(html):
     """Cards stay compact: one ordered action bar; figures, videos and citations wait in templates, and nothing autoplays."""
+    from scripts.citation import citation_details
+    papers={p['links'].get('publication'):p for p in json.loads((ROOT/'data/publications.json').read_text())}
     errors=[]; nodes=Markup(html).nodes
     for card in (n for n in nodes if n[0]=='article' and 'scientific-postcard' in n[1].get('class','').split()):
         inside=[n for n in nodes if any(p is card for p in n[2])]
@@ -214,7 +216,11 @@ def check_postcard_media(html):
         labels=[re.split(r': | \(opens',n[1].get('aria-label',''))[0] for n in links]
         order=[POSTCARD_ACTIONS.index(label) if label in POSTCARD_ACTIONS else -1 for label in labels]
         if -1 in order or order!=sorted(set(order)): errors.append(f'{name}: action order {labels}')
-        if not {'arXiv','Journal','Cite'}<=set(labels): errors.append(f'{name}: arXiv, Journal and Cite are required')
+        # Required for every study unless neither SciX nor the record supplies the value.
+        journal=next((n[1].get('href') for n,label in zip(links,labels) if label=='Journal'),None)
+        known=citation_details(papers[journal]) if journal in papers else {'arxiv':True,'bibcode':True}
+        required={'Journal'}|({'arXiv'} if known['arxiv'] else set())|({'Cite'} if known['bibcode'] else set())
+        if not required<=set(labels): errors.append(f'{name}: missing {sorted(required-set(labels))}')
         if any(n[1].get('target')!='_blank' for n,label in zip(links,labels) if label in ('arXiv','Journal')): errors.append(f'{name}: papers open in a new tab')
         if 'figure' in buttons and not any('postcard-credit' in n[1].get('class','') and any(p[0]=='noscript' for p in n[2]) for n in inside): errors.append(f'{name}: figure credit without scripting')
         for tag,attrs,_ in inside:

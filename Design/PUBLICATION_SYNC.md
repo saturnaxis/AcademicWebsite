@@ -2,16 +2,24 @@
 
 Status: design only; live retrieval and public redistribution are NOT enabled. SciX is the sole external bibliographic provider. Existing curated records remain authoritative until a reviewed merge is implemented.
 
-## Owner direction: retrieval during deployment (December 23, 2026)
-The owner confirmed that arXiv numbers and citation details come from the SciX API, gathered during the deployment build, and that the Publications page will use the same data. This supersedes the monthly schedule and "no API calls during builds" below for deployments from `main` only. Local builds, tests and pull requests stay offline. The direction is recorded here; no live request is implemented in v0.3.03.18.
+## Citations during deployment (v0.3.03.19)
+The owner confirmed on December 23, 2026 that arXiv numbers and citation details come from the SciX API during deployment, and that the Publications page will use the same connection. This supersedes the monthly schedule, the disabled live job and "no API calls during builds" below for deployments from `main` only. Local builds, tests, pull requests and releases stay offline. Fixture-only modules named below are unchanged and remain a base for metrics.
 
-Planned flow:
-1. Before `scripts/build.py`, one deployment step asks SciX for the reviewed papers by DOI and requests their BibTeX and AASTeX entries. Only that step receives `SCIX_API_TOKEN`.
-2. The results are checked against the reviewed DOI list and kept in a temporary file for that build. They are not committed.
-3. The build prefers those values. If SciX is unavailable, the token is missing or a check fails, it uses the `arxiv` and `citation` values stored in `data/publications.json` and reports which source it used. A SciX outage never blocks a deployment.
-4. The Publications page (v0.5.00) reads the same result for the full list. Stories, themes, figures and videos remain curated here.
+`scripts/scix_citations.py` runs as one step of `pages.yml`, before the build:
+1. It searches SciX for the DOIs in `data/publications.json` and reads only `bibcode`, `doi` and `identifier`.
+2. It requests the default BibTeX and AASTeX exports for the matched papers. All ten current studies need three requests in total.
+3. It checks every answer and writes accepted entries to a temporary file outside the site. `SCIX_CITATIONS` tells the build where that file is. Nothing is committed or uploaded as a separate file; only the entries shown on the pages are published.
+4. `citation_details` in `scripts/citation.py` supplies the arXiv and Cite buttons. It uses the SciX entry when there is one and the stored `arxiv` and `citation` values otherwise.
 
-Before activation: the owner adds `SCIX_API_TOKEN` as a repository secret, and SciX agrees to the regular use. The [terms](https://adsabs.github.io/scixhelp/policies-scix/terms), read again on December 23, 2026, ask developers to make contact before downloading and storing data regularly, and bar redistribution to third parties, so the request should name the public site.
+**When SciX cannot be used.** With no token, a refused token, an outage, a busy server or an unexpected answer, the deployment continues with the stored values and shows a warning in its summary. A server that is busy or failing is asked once more, after its own Retry-After time of up to 30 seconds. The whole step gives up after about two minutes. One doubtful paper affects only itself: a missing or repeated record, or an identifier or arXiv number that differs from the reviewed one, keeps that study's stored values and is named in the summary for review.
+
+**New studies.** A study can be added with its DOI alone. SciX then supplies its arXiv number and citation. Until it also has stored values, a deployment without SciX leaves out those two buttons for that study, and the summary says so.
+
+**Token.** Only that step receives `SCIX_API_TOKEN`. It is sent only to `api.adsabs.harvard.edu`, which SciX shares with ADS, and redirects are refused. Messages are fixed text without headers, answers or the token.
+
+**Activation.** Saving the repository secret turns the connection on, so save it after SciX has agreed to regular use of a personal bibliography on a public site. The [terms](https://adsabs.github.io/scixhelp/policies-scix/terms), read on December 23, 2026, ask developers to make contact before downloading and storing data regularly, and bar redistribution to third parties. Record the reply here. Removing the secret turns the connection off.
+
+**Formats.** Requests follow the [ADS developer documentation](https://github.com/adsabs/adsabs-dev-api). `tests/scix_export.json` was produced on December 23, 2026 by running the formatter code that SciX publishes ([export_service](https://github.com/adsabs/export_service)) on the ten stored records. Tests require the stored entries to match it.
 
 ## Policy and activation gate
 Reviewed 2026-12-22: [SciX terms](https://adsabs.github.io/scixhelp/policies-scix/terms), [API help](https://adsabs.github.io/scixhelp/api-scix/), [metrics definitions](https://adsabs.github.io/scixhelp/actions-scix/analyze), [ADS terms](https://ui.adsabs.harvard.edu/help/terms/). SciX shares ADS API infrastructure. API terms restrict redistribution and require contacting SciX before recurring storage; publisher restrictions may also apply. Monthly cadence and public CSV export do not independently authorize automated storage or public republication. Contact help@scixplorer.org with the narrow personal bibliography/metrics use case; record written authorization, permitted fields, attribution, retention and public repository/Pages scope before enabling retrieval or publication. Until then use existing locally curated records and synthetic test fixtures only. No API-derived payloads in public artifacts or logs before approval.

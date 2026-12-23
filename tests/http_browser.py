@@ -40,7 +40,7 @@ def check_research(page, base, name, theme):
     verify_research_navigation(page,page.viewport_size['width'],[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
     main=page.locator('main'); expect(main.get_by_role('heading',level=1)).to_have_text(record['title'])
     from scripts.content import related_themes
-    from scripts.citation import bibcode
+    from scripts.citation import citation_details
     from scripts.publication_merge import scholarly_links, scix_url
     papers=[p for p in PAPERS if ident in p['themes']]
     data=dict(research=json.loads((ROOT/'data/research.json').read_text()),publications=PAPERS)
@@ -50,11 +50,11 @@ def check_research(page, base, name, theme):
     expected=[]
     for p in papers:
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
-        expected.extend((('arXiv','https://arxiv.org/abs/'+p['arxiv']),('Journal',p['links']['publication'])))
+        expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
         for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube video','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')] if key in scholarly_links(p))
-        expected.append(('Cite',scix_url(bibcode(p))))
+        expected.append(('Cite',scix_url(citation_details(p)['bibcode'])))
     for key in ('projects','references'):
         expected.extend((PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[]))
     actual=[(a.inner_text(),a.get_attribute('href')) for a in main.locator('.research-resource-grid h3 a, .theme-postcards .postcard-title a, .theme-postcards .postcard-links a').all()]

@@ -518,3 +518,14 @@ Still required: a hosted run of this version and author visual review.
 - Citation details: volume, issue, page and date of all ten papers were read from the journals' Crossref records, and the arXiv class of all ten from arXiv. Not compared with an actual ADS or SciX download, because this environment cannot reach either; the identifiers follow the ADS pattern, and only Wagner et al. (2025) was confirmed on another site.
 - Screenshots reviewed: Home, Exomoons and the citation popup at 1440px light and 390px dark, and the landing page's featured studies and Heart of the Lion cards at 1440px light.
 - Not verified: playback, content and captions of the two YouTube videos; author review of the six stories and the simulation descriptions; and the hosted run.
+
+## v0.3.03.19 — SciX connection
+
+- Baseline: commit 1207b7d on `main`, identical to the .18 package. The site files differ from .18 only in the citation entries.
+- Preflight passed with 154 Python tests and three optional skips.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 with the stored values (192.37 s, four workers).
+- **A deployment with SciX was simulated** by running the step against a local stand-in and building with its file. The build, design check and all 154 tests passed, and so did the homepage postcard suite and the HTTP suite for every Research page at 390px. This run first found a test that assumed no SciX file was present, which would have stopped the first real deployment; it now starts from a clean state.
+- The stand-in tests cover no token, an unusable or refused token, a rejected request, outages, busy answers with short and long waits, a time limit, non-JSON and oversized answers, redirects, missing and repeated papers, a different identifier or arXiv number, damaged entries and several batches. In each case the step finishes, the stored values remain, and the token appears in no output, file, address or page.
+- The stored entries of all ten papers match the output of the formatter code that SciX publishes, apart from line breaks, one apostrophe form and the ADS note.
+- Not verified: a real answer from SciX, because this environment cannot reach it and no token exists yet; the GitHub step itself; and SciX's agreement. After the first deployment with a token, check that the summary says "Citations from SciX: 10 of 10".
+- The .18 AASTeX entries for the papers with four or five authors listed every author. Three papers were affected: Patel et al. (2026), Quarles et al. (2018) and Quarles et al. (2017).

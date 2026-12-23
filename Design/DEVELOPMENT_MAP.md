@@ -130,6 +130,10 @@ All six theme pages lead with their studies. Each study has one shareable addres
 
 Six studies from the original research page joined the public records: Kipping et al. (2022), Quarles & Kaib (2019), Quarles, Li & Lissauer (2019), Quarles et al. (2018), Quarles et al. (2017) and Quarles & Lissauer (2016). Two have local simulations and one has a YouTube explanation. The landing page features Beichman et al. (2025), Quarles & Kaib (2019) and Kipping et al. (2022). Every postcard ends with one action bar, including a citation popup.
 
-**Next: v0.3.03.19, coverage and scale.** Add more reviewed studies and test search, filters, deep links and speed with private 50-, 100- and 200-record sets. Remaining stories on the original page: moon packing (2022MNRAS.516...39S), exomoons in alpha Centauri AB (2021AJ....162...58Q), circumstellar stability (2020AJ....159...80Q), alpha Centauri Part II and planet packing (2018), Kepler-1647 (2019AJ....158....8H) and early Venus (2016AsBio..16..487B).
+**Then: coverage and scale, now v0.3.03.20.** Add more reviewed studies and test search, filters, deep links and speed with private 50-, 100- and 200-record sets. Remaining stories on the original page: moon packing (2022MNRAS.516...39S), exomoons in alpha Centauri AB (2021AJ....162...58Q), circumstellar stability (2020AJ....159...80Q), alpha Centauri Part II and planet packing (2018), Kepler-1647 (2019AJ....158....8H) and early Venus (2016AsBio..16..487B).
 
-**SciX connection.** The owner confirmed on December 23, 2026 that arXiv numbers and citation details are to be read from the SciX API during deployment, and that the Publications page will use the same data. PUBLICATION_SYNC.md holds the plan and the two steps needed first. Adding it before the wider coverage above would save entering those details for each new study.
+## v0.3.03.19 — SciX connection
+
+The owner confirmed on December 23, 2026 that arXiv numbers and citation details are read from the SciX API during deployment, and chose to add this before wider coverage. New studies then need only a DOI. PUBLICATION_SYNC.md describes the step, its checks and the backup. Two things remain with the owner: SciX's agreement and the `SCIX_API_TOKEN` repository secret.
+
+**Next: v0.3.03.20, coverage and scale**, as listed above. The full list on the Publications page (v0.5.00) will use the same connection. It needs an owner-confirmed list of papers, such as a public SciX library, because a search by name can match other people.

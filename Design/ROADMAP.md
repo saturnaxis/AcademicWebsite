@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.18, curated stories and the landing page, is implemented. Ten studies are public and every theme has at least one. Next is v0.3.03.19, wider coverage and scale. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.19, the SciX connection, is implemented and starts when the owner saves the API token. Ten studies are public and every theme has at least one. Next is v0.3.03.20, wider coverage and scale. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -23,9 +23,10 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.16 | Integrate figures, simulations and YouTube | **Implemented; four figures public, video tested with private fixtures.** Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
 | v0.3.03.18 | Migrate selected stories and curate the landing page | **Implemented; six stories await author review.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
-| v0.3.03.19 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
-| v0.3.03.20 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
-| v0.3.03.21 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
+| v0.3.03.19 | Read citations from SciX | **Implemented; waiting for the token and SciX's reply.** Deployments read arXiv numbers and citations by DOI, check them and fall back to stored values. |
+| v0.3.03.20 | Expand coverage and test scale | Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
+| v0.3.03.21 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
+| v0.3.03.22 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
 
 ### Research landing page
 
@@ -33,7 +34,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar System dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
 3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
 4. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
-5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Keep all three modes together until .20. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
+5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Keep all three modes together until .21. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
 6. **Software and resources** — Keep the searchable project catalog directly accessible.
 
 ### Theme pages and direct access
@@ -77,7 +78,7 @@ The owner confirmed CC BY 4.0 reuse of the four selected figures on December 23,
 
 Check Research and all six theme routes at 1440, 768, 390 and 320 CSS pixels in both themes. Verify direct access, readable plots and captions, 44 px controls, keyboard order, Escape and focus restoration, touch, contrast, reduced motion, no-JavaScript links and zero unsolicited video requests. Confirm optional media loads only as needed. Update superseded layout assertions with equivalent reader-task checks. Preserve privacy, Teaching and the full two-worker hosted gate.
 
-Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, is proposed for v0.3.03.19 ahead of wider coverage; the owner chooses the order. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
+Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, metrics and full-record visualization expansion. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, was moved forward to v0.3.03.19 by the owner, ahead of wider coverage. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
 
 ## Historical roadmap and implementation notes
 

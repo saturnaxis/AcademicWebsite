@@ -5,7 +5,7 @@ from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
 from scripts.publication_merge import scholarly_links, scix_url, research_projection
-from scripts.citation import ARXIV, aastex, bibcode, bibtex, validate_citation
+from scripts.citation import ARXIV, aastex, bibtex, citation_details, validate_citation
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
  'research': ('id','title','overview'),
@@ -245,13 +245,13 @@ def postcard_simulation(simulation, name, root=''):
         f'<p>If the player does not appear, {scholarly_anchor("open the video file",path)}.</p>',
         f'Simulation. {credit}')
 
-def postcard_citation(record, name):
+def postcard_citation(record, details, name):
     """Both entries are ready to copy. Without scripting the link opens the paper's SciX record."""
     e=lambda v:escape(str(v),quote=True)
     blocks=''.join(f'<section><h3>{label}</h3><button type="button" data-copy="{label}">Copy {label}</button>'
-                   f'<pre tabindex="0" role="region" aria-label="{label}"><code>{e(entry(record))}</code></pre></section>'
-                   for label,entry in (("BibTeX",bibtex),("AASTeX",aastex)))
-    return media_popup('citation','Export citation',('Cite',scix_url(bibcode(record)),name),
+                   f'<pre tabindex="0" role="region" aria-label="{label}"><code>{e(details[kind])}</code></pre></section>'
+                   for label,kind in (("BibTeX","bibtex"),("AASTeX","aastex")))
+    return media_popup('citation','Export citation',('Cite',scix_url(details['bibcode']),name),
         f'<p>{e(record["title"])}</p>{blocks}<p class="copy-status" role="status"></p>')
 
 def study_href(data, record, root=''):
@@ -283,17 +283,17 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
         if variant=='full':
             for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
         parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
-    bar=[]; popups=[]; links=scholarly_links(r)
+    bar=[]; popups=[]; links=scholarly_links(r); details=citation_details(r)
     def popup(pair): bar.append(pair[0]); popups.append(pair[1])
     def link(label,href,attributes=''):
         if href: bar.append(scholarly_anchor(label,href,name,attributes))
-    link('arXiv','https://arxiv.org/abs/'+r['arxiv'] if 'arxiv' in r else None,' data-paper-link')
+    link('arXiv','https://arxiv.org/abs/'+details['arxiv'] if details['arxiv'] else None,' data-paper-link')
     link('Journal',links.get('publication'),' data-paper-link')
     if f is not None: popup(postcard_figure(f,name,root))
     if 'video' in r: popup(postcard_video(r['video'],name,root))
     if 'simulation' in r: popup(postcard_simulation(r['simulation'],name,root))
     for key,label in [('video','Video'),('scix','SciX'),('software','Software'),('audio','Audio overview')]: link(label,links.get(key))
-    if 'citation' in r: popup(postcard_citation(r,name))
+    if details['bibcode']: popup(postcard_citation(r,details,name))
     if study:
         label,detail=('Study page','') if variant=='full' else ('View research',f' data-paper-detail="{e(r["id"])}"')
         bar.append(f'<a href="{e(study)}"{detail} aria-label="{label}: {e(name)}">{label}</a>')

@@ -1,9 +1,15 @@
-"""BibTeX and AASTeX entries in the ADS default formats, built from reviewed journal metadata.
+"""BibTeX and AASTeX entries for each study.
 
-Formats: https://ui.adsabs.harvard.edu/help/actions/export
+Deployments read them from SciX (scripts/scix_citations.py). Entries built here from reviewed
+journal metadata are the backup and follow the same default formats:
+https://github.com/adsabs/export_service
 An unmapped character stops the build, so a published entry always compiles.
 """
+import json
+import os
 import re
+from functools import lru_cache
+from pathlib import Path
 from textwrap import wrap
 
 # type: (ADS bibliographic stem, AASTeX journal name, letters section)
@@ -53,7 +59,7 @@ def bibcode(record):
 def bibtex(record):
     citation = record['citation']
     journal = JOURNALS[record['type']][1]
-    names = [split_name(name) for name in record['authors']]
+    names = [(surname, re.sub(r'\. (?=\w\.)', '.~', given)) for surname, given in map(split_name, record['authors'])]
     whole = ' and '.join(f'{{{surname}}}, {given}'.replace(' ', '\0') for surname, given in names)  # Break lines between names only.
     authors = '\n         '.join(wrap(whole, 72, break_long_words=False, break_on_hyphens=False)).replace('\0', ' ')
     key = bibcode(record)
@@ -68,11 +74,11 @@ def bibtex(record):
     return f'@ARTICLE{{{key},\n'+',\n'.join(f'{name:>13} = {value}' for name, value in fields)+'\n}'
 
 def aastex(record):
-    """All authors up to five; otherwise the first three and et al."""
+    """All authors up to three; otherwise the first three and et al."""
     citation = record['citation']
     names = [split_name(name) for name in record['authors']]
     short = [f'{surname}, {initials(given)}' for surname, given in names]
-    if len(names) > 5: listed = ', '.join(short[:3])+', et al.'
+    if len(names) > 3: listed = ', '.join(short[:3])+', et al.'
     elif len(names) > 2: listed = ', '.join(short[:-1])+r', \& '+short[-1]
     else: listed = r' \& '.join(short)
     label = names[0][0]+(' et al.' if len(names) > 2 else r' \& '+names[1][0] if len(names) == 2 else '')
@@ -81,4 +87,30 @@ def aastex(record):
             f'{JOURNALS[record["type"]][1]}, {citation["volume"]}, {citation["number"]}, {first}. doi:{doi(record)}')
 
 def doi(record):
-    return record['links']['publication'].removeprefix('https://doi.org/')
+    return record['links'].get('publication', '').removeprefix('https://doi.org/')
+
+def check_entry(identifier, entry):
+    """Structure of one SciX answer. Nothing else from SciX reaches a page."""
+    if not isinstance(entry, dict) or set(entry) != {'arxiv', 'bibcode', 'bibtex', 'aastex'}: raise ValueError('Invalid SciX entry fields')
+    key = entry['bibcode']
+    if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9.&]{19}', key): raise ValueError('Invalid SciX identifier')
+    if entry['arxiv'] is not None and not (isinstance(entry['arxiv'], str) and ARXIV.fullmatch(entry['arxiv'])): raise ValueError('Invalid SciX arXiv number')
+    shapes = {'bibtex': r'@[A-Za-z]+\{'+re.escape(key)+r',\n.+\n\}', 'aastex': r'\\bibitem\[[^\n]+\]\{'+re.escape(key)+r'\} [^\n]+'}
+    for kind, shape in shapes.items():
+        text = entry[kind]
+        if not isinstance(text, str) or len(text) > 50_000 or not re.fullmatch(shape, text, re.S): raise ValueError(f'Invalid SciX {kind} entry')
+        if not all(c.isprintable() or c == '\n' for c in text) or identifier not in text.replace('\\', '').lower(): raise ValueError(f'Invalid SciX {kind} entry')
+
+@lru_cache(maxsize=1)
+def _scix_entries(path):
+    entries = json.loads(Path(path).read_text())['entries']
+    for identifier, entry in entries.items(): check_entry(identifier, entry)
+    return entries
+
+def citation_details(record):
+    """What the arXiv and Cite buttons show: SciX values when this build has them, otherwise the stored ones."""
+    details = dict(arxiv=record.get('arxiv'), bibcode=None, bibtex=None, aastex=None)
+    if 'citation' in record: details.update(bibcode=bibcode(record), bibtex=bibtex(record), aastex=aastex(record))
+    path = os.environ.get('SCIX_CITATIONS')
+    entry = _scix_entries(path).get(doi(record).lower()) if path else None
+    return details | {k: v for k, v in entry.items() if v} if entry else details

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.03.19 — SciX connection (in development)
+- Read arXiv numbers and citations from SciX each time the site is deployed.
+- Keep the stored, checked values as a backup, so a SciX outage never stops a deployment.
+- Match the backup AASTeX entries to the SciX format: papers with four or more authors now list the first three and "et al."
+
 ## v0.3.03.18 — Curated stories (in development)
 - Add stories for six studies from the original research page, so every research theme now has at least one.
 - Close every postcard with one action bar: the arXiv version, the journal version, the main figure, the video or simulation, software and a citation.
