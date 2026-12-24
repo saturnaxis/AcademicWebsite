@@ -60,7 +60,7 @@ class ContentTests(unittest.TestCase):
  def test_published_videos(self):
   from scripts import build
   records={r['id']:r['video'] for r in json.loads((ROOT/'data/publications.json').read_text()) if 'video' in r}
-  self.assertEqual({k:v['youtube_id'] for k,v in records.items()},{'patel-2026-tidally-torn':'eJvsEVhTSzw','kipping-2022-exomoon-survey':'Blej3YvveCI'})
+  self.assertEqual({k:v['youtube_id'] for k,v in records.items()},{'patel-2026-tidally-torn':'eJvsEVhTSzw','kipping-2022-exomoon-survey':'Blej3YvveCI','satyal-2022-moon-packing':'28T91fgkpkA'})
   h=build.render('research/exomoons'); self.assertIn('watch?v=eJvsEVhTSzw',h)
   self.assertIn('only when you open one of its videos',h)
  def test_simulation_validation(self):
@@ -87,14 +87,33 @@ class ContentTests(unittest.TestCase):
    for variant in ('condensed','contextual'): self.assertEqual(postcard(records[ident],variant=variant).count('<video'),1)
  def test_published_figures(self):
   records=json.loads((ROOT/'data/publications.json').read_text())
-  self.assertEqual(sum(r['figure'] is not None for r in records),4)
+  self.assertEqual({r['id']:1+len(r.get('gallery',[])) for r in records if r['figure']},{'briseno-2026-moon-packing':1,'patel-2026-tidally-torn':1,'wagner-2025-astrometry':1,'beichman-2025-worlds-next-door':1,'quarles-2020-circumstellar-stability':2,'quarles-2019-obliquity-binaries':1,'hong-2019-kepler-1647':1,'quarles-2018-circumbinary-stability':2,'quarles-2018-planet-packing':4,'quarles-2018-forced-eccentricity':4,'quarles-2017-trappist-1':1,'quarles-2016-alpha-centauri':4,'barnes-2016-early-venus':1})
   for record in records:
-   figure=record['figure']
-   if figure is None: continue
-   with self.subTest(record=record['id']):
-    self.assertTrue(30<=len(figure['caption'].split())<=50)
-    self.assertEqual(figure['license'],'CC-BY-4.0'); self.assertEqual(figure['source_url'],record['links']['publication'])
-    self.assertIn(str(record['year']),figure['credit']); self.assertNotEqual(figure['alt'],figure['caption'])
+   for figure in [record['figure'],*record.get('gallery',[])] if record['figure'] else []:
+    with self.subTest(figure=figure['path']):
+     self.assertTrue(30<=len(figure['caption'].split())<=50)
+     # AAS journals became open access in October 2021. Before that, the authors control reproduction and AAS holds the copyright.
+     license,holder=('CC-BY-4.0','© The Author(s)') if record['year']>2021 else ('Shown by an author with attribution','© Mary Ann Liebert, Inc.') if record['type']=='Astrobiology' else ('Reproduced by permission of the AAS','© AAS')
+     self.assertEqual(figure['license'],license); self.assertEqual(figure['source_url'],record['links']['publication'])
+     if record['year']<2022: self.assertTrue(figure['credit'].endswith(holder))
+     self.assertIn(str(record['year']),figure['credit']); self.assertNotEqual(figure['alt'],figure['caption'])
+ def test_gallery(self):
+  second=dict(self.approved_figure(),path='assets/images/kepler16-light.webp',alt='Second alt',caption='Second caption')
+  self.record['story']=self.story(); self.record['figure']=self.approved_figure(); self.record['gallery']=[second]
+  self.assertEqual(validate(self.data,self.projects),self.data); h=postcard(self.record,'../')
+  self.assertEqual(h.count('<template data-media="figure"'),1); self.assertIn('>Figures</a>',h); self.assertNotIn('Main figure',h)
+  self.assertLess(h.index('Fixture alt'),h.index('Second alt')); self.assertEqual(h.split('<noscript>')[1].split('</noscript>')[0].count('href="../assets/images/kepler16-'),2)  # Both reachable without scripting.
+  for gallery in ([],None,[dict(second,permission_status='pending')],[self.approved_figure()],[second,second],[dict(second,path=f'assets/images/tile-{n}.svg') for n in ('research','games','education','game-lab','game-rpg','game-run')]):
+   self.record['gallery']=gallery
+   with self.subTest(gallery=gallery),self.assertRaises(ValueError): validate(self.data,self.projects)
+  self.record['gallery']=[second]; self.record['figure']=None
+  with self.assertRaises(ValueError): validate(self.data,self.projects)
+ def test_vertical_video(self):
+  from scripts.content import postcard_video,validate_video
+  self.assertIn('class="media-player media-player-vertical"',''.join(postcard_video(self.video(vertical=True),'Fixture')))
+  self.assertNotIn('vertical',''.join(postcard_video(self.video(),'Fixture')))
+  for value in (False,'yes',1.0,None):
+   with self.subTest(value=value),self.assertRaises(ValueError): validate_video(self.video(vertical=value))
  def test_image_size(self):
   from scripts.content import image_size
   images=ROOT/'assets/images'

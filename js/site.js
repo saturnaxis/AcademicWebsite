@@ -120,16 +120,32 @@ document.addEventListener('click',event=>{
   if(!template)return;
   event.preventDefault();
   if(!openDialog(dialog,link))return;
-  const content=document.importNode(template.content,true);
   $(`#${kind}-dialog-title`).textContent=template.dataset.title;
-  if(kind!=='figure'){$(`#${kind}-dialog-body`).replaceChildren(content);return;}
-  const image=content.querySelector('img');
+  if(kind!=='figure'){$(`#${kind}-dialog-body`).replaceChildren(document.importNode(template.content,true));return;}
+  figures=[...template.content.querySelectorAll('img')];
+  $('#figure-steps').hidden=figures.length<2;
+  showFigure(0);
+});
+// A study's figures share one popup. Each image is requested when the reader reaches it; nothing advances by itself.
+let figures=[], figureShown=0;
+function showFigure(number){
+  figureShown=(number+figures.length)%figures.length;
+  const image=document.importNode(figures[figureShown],true);
   image.id='figure-image';
   image.style.setProperty('--ratio',image.getAttribute('width')/image.getAttribute('height')); // Fit the window height.
   $('#figure-viewport').replaceChildren(image);
   $('#figure-viewport').scrollTo(0,0);
-  $('#figure-caption').replaceChildren(...content.querySelector('div').childNodes);
-  $('#figure-original').href=link.href;
+  $('#figure-caption').replaceChildren(...document.importNode(figures[figureShown].nextElementSibling,true).childNodes);
+  $('#figure-original').href=image.src;
+  $('#figure-position').textContent=figures.length>1?`Figure ${figureShown+1} of ${figures.length}`:'';
+}
+$$('[data-figure-step]').forEach(b=>b.addEventListener('click',()=>showFigure(figureShown+Number(b.dataset.figureStep))));
+$('#figure-dialog').addEventListener('keydown',event=>{
+  const step={ArrowLeft:-1,ArrowRight:1}[event.key];
+  // Inside the figure these keys scroll sideways.
+  if(!step || figures.length<2 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.target.closest('#figure-viewport'))return;
+  event.preventDefault();
+  showFigure(figureShown+step);
 });
 // Copy an entry; if the browser refuses, select it so that one keystroke copies it.
 $('#citation-dialog').addEventListener('click',async event=>{

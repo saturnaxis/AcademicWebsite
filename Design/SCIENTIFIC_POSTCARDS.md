@@ -180,3 +180,11 @@ Journal details come from Crossref and, for the MNRAS issue month, from the jour
 | Barnes et al. (2016) | [arXiv 1602.00053](https://arxiv.org/abs/1602.00053): low-tilt cases vary about as little as Earth with its Moon; one main chaotic zone at high prograde tilt | Hypothetical fast-spinning Venus; tides left out |
 
 Software links: [exomoon-in-binaries](https://github.com/saturnaxis/exomoon-in-binaries) and [ThreeBody_Stability](https://github.com/saturnaxis/ThreeBody_Stability). The README of each names its paper.
+
+## v0.3.03.23 — Original figures and a short video
+
+**Figures.** Nineteen figures join eight studies; FIGURE_ACCEPTANCE.md lists sources and reuse. Studies with several show them in this order: the figure that answers the headline first, then supporting ones.
+
+**Kurzgesagt video.** The owner matched https://www.youtube.com/shorts/28T91fgkpkA to Satyal et al. (2022). YouTube's oEmbed service gives the title "How Many Moons Could Earth Handle?" and the channel Kurzgesagt – In a Nutshell. [TheTVDB](https://thetvdb.com/series/kurzgesagt-in-a-nutshell/episodes/9922617) gives July 27, 2023, one minute and the topic. The video could not be opened from the development environment, so the description states only that much, and it is labeled "Independent source".
+
+**Review.** The author approved the seventeen stories on December 23, 2026, with one correction to Quarles, Lissauer & Kaib (2018). This closes the "await author review" notes above. The paper gives the gain for backward orbits as about 1 AU. YouTube creates captions automatically, so the author asked not to pursue them; `captions` stays `unconfirmed` and the site makes no statement.

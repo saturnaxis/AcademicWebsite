@@ -1,4 +1,4 @@
-"""Real HTTP regression and offline DOM checks using shared assertions."""
+"""Real HTTP regression checks using shared assertions."""
 from design_contract import MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
@@ -7,14 +7,12 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urljoin
 import argparse
-import mimetypes
 import re
-import base64
 import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable, strip_local_scripts
+from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -51,7 +49,7 @@ def check_research(page, base, name, theme):
     for p in papers:
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
         expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
-        for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
+        for label,present in (('Figures' if p.get('gallery') else 'Main figure',p['figure'] and p['figure']['path']),('YouTube','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')] if key in scholarly_links(p))
         expected.append(('Cite',scix_url(citation_details(p)['bibcode'])))
@@ -67,6 +65,7 @@ def check_research(page, base, name, theme):
         verify_target(page,main.locator('#study-search'),page.viewport_size['width'],'study search')
     else: expect(main.locator('.study-filter')).to_have_count(0)
     verify_study_index(page,papers)
+    verify_control_sizes(page)
     expect(main.locator('.scientific-postcard[data-postcard-variant="full"]')).to_have_count(len(papers))
     if papers:
         grid=main.locator('.theme-postcards')
@@ -100,12 +99,13 @@ def verify_leo_selection(controls, ident, data):
     expect(controls.locator('#leo-selectors button[aria-pressed=true]')).to_have_count(1)
     star=next(s for s in data['stars'] if s['id']==ident)
     theme=star.get('theme')
-    expect(controls.locator('#leo-detail-title')).to_have_text(button.inner_text())
+    expect(controls.locator('.leo-hint-text')).to_have_text(star['name']+' · '+button.inner_text())
     expect(controls.page.locator('.leo-shared[visibility=visible]')).to_have_count(sum(bool(theme) and theme in (e['source'],e['target']) for e in data['shared']))
     if theme:
+        expect(controls.locator('#leo-detail-title')).to_have_text(button.inner_text())
         expect(controls.locator('#leo-topic-content')).to_be_visible()
-    else:
-        expect(controls.locator('#leo-topic-content')).not_to_be_visible()
+    else:  # The section already shows the central question.
+        expect(controls.locator('#leo-details')).not_to_be_visible()
 
 
 def verify_leo_transitions(controls, data):
@@ -157,13 +157,40 @@ def explorer_links(scope):
     return scope.locator('a[data-paper]:visible').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
 
 
+def verify_control_sizes(page):
+    """Every visible control is at least 44px both ways. Links inside a sentence, and boxes inside a large label, are exempt."""
+    small=page.evaluate('''m=>[...document.querySelectorAll('main :is(a[href],button,select,input,summary)')].filter(e=>e.checkVisibility({visibilityProperty:true})).map(e=>{
+        const target=e.closest('label')||e, r=target.getBoundingClientRect(), p=e.parentElement;
+        const sentence=getComputedStyle(e).display==='inline'&&p.textContent.trim()!==e.textContent.trim();
+        return [e.outerHTML.slice(0,120),r.width,r.height,sentence];
+    }).filter(([,w,h,sentence])=>!sentence&&w>1&&(w<m-.5||h<m-.5))''',MIN_TARGET_PX)
+    assert not small,small
+
+
+def verify_landing_tasks(page, width):
+    """Contact and guide buttons, the portrait credit and every software card."""
+    actions=page.locator('.research-opportunity-actions :is(a,button)'); expect(actions).to_have_count(2)
+    look=lambda e: e.evaluate("e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderTopColor,s.textDecorationLine,s.fontWeight]}")
+    for action in actions.all():
+        verify_target(page,action,width,'research opportunity'); verify_readable(action)
+        assert look(action)==look(page.locator('.postcard-actions a').first),'research opportunity buttons differ from the other buttons'
+    contact=page.locator('.research-opportunity-actions [data-contact]'); dialog=page.locator('#contact-dialog')
+    verify_open(page,dialog,contact,'research contact'); page.keyboard.press('Escape'); verify_closed(page,dialog,contact,'research contact')
+    verify_artwork_states(page,page.locator('.research-intro'),width)
+    dialog=page.locator('#project-dialog')
+    for opener in page.locator('.project-card h3 [data-project-detail]').all():
+        opener.focus(); page.keyboard.press('Enter'); expect(dialog).to_be_visible()
+        expect(dialog.locator('#project-launch')).to_have_attribute('data-launch',opener.get_attribute('data-project-detail'))
+        page.keyboard.press('Escape'); expect(dialog).not_to_be_visible(); expect(opener).to_be_focused()
+
+
 def verify_explorer(page, width, data):
     """Optional, short at first, and the same studies with and without the lines."""
     explorer=page.locator('#research-explorer'); summary=explorer.locator('summary')
     topic=page.get_by_role('combobox',name='Research topic',exact=True); year=page.get_by_role('combobox',name='Publication year',exact=True); status=page.locator('#explorer-status')
     time,connected=(page.get_by_role('button',name=n,exact=True) for n in ('Research through time','Connected research'))
     listed,drawn=page.locator('#explorer-time'),page.locator('#explorer-connected')
-    if explorer.get_attribute('open') is not None: summary.click()  # The offline run reuses this document across themes.
+    assert explorer.get_attribute('open') is None
     expect(status).not_to_be_visible(); expect(listed).not_to_be_visible()
     verify_target(page,summary,width,'explorer summary')
     summary.focus(); page.keyboard.press('Enter'); expect(explorer).to_have_attribute('open','')
@@ -202,10 +229,10 @@ def verify_explorer(page, width, data):
     for text in (link,summary,status): verify_readable(text)
 
 
-def check_page(page,base,name,width,theme,offline=False):
+def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
-    if not offline: assert page.evaluate('window.initialTheme')==theme
+    assert page.evaluate('window.initialTheme')==theme
     if name=='research/':
         verify_research_layout(page,width)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -317,6 +344,8 @@ def check_page(page,base,name,width,theme,offline=False):
         else:
             expect(glance).not_to_be_visible()
         verify_explorer(page,width,data)
+        verify_control_sizes(page)
+        verify_landing_tasks(page,width)
         expect(page.locator('#leo-visualization')).to_be_visible()
         assert anchors==page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
     if name=='teaching/':
@@ -409,7 +438,7 @@ def check_page(page,base,name,width,theme,offline=False):
         assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
-        verify_home_artwork(page, theme, embedded=offline)
+        verify_home_artwork(page, theme)
 
 def run(base,viewports=VIEWPORTS,focused=None):
     with sync_playwright() as p:
@@ -534,6 +563,16 @@ def check_explorer_journey(browser,base,width,height):
             expect(page.get_by_role('combobox',name='Research topic',exact=True)).to_have_value('habitability-climate')
             expect(page.get_by_role('combobox',name='Publication year',exact=True)).to_have_value('2019'); expect(link).to_have_count(1)
     finally: page.context.close()
+    # The constellation and the lines are drawn without the D3 library too.
+    page=opened(); errors=[]
+    try:
+        page.on('pageerror',lambda e: errors.append(str(e))); page.route('**/d3.min.js*',lambda r: r.abort()); page.reload(wait_until='load')
+        assert page.evaluate('typeof d3')=='undefined'
+        data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)'); star=next(s for s in data['stars'] if s['theme']=='exomoons')
+        page.locator(f'[data-leo-select="{star["id"]}"]').click(); verify_leo_selection(page.locator('#leo-controls'),star['id'],data)
+        page.locator('#research-explorer summary').click(); page.get_by_role('button',name='Connected research',exact=True).click()
+        verify_connections(page,[p for p in PAPERS if 'exomoons' in p['themes']]); assert not errors,errors
+    finally: page.context.close()
     # Without scripting the same list is complete, and no unusable control appears.
     page=opened(java_script_enabled=False)
     try:
@@ -568,42 +607,17 @@ def check_player_referrer(browser,base,width,height):
         assert external==[(PLAYER,base.split('AcademicWebsite')[0])],external
         print('PASS video player request and referrer',width,flush=True)
     finally: context.close()
-def offline_run(viewports=VIEWPORTS):
-    def uri(path):
-        return 'data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
-    css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
-    with sync_playwright() as p:
-        browser=p.chromium.launch(**chromium_options())
-        for width,height in viewports:
-            for name in PAGES:
-                path=ROOT/'_site'/name/'index.html'
-                html=strip_local_scripts(path.read_text())
-                html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
-                page=browser.new_page(viewport={'width':width,'height':height},color_scheme='dark')
-                page.route('**/*',lambda r:r.abort())
-                page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
-                if name=='research/':
-                    for script in ('js/vendor/d3.min.js','js/leo.js'): page.add_script_tag(content=(ROOT/script).read_text())
-                for theme in THEMES:
-                    choose_theme(page,theme)
-                    check_page(page,'https://academicwebsite.test/AcademicWebsite/',name,width,theme,offline=True)
-                    print('PASS offline',name or 'home',width,theme,flush=True)
-                page.close()
-        browser.close()
-
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');args=parser.parse_args()
     viewports=tuple(v for v in VIEWPORTS if (not args.routine or v[0] in (1440,390)) and (args.width is None or v[0]==args.width))
     if args.page is not None:
-        if args.offline or args.routine: parser.error("--page requires real HTTP and full viewport coverage")
+        if args.routine: parser.error("--page requires real HTTP and full viewport coverage")
         viewports=focused_viewports(args.width)
     started=time.monotonic()
-    if args.offline:offline_run(viewports)
-    else:
-        with TemporaryDirectory() as tmp:
-            (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
-            server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
-            thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-            try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page)
-            finally:server.shutdown();server.server_close();thread.join()
+    with TemporaryDirectory() as tmp:
+        (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+        thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page)
+        finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

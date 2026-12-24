@@ -15,8 +15,9 @@
   const items = data.stars.filter(s => s.role !== 'structure').map(s => {
     const card = s.theme && document.getElementById('theme-' + s.theme);
     const anchor = card && card.querySelector('h3 a');
-    return { ...s, label: anchor ? anchor.textContent : 'Heart of the Lion',
-      description: card ? card.querySelector('p').textContent : document.querySelector('.research-question').textContent,
+    const label = anchor ? anchor.textContent : 'Heart of the Lion';
+    return { ...s, label, hint: s.name + ' · ' + label,
+      description: card ? card.querySelector('p').textContent : '',
       href: anchor ? anchor.getAttribute('href') : null };
   });
   const d3 = window.d3;
@@ -51,11 +52,11 @@
   const hintText = document.createElement('span');
   hintText.className = 'leo-hint-text';
   for (const item of items) {
-    const sample = document.createElement('span'); sample.textContent = item.label; hintSizer.append(sample);
+    const sample = document.createElement('span'); sample.textContent = item.hint; hintSizer.append(sample);
   }
   hint.replaceChildren(hintSizer, hintText);
   let selectedTheme = null;
-  let selectedLabel = "Heart of the Lion";
+  let selectedHint = "";
   const buttons = new Map();
   const marks = new Map();
   function preview(parent, id) {
@@ -137,9 +138,10 @@
     for (const [id, mark] of marks) mark.classList.toggle('leo-selected', id === item.id);
     for (const {edge,line} of sharedLines) line.setAttribute("visibility", item.theme && [edge.source,edge.target].includes(item.theme) ? "visible" : "hidden");
     selectedTheme = item.theme || null;
-    selectedLabel = item.label; hintText.textContent = selectedLabel;
+    selectedHint = item.hint; hintText.textContent = selectedHint;
+    document.getElementById('leo-details').hidden = !item.theme; // The section already states the central question.
     title.textContent = item.label;
-    text.textContent = item.description + (item.theme ? ` Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : ` Explore the stars to discover connections across my research.`);
+    text.textContent = item.theme ? `${item.description} Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : '';
     link.hidden = !item.href;
     if (item.href) { link.href = item.href; link.textContent = 'Explore ' + item.label; }
     else link.removeAttribute('href');
@@ -162,8 +164,8 @@
     // Short star names fit even at the edge; full topic name is shown below.
     attributes(label,{x,y:y-21,'text-anchor':'middle',class:'leo-context-label'});
     label.textContent = item.name;
-    group.addEventListener("pointerenter", () => { hintText.textContent = item.label; });
-    group.addEventListener("pointerleave", () => { hintText.textContent = selectedLabel; });
+    group.addEventListener("pointerenter", () => { hintText.textContent = item.hint; });
+    group.addEventListener("pointerleave", () => { hintText.textContent = selectedHint; });
     group.append(hit, tip);
     if (item.role !== 'center') group.append(label);
     svg.append(group);
@@ -172,8 +174,8 @@
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = item.label; button.dataset.leoSelect = item.id; button.setAttribute('aria-controls','leo-details');
     button.addEventListener('click', () => select(item));
-    button.addEventListener('focus', () => { group.classList.add('leo-focused'); hintText.textContent = item.label; });
-    button.addEventListener('blur', () => { group.classList.remove('leo-focused'); hintText.textContent = selectedLabel; });
+    button.addEventListener('focus', () => { group.classList.add('leo-focused'); hintText.textContent = item.hint; });
+    button.addEventListener('blur', () => { group.classList.remove('leo-focused'); hintText.textContent = selectedHint; });
     selectors.append(button); buttons.set(item.id, button);
   }
   select(items.find(s => s.role === 'center'));

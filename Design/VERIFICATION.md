@@ -505,7 +505,7 @@ Still required: a hosted run of this version and author visual review.
 - Homepage screenshots at 1440px light and 390px light match .16 pixel for pixel above the footer.
 - Screenshots reviewed: Exomoons at 1440px light and 390px dark, Circumstellar planets at 1440px dark, and Solar System dynamics, which has no studies, at 390px light.
 - Not verified: playback, content and captions of the Patel et al. interview, because this environment cannot open YouTube; author review of the video description; and the hosted run.
-- Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .22 script review.
+- Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .22 script review. (Retired in .22.)
 
 ## v0.3.03.18 — Curated stories
 
@@ -560,3 +560,30 @@ Still required: a hosted run of this version and author visual review.
 - **Citations.** After the corrections, the author list, month, volume and number of all seventeen published entries match the reviewed records.
 - Screenshots reviewed: the closed section and both views at 1440px light and 390px dark, in both fonts. In DejaVu Sans the topic menu was wider than a 320px screen; this was fixed before the final runs.
 - Not verified: the hosted run, and the author's opinion of the explorer.
+
+## v0.3.03.22 — Complete Research review
+
+- Baseline: commit f7533db on `main`, which equals .21.
+- **What was measured.** All seven Research pages in both themes at 1440, 768, 390 and 320px, on .21 before any change. axe-core 4.14.1 found no violations on the pages or in any popup. Nothing scrolled sideways, no script failed, every keyboard stop was visible and uncovered, and text stayed complete at 200% and 400% zoom widths and with wider text spacing. No page contacted another site or downloaded a video before the reader asked for it. No internal link was broken, and the eight linked GitHub repositories answered.
+- **Steps from Research.** A featured overview takes no activation. A featured figure, video or simulation, and any theme, takes one. A named study in a theme takes two. All are within the limits in ROADMAP.md.
+- **Found and corrected.** Two links on their own line were 21px high. One opportunity action had no site styling and the other was a plain link. Heart of the Lion repeated its introduction and its central question, and the Regulus label touched the selection ring. On phones the study list put each year on its own line.
+- **New checks in the HTTP suite.** Every visible control on a Research page is at least 44px high; the opportunity actions match the postcard buttons and pass contrast in both themes; Contact opens and returns focus; the portrait credit works; every software card opens and closes from the keyboard; and the explorer works without D3. On .21 the size check reports the two small links, as it should.
+- **Scripts retired.** `research_acceptance`, `research_credit`, `research_layout`, `research_projects`, `research_routes` and `research_visual` (each `_browser.py`), `browser.py`, `browser.cjs`, and the `--offline` mode of `http_browser.py`. No gate ran them, and each failed or could not start before this release. `postcard_browser.py` and `scale_browser.py` remain as local checks.
+- **Runs after the changes.** All nine browser suites passed on Chromium 143.0.7499.4 with four workers, and `postcard_browser.py` and `scale_browser.py` passed. On a private copy set in DejaVu Sans, the hosted runner's font, the HTTP suite passed at all four sizes, and so did the activity, dialog and responsive suites. Preflight passed on a clean copy of `main` with these files, with 159 Python tests and three optional skips, both with the eight old scripts present and with them deleted.
+- The seventeen stories, captions and video descriptions were read again for errors of language and sense. None was found and none was changed. This does not replace the author's review.
+- Not verified: the hosted run, screen readers used by a person, real phones, browsers other than Chromium, captions on the two YouTube videos, and the author's approval of the stories.
+
+## v0.3.03.23 — Original figures and carousel
+
+- Baseline: commit f7533db on `main` (.21). .22 was delivered but not uploaded, so this package holds both.
+- **Carousel checks.** For every study with several figures, at 1440, 768, 390 and 320px, the HTTP suite steps through all of them with the pointer and the keyboard in both directions. It checks each image, its text description, caption, credit, source and file; that Previous and Next do not move; their size and contrast; and that arrow keys inside the figure scroll it instead. A private case mixes wide and tall images, and another covers the links without JavaScript.
+- **Runs.** All nine browser suites passed on Chromium 143.0.7499.4 with four workers, and so did the postcard and scale suites. On a private copy set in DejaVu Sans, the HTTP suite passed at all four sizes, and so did the activity, dialog and responsive suites. The postcard suite first failed at 390px: the test pressed Next while the browser was still animating a scroll in the figure. The test now waits for the scroll to end; the assertion is unchanged, and the postcard, responsive and dialog suites and the HTTP suite at 390 and 320px passed again. Preflight passed on a clean copy of `main` with these files, with 161 Python tests and three optional skips, with the eight old scripts present and with them deleted.
+- axe-core 4.14.1 found no violations in the figure, carousel and simulation popups in either theme. No internal link is broken.
+- Screenshots reviewed: the card, first and later figures, a single figure and the upright player, at 1440px light and 390px dark. The first version cut the lower axis off square figures at 1440px; they now fit.
+- Not verified: the hosted run, playback of the short video, and the author's opinion of the new captions.
+
+## v0.3.03.24 — Early Venus figure
+
+- Baseline: commit f7533db on `main` (.21). .22 and .23 were not uploaded, so this package holds all three.
+- Only one figure, its record, one test and documents changed since .23, whose full browser results stand. The HTTP suite passed again on all seven Research pages at 1440, 768, 390 and 320px in both themes, in the system font and in DejaVu Sans. Preflight passed on clean copies of `main` with these files, with 161 Python tests and three optional skips.
+- Not verified: the hosted run, the journal's license text, and the author's opinion of the caption.

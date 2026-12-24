@@ -14,6 +14,7 @@ CASES = (  # name, figure, video
     ('text-only', None, False),
     ('wide-figure', 'kepler16-light.webp', False),
     ('tall-figure', 'wizard-portrait.webp', False),
+    ('several-figures', 'kepler16-light.webp', False),
     ('video-only', None, True),
     ('figure-video', 'kepler16-light.webp', True),
 )
@@ -36,10 +37,13 @@ def records():
         record['links'].update(software='https://github.com/example/code', audio='https://example.org/audio')
         record.pop('video', None)
         record.pop('simulation', None)
+        record.pop('gallery', None)
         if image:
             record['figure'] = dict(path='assets/images/'+image, alt='Fixture artwork', caption=words(50), credit='Fixture',
                                     source_url='https://example.org/paper', source_figure='Fixture', license='Fixture', license_url=None,
                                     permission_status='approved', modifications='None', review_evidence='Layout fixture only', review_date='2026-12-23')
+        if name == 'several-figures':
+            record['gallery'] = [dict(record['figure'], path='assets/images/'+path, alt='Fixture '+path, caption=words(count)) for path, count in (('wizard-portrait.webp', 30), ('kepler16-dark.webp', 40))]
         if with_video:
             record['video'] = video()
         yield record
@@ -103,8 +107,11 @@ def check_without_script(browser, html, css):
             if record.get('video'):
                 expect(card.get_by_role('link', name='YouTube')).to_have_attribute('href', WATCH)
             if record['figure']:
-                expect(card.get_by_role('link', name='Main figure')).to_have_attribute('href', '../'+record['figure']['path'])
+                several = record.get('gallery')
+                expect(card.get_by_role('link', name='Figures:' if several else 'Main figure')).to_have_attribute('href', '../'+record['figure']['path'])
                 expect(card.locator('.postcard-credit')).to_contain_text('Credit: Fixture')
+                for number, figure in enumerate([record['figure'], *several] if several else [], 1):
+                    expect(card.locator('.postcard-credit').get_by_role('link', name=f'Figure {number} ')).to_have_attribute('href', '../'+figure['path'])
                 expect(card.locator('.postcard-credit')).to_be_visible()
     finally:
         page.close()

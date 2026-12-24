@@ -61,7 +61,7 @@ class DesignCompliance(unittest.TestCase):
         self.assertEqual(STORY_WORDS,POSTCARD_WORDS)
         for suffix in ('.theme-postcards{grid-template-columns:1fr 1fr}', '.postcard-story{grid-template-columns:1fr 1fr}',
                        '.scientific-postcard .postcard-overview{font-size:1rem}',
-                       '#figure-image{min-width:0}', '.media-player{min-height:120px}'):
+                       '#figure-image{min-width:0}', '@media(min-width:850px){#figure-image{min-width:200px}}', '.media-player{min-height:120px}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))
         self.assertTrue(check_css(self.css.replace('@container postcard (min-width:640px)','@container postcard (min-width:300px)')))
         for name in ('postcard-headline','postcard-title','postcard-overview','postcard-result','postcard-links'):

@@ -41,6 +41,7 @@ def validate_figure(f, root=ROOT):
 VIDEO_KINDS = {'simulation':'Simulation','explanation':'Explanation','interview':'Interview','coverage':'News coverage'}
 VIDEO_SOURCES = {'authors':'From the study authors','publisher':'From the journal publisher','independent':'Independent source'}
 VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions','unconfirmed':''}
+# vertical is optional and marks a YouTube Short, which is taller than it is wide.
 VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','review_evidence','review_date'}
 
 SIMULATION_FIELDS = {'path','poster','title','description','credit','permission_status','modifications','review_evidence','review_date'}
@@ -49,12 +50,23 @@ def validate_review_date(value, label):
     try: check(text(value) and date.fromisoformat(value).isoformat()==value,f'Invalid {label} review date')
     except ValueError: raise ValueError(f'Invalid {label} review date') from None
 
+MAX_FIGURES = 6
+
+def validate_gallery(record, root=ROOT):
+    """Further figures of a study, shown after its main figure in the same popup."""
+    gallery=record['gallery']
+    check(isinstance(gallery,list) and bool(gallery) and record['figure'] is not None,'A gallery adds to a main figure')
+    check(len(gallery)<MAX_FIGURES,f'At most {MAX_FIGURES} figures per study')
+    for figure in gallery: validate_figure(figure,root)
+    paths=[f['path'] for f in [record['figure'],*gallery]]
+    check(len(set(paths))==len(paths),'A figure may appear only once per study')
+
 def validate_image_path(path, root, label):
     check(isinstance(path,str) and re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp|svg)',path) and (root/path).resolve().is_relative_to((root/'assets/images').resolve()) and (root/path).is_file(),f'Invalid {label} path')
 
 def validate_video(v, root=ROOT):
     """One reviewed YouTube video for a study. Structure only; a person confirms the association."""
-    check(isinstance(v,dict) and set(v)==VIDEO_FIELDS,'Invalid video fields')
+    check(isinstance(v,dict) and set(v)-{'vertical'}==VIDEO_FIELDS and v.get('vertical',True) is True,'Invalid video fields')
     check(all(text(v[k]) for k in ('title','creator','description','review_evidence')),'Invalid video metadata')
     check(isinstance(v['youtube_id'],str) and re.fullmatch(r'[A-Za-z0-9_-]{11}',v['youtube_id']),'Invalid YouTube ID')
     for key,allowed in (('kind',VIDEO_KINDS),('source',VIDEO_SOURCES),('captions',VIDEO_CAPTIONS)):
@@ -86,7 +98,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','video','simulation','arxiv','citation'} if group=='publications' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','gallery','video','simulation','arxiv','citation'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -133,6 +145,8 @@ def validate(data, projects, root=ROOT):
         f=r['figure']
         if f is not None:
             validate_figure(f, root)
+        if 'gallery' in r:
+            check('story' in r,f"Publication {r['id']}: a gallery requires a story"); validate_gallery(r,root)
         if 'video' in r:
             check('story' in r and 'video' not in r['links'],f"Publication {r['id']}: a video requires a story and replaces the video link")
             validate_video(r['video'],root)
@@ -204,19 +218,24 @@ def media_popup(kind, title, link, content, credit=''):
     anchor=f'<a href="{e(href)}" data-media-open="{kind}" aria-label="{e(label)}: {e(name)}">{e(label)}</a>'
     return anchor,f'<template data-media="{kind}" data-title="{e(title)}">{content}</template>'+(f'<noscript><p class="postcard-credit">{credit}</p></noscript>' if credit else '')
 
-def postcard_figure(figure, name, root=''):
-    """Approved figures only. The caption, credit, license and source travel with the image."""
-    validate_figure(figure)
+def postcard_figure(figures, name, root=''):
+    """Approved figures only, main figure first. The caption, credit, license and source travel with each image.
+    One popup holds them all; with several, the reader steps through them."""
     e=lambda v:escape(str(v),quote=True)
-    src=e(root+figure['path'])
-    label=figure['license'].replace('-',' ') if figure['license'].startswith('CC-') else figure['license']
-    license=scholarly_anchor(label,figure['license_url']) if figure['license_url'] else e(label)
-    size=image_size(ROOT/figure['path']); reserve=f' width="{size[0]}" height="{size[1]}"' if size else ''
-    credit=f'Credit: {e(figure["credit"])} · {license} · Changes: {e(figure["modifications"])}'
-    source=f'Source: {scholarly_anchor(figure["source_figure"],figure["source_url"])}'
-    return media_popup('figure','Figure: '+name,('Main figure',root+figure['path'],name),
-        f'<img src="{src}" alt="{e(figure["alt"])}"{reserve} decoding="async"><div>{e(figure["caption"])} <span>{credit}</span><span>{source}</span></div>',
-        f'Figure. {credit} · {source}')
+    several=len(figures)>1; content=[]; credits=[]
+    for number,figure in enumerate(figures,1):
+        validate_figure(figure)
+        src=e(root+figure['path'])
+        label=figure['license'].replace('-',' ') if figure['license'].startswith('CC-') else figure['license']
+        license=scholarly_anchor(label,figure['license_url']) if figure['license_url'] else e(label)
+        size=image_size(ROOT/figure['path']); reserve=f' width="{size[0]}" height="{size[1]}"' if size else ''
+        credit=f'Credit: {e(figure["credit"])} · {license} · Changes: {e(figure["modifications"])}'
+        source=f'Source: {scholarly_anchor(figure["source_figure"],figure["source_url"])}'
+        content.append(f'<img src="{src}" alt="{e(figure["alt"])}"{reserve} decoding="async"><div>{e(figure["caption"])} <span>{credit}</span><span>{source}</span></div>')
+        opening=scholarly_anchor(f'Figure {number}',root+figure['path']) if several else 'Figure'
+        credits.append(f'{opening}. {credit} · {source}')
+    return media_popup('figure',('Figures: ' if several else 'Figure: ')+name,('Figures' if several else 'Main figure',root+figures[0]['path'],name),
+        ''.join(content),'<br>'.join(credits))
 
 def postcard_video(video, name, root=''):
     """The YouTube player loads when the reader opens the popup, and waits there for play."""
@@ -229,7 +248,7 @@ def postcard_video(video, name, root=''):
     captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
     # YouTube rejects players that send no referrer (error 153). Send the site origin only.
     return media_popup('video',title,('YouTube',watch,name),
-        f'<iframe class="media-player" src="{e(player)}" title="YouTube video: {e(video["title"])}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        f'<iframe class="media-player{" media-player-vertical" if video.get("vertical") else ""}" src="{e(player)}" title="YouTube video: {e(video["title"])}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         f'<p>{e(video["description"])}</p><p class="media-credit">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}</p>'
         f'<p>If the player does not appear, {scholarly_anchor("watch on YouTube",watch)}.</p>')
 
@@ -290,7 +309,7 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
         if href: bar.append(scholarly_anchor(label,href,name))
     link('arXiv','https://arxiv.org/abs/'+details['arxiv'] if details['arxiv'] else None)
     link('Journal',links.get('publication'))
-    if f is not None: popup(postcard_figure(f,name,root))
+    if f is not None: popup(postcard_figure([f,*r.get('gallery',[])],name,root))
     if 'video' in r: popup(postcard_video(r['video'],name,root))
     if 'simulation' in r: popup(postcard_simulation(r['simulation'],name,root))
     for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')]: link(label,links.get(key))

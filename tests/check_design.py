@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from design_contract import (POSTCARD_ACTIONS, GRID_SELECTOR, TARGET_SELECTORS, MIN_TARGET_PX,
     RESEARCH_BODY_PX, RESEARCH_GRID, RESEARCH_SECTIONS, RESEARCH_THEME_COUNT, FEATURED_COUNT, SHARED_TARGETS,
     CONTENTS_BREAKPOINT, CONTENTS_WIDTH, WIZARD_WIDTH, WIZARD_MOBILE_WIDTH, WIZARD_BREAKPOINT,
-    POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, VIDEO_MIN_PX, THEME_SECTIONS, STUDY_FILTER_MIN)
+    POSTCARD_COLUMNS_MIN, FIGURE_MIN_PX, FIGURE_WIDE_MIN_PX, VIDEO_MIN_PX, THEME_SECTIONS, STUDY_FILTER_MIN)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -117,7 +117,7 @@ def check_css(css):
     wide = (f'@containerpostcard(min-width:{POSTCARD_COLUMNS_MIN}px)',)
     responsive('.postcard-story', 'grid-template-columns',
                [((), 'minmax(0,1fr)'), (wide, 'minmax(0,3fr)minmax(0,2fr)')])
-    exact('#figure-image', 'min-width', f'{FIGURE_MIN_PX}px')
+    responsive('#figure-image', 'min-width', [((), f'{FIGURE_MIN_PX}px'), (('@media(min-width:850px)',), f'{FIGURE_WIDE_MIN_PX}px')])
     exact('.media-player', 'min-height', f'{VIDEO_MIN_PX}px')
     exact('.scientific-postcard[data-postcard-story]', 'container', 'postcard/inline-size')
     for selector in ('.scientific-postcard .postcard-overview', '.postcard-story .postcard-result p'):

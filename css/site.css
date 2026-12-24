@@ -173,8 +173,8 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 
 /* Scientific exhibits: independent identity even without a figure. */
 .scientific-postcard,.activity-resource{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;--pc-pad:clamp(16px,2.2vw,26px);padding:var(--pc-pad);border-radius:10px}
-.postcard-links{--pc-action:#174b88;--pc-action-hover:#0f3766;--pc-action-edge:#0f3766;--pc-action-ink:#fff}
-[data-theme="dark"] .postcard-links{--pc-action:#2f5688;--pc-action-hover:#3b69a3;--pc-action-edge:#7f9cc2;--pc-action-ink:#fff}
+.postcard-links,.research-opportunity-actions{--pc-action:#174b88;--pc-action-hover:#0f3766;--pc-action-edge:#0f3766;--pc-action-ink:#fff}
+[data-theme="dark"] :is(.postcard-links,.research-opportunity-actions){--pc-action:#2f5688;--pc-action-hover:#3b69a3;--pc-action-edge:#7f9cc2;--pc-action-ink:#fff}
 .scientific-postcard{--pc-surface:#fffaf0;--pc-panel:#f6ecd8;--pc-ink:#263747;--pc-muted:#526477;--pc-rule:#c9bda7;--pc-accent:#89600c;--pc-focus:#89600c;background:var(--pc-surface);color:var(--pc-ink);border:1px solid var(--pc-rule);border-top:4px solid var(--pc-accent);box-shadow:0 5px 14px #14263b26,0 1px 3px #14263b20}
 [data-theme="dark"] .scientific-postcard{--pc-surface:#101c2c;--pc-panel:#1a2a40;--pc-ink:#edf1f5;--pc-muted:#b6c4d5;--pc-rule:#657b99;--pc-accent:#c6a467;--pc-focus:#edc66d;box-shadow:0 6px 18px #0008,0 1px 4px #0006}
 .scientific-postcard h3{color:var(--heading-major);font-size:1.12rem;line-height:1.35;margin:0}
@@ -606,6 +606,10 @@ main .catalog-group>h2{color:var(--heading-major)}
 nav.study-index{display:block}
 .study-index a,.related-themes a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:1rem;font-weight:600;color:var(--accent-text);text-decoration:underline}
 .study-index span{color:var(--muted);font-size:1rem}
+@media(max-width:600px){.study-index li{flex-wrap:nowrap;justify-content:space-between}}
+.research-theme-page .research-main>p:has(>a:only-child){margin:0}
+.research-theme-page .research-main>p>a{display:inline-flex;align-items:center;min-height:44px}
+.research-theme-page .research-main>h2:not(#studies){margin-top:28px}
 .study-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-block:8px}
 .study-filter label{font-weight:600}
 .study-filter input[type=search]{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
@@ -617,9 +621,9 @@ nav.study-index{display:block}
 #citation-dialog-body p{margin:0}
 #citation-dialog-body section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin-top:16px}
 #citation-dialog-body h3{margin:0;font-size:1.125rem}
-#citation-dialog-body button{min-height:44px;padding:6px 14px;border:1px solid var(--control-border);border-radius:6px;background:#174b88;color:#fff;font-weight:600}
+#citation-dialog-body button,#figure-steps button{min-height:44px;padding:6px 14px;border:1px solid var(--control-border);border-radius:6px;background:#174b88;color:#fff;font-weight:600}
 #citation-dialog-body button:focus-visible,#citation-dialog-body pre:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-#citation-dialog-body button:focus-visible{outline-color:var(--ink)}
+#citation-dialog-body button:focus-visible,#figure-steps button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #citation-dialog-body pre{grid-column:1/-1;min-width:0;max-height:34dvh;margin:0;padding:12px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:.9rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 #citation-dialog-body .copy-status{position:sticky;bottom:0;min-height:2.6em;padding-block:8px;background:var(--surface);font-weight:600}
 #video-dialog{width:min(96vw,1000px)}
@@ -627,6 +631,7 @@ nav.study-index{display:block}
 #video-dialog-body p{margin:0}
 #video-dialog-body a{display:inline-flex;align-items:center;min-height:44px}
 .media-player{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:6px;background:#12243a;object-fit:contain}
+.media-player-vertical{width:min(100%,calc(62dvh*9/16));min-width:200px;aspect-ratio:9/16;margin-inline:auto}
 .media-player:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .media-credit,.postcard-credit{color:var(--muted)}
 .scientific-postcard .postcard-credit{color:var(--pc-muted);font-size:1rem}
@@ -636,6 +641,14 @@ nav.study-index{display:block}
 #figure-viewport:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 /* Keep axis labels readable on phones: scroll the figure instead of shrinking it. */
 #figure-image{display:block;width:min(100%,calc(70dvh*var(--ratio,2)));min-width:720px;height:auto;margin-inline:auto}
+/* Large screens show a square or tall figure whole, with both axes. */
+@media(min-width:850px){#figure-image{min-width:420px}}
+/* Previous and Next stay in place while figures of different heights change below them. */
+#figure-dialog{margin-top:3dvh}
+#figure-steps{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+#figure-steps[hidden]{display:none}
+#figure-steps p{min-width:8.5em;margin:0;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#figure-steps{gap:8px}#figure-steps p{min-width:0;flex:1}#figure-steps button{min-width:0}}
 #figure-caption{margin-top:12px}
 .figure-hint{color:var(--muted)}
 @media(min-width:850px){.figure-hint{display:none}}
@@ -647,8 +660,11 @@ nav.study-index{display:block}
 
 /* Research opportunities and supporting exploration */
 #research-opportunities{margin:24px 0 32px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:var(--surface);scroll-margin-top:120px}
-.research-opportunity-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+.research-opportunity-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .research-opportunity-actions a,.research-opportunity-actions button{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal;text-align:left}
+.research-opportunity-actions :is(a,button){padding:8px 14px;font-size:1rem;font-weight:600;color:var(--pc-action-ink);background:var(--pc-action);border:1px solid var(--pc-action-edge);border-radius:6px;box-shadow:0 1px 2px #0005;text-decoration:none}
+.research-opportunity-actions :is(a,button):hover{background:var(--pc-action-hover);box-shadow:0 2px 5px #0006}
+.research-opportunity-actions :is(a,button):active{background:var(--pc-action-hover);box-shadow:inset 0 2px 3px #0006}
 #research-constellation{margin-block:28px 36px}#research-resources{margin-top:28px}
 
 /* Research explorer: closed at first, one topic at a time, and every title is a link to its study. */
@@ -683,3 +699,5 @@ nav.study-index{display:block}
 #explorer-connected line.is-related{stroke:var(--heading-minor);stroke-width:3;stroke-dasharray:none}
 @media(max-width:480px){.explorer-years>li{grid-template-columns:3em minmax(0,1fr)}#explorer-connected a{padding:6px}}
 @media(forced-colors:active){#explorer-connected line{stroke:CanvasText}#explorer-connected line.is-related{stroke:Highlight}}
+
+#research-resources>p{margin:0 0 14px}

@@ -153,3 +153,15 @@ During this release the owner limited SciX to paper lists, metadata and citation
 The constellation is the only view in its section. "Research through time" and "Connected research" moved to an optional explorer that opens on one topic and links straight to each study. The same list works without the drawing and without JavaScript. Three citation errors in SciX are corrected on the site; see PUBLICATION_SYNC.md.
 
 **Next: v0.3.03.22, review the complete reader experience.** Meet the acceptance checks in ROADMAP.md, collect the author's review of the stories, and propose consolidation of v0.3.03. Include a script review: `tests/http_browser.py --offline` and six older focused scripts (`research_acceptance`, `research_credit`, `research_layout`, `research_projects`, `research_routes` and `research_visual`, each `_browser.py`) are in no gate, and the scripts already failed or could not start before .21. Repair or retire them.
+
+## v0.3.03.22 — Complete Research review
+
+All seven Research pages were measured against the acceptance checks in ROADMAP.md; VERIFICATION.md has the results. The review changed the opportunity buttons, the study list on phones, the text beside the constellation and two small links. Eight browser scripts that no gate ran, and the `--offline` mode of `tests/http_browser.py`, are retired.
+
+The author reviewed all seventeen stories on December 23, 2026: sixteen were approved as written, and the author supplied a new last sentence for Quarles, Lissauer & Kaib (2018). The author also closed the question of YouTube captions, because YouTube creates them automatically.
+
+## v0.3.03.23 — Original figures and carousel
+
+The owner asked for the figures of the original research page and for an image carousel like the one there. Postcards stay compact, as the owner asked in .18, so the carousel is inside the figure popup. Four studies have no figure in the archive: Kipping et al. (2022), Satyal et al. (2022), Quarles et al. (2021) and Quarles & Kaib (2019). The figure for Barnes et al. (2016) followed in .24, after the owner confirmed its reuse.
+
+**Open before v0.3.03 is consolidated:** a passing hosted run and the owner's approval. The author approved the nineteen captions of .23, the short video's text and the corrected story on December 23, 2026; only the caption of the early Venus figure awaits review. SciX's agreement may stay open with the owner's approval. Students, Talks and Grants remain later Research work.

@@ -172,7 +172,7 @@ def leo_preview():
         x,y=xy(a); u,v=xy(b); parts.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{u:.2f}" y2="{v:.2f}" class="leo-line"/>')
     for ident,s in stars.items():
         x,y=xy(ident); center=s['role']=='center'; parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{7 if center else 4}" data-leo-star="{esc(ident)}" class="leo-star{ " leo-heart" if center else ""}"/>')
-        if center or ident=='denebola': parts.append(f'<text x="{x:.2f}" y="{y+22:.2f}" text-anchor="middle">{esc(s["name"])}</text>')
+        if center or ident=='denebola': parts.append(f'<text x="{x:.2f}" y="{y+(33 if center else 22):.2f}" text-anchor="middle">{esc(s["name"])}</text>')
     return ''.join(parts)+'</svg>'
 
 def research_routes(projects):

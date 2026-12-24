@@ -17,6 +17,7 @@ RESEARCH_GRID = ((600, 1), (900, 2), (None, 3))
 # In-depth Scientific Postcard: one study per row; its own width sets its columns.
 POSTCARD_COLUMNS_MIN = 640
 FIGURE_MIN_PX = 720  # Enlarged figures scroll on phones instead of shrinking their axes.
+FIGURE_WIDE_MIN_PX = 420  # From 850px wide, square and tall figures fit the window instead of losing an axis.
 VIDEO_MIN_PX = 200  # Smallest player YouTube supports.
 # Theme pages: studies first. Groups without entries are omitted.
 THEME_SECTIONS = ('Browse studies', 'Software and projects', 'Research guides and methods', 'Related themes')
@@ -39,5 +40,5 @@ SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.fo
 def research_columns(width):
     return next(cols for limit, cols in RESEARCH_GRID if limit is None or width <= limit)
 # Every postcard ends with one action bar. Only available actions appear, always in this order.
-POSTCARD_ACTIONS = ('arXiv', 'Journal', 'Main figure', 'YouTube', 'Simulation', 'Video', 'SciX', 'GitHub',
+POSTCARD_ACTIONS = ('arXiv', 'Journal', 'Main figure', 'Figures', 'YouTube', 'Simulation', 'Video', 'SciX', 'GitHub',
                     'Audio overview', 'Cite', 'View')

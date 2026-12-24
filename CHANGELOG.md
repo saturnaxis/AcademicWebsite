@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.3.03.24 — Early Venus figure (in development)
+- Add the figure of early Venus tilt changes to Barnes et al. (2016).
+
+## v0.3.03.23 — More figures (in development)
+- Add nineteen figures from the original research page to eight studies.
+- Step through a study's figures with Previous and Next in one popup, or with the arrow keys.
+- Show square and tall figures whole on large screens.
+- Add a short Kurzgesagt video about Earth's possible moons to Satyal et al. (2022).
+- Give the gain for backward orbits at Alpha Centauri as about an astronomical unit.
+
+## v0.3.03.22 — Complete Research review (in development)
+- Give the two actions under "Research with Billy" the same button style as the postcards.
+- Show the years beside the titles in the study list on phones, so the list is shorter.
+- Remove repeated text from Heart of the Lion, and move the Regulus label clear of its ring.
+- Make "All research themes" and "View publications" easier to tap.
+- Retire eight browser test scripts that no longer ran. The main browser suite now makes their useful checks.
+
 ## v0.3.03.21 — Simpler Heart of the Lion (in development)
 - Keep the Leo constellation at the center of its section, and move "Research through time" and "Connected research" into an optional explorer below it.
 - Open the explorer on one research topic, so it stays short as papers are added. Topic and year menus widen the view.

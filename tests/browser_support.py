@@ -387,7 +387,7 @@ def verify_story_postcard(card, record):
     verify_action_bar(card)
     # Media stay out of the card: one button each, and nothing embedded.
     expect(card.locator('img,figure,iframe,video')).to_have_count(0)
-    labels=[label for label,present in (('Main figure',record['figure']),('YouTube',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
+    labels=[label for label,present in (('Main figure',record['figure'] and not record.get('gallery')),('Figures',record.get('gallery')),('YouTube',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
     expect(card.locator('a[data-media-open]')).to_have_text(labels)
     state=card.evaluate("""card=>{
       const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}, one=s=>card.querySelector(s), style=getComputedStyle(card);
@@ -409,37 +409,70 @@ def verify_story_postcard(card, record):
     assert state['links']['t']>=max(state['finding']['b'],state['overview']['b'])-1,(context,'links last',state)
     return state['inner']>=POSTCARD_COLUMNS_MIN
 
+def verify_figure_steps(page, dialog, count, shown):
+    """Several figures: labeled buttons and arrow keys reach every one in both directions, and the controls stay put."""
+    from playwright.sync_api import expect
+    steps=dialog.locator('#figure-steps'); expect(steps).to_be_visible(visible=count>1)
+    if count==1: return
+    position=steps.get_by_role('status'); previous=steps.get_by_role('button',name='Previous',exact=True); following=steps.get_by_role('button',name='Next',exact=True)
+    expect(position).to_have_text(f'Figure 1 of {count}')
+    for button in (previous,following):
+        box=button.bounding_box(); assert box['height']>=MIN_TARGET_PX-.01 and box['width']>=MIN_TARGET_PX,box
+        verify_readable(button)
+    verify_readable(position)
+    dialog.evaluate('d=>d.scrollTo(0,0)'); place=following.bounding_box()
+    for number in range(1,count):
+        following.click(); expect(position).to_have_text(f'Figure {number+1} of {count}'); shown(number); expect(following).to_be_focused()
+        assert page.locator('#figure-viewport').evaluate('v=>v.scrollLeft')==0
+        now=following.bounding_box(); assert abs(now['x']-place['x'])<=1 and abs(now['y']-place['y'])<=1,(number,place,now)
+    following.press('Enter'); expect(position).to_have_text(f'Figure 1 of {count}'); shown(0)
+    previous.press('Enter'); expect(position).to_have_text(f'Figure {count} of {count}'); shown(count-1); expect(previous).to_be_focused()
+    page.keyboard.press('ArrowRight'); expect(position).to_have_text(f'Figure 1 of {count}')
+    page.keyboard.press('ArrowLeft'); expect(position).to_have_text(f'Figure {count} of {count}')
+    page.locator('#figure-viewport').focus(); page.keyboard.press('ArrowRight')  # Scrolls the figure instead.
+    expect(position).to_have_text(f'Figure {count} of {count}')
+
 def verify_media_popups(page, card, record, *, youtube=False):
     """Each button opens its own popup, complete and readable; closing it returns to the button and stops the player.
     youtube=True opens YouTube players too, so the caller must answer or block those requests."""
     from playwright.sync_api import expect
-    from design_contract import FIGURE_MIN_PX, VIDEO_MIN_PX
-    width=page.viewport_size['width']
+    from design_contract import FIGURE_MIN_PX, FIGURE_WIDE_MIN_PX, VIDEO_MIN_PX
+    width=page.viewport_size['width']; least=FIGURE_WIDE_MIN_PX if width>=850 else FIGURE_MIN_PX
     def finish(dialog, opener, context):
         box=dialog.bounding_box()
         assert box['x']>=0 and box['x']+box['width']<=width and dialog.evaluate('d=>d.scrollWidth<=d.clientWidth'),(context,box)
         assert dialog.locator('.close').bounding_box()['height']>=MIN_TARGET_PX,context
         page.keyboard.press('Escape'); verify_closed(page,dialog,opener,context)
-    figure=record['figure']
-    if figure:
+    figures=[record['figure'],*record.get('gallery',[])] if record['figure'] else []
+    if figures:
         context=record['id']+' figure '+str(width)
         opener=card.locator('a[data-media-open=figure]'); dialog=page.locator('#figure-dialog')
         verify_open(page,dialog,opener,context)
-        expect(dialog.get_by_role('heading',level=2)).to_have_text('Figure: '+record['story']['headline'])
-        image=page.locator('#figure-image'); expect(image).to_have_count(1)
-        page.wait_for_function('()=>{const i=document.querySelector("#figure-image");return i.complete&&i.naturalWidth>0}')
-        state=image.evaluate('i=>({shown:i.clientWidth/i.clientHeight,natural:i.naturalWidth/i.naturalHeight,width:i.clientWidth,height:i.clientHeight,alt:i.alt,src:i.src})')
-        assert abs(state['shown']/state['natural']-1)<.02 and state['width']>=FIGURE_MIN_PX and state['alt']==figure['alt'],(context,state)
-        file=opener.evaluate('a=>a.href')
-        assert page.locator('#figure-original').evaluate('a=>a.href')==file and (state['src']==file or state['src'].startswith('data:')),context  # Injected pages embed the image.
-        height=page.viewport_size['height']
-        assert state['height']<=.7*height+1 or state['width']<=FIGURE_MIN_PX+1,(context,'whole figure visible',state)
-        for value in (figure['caption'],'Credit: '+figure['credit'],'Changes: '+figure['modifications']): expect(page.locator('#figure-caption')).to_contain_text(value)
-        expect(page.locator('#figure-caption').get_by_role('link',name=figure['source_figure'])).to_have_attribute('href',figure['source_url'])
+        expect(dialog.get_by_role('heading',level=2)).to_have_text(('Figures: ' if len(figures)>1 else 'Figure: ')+record['story']['headline'])
+        def shown(number):
+            """The whole figure and only its own caption, credit, source and file."""
+            figure=figures[number]; at=(context,number+1)
+            image=page.locator('#figure-image'); expect(image).to_have_count(1); expect(image).to_have_attribute('alt',figure['alt'])
+            page.wait_for_function('()=>{const i=document.querySelector("#figure-image");return i.complete&&i.naturalWidth>0}')
+            state=image.evaluate('i=>({shown:i.clientWidth/i.clientHeight,natural:i.naturalWidth/i.naturalHeight,width:i.clientWidth,height:i.clientHeight,src:i.src})')
+            assert abs(state['shown']/state['natural']-1)<.02 and state['width']>=least-.01,(at,state)
+            file=page.locator('#figure-original').evaluate('a=>a.href')
+            assert file.endswith('/'+figure['path']) and state['src']==file or state['src']==file and file.startswith('data:'),at  # Injected pages embed the image.
+            if number==0 and not file.startswith('data:'): assert file==opener.evaluate('a=>a.href'),at
+            assert state['height']<=.7*page.viewport_size['height']+1 or state['width']<=least+1,(at,'whole figure visible',state)
+            caption=page.locator('#figure-caption')
+            for value in (figure['caption'],'Credit: '+figure['credit'],'Changes: '+figure['modifications']): expect(caption).to_contain_text(value)
+            expect(caption.locator('span',has_text='Source:')).to_have_count(1)
+            expect(caption.get_by_role('link',name=figure['source_figure'])).to_have_attribute('href',figure['source_url'])
+            assert dialog.evaluate('d=>d.scrollWidth<=d.clientWidth'),at
+        shown(0)
         expect(page.locator('.figure-hint')).to_be_visible(visible=width<850)
         if width<FIGURE_MIN_PX:
-            page.locator('#figure-viewport').focus(); page.keyboard.press('ArrowRight')
-            page.wait_for_function('()=>document.querySelector("#figure-viewport").scrollLeft>0')
+            view=page.locator('#figure-viewport'); view.focus()
+            # The browser animates this scroll. Let it end, so that it cannot carry over to the next figure.
+            view.evaluate('v=>{window.scrolled=new Promise(done=>v.addEventListener("scrollend",()=>done(v.scrollLeft),{once:true}))}')
+            page.keyboard.press('ArrowRight'); assert page.evaluate('()=>window.scrolled')>0,context
+        verify_figure_steps(page,dialog,len(figures),shown)
         finish(dialog,opener,context)
     media=record.get('simulation') or youtube and record.get('video')
     if media:

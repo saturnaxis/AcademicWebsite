@@ -342,6 +342,19 @@
       "headline": "Packing moons around a planet like Earth",
       "overview": "Each giant planet in our Solar System has many moons, while Earth has only one. Could a planet like ours hold more? Moons that orbit too close together pull one another off course, so only so many can fit. This study used computer simulations to pack moons of equal mass around an Earth-mass planet, from close to the planet out to the widest orbit a single moon could keep. The result gives searches for moon systems a first limit to test.",
       "finding": "In simulations covering tens of thousands of years, the planet could hold up to seven Ceres-mass, four Pluto-mass or three Luna-mass moons, each give or take one. These simulations left out tides. A 2026 follow-up that included tides found lower limits."
+    },
+    "video": {
+      "youtube_id": "28T91fgkpkA",
+      "title": "How Many Moons Could Earth Handle?",
+      "creator": "Kurzgesagt – In a Nutshell",
+      "kind": "explanation",
+      "source": "independent",
+      "description": "A one-minute animated video about how many moons Earth could have, and what they would do to the night sky and the tides.",
+      "start": null,
+      "captions": "unconfirmed",
+      "vertical": true,
+      "review_evidence": "Billy Quarles supplied this video for the study on 2026-12-23. Title and channel confirmed through YouTube oEmbed; date (July 27, 2023), length and topic from its TheTVDB listing. The video itself was not viewed.",
+      "review_date": "2026-12-23"
     }
   },
   {
@@ -406,7 +419,20 @@
       "relevance": "Nearly half of Sun-like stars have a companion, so many planetary systems may be unlike ours."
     },
     "result": "A planet is likely to last if its distance from its star is within about 8% of the distance between the stars.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2020-stability-limits.webp",
+      "alt": "Four color maps of the largest lasting orbit, for tilts of 0, 30, 45 and 180 degrees. Star mass ratio runs across each map and the stretch of the stars’ orbit runs upward. The limit shrinks toward the top and right.",
+      "caption": "How far from its star can a planet last? Each panel covers many star pairs at one orbital tilt, given in degrees. Purple means that only close orbits last. Red, yellow and green mean more room. Backward orbits, at 180°, have the most.",
+      "credit": "Quarles et al. (2020), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-3881/ab64fa",
+      "source_figure": "Figure 7, The Astronomical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File SType_ac_Incl.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/ab64fa",
       "software": "https://github.com/saturnaxis/ThreeBody_Stability"
@@ -423,7 +449,23 @@
       "headline": "Where can planets last when their star has a partner?",
       "overview": "Nearly half of Sun-like stars have a companion star. A planet can circle one of the two, but if it orbits too far out, the companion’s pull can throw it off course. This study ran about 700 million simulations to map where such orbits last, for many kinds of star pairs and for tilted and backward orbits. The map and the tools to read it are public, so astronomers can check whether a planet reported in a star pair could stay on its orbit.",
       "finding": "In the simulations, a planet was likely to last if its distance from its star was within about 8% of the distance between the stars. The limit fell to about 4% for strongly tilted orbits and rose to about 10% for backward orbits."
-    }
+    },
+    "gallery": [
+      {
+        "path": "assets/images/figure-quarles-2020-sample-paths.webp",
+        "alt": "Four panels. On the left, blue looping paths around one star stay inside a white area bordered by gray. On the right, an angle jumps across its whole range for the flat orbit, and swings within limits for the tilted one.",
+        "caption": "The paths of two planets during one orbit of the two stars, in a view that turns with them. Gray marks places a planet cannot reach. The lower planet’s orbit is tilted by 85°. On the right, its steadier angle suggests that it moves in step with the stars.",
+        "credit": "Quarles et al. (2020), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/ab64fa",
+        "source_figure": "Figure 5, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File LK_samp.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "quarles-2019-early-solar-system",
@@ -493,7 +535,20 @@
       "relevance": "Our Moon helps keep Earth’s tilt steady, but a moon may do the opposite beside a second star."
     },
     "result": "A companion star can decide whether tilt stays steady, and a large moon can make it less stable.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2019-obliquity-maps.webp",
+      "alt": "Three color maps of tilt variation by starting tilt and spin precession rate. The map for Alpha Centauri A is almost entirely red. The map for Alpha Centauri B turns green and purple toward the top. The map for the Sun is mixed, with a hatched stable area.",
+      "caption": "How much would the tilt of a planet like Earth vary? Red means little and purple means most. The panels show Alpha Centauri A, Alpha Centauri B and the Sun. The lower arrow in each marks an Earth without a moon, and the upper one an Earth with a moon.",
+      "credit": "Quarles, Li & Lissauer (2019), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-4357/ab46b5",
+      "source_figure": "Figure 4, The Astrophysical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File Fig3_aCen_orig.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-4357/ab46b5"
     },
@@ -532,7 +587,20 @@
       "relevance": "A planet with two suns shows how different other planetary systems can be from ours."
     },
     "result": "A hidden planet of about 30 Earth masses or more near the edge of stability is highly unlikely.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-hong-2019-hidden-planet.jpg",
+      "alt": "Six curves of probability against planet mass from 0.1 to 300 Earth masses. All start at 1 for light planets and fall to nearly 0 by about 30 Earth masses. Dashed curves, for a looser timing limit, fall later than solid ones.",
+      "caption": "Could another planet hide in this system? Each curve gives the chance that a planet of a certain mass escaped notice, for different orbits and timing limits. The chance falls toward zero for heavier planets. Beyond the red band, near 10 Earth masses, a transit would probably have been seen.",
+      "credit": "Hong et al. (2019), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-3881/ab2127",
+      "source_figure": "Figure 6, The Astronomical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "None",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File Hong_fig.jpg from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/ab2127"
     },
@@ -572,7 +640,20 @@
       "relevance": "These are the real counterparts of fictional worlds with double sunsets."
     },
     "result": "The Kepler planets that circle two stars show no strong evidence of crowding at the edge of stability.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2018-circumbinary-limits.webp",
+      "alt": "Color map of the closest lasting orbit. Star mass ratio runs across and the stretch of the stars’ orbit runs upward. Colors change from purple and blue at the bottom to red at the top. Nine white dots carry Kepler system numbers.",
+      "caption": "How close can a planet orbit two stars? Color gives the closest lasting orbit, from about 1.3 to 4.5 times the distance between the stars. The more stretched the stars’ orbit, toward the top, the farther out a planet must stay. Numbers mark star pairs with planets found by Kepler.",
+      "credit": "Quarles et al. (2018), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-4357/aab264",
+      "source_figure": "Figure 5, The Astrophysical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File CBPs_ac.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-4357/aab264",
       "software": "https://github.com/saturnaxis/CBP_stability"
@@ -589,7 +670,23 @@
       "headline": "How close can a planet orbit two stars at once?",
       "overview": "Some planets circle two stars together, like the fictional Tatooine with its double sunset. Too close to the pair, the shifting pull of the stars throws a planet off course. Several planets found by the Kepler telescope seemed to sit just outside that danger zone, a possible clue to how they arrived there. This study ran about 150 million simulations to locate the edge precisely, so that newly found systems can be checked against it.",
       "finding": "The Kepler planets show no strong evidence of crowding near the edge of stability. In five of the nine systems studied, a second planet of equal mass could survive on a closer orbit. That is a possibility, not a detection."
-    }
+    },
+    "gallery": [
+      {
+        "path": "assets/images/figure-quarles-2018-circumbinary-grid.webp",
+        "alt": "Sixteen color maps in four rows of star mass ratio and four columns of orbital stretch. White areas of lost planets grow toward the right, and the black limit line rises from about 1.3 to 3.8 times the distance between the stars.",
+        "caption": "Each panel tests planets around one kind of star pair. Height gives the planet’s starting distance. Color shows how stretched its orbit became, from yellow for nearly round to dark purple. White marks lost planets. Above the black line, planets last wherever on the orbit they start.",
+        "credit": "Quarles et al. (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-4357/aab264",
+        "source_figure": "Version of Figure 1, The Astrophysical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File MuEcc_bin0_emax.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "quarles-2018-planet-packing",
@@ -611,7 +708,20 @@
       "relevance": "Our own habitable zone has one planet with oceans, but others may have room for several."
     },
     "result": "Up to nine Earth-mass planets could last in the two habitable zones, four around star A and five around star B.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2018-packing-a-circular.webp",
+      "alt": "Three panels of lifetime against planet spacing. With two and three planets, lifetimes climb to ten billion years at wider spacings. With five planets, lifetimes peak near ten million years and then fall.",
+      "caption": "How long do planets around Alpha Centauri A last if they start on circles? Each dot is one simulation with two, three or five planets. Spacing between the planets grows to the right, and higher dots lasted longer. Ticks along the top mark systems that lasted for billions of years.",
+      "credit": "Quarles & Lissauer (2018), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-3881/aaa966",
+      "source_figure": "Figure 6, The Astronomical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenA_circ_235.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/aaa966"
     },
@@ -627,7 +737,51 @@
       "headline": "How many Earths could fit around Alpha Centauri?",
       "overview": "A star’s habitable zone is the region where a planet could have liquid water on its surface. Ours holds one planet with oceans, but others may have room for several. Around Alpha Centauri A or B the space is tighter, because each star also tugs on the planets of the other. This study simulated families of two to six Earth-mass planets around either star for up to ten billion years. It shows how many neighboring worlds the nearest Sun-like stars could hold.",
       "finding": "Up to nine Earth-mass planets could last in the two habitable zones, four around A and five around B. They could sit closer together if their starting orbits matched the companion star’s pull. The simulations show what is possible, not planets that exist."
-    }
+    },
+    "gallery": [
+      {
+        "path": "assets/images/figure-quarles-2018-packing-b-circular.webp",
+        "alt": "Three panels of lifetime against planet spacing. Two- and three-planet systems reach ten billion years at spacings from about 6 to 22. With five planets, only two black ticks appear, near spacings of 22 and 26.",
+        "caption": "The same test around Alpha Centauri B, again starting on circles. In the black systems the innermost planet starts closer to the star than in the red ones. With two or three planets, many systems lasted ten billion years. With five planets, only a few did.",
+        "credit": "Quarles & Lissauer (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa966",
+        "source_figure": "Figure 7, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenB_circ_235.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2018-packing-a-matched.webp",
+        "alt": "Three panels of lifetime against planet spacing. Two-planet systems become stable at spacings from about 7 to 10, and three-planet systems from about 11 to 17. Five-planet lifetimes peak below ten billion years.",
+        "caption": "Planets around Alpha Centauri A that start on slightly stretched orbits, matched to the pull of the companion star. Two or three planets now last at closer spacings than with circular starts. No five-planet system shown here lasted ten billion years.",
+        "credit": "Quarles & Lissauer (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa966",
+        "source_figure": "Figure 8, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenA_ecc_235.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2018-packing-b-matched.webp",
+        "alt": "Three panels of lifetime against planet spacing. Ticks for long-lasting systems appear near spacings of 6 to 8 with two planets, 9 to 12 with three and 12 to 16 with five. Lifetimes rise in waves.",
+        "caption": "Planets around Alpha Centauri B on matched orbits. Systems of two, three and even five planets lasted for billions of years. Lifetimes dip at some spacings, where the pulls between neighboring planets add up. The horizontal scale covers half the range of the other three figures.",
+        "credit": "Quarles & Lissauer (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa966",
+        "source_figure": "Figure 9, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenB_ecc_235.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "quarles-2018-forced-eccentricity",
@@ -649,7 +803,20 @@
       "relevance": "It widens the region to search around our nearest Sun-like neighbors."
     },
     "result": "Planets that start on orbits matched to the companion star’s pull can survive farther from their own star.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2018-matched-lifetimes.webp",
+      "alt": "Four panels against distance in astronomical units. Forward orbits survive to about 2.8 from circles and 2.9 from matched starts. Backward orbits survive to about 3.9 from circles and 4.9 from matched starts. Two panels show the greatest orbital stretch.",
+      "caption": "How long planets last at different distances from Alpha Centauri B. Blue planets start on circles, red ones on the matching orbit. Dots along the top of panels a and c lasted a billion years. For backward orbits, in panel c, matching starts reach much farther out.",
+      "credit": "Quarles, Lissauer & Kaib (2018), © AAS",
+      "source_url": "https://doi.org/10.3847/1538-3881/aaa197",
+      "source_figure": "Figure 8, The Astronomical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenB_lifetime_both.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/1538-3881/aaa197"
     },
@@ -664,8 +831,52 @@
     "story": {
       "headline": "The right starting orbit helps planets last at Alpha Centauri",
       "overview": "Alpha Centauri A and B are the two nearest Sun-like stars, and the pull of each one reshapes the orbit of any planet around the other. A planet that starts on a circle does not stay on one. This study asked what happens if a planet starts instead on a slightly stretched orbit that already matches the companion star’s pull. The answer changes how far from either star a planet could survive, and so where to search around our nearest neighbors.",
-      "finding": "In simulations of up to a billion years, planets on the matching orbit could survive farther out. The gain was small for planets moving in the same direction as the stars. For planets moving backward, it was about the Earth–Sun distance."
-    }
+      "finding": "In simulations of up to a billion years, planets on the matching orbit could survive farther out. The gain was small for planets moving in the same direction as the stars. For planets moving backward, it was about an astronomical unit, or the Earth–Sun distance."
+    },
+    "gallery": [
+      {
+        "path": "assets/images/figure-quarles-2018-matched-forward.webp",
+        "alt": "Four panels. In the top row the orbital stretch rises to about 0.1 and falls to zero five times in 20,000 years. In the bottom row it stays near 0.05, and the points on the left form one small spot.",
+        "caption": "Two planets that move in the same direction as the stars, 1.5 astronomical units from Alpha Centauri B. In the top row, an orbit that starts as a circle is stretched and rounded again about every 4,000 years. In the bottom row, the matching orbit hardly changes.",
+        "credit": "Quarles, Lissauer & Kaib (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa197",
+        "source_figure": "Figure 4, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File EccVec_Pro.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2018-matched-backward.webp",
+        "alt": "Four panels. In the top row the orbital stretch rises to about 0.13 and falls to zero three times in 20,000 years. In the bottom row it stays near 0.065, and the points on the left form a thin ring.",
+        "caption": "The same comparison for planets that move backward. Starting from a circle, the orbit is stretched and rounded again about every 6,000 years. Starting from the matching orbit, its shape hardly changes, while the direction of its long axis keeps turning.",
+        "credit": "Quarles, Lissauer & Kaib (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa197",
+        "source_figure": "Figure 5, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File EccVec_Retro.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2018-matched-map.webp",
+        "alt": "Two contour maps, for forward and backward orbits. The lines close around one low point in each map: at a stretch of about 0.05 in the center of the upper map, and about 0.06 near the left edge of the lower map.",
+        "caption": "How the matching orbit is found, 1.5 astronomical units from Alpha Centauri B. Height gives the stretch of the starting orbit, and left to right gives its direction. Each line joins starts that become equally stretched within 100,000 years. A star marks the calmest start.",
+        "credit": "Quarles, Lissauer & Kaib (2018), © AAS",
+        "source_url": "https://doi.org/10.3847/1538-3881/aaa197",
+        "source_figure": "Figure 2, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCenB_ew.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "quarles-2017-trappist-1",
@@ -688,7 +899,20 @@
       "relevance": "Seven Earth-size planets around one nearby star offer a rare chance to compare worlds like ours."
     },
     "result": "Most of the planets are consistent with an Earth-like composition, while planet f is likely rich in water or gas.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2017-trappist-orbits.webp",
+      "alt": "Seven nested gray rings around a small star, with a cluster of colored dots on each ring for planets b to h. The outermost ring is about 0.06 astronomical units from the star. An arrow points down to the observer.",
+      "caption": "The seven planets of TRAPPIST-1 from above, at the start of simulations that stayed stable for a million years. Gray rings show the range of possible orbits, and colored dots the range of starting positions. The whole system would fit well inside the orbit of Mercury.",
+      "credit": "Quarles et al. (2017), © AAS",
+      "source_url": "https://doi.org/10.3847/2041-8213/aa74bf",
+      "source_figure": "Figure 1, The Astrophysical Journal Letters",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File Initial_positions.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/2041-8213/aa74bf"
     },
@@ -725,7 +949,20 @@
       "relevance": "A planet there could see two suns, and the map shows which orbits would last."
     },
     "result": "Planets could persist in the habitable zone of either star, but orbits tilted near a right angle are lost quickly.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-quarles-2016-tilts.webp",
+      "alt": "Map of surviving orbits by distance, from 0 to 5 astronomical units, and tilt, from 0 to 180 degrees. Gray areas lie at the bottom and top with a white gap between them near 90 degrees. A green band runs from about 0.6 to 1.3.",
+      "caption": "Where could planets last around Alpha Centauri B? Gray marks starting orbits that survived, by distance in astronomical units and by tilt. Green marks the habitable zone. Orbits tilted near a right angle were lost, and backward orbits, toward the top, survived farther out.",
+      "credit": "Quarles & Lissauer (2016), © AAS",
+      "source_url": "https://doi.org/10.3847/0004-6256/151/5/111",
+      "source_figure": "Version of Figure 11, The Astronomical Journal",
+      "license": "Reproduced by permission of the AAS",
+      "license_url": "https://journals.aas.org/article-charges-and-copyright",
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCen_sum_alt_a.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared. Billy Quarles confirmed on 2026-12-23 that the map shows Alpha Centauri B.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.3847/0004-6256/151/5/111"
     },
@@ -752,7 +989,51 @@
       "modifications": "Four animations cropped, relabeled and combined",
       "review_evidence": "Supplied by Billy Quarles, first author, from the original research page and matched to this study by Billy Quarles on 2026-12-23. File names give a starting distance of 1.000 AU and tilts of 0, 45, 90 and 180 degrees.",
       "review_date": "2026-12-23"
-    }
+    },
+    "gallery": [
+      {
+        "path": "assets/images/figure-quarles-2016-shapes.webp",
+        "alt": "Map of surviving orbits by distance, from 0 to 5 astronomical units, and orbital stretch, from 0 to 1. The gray area narrows as orbits become closer to circular and ends near 2.5. A green peak sits between about 0.6 and 1.3.",
+        "caption": "The same question for planets that move in the plane of the two stars. Height gives the stretch of the starting orbit, and gray marks orbits that survived. The orbits that remain inside the habitable zone, in green, all lie well within the gray area.",
+        "credit": "Quarles & Lissauer (2016), © AAS",
+        "source_url": "https://doi.org/10.3847/0004-6256/151/5/111",
+        "source_figure": "Version of Figure 11, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCen_sum_alt_b.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared. Billy Quarles confirmed on 2026-12-23 that the map shows Alpha Centauri B.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2016-sky.webp",
+        "alt": "Sky map in astronomical units and arcseconds. Star A sits at the center of the axes and star B at the lower right, each inside a narrow black cloud. Red, blue and dashed ellipses share the same slant.",
+        "caption": "The two stars on the sky, near their widest separation. The black clouds show where lasting planets could appear around each star. The red and blue curves are the orbits of A and B around their balance point. The dashed curve is the path of B as seen from A.",
+        "credit": "Quarles & Lissauer (2016), © AAS",
+        "source_url": "https://doi.org/10.3847/0004-6256/151/5/111",
+        "source_figure": "Figure 9, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File cloud_panel3.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      },
+      {
+        "path": "assets/images/figure-quarles-2016-around-both.webp",
+        "alt": "Color map of survival time by distance, from 35 to 100 astronomical units, and tilt, from 0 to 180 degrees. Blue and green fill the left half and gray fills most of the right half, crossed by two curved red bands.",
+        "caption": "Planets could also circle both stars, much farther out. Gray marks orbits that lasted a billion years in the simulations, and blue marks the quickest losses. Beyond about 80 astronomical units, most orbits last at any tilt. Narrow colored bands mark distances where they do not.",
+        "credit": "Quarles & Lissauer (2016), © AAS",
+        "source_url": "https://doi.org/10.3847/0004-6256/151/5/111",
+        "source_figure": "Figure 8, The Astronomical Journal",
+        "license": "Reproduced by permission of the AAS",
+        "license_url": "https://journals.aas.org/article-charges-and-copyright",
+        "permission_status": "approved",
+        "modifications": "Converted from PNG to WebP and resized",
+        "review_evidence": "AAS Journals leave control of reproduction with the original authors for papers before 11 October 2021. Billy Quarles, an author, asked on 2026-12-23 to add figures from the original site. File aCen_CBP_ia.png from wix-media files.zip. Compared by content with the caption in the arXiv version of the paper; publisher artwork not compared.",
+        "review_date": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "barnes-2016-early-venus",
@@ -776,7 +1057,20 @@
       "relevance": "Earth has a large moon that helps steady its tilt, and Venus has none."
     },
     "result": "With a small tilt, the simulated early Venus stayed about as steady as Earth does with its Moon.",
-    "figure": null,
+    "figure": {
+      "path": "assets/images/figure-barnes-2016-venus-tilt.webp",
+      "alt": "Two panels of tilt range against starting day length, from 16 to 36 hours. Backward spin stays near 156 degrees, with red spikes near 20 hours and between 24 and 27. Forward spin grows from about 23 to 25 degrees at 16 hours to about 18 to 31 at 36 hours.",
+      "caption": "How steady would the tilt of a young Venus be? Each bar gives the range of tilt for one starting day length, over a million years in green and a hundred million in red. Above, the planet spins backward. Below, it spins forward, and shorter days keep the tilt steadier.",
+      "credit": "Barnes et al. (2016), © Mary Ann Liebert, Inc.",
+      "source_url": "https://doi.org/10.1089/ast.2015.1427",
+      "source_figure": "Version of Figure 11, Astrobiology",
+      "license": "Shown by an author with attribution",
+      "license_url": null,
+      "permission_status": "approved",
+      "modifications": "Converted from PNG to WebP and resized",
+      "review_evidence": "Billy Quarles, an author, stated on 2026-12-23 that the standard license of Astrobiology lets authors use the figure with attribution. The license text was not seen. File Fig3.png from wix-media files.zip, which the original site shows with this paper. Compared by content with the description of Figure 11 in the arXiv version; it lacks the billion-year range.",
+      "review_date": "2026-12-23"
+    },
     "links": {
       "publication": "https://doi.org/10.1089/ast.2015.1427"
     },
