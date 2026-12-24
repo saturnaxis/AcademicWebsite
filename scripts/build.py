@@ -8,10 +8,12 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
-PAGES=('home','teaching','research','publications','games','about','teaching/dashboard')
+RECORD_ROUTES=tuple('research/'+name for name in RECORD_PAGES)
+PAGES=('home','teaching','research','publications','games','about','teaching/dashboard',*RECORD_ROUTES)
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def esc(value):return html.escape(str(value),quote=True)
 def safe_json(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
@@ -221,6 +223,10 @@ def decorate_artwork(page, body, projects):
         body=body.replace('<section id="home" class="hero">','<section id="home" class="hero artwork-local">'+artwork_info([r for r in records if r.get('page')=='home'], hero=True))
     return body
 
+def binary_guide(projects):
+    guide=next(p for p in projects if p['id']=='exoplanet-binary')
+    return guide['homepage'] or guide['repo']
+
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' or page.startswith('research/') else '../';cards=[]
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
@@ -255,10 +261,12 @@ def render(page='home'):
             body=intro.replace('@@RESEARCH_CATALOG@@',catalog)
             body=body.replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects)))
             body=body.replace('@@FEATURED_RESEARCH@@',featured_research(load_content(projects),root))
-            guide=next(p for p in projects if p['id']=='exoplanet-binary')
-            body=body.replace('@@BINARY_GUIDE@@',esc(guide['homepage'] or guide['repo']))
+            body=body.replace('@@BINARY_GUIDE@@',esc(binary_guide(projects)))
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]
+    elif page in RECORD_ROUTES:
+        content=load_content(projects)
+        body=record_page(page.split('/')[1],load_records(content['publications']),content,binary_guide(projects),root)
     elif page.startswith('research/'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
@@ -277,13 +285,14 @@ def render(page='home'):
     result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)
     descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Explore Physics Quest science games, apparatus puzzles and research-inspired adventures.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
+    record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
     result=result.replace('id="project-launch"','id="project-launch" target="_blank" rel="noopener noreferrer"').replace('id="project-repo"','id="project-repo" target="_blank" rel="noopener noreferrer"')
-    current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else 'research/' if theme else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
+    current=root+('index.html' if page=='home' else 'teaching/' if page=='teaching/dashboard' else 'research/' if theme or record else page+'/');result=result.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">',1)
     require('@@' not in result, 'Unresolved template token')
     return result
 def version_assets(markup):

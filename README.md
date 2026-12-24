@@ -23,6 +23,8 @@ Explore courses at ETAMU, VSU and UNK, with historical course summaries and inst
 
 Research introduces seventeen studies in plain language. Each has an overview, its main finding and links to the paper, with figures, simulations or videos where available. Browse by theme, search longer lists, copy a citation, or explore the topics through the constellation Leo.
 
+Research also has pages for students, talks and grants. Edit `data/students.json`, `data/talks.json` and `data/grants.json` to update them; `Design/CONTENT_SCHEMA.md` describes the fields. Name a student only with their permission.
+
 ## Update project listings
 
 Edit `data/projects.json` and rebuild. The catalog is curated rather than imported automatically. It is intended for public, non-fork repositories belonging to saturnaxis; current eligibility is subject to verification. A project with a Pages URL opens that site; a code-only project opens its repository. Details link back to the project's README/release information instead of guessing development versions.

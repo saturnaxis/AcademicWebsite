@@ -665,6 +665,26 @@ nav.study-index{display:block}
 .research-opportunity-actions :is(a,button){padding:8px 14px;font-size:1rem;font-weight:600;color:var(--pc-action-ink);background:var(--pc-action);border:1px solid var(--pc-action-edge);border-radius:6px;box-shadow:0 1px 2px #0005;text-decoration:none}
 .research-opportunity-actions :is(a,button):hover{background:var(--pc-action-hover);box-shadow:0 2px 5px #0006}
 .research-opportunity-actions :is(a,button):active{background:var(--pc-action-hover);box-shadow:inset 0 2px 3px #0006}
+.record-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 24px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none}
+.record-links a,.record-index a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--accent-text);text-decoration:underline}
+.record-index a{font-size:1rem}
+.record-links p{margin:0;font-size:1rem}
+/* Students, talks and grants share one list: when at the left, what at the right, stacked on phones. */
+.record-index{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 8px}
+.record-section{margin:0 0 32px;scroll-margin-top:16px}
+.record-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.record-list>li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 20px;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.record-list p{margin:0}
+.record-list h3{margin:0;font-size:1.125rem;line-height:1.35;color:var(--heading-minor)}
+.record-date{font-size:1rem;color:var(--muted)}
+.record-date span{display:block}
+.record-list .record-papers-label{margin-top:6px;font-size:1rem;font-weight:600}
+.record-papers{margin:0;padding:0;list-style:none}
+.record-papers li{display:flex;align-items:baseline;gap:12px;font-size:1rem}
+.record-papers a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent-text);text-decoration:underline}
+.record-papers li>span{flex:none;color:var(--muted)}
+.record-list .record-actions{margin-top:6px;padding:0;border:0}
+@media(min-width:700px){.record-list>li{grid-template-columns:12rem minmax(0,1fr)}}
 #research-constellation{margin-block:28px 36px}#research-resources{margin-top:28px}
 
 /* Research explorer: closed at first, one topic at a time, and every title is a link to its study. */

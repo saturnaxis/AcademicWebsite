@@ -20,6 +20,7 @@ class DesignCompliance(unittest.TestCase):
     def test_css_regressions(self):
         for suffix in ('.research-layout{width:100%}', '.research-landing.research-layout{grid-template-columns:220px 1fr}', '.research-landing #research-themes h3 a{font-size:12px}', '.footer-inner a{min-width:30px}', '.close{min-height:32px}', '.header nav a{min-height:32px}', '.research-layout{font-size:1rem}', '.header #theme-toggle{min-height:32px}',
                        '@media(max-width:390px){.research-opportunity-actions button{min-height:30px}}',
+                       '.record-papers a{min-height:24px}',
                        '.featured-research-studies{grid-template-columns:repeat(2,1fr)}',
                        '@media(max-width:500px){.research-landing #research-themes .research-grid{grid-template-columns:1fr}}'):
             with self.subTest(suffix=suffix): self.assertTrue(check_css(self.css+suffix))

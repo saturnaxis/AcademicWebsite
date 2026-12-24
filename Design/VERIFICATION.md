@@ -593,3 +593,13 @@ Still required: a hosted run of this version and author visual review.
 - Baseline: commit f670baa on `main`, which is v0.3.03.24. The live site shows v0.3.03.24, and the deployment runs only after every hosted check passes.
 - Consolidation changes the version, the changelog, README and Design documents. The generated site was compared file by file with v0.3.03.24: only the version number in the footer differs. All nine browser suites passed on Chromium 143.0.7499.4, and preflight passed on clean copies of `main` with these files, with 161 Python tests and three optional skips.
 - The repository never held v0.3.02 as its own version, so the package lists the files changed since v0.3.03.24. `main` already holds the rest.
+
+## v0.3.04 — Students, Talks and Grants
+
+- Baseline: commit 7a9391a on `main`, which is v0.3.03.
+- Every record was entered from the owner's CV and is checked at build time. The three YouTube recordings exist: one by the SETI Institute and two by the owner, titled "GAS Talk 2023" and "GAS Talk 2024". The bibcode of Patel et al. (2025) on K2-18b is the final one; the CV has the temporary one.
+- All nine browser suites passed on Chromium 143.0.7499.4, and so did the postcard and scale suites. The HTTP suite, responsive, dialog and activity checks also passed with DejaVu Sans, the font of the hosted runner.
+- The HTTP suite checks the three pages in both themes at 1440, 768, 390 and 320px: every entry, layout, targets, contrast, the group links and the menu. The three talk popups open with a stand-in player. Like the theme pages, these pages do not repeat the shared header, footer and dialog tests, which keeps the suite shorter; it passed again after that change.
+- axe-core 4.14.1 found no violations on the three pages, the Research landing page and the talk popup, in both themes.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 169 Python tests with three optional skips.
+- Not verified: the hosted run, playback of the talks on YouTube, a screen reader used by a person, real phones, and other browsers.

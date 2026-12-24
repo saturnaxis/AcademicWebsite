@@ -29,7 +29,7 @@ class TestBuild(unittest.TestCase):
    source=build.render(page);self.assertIn('id="project-image"',source);self.assertIn('aria-describedby="project-description"',source);self.assertIn('id="project-launch" target="_blank" rel="noopener noreferrer"',source)
    self.assertNotIn('aria-label="Project categories"',source);self.assertEqual(source.split('<nav aria-label="Main navigation">',1)[1].split('</nav>',1)[0].count('aria-current="page"'),1)
    if page=='research': self.assertEqual(source.split('aria-label="Research themes">',1)[1].split('</nav>',1)[0].count('aria-current="page"'),0)
-   if page.startswith('research/'): self.assertEqual(source.split('<nav aria-label="Research themes">',1)[1].split('</nav>',1)[0].count('aria-current="page"'),1)
+   if page.startswith('research/'): self.assertEqual(source.split('<aside id="research-themes"',1)[1].split('</aside>',1)[0].count('aria-current="page"'),1)
  def test_route_separation(self):
   self.assertEqual(build.CATEGORY_PAGES["education"],"teaching")
   self.assertNotIn("publications",build.CATEGORY_PAGES)

@@ -312,7 +312,8 @@ def verify_research_navigation(page, width, themes, *, prefix=''):
     expected = (
         ('Research themes', [('Research overview', prefix or './')] +
          [(title, prefix + ident + '/') for ident, title in themes]),
-        ('Research sections', [('Heart of the Lion', prefix + '#research-constellation'),
+        ('Research sections', [('Students', prefix + 'students/'), ('Talks', prefix + 'talks/'), ('Grants', prefix + 'grants/'),
+                               ('Heart of the Lion', prefix + '#research-constellation'),
                                ('Software and resources', prefix + '#research-resources')]),
     )
 

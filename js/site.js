@@ -116,7 +116,7 @@ document.addEventListener('click',event=>{
   const link=event.target.closest('a[data-media-open]');
   if(!link || !plainClick(event))return;
   const kind=link.dataset.mediaOpen, dialog=$(`#${kind}-dialog`);
-  const template=link.closest('.scientific-postcard').querySelector(`template[data-media="${kind}"]`);
+  const template=link.closest('.scientific-postcard,[data-media-card]').querySelector(`template[data-media="${kind}"]`);
   if(!template)return;
   event.preventDefault();
   if(!openDialog(dialog,link))return;

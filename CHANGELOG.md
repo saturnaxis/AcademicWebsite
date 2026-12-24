@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.04 — Students, talks and grants
+- Meet current and former students on the new Students page, with links to the papers they wrote with Billy Quarles.
+- Browse 20 invited talks and 29 conference talks on the new Talks page, and watch three of them in a popup.
+- See ten grants and observing programs on the new Grants page, with the role and years of each.
+- Reach all three pages from Research opportunities and from the menu on every research theme page.
+
 ## v0.3.03 — Research stories, figures and videos
 - Open Research with a short introduction, six direct theme links and three featured studies.
 - Present seventeen studies as postcards with an approachable headline, an overview and the main finding, reviewed by the author.

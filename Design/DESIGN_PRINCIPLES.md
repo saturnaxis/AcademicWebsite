@@ -199,6 +199,11 @@ From six studies, a theme page offers a title and author search and, when only s
 ### Buttons, links and targets on Research (v0.3.03.22)
 The two actions under "Research with Billy" use the same button style as the postcard action bar. Every visible control on a Research page, including a link that stands on its own line, is at least 44px high; links inside a sentence are exempt. In the study index on phones the year stays at the right of its title.
 
+### Students, Talks and Grants (v0.3.04)
+These are three pages under Research, linked from Research opportunities and from the menu on every theme page. Each uses the theme page layout and one shared list: the date at the left and the entry at the right from 700px wide, stacked on phones. Current students come first, then former graduate and undergraduate students; talks and grants start with the latest. Every entry is visible without JavaScript.
+
+Name a student only with their permission, and show only name, level, institution, dates, a PhD year and papers. A talk with a recording has the same YouTube button and popup as a postcard. State the role on every grant.
+
 ### Scientific terminology
 In the site's own text write "Solar System", and use "Luna-mass" instead of "Moon-mass" or "Moon-sized". Published titles and quotations stay as printed.
 

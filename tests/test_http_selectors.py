@@ -74,6 +74,8 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
              patch.object(http, 'check_player_referrer') as player, \
              patch.object(http, 'check_study_links') as studies, \
+             patch.object(http, 'check_records') as records, \
+             patch.object(http, 'check_talk_player') as talks, \
              patch.object(http, 'check_explorer_journey') as explorer, \
              patch.object(http, 'check_research') as leaf:
             browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
@@ -81,14 +83,17 @@ class HTTPSelectors(unittest.TestCase):
             http.run(base, ((1440, 900), (390, 844)))
             self.assertEqual(studies.call_args_list, [call(browser, base, 1440, 900), call(browser, base, 390, 844)])
             self.assertEqual(explorer.call_args_list, studies.call_args_list)
+            self.assertEqual(talks.call_args_list, studies.call_args_list)
             player.assert_called_once_with(browser, base, 390, 844)
             expected = [call(page, base, name, width, theme)
                         for width in (1440, 390) for theme in ('light', 'dark')
                         for name in http.PAGES]
-            self.assertEqual(check.call_args_list, expected)
+            self.assertEqual(records.call_args_list, [c for c in expected if c.args[2] in http.RECORD_ROUTES])
+            self.assertEqual(records.call_count, 12)
+            self.assertEqual(check.call_args_list, [c for c in expected if c.args[2] not in http.RECORD_ROUTES])
             self.assertEqual(leaf.call_args_list, [call(page, base, name, theme)
                 for width in (1440, 390) for theme in ('light', 'dark')
                 for name in http.research_cases(width, theme)])
             self.assertEqual(leaf.call_count, 12)
             page.add_script_tag.assert_not_called()
-            self.assertEqual(page.goto.call_count, 42)
+            self.assertEqual(page.goto.call_count, 54)

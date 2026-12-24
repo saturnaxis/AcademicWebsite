@@ -33,7 +33,7 @@ TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
                     '.postcard-links a', '.research-sidebar nav a',
                     '.research-landing #research-themes h3 a',
                     '.study-index a', '.related-themes a', '#research-explorer>summary', '.explorer-lane a', '#explorer-connected a', '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
-                    '.research-opportunity-actions button')
+                    '.research-opportunity-actions button', '.record-links a', '.record-index a', '.record-papers a')
 
 SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')
 

@@ -174,4 +174,18 @@ The owner approved consolidation on December 23, 2026, on the condition that v0.
 - Four studies have no figure in the original archive.
 - Checks with a screen reader used by a person, on real phones and in browsers other than Chromium.
 
-**Next: v0.3.04, Students, Talks and Grants.** The owner's CV lists all three. Student names need permission before they are public.
+**Next: v0.3.04, Students, Talks and Grants.** See below.
+
+## v0.3.04 — Students, Talks and Grants
+
+Three pages, `/research/students/`, `/research/talks/` and `/research/grants/`, come from the owner's CV. On December 23, 2026 the owner chose the option that shows student names, which states that the students agree to be named.
+
+**Choices made while preparing the records, for the owner to confirm:**
+- The CV's heading counts 19 invited talks, but its list has 20. All 20 are shown.
+- The CV does not mark Alan Briseño's work as published. The paper of 2026 is linked, because Alan Briseño is its first author.
+- Papers by other students are the ones the CV marks as mentored work. Matt Clement's papers are not marked there, so none are linked.
+- The CV calls the TESS award of 2022 to 2024 "GO Cycle 4". The owner corrected this to GI on December 24, 2026, so the page says "NASA TESS Guest Investigator Program, Cycle 4".
+- Names of organizations follow their official form: Georgia Academy of Science, AAS Division on Dynamical Astronomy and AAS Division for Planetary Sciences. Repeated meeting names are removed.
+- Award amounts are shown where the CV gives them.
+
+**Open:** the owner's review of the three pages. The meaning of "TEXAS Symposium" (April 2025) is not stated in the CV, so the name is shown as printed.

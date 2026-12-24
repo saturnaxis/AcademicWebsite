@@ -42,6 +42,7 @@ VIDEO_KINDS = {'simulation':'Simulation','explanation':'Explanation','interview'
 VIDEO_SOURCES = {'authors':'From the study authors','publisher':'From the journal publisher','independent':'Independent source'}
 VIDEO_CAPTIONS = {'available':'Captions available','automatic':'Automatic captions only','none':'No captions','unconfirmed':''}
 # vertical is optional and marks a YouTube Short, which is taller than it is wide.
+YOUTUBE_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 VIDEO_FIELDS = {'youtube_id','title','creator','kind','source','description','start','captions','review_evidence','review_date'}
 
 SIMULATION_FIELDS = {'path','poster','title','description','credit','permission_status','modifications','review_evidence','review_date'}
@@ -68,7 +69,7 @@ def validate_video(v, root=ROOT):
     """One reviewed YouTube video for a study. Structure only; a person confirms the association."""
     check(isinstance(v,dict) and set(v)-{'vertical'}==VIDEO_FIELDS and v.get('vertical',True) is True,'Invalid video fields')
     check(all(text(v[k]) for k in ('title','creator','description','review_evidence')),'Invalid video metadata')
-    check(isinstance(v['youtube_id'],str) and re.fullmatch(r'[A-Za-z0-9_-]{11}',v['youtube_id']),'Invalid YouTube ID')
+    check(isinstance(v['youtube_id'],str) and YOUTUBE_ID.fullmatch(v['youtube_id']),'Invalid YouTube ID')
     for key,allowed in (('kind',VIDEO_KINDS),('source',VIDEO_SOURCES),('captions',VIDEO_CAPTIONS)):
         check(isinstance(v[key],str) and v[key] in allowed,f'Invalid video {key}')
     check(v['start'] is None or (type(v['start']) is int and 0<v['start']<86400),'Invalid video start time')
@@ -237,18 +238,22 @@ def postcard_figure(figures, name, root=''):
     return media_popup('figure',('Figures: ' if several else 'Figure: ')+name,('Figures' if several else 'Main figure',root+figures[0]['path'],name),
         ''.join(content),'<br>'.join(credits))
 
+def youtube_player(video_id, title, start=None, vertical=False):
+    """The standard address lets YouTube recognize a signed-in Premium member."""
+    e=lambda v:escape(str(v),quote=True)
+    player=f'https://www.youtube.com/embed/{video_id}?rel=0'+(f'&start={start}' if start else '')
+    # YouTube rejects players that send no referrer (error 153). Send the site origin only.
+    return f'<iframe class="media-player{" media-player-vertical" if vertical else ""}" src="{e(player)}" title="YouTube video: {e(title)}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+
 def postcard_video(video, name, root=''):
     """The YouTube player loads when the reader opens the popup, and waits there for play."""
     validate_video(video)
     e=lambda v:escape(str(v),quote=True)
     title=f'{VIDEO_KINDS[video["kind"]]}: {video["title"]}'; start=video['start']
     watch='https://www.youtube.com/watch?v='+video['youtube_id']+(f'&t={start}s' if start else '')
-    # The standard address lets YouTube recognize a signed-in Premium member.
-    player='https://www.youtube.com/embed/'+video['youtube_id']+'?rel=0'+(f'&start={start}' if start else '')
     captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
-    # YouTube rejects players that send no referrer (error 153). Send the site origin only.
     return media_popup('video',title,('YouTube',watch,name),
-        f'<iframe class="media-player{" media-player-vertical" if video.get("vertical") else ""}" src="{e(player)}" title="YouTube video: {e(video["title"])}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        youtube_player(video['youtube_id'],video['title'],start,video.get('vertical',False))+
         f'<p>{e(video["description"])}</p><p class="media-credit">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}</p>'
         f'<p>If the player does not appear, {scholarly_anchor("watch on YouTube",watch)}.</p>')
 
@@ -402,15 +407,17 @@ def featured_research(data, root='../', selection=None):
 
 
 def research_navigation(data, current=None):
+    """Themes, then the other parts of Research. current is a theme ID or a record page name."""
     prefix='../' if current else ''
     items=[]
     for r in data['research']:
         if 'children' in r: continue
         active=' aria-current="page"' if r['id']==current else ''
         items.append(f'<div id="theme-{escape(r["id"])}"><h3><a href="{prefix}{escape(r["id"])}/"{active}>{escape(r["title"])}</a></h3><p class="sr-only">{escape(r["overview"])}</p></div>')
-    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections"><a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details></aside>'
+    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections">'+''.join(f'<a href="{prefix}{name}/"'+(' aria-current="page"' if name==current else '')+f'>{title}</a>' for name,title in RECORD_LINKS)+'<a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details></aside>'
 
 
+RECORD_LINKS = (('students','Students'),('talks','Talks'),('grants','Grants'))
 STUDY_FILTER_MIN = 6  # A short list is quicker to read than to search.
 
 def browse_studies(papers, root='../../'):

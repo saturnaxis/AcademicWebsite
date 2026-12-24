@@ -1,6 +1,7 @@
 """Shared, dependency-free focused browser selection contract."""
 from design_contract import VIEWPORTS
-PAGES = ('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/')
+RECORD_ROUTES = ('research/students/', 'research/talks/', 'research/grants/')
+PAGES = ('', 'teaching/', 'research/', 'games/', 'publications/', 'about/', 'teaching/dashboard/', *RECORD_ROUTES)
 
 def focused_viewports(width=None):
     return tuple(v for v in sorted(VIEWPORTS) if width is None or v[0] == width)

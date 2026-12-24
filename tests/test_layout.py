@@ -85,5 +85,5 @@ class LayoutTests(unittest.TestCase):
                 self.assertTrue(p.open)
                 self.assertEqual(p.navs,{
                     'Research themes':[prefix or './']+[prefix+i+'/' for i in themes],
-                    'Research sections':[prefix+'#research-constellation',prefix+'#research-resources'],
+                    'Research sections':[prefix+'students/',prefix+'talks/',prefix+'grants/',prefix+'#research-constellation',prefix+'#research-resources'],
                 })

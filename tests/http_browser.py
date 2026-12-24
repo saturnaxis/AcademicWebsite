@@ -16,13 +16,15 @@ from browser_support import verify_action_bar, choose_theme, chromium_options, v
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
-from preflight_contract import PAGES, VIEWPORTS, focused_viewports, focused_routes
+from preflight_contract import PAGES, RECORD_ROUTES, VIEWPORTS, focused_viewports, focused_routes
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
 # Six leaf routes, checked once per theme at complementary viewport sizes.
-# Existing seven-page coverage is unchanged; shared dialog tests are not repeated.
+# Every page in PAGES is checked in both themes at every size. Research leaf pages do not repeat
+# the shared header, footer and dialog tests.
 RESEARCH = {r['id']:r for r in json.loads((ROOT/'data/research.json').read_text()) if 'children' not in r}
 PROJECTS = {r['id']:r for r in json.loads((ROOT/'data/projects.json').read_text())}
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
+RECORDS = {name.split('/')[1]:json.loads((ROOT/'data'/(name.split('/')[1]+'.json')).read_text()) for name in RECORD_ROUTES}
 
 def research_cases(width, theme):
     return tuple('research/'+ident+'/' for i,ident in enumerate(RESEARCH)
@@ -82,6 +84,44 @@ def check_research(page, base, name, theme):
         link.focus();expect(link).to_be_focused()
     expect(page.locator('#contact-dialog')).not_to_be_visible()
     expect(page.locator('footer')).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
+
+def check_records(page, base, name, width, theme):
+    """Students, talks or grants: complete, readable and in order, with one player popup for each recording."""
+    ident=name.split('/')[1]; rows=RECORDS[ident]; main=page.locator('main')
+    expect(page.locator('html')).to_have_attribute('data-theme',theme); assert page.evaluate('window.initialTheme')==theme
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    expect(page.locator('footer')).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
+    nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
+    verify_research_navigation(page,width,[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
+    expect(page.locator('#research-themes a[aria-current=page]')).to_have_attribute('href','../'+ident+'/')
+    expect(main.get_by_role('heading',level=1)).to_have_text(ident.title())
+    entries=main.locator('.record-list>li'); expect(entries).to_have_count(len(rows))
+    title='name' if ident=='students' else 'title'
+    assert sorted(entries.locator('h3').all_inner_texts())==sorted(r[title] for r in rows),ident
+    # The date is beside the entry from 700px wide and above it on phones.
+    for box in entries.evaluate_all('''es=>es.map(e=>{const [d,t]=[...e.children].map(c=>c.getBoundingClientRect());return [d.right<=t.left,d.bottom<=t.top+1,e.scrollWidth<=e.clientWidth]})'''):
+        assert box==[width>=700,width<700,True],(ident,width,box)
+    for sample in ('.record-date','.record-list h3','.record-list p:not(.record-date)'): verify_readable(main.locator(sample).first)
+    index=main.locator('.record-index a'); expect(index).to_have_count({'students':3,'talks':2,'grants':0}[ident])
+    for link in index.all():
+        # The reader sees the link before using it; a scroll still on its way to the link would replace the jump.
+        target=main.locator(link.get_attribute('href')); link.evaluate("e=>{e.scrollIntoView({behavior:'instant'});e.focus({preventScroll:true})}"); page.keyboard.press('Enter')
+        # The group comes to rest at the top of the window, or as near as the end of the page allows.
+        page.wait_for_function('''s=>{const top=document.querySelector(s).getBoundingClientRect().top,page=document.documentElement;
+            return top>=0&&(top<=41||scrollY+innerHeight>=page.scrollHeight-1)}''',arg=link.get_attribute('href'))
+        expect(target.get_by_role('heading',level=2)).to_have_text(link.inner_text())
+    papers=main.locator('.record-papers a'); expect(papers).to_have_count(sum(len(r.get('papers',[])) for r in rows))
+    for link in papers.all(): verify_target(page,link,width,'student paper'); verify_readable(link)
+    recorded=[r for r in rows if 'youtube_id' in r]
+    openers=main.locator('a[data-media-open=video]'); expect(openers).to_have_count(len(recorded)); expect(page.locator('iframe')).to_have_count(0)
+    for opener,r in zip(openers.all(),recorded):
+        expect(opener).to_have_accessible_name('YouTube: '+r['title']); expect(opener).to_have_attribute('href','https://www.youtube.com/watch?v='+r['youtube_id'])
+        verify_target(page,opener,width,'talk recording'); verify_readable(opener)
+    verify_control_sizes(page)
+    if ident=='students':
+        contact=main.locator('[data-contact]'); dialog=page.locator('#contact-dialog')
+        verify_open(page,dialog,contact,'student contact'); page.keyboard.press('Escape'); verify_closed(page,dialog,contact,'student contact')
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -169,6 +209,9 @@ def verify_control_sizes(page):
 
 def verify_landing_tasks(page, width):
     """Contact and guide buttons, the portrait credit and every software card."""
+    records=page.locator('#research-opportunities .record-links a'); expect(records).to_have_text(['Students','Talks','Grants'])
+    for link,route in zip(records.all(),RECORD_ROUTES):
+        assert urljoin(page.url,link.get_attribute('href')).endswith('/'+route); verify_target(page,link,width,'research record page'); verify_readable(link)
     actions=page.locator('.research-opportunity-actions :is(a,button)'); expect(actions).to_have_count(2)
     look=lambda e: e.evaluate("e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderTopColor,s.textDecorationLine,s.fontWeight]}")
     for action in actions.all():
@@ -466,7 +509,8 @@ def run(base,viewports=VIEWPORTS,focused=None):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
-                        if name.startswith("research/") and name != "research/":
+                        if name in RECORD_ROUTES: check_records(page,base,name,width,theme)
+                        elif name.startswith("research/") and name!="research/":
                             check_research(page,base,name,theme)
                         else: check_page(page,base,name,width,theme)
                         assert not failures,failures
@@ -479,6 +523,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             finally:context.close()
             if focused is None: check_study_links(browser,base,width,height)
             if focused is None: check_explorer_journey(browser,base,width,height)
+            if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
         browser.close()
 def check_study_links(browser,base,width,height):
@@ -584,6 +629,26 @@ def check_explorer_journey(browser,base,width,height):
         expect(page.locator('#'+target.split('#')[1])).to_be_in_viewport()
     finally: page.context.close()
     print('PASS explorer journey',width,flush=True)
+
+def check_talk_player(browser,base,width,height):
+    """One activation opens a talk's player, closing it stops the request, and without scripting the link reaches YouTube."""
+    context=browser.new_context(viewport={'width':width,'height':height}); page=context.new_page(); external=[]
+    def route(r):
+        if r.request.url.startswith(base): r.continue_();return
+        external.append(r.request.url); r.fulfill(content_type='text/html',body='<p>Fixture player</p>')
+    context.route('**/*',route)
+    try:
+        page.goto(base+'research/talks/',wait_until='load'); assert not external,external
+        dialog=page.locator('#video-dialog')
+        for r in [r for r in RECORDS['talks'] if 'youtube_id' in r]:
+            opener=page.get_by_role('link',name='YouTube: '+r['title'],exact=True); external.clear()
+            verify_open(page,dialog,opener,'talk'); expect(dialog.get_by_role('heading')).to_have_text('Talk: '+r['title'])
+            expect(page.frame_locator('#video-dialog iframe').get_by_text('Fixture player')).to_be_visible()
+            assert external==[f'https://www.youtube.com/embed/{r["youtube_id"]}?rel=0'],external
+            expect(dialog).to_contain_text(r['venue']); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.keyboard.press('Escape'); verify_closed(page,dialog,opener,'talk'); expect(page.locator('#video-dialog iframe')).to_have_count(0)
+        print('PASS talk player',width,flush=True)
+    finally: context.close()
 
 def check_player_referrer(browser,base,width,height):
     """YouTube rejects players without a referrer (error 153); send the origin, never the page path."""

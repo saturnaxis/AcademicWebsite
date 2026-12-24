@@ -16,6 +16,15 @@ Never copy the private source CV into public assets or Git history. Prepare a se
 
 Optional course resource_roles maps every referenced resource ID to primary, related, companion, computation or game. When present, coverage must be complete; legacy records without roles render as related. Game roles must match game projects; historical institutions cannot claim primary adoption without a future evidence-backed schema revision.
 
+## Students, talks and grants (v0.3.04)
+`scripts/records.py` validates three lists and stops the build on an unknown field.
+
+- `data/students.json`: `id`, `name`, `level` (`graduate` or `undergraduate`), `institution`, `start` and `end` as `YYYY-MM`. A current student has `end: null`. Optional: `phd`, the year of the degree, and `papers`. A paper is the ID of a study on this site, which the student must have co-authored, or a `title`, `year` and `bibcode` for a paper that has no study yet.
+- `data/talks.json`: `id`, `kind` (`invited` or `conference`), `title`, `venue` and `date`, latest first. Optional: `coauthors` and `youtube_id`.
+- `data/grants.json`: `id`, `title`, `program`, `role` (`co-investigator` or `collaborator`), `years` (`calendar` or `fiscal`), `start` and `end`. Optional: `amount` in US dollars, and `student_support`, which must be `true`.
+
+There is no field for a student's email address, photograph or grades. Remove a student's record when they ask. Titles of talks, papers and grants stay as printed.
+
 ## Research relationships and routes (.03)
 Research records may contain `projects` (public research project IDs excluding guides/tutorials) and `references` (public research guide/tutorial IDs). Each list is unique and validated; a project can support several themes. Publication `themes` is the sole paper-to-theme mapping; `projects` on publications denotes direct project association, not general topical similarity. No automatic umbrella inheritance. Six leaf routes are generated at `research/<id>/`; umbrella IDs remain valid but do not generate a page. Shared relative navigation, privacy and project metadata remain canonical. Theme pages show selected recent publications only, not a complete bibliography.
 
