@@ -202,4 +202,8 @@ The audit covered the Research landing page, six themes, Students, Talks and Gra
 - D3 is the largest file on the landing page (92 KB compressed). It loads after the text, and the constellation works without it.
 - Without JavaScript, the contact form and the project details do not open. Links, studies, talks, students and grants all work.
 
-**Open before the Research milestone is accepted:** the caption for Barnes et al. (2016), SciX's agreement to the monthly reading, the owner's review of Students, Talks and Grants, and checks by a person with a screen reader, real phones and other browsers.
+**Open at the time of this check:** the caption for Barnes et al. (2016), SciX's agreement to the monthly reading, the owner's review of Students, Talks and Grants, and checks by a person with a screen reader, real phones and other browsers.
+
+## v0.3.00 — Accepted Research milestone
+
+The owner accepted the milestone on December 24, 2026, based on v0.3.05. RESEARCH_ACCEPTANCE.md lists what was accepted and what is still open. Eight browser scripts in `tests/` are no longer run by any check. The full source archive leaves them out, and the owner can delete them from `main`.

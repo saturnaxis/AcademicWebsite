@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.00 — Research milestone
+- Explore Billy Quarles's research through six themes and seventeen studies told in plain language.
+- See 24 published figures, two simulations and three YouTube videos, each with its caption and source.
+- Find a study by theme, title, author or video, share a direct link to it, and copy its citation.
+- Follow the constellation Leo to see how the research topics connect.
+- Meet the students, browse the talks and see the grants behind the research.
+- Read every Research page on a phone, with a keyboard, without JavaScript or on paper.
+
 ## v0.3.05 — Research acceptance check
 - Keep Research pages steady on phones while they load.
 - Print every page in black on white, without menus and search, in either theme.

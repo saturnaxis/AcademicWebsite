@@ -634,3 +634,9 @@ The changelog now has one entry for v0.3.03. The entries of its subreleases foll
 - Add offline bounded archive extraction, lossless WebP review candidates, independent PDF rendering and isolated failure handling; keep all figures pending.
 
 - Add isolated figure synchronization verification, bounded arXiv staging for private repositories only, and hard-disabled SciX probe boundary.
+
+## v0.3.00 — Research milestone (accepted December 24, 2026)
+
+Research began as a list of repositories. The owner asked for pages that answer "What do you research?" for someone who is not an astronomer, and that shaped most later choices: a headline in the form of a question, one finding per study, and popups that keep each card short. The final check found faults that no earlier review had looked for, because nobody had printed a page or loaded one on a slow phone. Both are now part of the browser checks.
+
+As with Teaching, the milestone number comes after its minor versions: v0.3.01 to v0.3.05 led to v0.3.00.

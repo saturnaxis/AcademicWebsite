@@ -616,3 +616,12 @@ Still required: a hosted run of this version and author visual review.
 - New browser checks in the HTTP suite: menus have their final size while `site.js` is missing, and four pages print black on white, at all four sizes.
 - All nine browser suites passed on Chromium 143.0.7499.4, and so did the postcard and scale suites. The HTTP, responsive, dialog and activity suites also passed with DejaVu Sans. Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 169 Python tests, none skipped.
 - Not verified: the hosted run, playback on YouTube, a screen reader used by a person, real phones, printers, and other browsers.
+
+## v0.3.00 — Research milestone
+
+- Baseline: commit 99ac5ca on `main`, which is v0.3.05. The live site showed v0.3.05 on December 24, 2026, so its hosted checks passed.
+- The milestone changes the version and documents. The generated site was compared file by file with v0.3.05: only the version number in the footer differs. The browser results of v0.3.05 therefore stand, and the nine suites were not repeated here; GitHub runs all nine for a milestone before it deploys. The HTTP suite passed on the Research landing page and six themes with the new version, at 1440 and 390px.
+- The steps of the release workflow were tried locally: the version is recognized as a milestone, the release notes are taken from the changelog, and no tag v0.3.00 exists yet.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts, and on the full source archive with the media files added: 169 Python tests, none skipped.
+- The repository was searched for email addresses, keys and tokens. It holds only SciX's public help address and made-up test addresses.
+- Not verified: the hosted run and the published release.
