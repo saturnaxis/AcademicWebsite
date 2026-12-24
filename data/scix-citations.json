@@ -1,0 +1,108 @@
+{
+ "source": "SciX",
+ "retrieved": "2026-12-24",
+ "entries": {
+  "10.1038/s41550-021-01539-1": {
+   "arxiv": "2201.04643",
+   "bibcode": "2022NatAs...6..367K",
+   "bibtex": "@ARTICLE{2022NatAs...6..367K,\n       author = {{Kipping}, David and {Bryson}, Steve and {Burke}, Chris and {Christiansen}, Jessie and {Hardegree-Ullman}, Kevin and {Quarles}, Billy and {Hansen}, Brad and {Szul{\\'a}gyi}, Judit and {Teachey}, Alex},\n        title = \"{An exomoon survey of 70 cool giant exoplanets and the new candidate Kepler-1708 b-i}\",\n      journal = {Nature Astronomy},\n     keywords = {Astrophysics - Earth and Planetary Astrophysics},\n         year = 2022,\n        month = jan,\n       volume = {6},\n        pages = {367-380},\n          doi = {10.1038/s41550-021-01539-1},\narchivePrefix = {arXiv},\n       eprint = {2201.04643},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2022NatAs...6..367K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Kipping et al.(2022)]{2022NatAs...6..367K} Kipping, D., Bryson, S., Burke, C., et al.\\ 2022, Nature Astronomy, 6, 367. doi:10.1038/s41550-021-01539-1"
+  },
+  "10.1089/ast.2015.1427": {
+   "arxiv": "1602.00053",
+   "bibcode": "2016AsBio..16..487B",
+   "bibtex": "@ARTICLE{2016AsBio..16..487B,\n       author = {{Barnes}, Jason W. and {Quarles}, Billy and {Lissauer}, Jack J. and {Chambers}, John and {Hedman}, Matthew M.},\n        title = \"{Obliquity Variability of a Potentially Habitable Early Venus}\",\n      journal = {Astrobiology},\n     keywords = {Planets and satellites, Venus., Astrophysics - Earth and Planetary Astrophysics},\n         year = 2016,\n        month = jul,\n       volume = {16},\n       number = {7},\n        pages = {487-499},\n          doi = {10.1089/ast.2015.1427},\narchivePrefix = {arXiv},\n       eprint = {1602.00053},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2016AsBio..16..487B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Barnes et al.(2016)]{2016AsBio..16..487B} Barnes, J.~W., Quarles, B., Lissauer, J.~J., et al.\\ 2016, Astrobiology, 16, 7, 487. doi:10.1089/ast.2015.1427"
+  },
+  "10.1093/mnras/stac2172": {
+   "arxiv": "2208.03604",
+   "bibcode": "2022MNRAS.516...39S",
+   "bibtex": "@ARTICLE{2022MNRAS.516...39S,\n       author = {{Satyal}, Suman and {Quarles}, Billy and {Rosario-Franco}, Marialis},\n        title = \"{Moon packing around an Earth-mass planet}\",\n      journal = {\\mnras},\n     keywords = {Earth, Moon, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2022,\n        month = oct,\n       volume = {516},\n       number = {1},\n        pages = {39-52},\n          doi = {10.1093/mnras/stac2172},\narchivePrefix = {arXiv},\n       eprint = {2208.03604},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2022MNRAS.516...39S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Satyal et al.(2022)]{2022MNRAS.516...39S} Satyal, S., Quarles, B., \\& Rosario-Franco, M.\\ 2022, \\mnras, 516, 1, 39. doi:10.1093/mnras/stac2172"
+  },
+  "10.3847/0004-6256/151/5/111": {
+   "arxiv": "1604.04917",
+   "bibcode": "2016AJ....151..111Q",
+   "bibtex": "@ARTICLE{2016AJ....151..111Q,\n       author = {{Quarles}, B. and {Lissauer}, Jack J.},\n        title = \"{Long-term Stability of Planets in the {\\ensuremath{\\alpha}} Centauri System}\",\n      journal = {\\aj},\n     keywords = {binaries: general, planets and satellites: detection, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2016,\n        month = may,\n       volume = {151},\n       number = {5},\n          eid = {111},\n        pages = {111},\n          doi = {10.3847/0004-6256/151/5/111},\narchivePrefix = {arXiv},\n       eprint = {1604.04917},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2016AJ....151..111Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles \\& Lissauer(2016)]{2016AJ....151..111Q} Quarles, B. \\& Lissauer, J.~J.\\ 2016, \\aj, 151, 5, 111. doi:10.3847/0004-6256/151/5/111"
+  },
+  "10.3847/1538-3881/aaa197": {
+   "arxiv": "1801.06116",
+   "bibcode": "2018AJ....155...64Q",
+   "bibtex": "@ARTICLE{2018AJ....155...64Q,\n       author = {{Quarles}, B. and {Lissauer}, Jack J. and {Kaib}, N.},\n        title = \"{Long-term Stability of Planets in the {\\ensuremath{\\alpha}} Centauri System. II. Forced Eccentricities}\",\n      journal = {\\aj},\n     keywords = {binaries: general, methods: numerical, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2018,\n        month = feb,\n       volume = {155},\n       number = {2},\n          eid = {64},\n        pages = {64},\n          doi = {10.3847/1538-3881/aaa197},\narchivePrefix = {arXiv},\n       eprint = {1801.06116},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2018AJ....155...64Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2018)]{2018AJ....155...64Q} Quarles, B., Lissauer, J.~J., \\& Kaib, N.\\ 2018, \\aj, 155, 2, 64. doi:10.3847/1538-3881/aaa197"
+  },
+  "10.3847/1538-3881/aaa966": {
+   "arxiv": "1801.06131",
+   "bibcode": "2018AJ....155..130Q",
+   "bibtex": "@ARTICLE{2018AJ....155..130Q,\n       author = {{Quarles}, B. and {Lissauer}, Jack J.},\n        title = \"{Long-term Stability of Tightly Packed Multi-planet Systems in Prograde, Coplanar, Circumstellar Orbits within the {\\ensuremath{\\alpha}} Centauri AB System}\",\n      journal = {\\aj},\n     keywords = {binaries: general, methods: numerical, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2018,\n        month = mar,\n       volume = {155},\n       number = {3},\n          eid = {130},\n        pages = {130},\n          doi = {10.3847/1538-3881/aaa966},\narchivePrefix = {arXiv},\n       eprint = {1801.06131},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2018AJ....155..130Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles \\& Lissauer(2018)]{2018AJ....155..130Q} Quarles, B. \\& Lissauer, J.~J.\\ 2018, \\aj, 155, 3, 130. doi:10.3847/1538-3881/aaa966"
+  },
+  "10.3847/1538-3881/aafa71": {
+   "arxiv": "1812.08710",
+   "bibcode": "2019AJ....157...67Q",
+   "bibtex": "@ARTICLE{2019AJ....157...67Q,\n       author = {{Quarles}, B. and {Kaib}, N.},\n        title = \"{Instabilities in the Early Solar System Due to a Self-gravitating Disk}\",\n      journal = {\\aj},\n     keywords = {planets and satellites: dynamical evolution and stability, planets and satellites: formation, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2019,\n        month = feb,\n       volume = {157},\n       number = {2},\n          eid = {67},\n        pages = {67},\n          doi = {10.3847/1538-3881/aafa71},\narchivePrefix = {arXiv},\n       eprint = {1812.08710},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2019AJ....157...67Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles \\& Kaib(2019)]{2019AJ....157...67Q} Quarles, B. \\& Kaib, N.\\ 2019, \\aj, 157, 2, 67. doi:10.3847/1538-3881/aafa71"
+  },
+  "10.3847/1538-3881/ab2127": {
+   "arxiv": "1904.07929",
+   "bibcode": "2019AJ....158....8H",
+   "bibtex": "@ARTICLE{2019AJ....158....8H,\n       author = {{Hong}, Ziqian and {Quarles}, Billy and {Li}, Gongjie and {Orosz}, Jerome A.},\n        title = \"{Could There Be an Undetected Inner Planet Near the Stability Limit in Kepler-1647?}\",\n      journal = {\\aj},\n     keywords = {binaries: eclipsing, celestial mechanics, planets and satellites: dynamical evolution and stability, stars: individual: Kepler-1647, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2019,\n        month = jul,\n       volume = {158},\n       number = {1},\n          eid = {8},\n        pages = {8},\n          doi = {10.3847/1538-3881/ab2127},\narchivePrefix = {arXiv},\n       eprint = {1904.07929},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2019AJ....158....8H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Hong et al.(2019)]{2019AJ....158....8H} Hong, Z., Quarles, B., Li, G., et al.\\ 2019, \\aj, 158, 1, 8. doi:10.3847/1538-3881/ab2127"
+  },
+  "10.3847/1538-3881/ab64fa": {
+   "arxiv": "1912.11019",
+   "bibcode": "2020AJ....159...80Q",
+   "bibtex": "@ARTICLE{2020AJ....159...80Q,\n       author = {{Quarles}, Billy and {Li}, Gongjie and {Kostov}, Veselin and {Haghighipour}, Nader},\n        title = \"{Orbital Stability of Circumstellar Planets in Binary Systems}\",\n      journal = {\\aj},\n     keywords = {Orbits, Habitable planets, Exoplanet dynamics, Exoplanets, Binary stars, Astrophysics - Earth and Planetary Astrophysics, Astrophysics - Solar and Stellar Astrophysics},\n         year = 2020,\n        month = mar,\n       volume = {159},\n       number = {3},\n          eid = {80},\n        pages = {80},\n          doi = {10.3847/1538-3881/ab64fa},\narchivePrefix = {arXiv},\n       eprint = {1912.11019},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2020AJ....159...80Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2020)]{2020AJ....159...80Q} Quarles, B., Li, G., Kostov, V., et al.\\ 2020, \\aj, 159, 3, 80. doi:10.3847/1538-3881/ab64fa"
+  },
+  "10.3847/1538-3881/ac042a": {
+   "arxiv": "2105.00034",
+   "bibcode": "2021AJ....162...58Q",
+   "bibtex": "@ARTICLE{2021AJ....162...58Q,\n       author = {{Quarles}, Billy and {Eggl}, Siegfried and {Rosario-Franco}, Marialis and {Li}, Gongjie},\n        title = \"{Exomoons in Systems with a Strong Perturber: Applications to {\\ensuremath{\\alpha}} Cen AB}\",\n      journal = {\\aj},\n     keywords = {Natural satellites (Extrasolar), Binary stars, Exoplanet tides, Orbits, Exoplanet dynamics, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2021,\n        month = aug,\n       volume = {162},\n       number = {2},\n          eid = {58},\n        pages = {58},\n          doi = {10.3847/1538-3881/ac042a},\narchivePrefix = {arXiv},\n       eprint = {2105.00034},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2021AJ....162...58Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2021)]{2021AJ....162...58Q} Quarles, B., Eggl, S., Rosario-Franco, M., et al.\\ 2021, \\aj, 162, 2, 58. doi:10.3847/1538-3881/ac042a"
+  },
+  "10.3847/1538-3881/ae1b8c": {
+   "arxiv": "2511.03625",
+   "bibcode": "2026AJ....171...11P",
+   "bibtex": "@ARTICLE{2026AJ....171...11P,\n       author = {{Patel}, Shaan D. and {Quarles}, Billy and {Weinberg}, Nevin N. and {Cuntz}, Manfred},\n        title = \"{Tidally Torn: Why the Most Common Stars May Lack Large, Habitable-zone Moons}\",\n      journal = {\\aj},\n     keywords = {Exoplanet dynamics, Exoplanet tides, Habitable zone, Earth and Planetary Astrophysics, Solar and Stellar Astrophysics},\n         year = 2026,\n        month = jan,\n       volume = {171},\n       number = {1},\n          eid = {11},\n        pages = {11},\n          doi = {10.3847/1538-3881/ae1b8c},\narchivePrefix = {arXiv},\n       eprint = {2511.03625},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2026AJ....171...11P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Patel et al.(2026)]{2026AJ....171...11P} Patel, S.~D., Quarles, B., Weinberg, N.~N., et al.\\ 2026, \\aj, 171, 1, 11. doi:10.3847/1538-3881/ae1b8c"
+  },
+  "10.3847/1538-4357/aab264": {
+   "arxiv": "1802.08868",
+   "bibcode": "2018ApJ...856..150Q",
+   "bibtex": "@ARTICLE{2018ApJ...856..150Q,\n       author = {{Quarles}, B. and {Satyal}, S. and {Kostov}, V. and {Kaib}, N. and {Haghighipour}, N.},\n        title = \"{Stability Limits of Circumbinary Planets: Is There a Pile-up in the Kepler CBPs?}\",\n      journal = {\\apj},\n     keywords = {binaries: eclipsing, methods: numerical, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2018,\n        month = apr,\n       volume = {856},\n       number = {2},\n          eid = {150},\n        pages = {150},\n          doi = {10.3847/1538-4357/aab264},\narchivePrefix = {arXiv},\n       eprint = {1802.08868},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2018ApJ...856..150Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2018)]{2018ApJ...856..150Q} Quarles, B., Satyal, S., Kostov, V., et al.\\ 2018, \\apj, 856, 2, 150. doi:10.3847/1538-4357/aab264"
+  },
+  "10.3847/1538-4357/ab46b5": {
+   "arxiv": "1911.08431",
+   "bibcode": "2019ApJ...886...56Q",
+   "bibtex": "@ARTICLE{2019ApJ...886...56Q,\n       author = {{Quarles}, Billy and {Li}, Gongjie and {Lissauer}, Jack J.},\n        title = \"{Obliquity Evolution of Circumstellar Planets in Sun-like Stellar Binaries}\",\n      journal = {\\apj},\n     keywords = {Exoplanets, Habitable planets, Natural satellites: Extrasolar, Binary stars, Exoplanet dynamics, Astrophysics - Earth and Planetary Astrophysics, Astrophysics - Solar and Stellar Astrophysics},\n         year = 2019,\n        month = nov,\n       volume = {886},\n       number = {1},\n          eid = {56},\n        pages = {56},\n          doi = {10.3847/1538-4357/ab46b5},\narchivePrefix = {arXiv},\n       eprint = {1911.08431},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2019ApJ...886...56Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2019)]{2019ApJ...886...56Q} Quarles, B., Li, G., \\& Lissauer, J.~J.\\ 2019, \\apj, 886, 1, 56. doi:10.3847/1538-4357/ab46b5"
+  },
+  "10.3847/1538-4357/ae8c33": {
+   "arxiv": "2607.14323",
+   "bibcode": "2026ApJ..1007..136B",
+   "bibtex": "@ARTICLE{2026ApJ..1007..136B,\n       author = {{Brise{\\~n}o}, Alan and {Quarles}, Billy and {Rosario-Franco}, Marialis},\n        title = \"{Tidal Evolution of Packed Moon Systems around an Earth-mass Planet}\",\n      journal = {\\apj},\n     keywords = {Natural satellites (Extrasolar), Exoplanets, Exoplanet tides, Exoplanet dynamics, Earth and Planetary Astrophysics},\n         year = 2026,\n        month = aug,\n       volume = {1007},\n       number = {2},\n          eid = {136},\n        pages = {136},\n          doi = {10.3847/1538-4357/ae8c33},\narchivePrefix = {arXiv},\n       eprint = {2607.14323},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2026ApJ..1007..136B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Brise{\\~n}o et al.(2026)]{2026ApJ..1007..136B} Brise{\\~n}o, A., Quarles, B., \\& Rosario-Franco, M.\\ 2026, \\apj, 1007, 2, 136. doi:10.3847/1538-4357/ae8c33"
+  },
+  "10.3847/2041-8213/aa74bf": {
+   "arxiv": "1704.02261",
+   "bibcode": "2017ApJ...842L...5Q",
+   "bibtex": "@ARTICLE{2017ApJ...842L...5Q,\n       author = {{Quarles}, B. and {Quintana}, E.~V. and {Lopez}, E. and {Schlieder}, J.~E. and {Barclay}, T.},\n        title = \"{Plausible Compositions of the Seven TRAPPIST-1 Planets Using Long-term Dynamical Simulations}\",\n      journal = {\\apjl},\n     keywords = {methods: numerical, planets and satellites: composition, planets and satellites: dynamical evolution and stability, Astrophysics - Earth and Planetary Astrophysics},\n         year = 2017,\n        month = jun,\n       volume = {842},\n       number = {1},\n          eid = {L5},\n        pages = {L5},\n          doi = {10.3847/2041-8213/aa74bf},\narchivePrefix = {arXiv},\n       eprint = {1704.02261},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2017ApJ...842L...5Q},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Quarles et al.(2017)]{2017ApJ...842L...5Q} Quarles, B., Quintana, E.~V., Lopez, E., et al.\\ 2017, \\apjl, 842, 1, L5. doi:10.3847/2041-8213/aa74bf"
+  },
+  "10.3847/2041-8213/adf53f": {
+   "arxiv": "2508.03814",
+   "bibcode": "2025ApJ...989L..22B",
+   "bibtex": "@ARTICLE{2025ApJ...989L..22B,\n       author = {{Beichman}, Charles and {Sanghi}, Aniket and {Mawet}, Dimitri and {Kervella}, Pierre and {Wagner}, Kevin and {Quarles}, Billy and {Lissauer}, Jack J. and {Sommer}, Max and {Wyatt}, Mark and {Godoy}, Nicolas and {Balmer}, William O. and {Pueyo}, Laurent and {Llop-Sayson}, Jorge and {Aguilar}, Jonathan and {Akeson}, Rachel and {Belikov}, Ruslan and {Boccaletti}, Anthony and {Choquet}, Elodie and {Fomalont}, Edward and {Henning}, Thomas and {Hines}, Dean and {Hu}, Renyu and {Lagage}, Pierre-Olivier and {Leisenring}, Jarron and {Mang}, James and {Ressler}, Michael and {Serabyn}, Eugene and {Tremblin}, Pascal and {Marie Ygouf} and {Zilinskas}, Mantas},\n        title = \"{Worlds Next Door: A Candidate Giant Planet Imaged in the Habitable Zone of {\\ensuremath{\\alpha}} Centauri A. I. Observations, Orbital and Physical Properties, and Exozodi Upper Limits}\",\n      journal = {\\apjl},\n     keywords = {James Webb Space Telescope, Extrasolar gaseous giant planets, Exozodiacal dust, Coronagraphic imaging, Earth and Planetary Astrophysics, Solar and Stellar Astrophysics},\n         year = 2025,\n        month = aug,\n       volume = {989},\n       number = {2},\n          eid = {L22},\n        pages = {L22},\n          doi = {10.3847/2041-8213/adf53f},\narchivePrefix = {arXiv},\n       eprint = {2508.03814},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2025ApJ...989L..22B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Beichman et al.(2025)]{2025ApJ...989L..22B} Beichman, C., Sanghi, A., Mawet, D., et al.\\ 2025, \\apjl, 989, 2, L22. doi:10.3847/2041-8213/adf53f"
+  },
+  "10.3847/2041-8213/ae0741": {
+   "arxiv": "2509.13513",
+   "bibcode": "2025ApJ...991L..44W",
+   "bibtex": "@ARTICLE{2025ApJ...991L..44W,\n       author = {{Wagner}, Kevin and {Douglas}, Ewan and {Ertel}, Steve and {Grattan}, Kyran and {Pete Worden}, S. and {Sanghi}, Aniket and {Quarles}, Billy and {Beichman}, Charles},\n        title = \"{Astrometric Methods for Detecting Exomoons Orbiting Imaged Exoplanets: Prospects for Detecting Moons Orbiting a Giant Planet in {\\ensuremath{\\alpha}} Centauri A's Habitable Zone}\",\n      journal = {\\apjl},\n     keywords = {Natural satellites (Extrasolar), Exoplanet astronomy, Space astrometry, Earth and Planetary Astrophysics, Instrumentation and Methods for Astrophysics},\n         year = 2025,\n        month = oct,\n       volume = {991},\n       number = {2},\n          eid = {L44},\n        pages = {L44},\n          doi = {10.3847/2041-8213/ae0741},\narchivePrefix = {arXiv},\n       eprint = {2509.13513},\n primaryClass = {astro-ph.EP},\n       adsurl = {https://scixplorer.org/abs/2025ApJ...991L..44W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+   "aastex": "\\bibitem[Wagner et al.(2025)]{2025ApJ...991L..44W} Wagner, K., Douglas, E., Ertel, S., et al.\\ 2025, \\apjl, 991, 2, L44. doi:10.3847/2041-8213/ae0741"
+  }
+ }
+}
