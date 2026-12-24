@@ -472,3 +472,165 @@ Seventeen studies exposed a fault that ten had hidden. "Research through time" g
 SciX was first read at every deployment. The owner had expected one reading and a monthly update in a JSON file, as the original architecture described, so the step now works that way. The file is saved only after the site built from it has passed every check and gone live. The scheduled run that commits it is the one place where the site's own workflow writes to `main`.
 
 The owner found that the action bar looked like links in boxes and that "Study page" added nothing. All actions now share one solid button, and the shorter labels "View" and "GitHub" keep each bar on one line on tablets and desktops. The player moved from the privacy-enhanced address to youtube.com, so that signed-in Premium members do not have to watch ads.
+
+## v0.3.03 — Research stories, figures and videos (consolidated December 23, 2026)
+
+The changelog now has one entry for v0.3.03. The entries of its subreleases follow unchanged, newest first.
+
+### v0.3.03.24 — Early Venus figure
+- Add the figure of early Venus tilt changes to Barnes et al. (2016).
+
+### v0.3.03.23 — More figures
+- Add nineteen figures from the original research page to eight studies.
+- Step through a study's figures with Previous and Next in one popup, or with the arrow keys.
+- Show square and tall figures whole on large screens.
+- Add a short Kurzgesagt video about Earth's possible moons to Satyal et al. (2022).
+- Give the gain for backward orbits at Alpha Centauri as about an astronomical unit.
+
+### v0.3.03.22 — Complete Research review
+- Give the two actions under "Research with Billy" the same button style as the postcards.
+- Show the years beside the titles in the study list on phones, so the list is shorter.
+- Remove repeated text from Heart of the Lion, and move the Regulus label clear of its ring.
+- Make "All research themes" and "View publications" easier to tap.
+- Retire eight browser test scripts that no longer ran. The main browser suite now makes their useful checks.
+
+### v0.3.03.21 — Simpler Heart of the Lion
+- Keep the Leo constellation at the center of its section, and move "Research through time" and "Connected research" into an optional explorer below it.
+- Open the explorer on one research topic, so it stays short as papers are added. Topic and year menus widen the view.
+- Link every title in the explorer straight to its study. Back returns to the same view.
+- List every paper by topic and year when JavaScript is off.
+- Correct three citations from SciX: Marie Ygouf's name in Beichman et al. (2025), S. Pete Worden's name in Wagner et al. (2025), and the issue number and month of Kipping et al. (2022).
+
+### v0.3.03.20 — More studies and long lists
+- Add stories for the seven remaining papers on the original research page, for seventeen studies in all.
+- Search titles and authors, and filter by video, on Circumstellar planets and Exomoons and tides.
+- Give every postcard action the same button style, without underlines, on one line from tablets up. "YouTube", "GitHub" and "View" replace "YouTube video", "Software" and "View research", and "Study page" is gone.
+- Play YouTube videos from youtube.com, so signed-in Premium members can watch without ads where their browser allows it.
+- Keep SciX citations in one JSON file and ask SciX only for the first reading and then once a month.
+- Keep "Research through time" readable as studies are added: each topic lists only the years that have a paper.
+
+### v0.3.03.19 — SciX connection
+- Read arXiv numbers and citations from SciX each time the site is deployed.
+- Keep the stored, checked values as a backup, so a SciX outage never stops a deployment.
+- Match the backup AASTeX entries to the SciX format: papers with four or more authors now list the first three and "et al."
+
+### v0.3.03.18 — Curated stories
+- Add stories for six studies from the original research page, so every research theme now has at least one.
+- Close every postcard with one action bar: the arXiv version, the journal version, the main figure, the video or simulation, software and a citation.
+- Copy a BibTeX or AASTeX entry for any study from its citation popup.
+- Keep postcards compact: figures and videos now open in popups, and the YouTube player loads as its popup opens without playing by itself.
+- Remove the "Link to this study" button; the study list and existing shared links lead to the same place.
+- Play two simulations directly on the site: an early Solar System that loses a planet, and planet orbits around Alpha Centauri A at four tilts.
+- Add David Kipping's video about the exomoon candidate Kepler-1708 b-i, with a note on the later debate.
+- Feature a figure, a simulation and a collaborator's explanation on the Research page.
+
+### v0.3.03.17 — Theme pages
+- Open each research theme with its studies, followed by software, guides and related themes.
+- Add a study list that leads straight to each article, and a shareable link for every study.
+- Link homepage and featured studies to the full study, including when JavaScript is off.
+- Add the American Astronomical Society interview about Patel et al. (2026), which loads only on request.
+- Prepare a title and author search with a video filter for themes with six or more studies.
+
+### v0.3.03.16 — Figures, simulations and video
+- Show a published figure with each of the four studies, with a short explanation, credit and links to the license and paper.
+- Enlarge a figure in place at a readable size on phones and desktops.
+- Support one reviewed YouTube simulation or explanation per study, loaded only after the reader asks for the player.
+- Keep an ordinary YouTube link, creator, source and caption details visible when the player is not loaded or is blocked.
+- Stop a video when its details dialog closes, and check every media record strictly on each build.
+
+### v0.3.03.15 — Scientific Postcard
+- Present each in-depth study as one full-width article with a plain-language headline, the original paper title, a short overview and the main finding, all readable without opening a dialog.
+- Place the overview beside the finding or figure on wide screens and stack them in reading order on phones.
+- Add short stories for the four current studies, with word limits checked on every build.
+- Prepare a figure area with its natural proportions, caption, credit and an enlargement link. No scientific figure is published yet.
+- Keep the compact homepage cards, study links and paper actions unchanged.
+
+### v0.3.03.14 — Research landing page
+- Open Research with a short introduction, the wizard portrait, six direct theme tiles and three featured studies readable without opening dialogs.
+- Add research opportunities with a contact action, keep Heart of the Lion as an optional exploration, and group software and resources in one section.
+- Add a persistent section menu on desktop and an accessible "On this page" menu on smaller screens, with reader-facing wording across the site.
+- Check approved layout, typography, target sizes, script versions and image files automatically before packaging and deployment.
+- Fix the image loading race that failed hosted checks, and report full image details on any failure.
+- Release from main alone, with all nine browser suites on four workers.
+
+### v0.3.03.13.02 — Isolated candidate validation
+
+- Add read-only development branch and PR validation, exact SHA diagnostics, optional focused checks and a distinct full promotion gate. Production workflows unchanged.
+
+### v0.3.03.13.01 — Shared preflight validation
+
+- Add dependency-free selection contracts and a static preflight command; focused real HTTP checks run smallest viewport first, using existing assertions.
+- Keep comprehensive browser and deployment workflows unchanged.
+
+### v0.3.03.12.05 — Responsive browser navigation contract
+- Exercise native Research sidebar disclosure states before checking accessible navigation and 44px targets; strengthen filtered visualization checks. Document proposed non-deploying preflight. No frontend or workflow changes.
+
+### v0.3.03.12.04 — Research UI regression contract
+- Verify new navigation, contextual panel, network endpoints, timeline filtering and card dimensions in existing regression gates; retain full scientific content and reuse safeguards.
+
+### v0.3.03.12.03 — Research density optimization
+- Bound software tile widths, reduce redundant spacing and limit full postcards to two columns; retain every project, summary and action.
+
+### v0.3.03.12.02 — Research interactive optimization
+- Add an immediate contextual desktop panel, mode-specific instructions, compact network nodes with edge-aligned lines, and an optional populated-lane timeline filter.
+
+### v0.3.03.12.01 — Research hierarchy
+- Compact introduction and heading sizes, retain 18px body type, enlarge sidebar labels and add section shortcuts.
+
+### v0.3.03.11.07 — Stabilize Research selector geometry
+- Reserve wrapped hint height and keep selector border and font metrics constant; retain selected underline, color and accessible state.
+- Assert exclusive selection, contextual visibility, shared connections and repeated transitions in the existing HTTP gate.
+
+### v0.3.03.11.06 — Research browser selector hotfix
+- Locate contextual resources by semantic headings and verify exact links, accessible names and empty-section suppression.
+
+### v0.3.03.11.05 — Research redesign
+- Local acceptance and cumulative packaging; hosted and author acceptance pending.
+
+### v0.3.03.11.04 — Research redesign
+- Share theme navigation across all six leaf routes.
+
+### v0.3.03.11.03 — Research redesign
+- Place contextual related themes and resources in a proportional right rail on wide layouts.
+
+### v0.3.03.11.02 — Research redesign
+- Increase Research typography, compact result headings and use responsive publication grids.
+
+### v0.3.03.11.01 — Research redesign
+- Widen Research layout and introduce persistent, collapsible canonical theme navigation.
+
+
+### v0.3.03.10.04 — Research verification
+- Verify local Research presentation and widen compact wizard attribution popover; retain outstanding hosted and author acceptance gates.
+
+### v0.3.03.10.03 — Research visualization and theme polish
+- Remove duplicate central label, strengthen network edges, compact filtered timeline and render nonempty resource tiles.
+
+### v0.3.03.10.02 — Research landing layout
+- Compact the landing portrait and move direct theme navigation above Leo; reuse Teaching tile surfaces and preserve leaf pages.
+
+### v0.3.03.10.01 — Research visual architecture audit
+- Document measured Research baseline, six theme routes and acceptance criteria for .10.02–.10.04; preserve all author figure approvals and pending reuse gates. No frontend changes.
+
+### v0.3.03.09.06 — Scientific postcards and bibliography
+- Recheck private figure checksums, manuscript correspondence and pixel fidelity; record unresolved reuse and author approval gates; retain text-only postcards.
+- Implement condensed homepage, contextual visualization and full theme-page scientific postcards with shared accessible detail dialogs; retain text-only pending figures.
+- Audit existing scientific postcards and canonical publication relationships.
+- Establish compact, standard and detail presentation contracts and scientific figure provenance requirements.
+- Preserve existing website presentation while preparing verified figure selection.
+- Require reviewed scientific figure provenance and retain text-only cards until assets and permissions are verified.
+- Give scientific postcards a distinct light and dark exhibit style, visible main results and accessible scholarly actions.
+
+- Plan monthly SciX bibliography and personal metrics synchronization with curated research content and complementary scholarly links.
+- Add offline-only synthetic retrieval, bounded pagination, identity validation, scoped metrics and atomic fixture snapshots.
+- Add isolated canonical merge candidates and secure complementary scholarly links; preserve curated records and defer unverified bibcodes.
+- Add monthly/manual offline synchronization workflow with hard-disabled credential boundary and isolated rollback smoke test.
+- Project explicit research associations separately from bibliography-only records; document versioned arXiv figure candidates.
+
+- Audit versioned figure captions and license authorities; separate acquisition from authorization and retain pending asset verification.
+
+- Record four verified manuscript figure references and checksums in a disabled acquisition manifest; keep original assets and previews outside the deployable tree.
+
+- Add offline bounded archive extraction, lossless WebP review candidates, independent PDF rendering and isolated failure handling; keep all figures pending.
+
+- Add isolated figure synchronization verification, bounded arXiv staging for private repositories only, and hard-disabled SciX probe boundary.

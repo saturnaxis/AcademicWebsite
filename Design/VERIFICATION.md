@@ -587,3 +587,9 @@ Still required: a hosted run of this version and author visual review.
 - Baseline: commit f7533db on `main` (.21). .22 and .23 were not uploaded, so this package holds all three.
 - Only one figure, its record, one test and documents changed since .23, whose full browser results stand. The HTTP suite passed again on all seven Research pages at 1440, 768, 390 and 320px in both themes, in the system font and in DejaVu Sans. Preflight passed on clean copies of `main` with these files, with 161 Python tests and three optional skips.
 - Not verified: the hosted run, the journal's license text, and the author's opinion of the caption.
+
+## v0.3.03 — Consolidated
+
+- Baseline: commit f670baa on `main`, which is v0.3.03.24. The live site shows v0.3.03.24, and the deployment runs only after every hosted check passes.
+- Consolidation changes the version, the changelog, README and Design documents. The generated site was compared file by file with v0.3.03.24: only the version number in the footer differs. All nine browser suites passed on Chromium 143.0.7499.4, and preflight passed on clean copies of `main` with these files, with 161 Python tests and three optional skips.
+- The repository never held v0.3.02 as its own version, so the package lists the files changed since v0.3.03.24. `main` already holds the rest.

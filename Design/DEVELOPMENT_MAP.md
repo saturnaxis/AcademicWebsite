@@ -164,4 +164,14 @@ The author reviewed all seventeen stories on December 23, 2026: sixteen were app
 
 The owner asked for the figures of the original research page and for an image carousel like the one there. Postcards stay compact, as the owner asked in .18, so the carousel is inside the figure popup. Four studies have no figure in the archive: Kipping et al. (2022), Satyal et al. (2022), Quarles et al. (2021) and Quarles & Kaib (2019). The figure for Barnes et al. (2016) followed in .24, after the owner confirmed its reuse.
 
-**Open before v0.3.03 is consolidated:** a passing hosted run and the owner's approval. The author approved the nineteen captions of .23, the short video's text and the corrected story on December 23, 2026; only the caption of the early Venus figure awaits review. SciX's agreement may stay open with the owner's approval. Students, Talks and Grants remain later Research work.
+## v0.3.03 — Research stories, figures and videos (consolidated)
+
+The owner approved consolidation on December 23, 2026, on the condition that v0.3.03.24 deploys. Commit f670baa was deployed the same day and the live site shows that version. Steps .01 to .24 are now one release.
+
+**Open, and carried forward:**
+- SciX's agreement to the monthly reading.
+- The author's review of the caption for the early Venus figure. The author approved the seventeen stories, the nineteen captions of .23 and the text of the short video.
+- Four studies have no figure in the original archive.
+- Checks with a screen reader used by a person, on real phones and in browsers other than Chromium.
+
+**Next: v0.3.04, Students, Talks and Grants.** The owner's CV lists all three. Student names need permission before they are public.

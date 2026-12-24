@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.24 completes the figures of the original research page. v0.3.03.23 added the others with a figure carousel, and recorded the author's review of the stories. After a passing hosted run, v0.3.03 can be consolidated with the owner's approval. Leo stays on Research, and an optional explorer lists papers by topic and year. Seventeen studies are public. SciX is read monthly into `data/scix-citations.json`. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. Next is v0.3.04: Students, Talks and Grants, with a privacy review. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
 
 ### Delivery order
 
@@ -22,13 +22,15 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.15 | Build one responsive Scientific Postcard | **Uploaded to `main`.** One full-width article per row, with the overview and result visible inline. Verify a long title, text-only study and approved test media. Preserve the compact homepage variant. |
 | v0.3.03.16 | Integrate figures, simulations and YouTube | **Implemented; four figures public, video tested with private fixtures.** Verify media associations, enlargement, click-to-load video, captions, source links, privacy and unavailable-media behavior. Use private fixtures where rights are pending. |
 | v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
-| v0.3.03.18 | Migrate selected stories and curate the landing page | **Implemented; six stories await author review.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
+| v0.3.03.18 | Migrate selected stories and curate the landing page | **Deployed; stories approved December 23, 2026.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
 | v0.3.03.19 | Read citations from SciX | **On `main`; monthly since .20.** SciX supplies arXiv numbers and citations by DOI. Answers are checked and saved in one JSON file, with stored values as the backup. SciX's agreement is still open. |
-| v0.3.03.20 | Expand coverage and test scale | **Deployed December 23, 2026; seven stories await author review.** Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
+| v0.3.03.20 | Expand coverage and test scale | **Deployed; stories approved December 23, 2026.** Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
 | v0.3.03.21 | Simplify Heart of the Lion | **On `main`.** Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
-| v0.3.03.22 | Review the complete reader experience | **Implemented; stories reviewed December 23, 2026; hosted run open.** Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
-| v0.3.03.23 | Add the original figures and a carousel | **Implemented; hosted run open.** Requested by the owner during the .22 review. Nineteen figures for eight studies, one popup per study, and a short video for Satyal et al. (2022). |
-| v0.3.03.24 | Add the early Venus figure | **Implemented; hosted run open.** The owner confirmed reuse with attribution, and that both 2016 stability maps show Alpha Centauri B. |
+| v0.3.03.22 | Review the complete reader experience | **Deployed December 23, 2026.** Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
+| v0.3.03.23 | Add the original figures and a carousel | **Deployed December 23, 2026.** Requested by the owner during the .22 review. Nineteen figures for eight studies, one popup per study, and a short video for Satyal et al. (2022). |
+| v0.3.03.24 | Add the early Venus figure | **Deployed December 23, 2026.** The owner confirmed reuse with attribution, and that both 2016 stability maps show Alpha Centauri B. |
+| v0.3.03 | Consolidate the reader experience | **Consolidated December 23, 2026.** The steps above are one release. |
+| v0.3.04 | Students, Talks and Grants | **Next; not started.** Use the owner's CV as the source. Name a student only with the permission that DESIGN_PRINCIPLES.md requires. Link the three from Research opportunities. |
 
 ### Research landing page
 
