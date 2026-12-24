@@ -51,7 +51,7 @@ def check_research(page, base, name, theme):
     for p in papers:
         if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
         expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
-        for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube video','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
+        for label,present in (('Main figure',p['figure'] and p['figure']['path']),('YouTube','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
         expected.extend((label,scholarly_links(p)[key]) for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')] if key in scholarly_links(p))
         expected.append(('Cite',scix_url(citation_details(p)['bibcode'])))

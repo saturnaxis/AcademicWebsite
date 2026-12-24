@@ -498,7 +498,6 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-layout .scientific-postcard .postcard-question{display:flex;flex-direction:column;gap:5px;align-items:stretch}
 .scientific-postcard .postcard-question> :is(h4,h5,h6){font-size:1.125rem;line-height:1.35;margin:0;padding:0}
 .scientific-postcard .postcard-question>p{margin:0}
-.research-layout .postcard-links a,.research-layout .postcard-links button{font-size:1rem}
 .research-layout .project-card .summary{font-size:1.125rem}
 .research-layout .project-card .kind{font-size:1rem}
 #leo-topic-content{grid-template-columns:minmax(0,1fr)}

@@ -101,7 +101,7 @@ def check_without_script(browser, html, css):
             expect(card.locator('iframe,img,video')).to_have_count(0)
             expect(card.get_by_role('link', name='Cite')).to_have_attribute('href', 'https://scixplorer.org/abs/2026ApJ..1007..136B/abstract')
             if record.get('video'):
-                expect(card.get_by_role('link', name='YouTube video')).to_have_attribute('href', WATCH)
+                expect(card.get_by_role('link', name='YouTube')).to_have_attribute('href', WATCH)
             if record['figure']:
                 expect(card.get_by_role('link', name='Main figure')).to_have_attribute('href', '../'+record['figure']['path'])
                 expect(card.locator('.postcard-credit')).to_contain_text('Credit: Fixture')

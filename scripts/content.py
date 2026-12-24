@@ -228,7 +228,7 @@ def postcard_video(video, name, root=''):
     player='https://www.youtube.com/embed/'+video['youtube_id']+'?rel=0'+(f'&start={start}' if start else '')
     captions=f' · {label}' if (label:=VIDEO_CAPTIONS[video['captions']]) else ''  # Say nothing until a person has checked.
     # YouTube rejects players that send no referrer (error 153). Send the site origin only.
-    return media_popup('video',title,('YouTube video',watch,name),
+    return media_popup('video',title,('YouTube',watch,name),
         f'<iframe class="media-player" src="{e(player)}" title="YouTube video: {e(video["title"])}" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         f'<p>{e(video["description"])}</p><p class="media-credit">{e(video["creator"])} · {VIDEO_SOURCES[video["source"]]}{captions}</p>'
         f'<p>If the player does not appear, {scholarly_anchor("watch on YouTube",watch)}.</p>')

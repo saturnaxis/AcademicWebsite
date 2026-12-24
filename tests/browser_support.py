@@ -361,13 +361,15 @@ def embed_images(html, page_path):
 
 def verify_action_bar(card):
     """Every action is one kind of button: same fill, edge, shape and type, without an underline.
-    From tablets up the whole bar is one line; phones may wrap."""
+    From tablets up the whole bar is one line; phones may wrap. The site uses the reader's own
+    system font, so the bar must also fit in a wide one, as on the hosted runner."""
     styles=card.locator('.postcard-links a').evaluate_all("""links=>links.map(a=>{const s=getComputedStyle(a);
       return [s.backgroundColor,s.color,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.boxShadow,s.fontSize,s.fontWeight,s.textDecorationLine,s.paddingLeft,a.getBoundingClientRect().height].join('|')})""")
     assert styles and len(set(styles))==1, styles
     fill,_,_,_,_,_,_,_,line=styles[0].split('|')[:9]
-    lines=card.locator('.postcard-links a').evaluate_all('a=>new Set(a.map(x=>Math.round(x.getBoundingClientRect().top))).size')
-    assert lines==1 or card.page.viewport_size['width']<=700, (lines,'action bar lines')
+    lines=card.locator('.postcard-links').evaluate('''bar=>{const count=()=>new Set([...bar.querySelectorAll('a')].map(a=>Math.round(a.getBoundingClientRect().top))).size;
+      const system=count(); bar.style.fontFamily='"DejaVu Sans",Verdana,sans-serif'; const wide=count(); bar.style.fontFamily=''; return {system,wide}}''')
+    assert lines=={'system':1,'wide':1} or card.page.viewport_size['width']<=700, (lines,'action bar lines')
     assert line=='none' and fill!='rgba(0, 0, 0, 0)' and fill!=card.locator('.postcard-links').evaluate('e=>getComputedStyle(e).backgroundColor'), styles[0]
 
 def verify_story_postcard(card, record):
@@ -385,7 +387,7 @@ def verify_story_postcard(card, record):
     verify_action_bar(card)
     # Media stay out of the card: one button each, and nothing embedded.
     expect(card.locator('img,figure,iframe,video')).to_have_count(0)
-    labels=[label for label,present in (('Main figure',record['figure']),('YouTube video',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
+    labels=[label for label,present in (('Main figure',record['figure']),('YouTube',record.get('video')),('Simulation',record.get('simulation')),('Cite',record.get('citation'))) if present]
     expect(card.locator('a[data-media-open]')).to_have_text(labels)
     state=card.evaluate("""card=>{
       const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}}, one=s=>card.querySelector(s), style=getComputedStyle(card);

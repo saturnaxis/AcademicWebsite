@@ -51,7 +51,7 @@ class ContentTests(unittest.TestCase):
   self.assertEqual(popup.count('<iframe'),1); self.assertIn('src="https://www.youtube.com/embed/abcDEF_-123?rel=0&amp;start=75"',popup); self.assertNotIn('autoplay',h)
   for variant in ('condensed','contextual'): self.assertEqual(postcard(self.record,variant=variant).count('<template data-media="video"'),1)
   self.record['figure']=self.approved_figure(); h=postcard(self.record)
-  places=[h.index(x) for x in ('>Journal</a>','>Main figure</a>','>YouTube video</a>','>GitHub</a>') if x in h]; self.assertEqual(places,sorted(places)); self.assertGreaterEqual(len(places),3)
+  places=[h.index(x) for x in ('>Journal</a>','>Main figure</a>','>YouTube</a>','>GitHub</a>') if x in h]; self.assertEqual(places,sorted(places)); self.assertGreaterEqual(len(places),3)
  def test_unconfirmed_captions_make_no_claim(self):
   from scripts.content import postcard_video
   self.assertIn('Captions available',''.join(postcard_video(self.video(),'Fixture')))
