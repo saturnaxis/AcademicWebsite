@@ -204,6 +204,14 @@ These are three pages under Research, linked from Research opportunities and fro
 
 Name a student only with their permission, and show only name, level, institution, dates, a PhD year and papers. A talk with a recording has the same YouTube button and popup as a postcard. State the role on every grant.
 
+### In the media (v0.3.06)
+The owner asked on December 24, 2026 for a homepage carousel of articles that mention them, using the media list of the CV, and then for the newest ones there and a fuller carousel on another page. The homepage shows the nine newest between the category tiles and Recent activity, with a link to all of them. The full carousel closes the About page. Both are one component. Nine, because the newest six are all university news.
+
+- Each card shows the outlet, the printed headline, the month and one button, latest first. The button opens the article in a new tab.
+- Show no photograph or logo of an outlet without its permission, and request nothing from an outlet before the reader opens its article.
+- Three cards are in view on wide windows, two up to 1000px and one up to 640px. "Previous" and "Next" move by the cards in view, with "4–6 of 21" between them; the last cards lead back to the first. The arrow keys do the same on the buttons, and a swipe or trackpad scrolls the cards. Nothing advances by itself, and the movement is instant for readers who prefer reduced motion.
+- Tab reaches only the cards in view. Without JavaScript the buttons are hidden, and every card can be reached by scrolling or with Tab.
+
 ### Steady loading and printing (v0.3.05)
 On phones the theme menu and the section menu close while the page is read, before `site.js` arrives, so the text below does not jump. Without JavaScript both stay open.
 

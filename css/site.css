@@ -722,11 +722,34 @@ nav.study-index{display:block}
 
 #research-resources>p{margin:0 0 14px}
 
+/* Media carousel on the homepage and About. The browser scrolls and snaps the track; the buttons move it by the cards in view. */
+.carousel-heading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.carousel-heading .lead{margin-bottom:0}
+.carousel-steps{display:flex;align-items:center;gap:12px}
+.carousel-steps[hidden]{display:none}
+.carousel-steps button{min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--control-border);border-radius:6px;background:#174b88;color:#fff;font-weight:600}
+.carousel-steps button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.carousel-steps p{min-width:6.5em;margin:0;text-align:center;font-variant-numeric:tabular-nums}
+.carousel-track{--in-view:3;--gap:18px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--in-view) - 1)*var(--gap))/var(--in-view));gap:var(--gap);margin:0;padding:4px 0 12px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+.mention{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px;border:1px solid var(--line);border-top:4px solid #d9b36f;border-radius:10px;background:var(--soft);scroll-snap-align:start;overflow-wrap:anywhere}
+.mention p{margin:0}
+.carousel-track .mention h3{margin:0;font-size:1.2rem;line-height:1.35;color:var(--heading-major)}
+.mention .mention-outlet{font-weight:700;color:var(--heading-minor)}
+.mention .mention-date{color:var(--muted)}
+.mention .postcard-links{margin-top:auto;padding-top:6px;border:0}
+.mention .postcard-links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.carousel-more{margin:10px 0 0}
+@media(max-width:1000px){.carousel-track{--in-view:2}}
+@media(max-width:640px){.carousel-track{--in-view:1}.carousel-steps{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:no-preference){.carousel-track{scroll-behavior:smooth}}
+@media(forced-colors:active){.mention{border-color:CanvasText}}
+
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
- .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions{display:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
- .record-list>li,.scientific-postcard,.course-card,.project-card{break-inside:avoid}
+ .record-list>li,.scientific-postcard,.course-card,.project-card,.mention{break-inside:avoid}
+ .carousel-track{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
  h1,h2,h3{break-after:avoid}
 }

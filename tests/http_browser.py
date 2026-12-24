@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,6 +24,7 @@ NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('P
 RESEARCH = {r['id']:r for r in json.loads((ROOT/'data/research.json').read_text()) if 'children' not in r}
 PROJECTS = {r['id']:r for r in json.loads((ROOT/'data/projects.json').read_text())}
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
+MENTIONS = json.loads((ROOT/'data/media-mentions.json').read_text())
 RECORDS = {name.split('/')[1]:json.loads((ROOT/'data'/(name.split('/')[1]+'.json')).read_text()) for name in RECORD_ROUTES}
 
 def research_cases(width, theme):
@@ -481,7 +482,13 @@ def check_page(page,base,name,width,theme):
         assert page.locator('.hero-copy').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
         expect(page.locator('#recent-activity article')).to_have_count(6)
         expect(page.locator('#recent-activity article[id^=paper-]')).to_have_count(4)
+        assert page.locator('main > section').evaluate_all('s=>s.map(e=>e.id)')==list(HOME_SECTIONS)
+        check_media_carousel(page,width,MENTIONS[:NEWEST_MEDIA])
+        more=page.locator('#in-the-media .carousel-more a'); expect(more).to_have_text(f'See all {len(MENTIONS)} articles and videos')
+        assert urljoin(base,more.get_attribute('href'))==base+'about/#in-the-media'; verify_target(page,more,width,'link to all media coverage')
         verify_home_artwork(page, theme)
+    if name=='about/':
+        check_media_carousel(page,width,MENTIONS); expect(page.locator('.carousel-more')).to_have_count(0)
 
 def run(base,viewports=VIEWPORTS,focused=None):
     with sync_playwright() as p:
@@ -582,10 +589,34 @@ def check_study_links(browser,base,width,height):
         expect(page.locator('.theme-postcards > article:visible')).to_have_count(len(records))
         page.locator('.study-index a').nth(4).click(); expect(page).to_have_url(address+selector(records[4]))
         context.unroute_all(); context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
-        page.goto(base,wait_until='load'); opener=page.locator('[data-paper-detail]').first; ident=opener.get_attribute('data-paper-detail')
+        page.goto(base,wait_until='load'); expect(page.locator('.carousel-steps')).not_to_be_visible()
+        final=page.locator('.mention a').last; final.focus(); expect(final).to_be_in_viewport()  # The track scrolls without scripting.
+        opener=page.locator('[data-paper-detail]').first; ident=opener.get_attribute('data-paper-detail')
         opener.click(); page.wait_for_url('**/research/*/#paper-'+ident); expect(page.locator('#paper-'+ident)).to_be_in_viewport()
     finally: context.close()
     print('PASS study links',width,flush=True)
+def check_media_carousel(page,width,mentions):
+    """Each article is one card. The buttons move by the cards in view, and Tab reaches only those."""
+    section=page.locator('#in-the-media'); track=section.locator('.carousel-track'); cards=track.locator('.mention'); count=len(mentions)
+    in_view=next(n for limit,n in MEDIA_IN_VIEW if limit is None or width<=limit)
+    assert [(c.locator('.mention-outlet').inner_text(),c.locator('h3').inner_text(),c.locator('a').get_attribute('href')) for c in cards.all()]==[(m['outlet'],m['title'],m['url']) for m in mentions]
+    status=section.get_by_role('status'); following,previous=(section.get_by_role('button',name=n) for n in ('Next','Previous'))
+    def settled(first):
+        expect(status).to_have_text(f'{first+1}–{first+in_view} of {count}' if in_view>1 else f'{first+1} of {count}')
+        reached=track.evaluate('e=>[...e.children].flatMap((c,i)=>c.inert?[]:[i])')
+        assert reached==list(range(first,first+in_view)),reached
+        page.wait_for_function("""([first,last])=>{const t=document.querySelector('.carousel-track'),box=t.getBoundingClientRect(),r=i=>t.children[i].getBoundingClientRect();
+            return Math.abs(r(first).left-box.left)<=2 && Math.abs(r(last).right-box.right)<=2}""",arg=[first,first+in_view-1])
+    settled(0)
+    following.click(); settled(in_view)
+    following.press('ArrowRight'); settled(2*in_view)
+    previous.click(); settled(in_view); previous.click(); settled(0)
+    previous.click(); settled(count-in_view)  # The first card leads back to the last ones, and the reverse.
+    following.click(); settled(0)
+    track.evaluate('e=>{e.scrollLeft=e.children[1].offsetLeft-e.children[0].offsetLeft}'); settled(1)  # As after a swipe.
+    previous.click(); settled(0)
+    page.evaluate('scrollTo(0,0)')
+
 def check_explorer_journey(browser,base,width,height):
     """From the explorer to a study and back, with the lines, without them and without scripting."""
     address=base+'research/'

@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.media_mentions import load_mentions, media_carousel
 from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
@@ -246,7 +247,7 @@ def render(page='home'):
             previous_group=group
         cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None or page=='games': cards.append('</div></section>')
-    if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
+    if page=='home':body=section('home')+section('projects')+media_carousel(load_mentions(),'about/#in-the-media')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
         intro=section('research').replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))).replace('@@RESEARCH_EXPLORER@@',research_explorer(projects)) if page=='research' else ''
         if page=='teaching': intro='' 
@@ -269,7 +270,7 @@ def render(page='home'):
         body=record_page(page.split('/')[1],load_records(content['publications']),content,binary_guide(projects),root)
     elif page.startswith('research/'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
-    else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)
+    else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)+(media_carousel(load_mentions()) if page=='about' else '')
     body=body.replace('@@CARDS@@','\n'.join(cards))
     if page in ('home','research'):
         content=load_content(projects); records=content['publications']

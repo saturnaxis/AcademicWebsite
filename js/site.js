@@ -147,6 +147,52 @@ $('#figure-dialog').addEventListener('keydown',event=>{
   event.preventDefault();
   showFigure(figureShown+step);
 });
+// Media carousel on the homepage and About. A swipe scrolls it without help; the buttons move it by the cards in view. Nothing advances by itself.
+(() => {
+  const track=$('.carousel-track');
+  if(!track)return;
+  const cards=[...track.children], steps=$('.carousel-steps');
+  let first=0, inView=1, target=null; // target: where a button is taking the track.
+  const place=i=>cards[i].offsetLeft-cards[0].offsetLeft;
+  function mark(){
+    if(target!==null){
+      if(Math.abs(track.scrollLeft-Math.min(place(target),track.scrollWidth-track.clientWidth))>2)return;
+      target=null;
+    }
+    const pitch=place(1);
+    inView=Math.max(1,Math.round(track.clientWidth/pitch));
+    label(Math.round(track.scrollLeft/pitch));
+  }
+  function label(start){
+    first=Math.max(0,Math.min(start,cards.length-inView));
+    const last=first+inView;
+    cards.forEach((card,i)=>{card.inert=i<first||i>=last;}); // Tab reaches only the cards in view.
+    $('.carousel-steps p').textContent=(inView>1?`${first+1}–${last}`:first+1)+` of ${cards.length}`;
+  }
+  function move(step){
+    const end=cards.length-inView;
+    const next=step>0?(first===end?0:Math.min(end,first+inView)):(first===0?end:Math.max(0,first-inView));
+    label(next);
+    target=next;
+    track.scrollLeft=place(next);
+    mark();
+  }
+  steps.addEventListener('click',event=>{
+    const button=event.target.closest('[data-carousel-step]');
+    if(button)move(Number(button.dataset.carouselStep));
+  });
+  steps.addEventListener('keydown',event=>{
+    const step={ArrowLeft:-1,ArrowRight:1}[event.key];
+    if(!step || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+    event.preventDefault();
+    move(step);
+  });
+  track.addEventListener('scroll',mark,{passive:true});
+  for(const type of ['pointerdown','wheel','touchstart'])track.addEventListener(type,()=>{target=null;},{passive:true});
+  new ResizeObserver(()=>{target=null;mark();}).observe(track);
+  steps.hidden=false;
+  mark();
+})();
 // Copy an entry; if the browser refuses, select it so that one keystroke copies it.
 $('#citation-dialog').addEventListener('click',async event=>{
   const button=event.target.closest('[data-copy]');

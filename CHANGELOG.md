@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.06 — In the media
+- See the nine newest articles and videos about Billy Quarles's work in a carousel on the homepage.
+- Browse all 21, from 2012 to 2026, in the carousel on the About page.
+- See the outlet, headline and date of each one, and open it in a new tab.
+- Move through them with the buttons, the arrow keys or a swipe. Nothing moves by itself.
+
 ## v0.3.00 — Research milestone
 - Explore Billy Quarles's research through six themes and seventeen studies told in plain language.
 - See 24 published figures, two simulations and three YouTube videos, each with its caption and source.

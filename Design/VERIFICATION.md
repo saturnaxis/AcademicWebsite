@@ -625,3 +625,16 @@ Still required: a hosted run of this version and author visual review.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts, and on the full source archive with the media files added: 169 Python tests, none skipped.
 - The repository was searched for email addresses, keys and tokens. It holds only SciX's public help address and made-up test addresses.
 - Not verified: the hosted run and the published release.
+
+## v0.3.06 — In the media
+
+- Baseline: commit 6494785 on `main`, which is v0.3.00.
+- The 21 entries come from the "Media Coverage" list and the Inverse interview in the owner's CV, with the CV's own links. The headlines of 19 were compared with their pages on December 24, 2026, and so were the dates, except on three pages that show none. The Kurzgesagt video had been confirmed for v0.3.03.23. The New Scientist page could not be opened from here.
+- Differences from the CV: Sky & Telescope printed its article in April 2019, not May. The CV's NBC News entry links here to the Space.com original.
+- Left out: Astrobiology Magazine, June 2016, because the magazine's site has been offline since 2021.
+- Four articles cover a study with the owner as co-author and do not name them: Scientific American (2025 and 2022), Sky & Telescope (2019) and National Geographic (2014).
+- All nine browser suites passed on Chromium 143.0.7499.4. The HTTP suite also passed at 1440 and 390px with DejaVu Sans, the font of the hosted runner.
+- New checks in the HTTP suite, on the homepage and About, in both themes at 1440, 768, 390 and 320px: the homepage has the nine newest articles and About all 21, one card each; the buttons and arrow keys move by the cards in view and lead around the end; a scrolled track updates the count; and Tab reaches only the cards in view. The homepage link opens the full carousel. Without JavaScript the last card is still reachable.
+- axe-core 4.14.1 found no violations on the homepage. On About it reports that "Academic background" skips a heading level; that is older than this release and belongs to the About page of v0.5.00. The text spacing of WCAG 1.4.12 cuts off nothing.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 171 Python tests, none skipped.
+- Not verified: the hosted run, the links on a real phone, a screen reader used by a person, and other browsers.

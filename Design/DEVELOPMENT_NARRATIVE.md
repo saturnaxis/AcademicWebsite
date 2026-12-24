@@ -640,3 +640,7 @@ The changelog now has one entry for v0.3.03. The entries of its subreleases foll
 Research began as a list of repositories. The owner asked for pages that answer "What do you research?" for someone who is not an astronomer, and that shaped most later choices: a headline in the form of a question, one finding per study, and popups that keep each card short. The final check found faults that no earlier review had looked for, because nobody had printed a page or loaded one on a slow phone. Both are now part of the browser checks.
 
 As with Teaching, the milestone number comes after its minor versions: v0.3.01 to v0.3.05 led to v0.3.00.
+
+## v0.3.06 — In the media
+
+The owner asked for a media carousel on the homepage. A first draft showed research figures, until the owner explained that they meant press coverage. The CV already listed it with links, so nothing had to be searched for or chosen: the site shows that list. Some articles describe a study without naming every author, so the introduction speaks of "studies I contributed to" and does not promise a mention. After seeing it, the owner suggested a short set on the homepage and the full one elsewhere. About was chosen because it already tells who the owner is, and the header needs no seventh link. The release keeps the numbers v0.4.01 onward free for the Games plan.
