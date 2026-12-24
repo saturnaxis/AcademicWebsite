@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 adds Students, Talks and Grants and is built for owner review. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
+**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026. v0.3.05 is the acceptance check of all Research pages, built for owner review. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
 
 ### Delivery order
 
@@ -30,7 +30,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.23 | Add the original figures and a carousel | **Deployed December 23, 2026.** Requested by the owner during the .22 review. Nineteen figures for eight studies, one popup per study, and a short video for Satyal et al. (2022). |
 | v0.3.03.24 | Add the early Venus figure | **Deployed December 23, 2026.** The owner confirmed reuse with attribution, and that both 2016 stability maps show Alpha Centauri B. |
 | v0.3.03 | Consolidate the reader experience | **Consolidated December 23, 2026.** The steps above are one release. |
-| v0.3.04 | Students, Talks and Grants | **Built December 23, 2026; for owner review.** Three pages under Research, from the owner's CV. The owner confirmed that the students agree to be named. Linked from Research opportunities and the theme page menu. |
+| v0.3.04 | Students, Talks and Grants | **On `main` December 24, 2026.** Three pages under Research, from the owner's CV. The owner confirmed that the students agree to be named. Linked from Research opportunities and the theme page menu. |
+| v0.3.05 | Check all Research pages | **Built December 24, 2026; for owner review.** Links, reading order, accessibility, text, speed, loading and printing on ten pages. See VERIFICATION.md. The Research milestone, v0.3.00, follows with the owner's acceptance, and Games, v0.4.00, after it. |
 
 ### Research landing page
 

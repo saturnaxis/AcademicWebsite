@@ -523,6 +523,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             finally:context.close()
             if focused is None: check_study_links(browser,base,width,height)
             if focused is None: check_explorer_journey(browser,base,width,height)
+            if focused is None: check_steady_and_print(browser,base,width,height)
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
         browser.close()
@@ -629,6 +630,27 @@ def check_explorer_journey(browser,base,width,height):
         expect(page.locator('#'+target.split('#')[1])).to_be_in_viewport()
     finally: page.context.close()
     print('PASS explorer journey',width,flush=True)
+
+def check_steady_and_print(browser,base,width,height):
+    """Menus take their final size before site.js arrives, so nothing jumps; on paper every page is black on white."""
+    context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark'); page=context.new_page()
+    context.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base) and '/js/site.js' not in r.request.url else r.abort())
+    try:
+        for name in ('research/exomoons/','research/talks/'):
+            page.goto(base+name,wait_until='load')
+            expect(page.locator('#research-themes details')).to_have_js_property('open',width>900)
+        page.goto(base+'research/',wait_until='load')
+        expect(page.locator('#research-links')).to_be_visible(visible=width>900); expect(page.locator('#contents-toggle')).to_be_visible(visible=width<=900)
+        page.emulate_media(media='print')
+        for name in ('research/','research/students/','research/exomoons/','teaching/'):
+            page.goto(base+name,wait_until='load')
+            wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
+            assert not wrong,(name,wrong[:3])
+            expect(page.locator('main h1')).to_be_visible(); expect(page.locator('.header nav')).not_to_be_visible()
+        # Titles that are also buttons still print.
+        for title in page.locator('.course-card [data-course-detail]').all(): expect(title).to_be_visible()
+        print('PASS steady menus and print',width,flush=True)
+    finally: context.close()
 
 def check_talk_player(browser,base,width,height):
     """One activation opens a talk's player, closing it stops the request, and without scripting the link reaches YouTube."""

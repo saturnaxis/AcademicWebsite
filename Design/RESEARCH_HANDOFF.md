@@ -9,7 +9,7 @@ Read DESIGN_PRINCIPLES.md, DEVELOPMENT_WORKFLOW.md, ROADMAP.md, CONTENT_SCHEMA.m
 - v0.3.02: Heart of the Lion research constellation, with dedicated theme navigation and accessible alternatives; see RESEARCH_CONSTELLATION.md.
 - v0.3.03: verified scientific highlights, figures and approved software associations.
 - v0.3.04: students, talks, grants and research opportunities; privacy review. Built December 23, 2026.
-- v0.3.05: integration, responsive accessibility, regression and acceptance audit.
+- v0.3.05: integration, responsive accessibility, regression and acceptance audit. Built December 24, 2026.
 
 Divide each minor release into approximately four or more independently verifiable subreleases (e.g. 0.3.01.01). Use Instant only; ask explicit permission before any agentic handoff. Keep complete scholarly bibliography and citation metrics on Publications, professional service on About, and do not enable external integrations or migrate DNS without approval. Retain two-worker browser gate, exact-commit milestone publication and manual recovery. Provide changed-files ZIPs, user-facing README, matching VERSION/CHANGELOG and explicit deletion instructions if needed. Formal v0.3.00 acceptance requires owner approval.
 

@@ -204,6 +204,11 @@ These are three pages under Research, linked from Research opportunities and fro
 
 Name a student only with their permission, and show only name, level, institution, dates, a PhD year and papers. A talk with a recording has the same YouTube button and popup as a postcard. State the role on every grant.
 
+### Steady loading and printing (v0.3.05)
+On phones the theme menu and the section menu close while the page is read, before `site.js` arrives, so the text below does not jump. Without JavaScript both stay open.
+
+Every page prints in black on white, whichever theme is on. Menus, search, and buttons are left out, except a button that is also a title. An entry of a list is not split between two sheets when it fits on one.
+
 ### Scientific terminology
 In the site's own text write "Solar System", and use "Luna-mass" instead of "Moon-mass" or "Moon-sized". Published titles and quotations stay as printed.
 

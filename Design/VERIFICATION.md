@@ -603,3 +603,16 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 found no violations on the three pages, the Research landing page and the talk popup, in both themes.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 169 Python tests with three optional skips.
 - Not verified: the hosted run, playback of the talks on YouTube, a screen reader used by a person, real phones, and other browsers.
+
+## v0.3.05 — Research acceptance check
+
+- Baseline: commit e6a7762 on `main`, which is v0.3.04. The audit covered ten pages: the Research landing page, six themes, Students, Talks and Grants.
+- Accessibility: axe-core 4.14.1 with the WCAG 2.2 A and AA rules and its best practices, at 1440 and 390px in both themes. Its only report was a constellation button that lay partly under the section menu at the scroll position of the check; a small scroll clears it.
+- Zoom and text spacing: no overflow or cut text at 320, 640, 700, 900, 1000 and 1440px, also with the text spacing of WCAG 1.4.12.
+- Reading order: one main heading per page, no skipped heading level, no repeated ID, and no two links with the same name and different targets.
+- Links: every internal link has a target. The six linked repositories of the owner and two of co-authors answer on GitHub. DOI, arXiv and SciX addresses were not opened, because this environment blocks those sites.
+- Speed, with a slow 4G connection and a processor slowed four times: the main text of every Research page appears in under two seconds. Layout shift on phones fell from as much as 0.47 to at most 0.06; 0.1 is the usual limit for a good page.
+- Printing: seven pages, four of them on Research, print in black on white from the dark theme.
+- New browser checks in the HTTP suite: menus have their final size while `site.js` is missing, and four pages print black on white, at all four sizes.
+- All nine browser suites passed on Chromium 143.0.7499.4, and so did the postcard and scale suites. The HTTP, responsive, dialog and activity suites also passed with DejaVu Sans. Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 169 Python tests, none skipped.
+- Not verified: the hosted run, playback on YouTube, a screen reader used by a person, real phones, printers, and other browsers.

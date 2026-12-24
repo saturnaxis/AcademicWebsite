@@ -721,3 +721,12 @@ nav.study-index{display:block}
 @media(forced-colors:active){#explorer-connected line{stroke:CanvasText}#explorer-connected line.is-related{stroke:Highlight}}
 
 #research-resources>p{margin:0 0 14px}
+
+/* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
+@media print{
+ *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions{display:none!important}
+ .research-layout>.research-main{grid-column:1/-1!important}
+ .record-list>li,.scientific-postcard,.course-card,.project-card{break-inside:avoid}
+ h1,h2,h3{break-after:avoid}
+}

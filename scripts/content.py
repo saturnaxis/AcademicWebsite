@@ -414,9 +414,11 @@ def research_navigation(data, current=None):
         if 'children' in r: continue
         active=' aria-current="page"' if r['id']==current else ''
         items.append(f'<div id="theme-{escape(r["id"])}"><h3><a href="{prefix}{escape(r["id"])}/"{active}>{escape(r["title"])}</a></h3><p class="sr-only">{escape(r["overview"])}</p></div>')
-    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections">'+''.join(f'<a href="{prefix}{name}/"'+(' aria-current="page"' if name==current else '')+f'>{title}</a>' for name,title in RECORD_LINKS)+'<a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details></aside>'
+    return '<aside id="research-themes" class="research-sidebar"><details open><summary>Research themes</summary><nav aria-label="Research themes"><a href="'+('../' if current else './')+'"'+('' if current else ' aria-current="page"')+'>Research overview</a>'+''.join(items)+'</nav><nav class="research-section-nav" aria-label="Research sections">'+''.join(f'<a href="{prefix}{name}/"'+(' aria-current="page"' if name==current else '')+f'>{title}</a>' for name,title in RECORD_LINKS)+'<a href="'+('../' if current else '')+'#research-constellation">Heart of the Lion</a><a href="'+('../' if current else '')+'#research-resources">Software and resources</a></nav></details>'+COLLAPSE_THEMES+'</aside>'
 
 
+# Runs while the page is read, so that the text below does not jump on phones when site.js arrives.
+COLLAPSE_THEMES = "<script>if(matchMedia('(max-width:900px)').matches)document.querySelector('#research-themes details').open=false</script>"
 RECORD_LINKS = (('students','Students'),('talks','Talks'),('grants','Grants'))
 STUDY_FILTER_MIN = 6  # A short list is quicker to read than to search.
 

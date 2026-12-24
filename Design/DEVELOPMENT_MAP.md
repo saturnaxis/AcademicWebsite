@@ -189,3 +189,17 @@ Three pages, `/research/students/`, `/research/talks/` and `/research/grants/`, 
 - Award amounts are shown where the CV gives them.
 
 **Open:** the owner's review of the three pages. The meaning of "TEXAS Symposium" (April 2025) is not stated in the CV, so the name is shown as printed.
+
+## v0.3.05 — Research acceptance check
+
+The audit covered the Research landing page, six themes, Students, Talks and Grants. It found and fixed four things:
+- On phones, several pages jumped while loading, because the menu closed only after `site.js` arrived. The menu now closes while the page is read.
+- Printed pages lost their button labels, and printed pages in the dark theme were almost unreadable. All pages now print black on white.
+- The constellation had a label that screen readers may ignore. It now has the role that carries the label.
+- README said that scientific figures were not included yet.
+
+**Kept as they are:**
+- D3 is the largest file on the landing page (92 KB compressed). It loads after the text, and the constellation works without it.
+- Without JavaScript, the contact form and the project details do not open. Links, studies, talks, students and grants all work.
+
+**Open before the Research milestone is accepted:** the caption for Barnes et al. (2016), SciX's agreement to the monthly reading, the owner's review of Students, Talks and Grants, and checks by a person with a screen reader, real phones and other browsers.

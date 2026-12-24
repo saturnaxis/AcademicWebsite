@@ -58,7 +58,7 @@ For browser checks, install `requirements-browser.txt` with pip and run `python 
 
 ## Assets
 
-The dark header uses NASA/JPL-Caltech Kepler-16 artwork; the light header illustrates a hypothetical rocky circumbinary planet. The current professional portrait was supplied by Billy Quarles, who confirmed ownership; the photographer has not been independently identified. Research highlights link to original papers; scientific figures are not yet included.
+The dark header uses NASA/JPL-Caltech Kepler-16 artwork; the light header illustrates a hypothetical rocky circumbinary planet. The current professional portrait was supplied by Billy Quarles, who confirmed ownership; the photographer has not been independently identified. Scientific figures appear with their credit, source and license; `Design/PROJECT_ARTWORK.md` records every image.
 
 The professional footer displays configured public profiles only. To enable X or LinkedIn, set the corresponding URL in `data/profile.json`.
 

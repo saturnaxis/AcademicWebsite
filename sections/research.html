@@ -9,6 +9,7 @@
   <a href="#research-constellation">Heart of the Lion</a>
   <a href="#research-resources">Software and resources</a>
  </nav>
+ <script>if(matchMedia('(max-width:900px)').matches){document.querySelector('.research-contents').classList.add('enhanced');document.getElementById('contents-toggle').hidden=false;document.getElementById('research-links').hidden=true}</script>
 </aside>
 <div class="research-main">
 <section id="research" class="research-overview">
@@ -26,7 +27,7 @@
  <p class="research-question">How do gravitational interactions shape the formation, evolution, and habitability of planetary systems?</p>
  <p id="leo-instruction" class="leo-instruction">Select a star or research topic to explore its connections.</p>
  <div class="leo-workspace">
- <div id="leo-visualization" aria-label="Research constellation">@@LEO_PREVIEW@@</div>
+ <div id="leo-visualization" role="group" aria-label="Research constellation">@@LEO_PREVIEW@@</div>
  <aside id="leo-glance" hidden aria-label="Selected research at a glance"></aside>
  </div>
  <div id="leo-controls" hidden><p id="leo-star-hint" class="leo-instruction"></p><div id="leo-selectors" role="group" aria-label="Select a research theme"></div><div id="leo-details" aria-labelledby="leo-detail-title"><div aria-live="polite"><h3 id="leo-detail-title"></h3><p id="leo-detail-text"></p></div><a id="leo-detail-link" hidden>Explore theme</a><div id="leo-topic-content" hidden></div></div></div>

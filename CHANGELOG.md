@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.05 — Research acceptance check
+- Keep Research pages steady on phones while they load.
+- Print every page in black on white, without menus and search, in either theme.
+- Name the constellation graphic for screen readers.
+
 ## v0.3.04 — Students, talks and grants
 - Meet current and former students on the new Students page, with links to the papers they wrote with Billy Quarles.
 - Browse 20 invited talks and 29 conference talks on the new Talks page, and watch three of them in a popup.
