@@ -19,7 +19,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from scripts.citation import ARXIV, SNAPSHOT, bibcode, check_entry, read_snapshot
+from scripts.citation import ARXIV, SNAPSHOT, bibcode, check_entry, differences, read_snapshot
 from scripts.publication_merge import doi
 from scripts.scix_sync import BASE, SyncError, require
 
@@ -159,6 +159,9 @@ def main(path=SNAPSHOT, environ=os.environ, connect=Client, today=None):
             with open(environ['GITHUB_OUTPUT'], 'a') as handle: handle.write('updated=true\n')
     missing = [r['id'] for r in records if doi(r['links'].get('publication')) not in entries and not ('arxiv' in r and 'citation' in r)]
     notes += [f'{ident}: no stored backup, so it has no arXiv or citation button in this build' for ident in missing]
+    for record in records:
+        fields = differences(entries[value], record) if (value := doi(record['links'].get('publication'))) in entries else []
+        if fields: notes.append(f'{record["id"]}: SciX differs from the reviewed {", ".join(fields)}')
     for note in notes: print('::warning::'+note)
     report([f'Citations from SciX: {len(fresh)} of {len(records)} read. Saved or stored values used for the rest.']+notes, environ)
     return 0

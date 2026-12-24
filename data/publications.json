@@ -162,7 +162,8 @@
       "volume": 991,
       "number": 2,
       "page": "L44",
-      "month": "oct"
+      "month": "oct",
+      "corrects": ["author"]
     },
     "projects": [],
     "story": {
@@ -240,7 +241,8 @@
       "volume": 989,
       "number": 2,
       "page": "L22",
-      "month": "aug"
+      "month": "aug",
+      "corrects": ["author"]
     },
     "projects": [],
     "story": {
@@ -283,7 +285,8 @@
       "volume": 6,
       "number": 3,
       "page": "367-380",
-      "month": "mar"
+      "month": "mar",
+      "corrects": ["month", "number"]
     },
     "projects": [],
     "story": {

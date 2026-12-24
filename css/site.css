@@ -353,18 +353,10 @@ footer{padding-block:14px}
 @media(max-width:600px){#leo-topic-content{grid-template-columns:1fr}}
 
 /* Optional research views: stable categorical positions and equivalent text. */
-#leo-modes:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:12px auto}
-#leo-modes button,#leo-year{font:inherit;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-#leo-modes button[aria-pressed=true]{border:2px solid var(--accent-text);text-decoration:underline;font-weight:700}
-#leo-alternative{max-width:760px;margin:16px auto;padding:14px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
-#leo-mode-graph svg{display:block;width:100%;max-width:480px;height:auto;margin:auto;color:var(--ink)}
-#leo-mode-graph text{fill:currentColor;font-size:14px}.leo-mode-edge{stroke:currentColor;stroke-opacity:.6;stroke-dasharray:4 3}.leo-mode-node{fill:var(--surface);stroke:currentColor;stroke-width:2}
-#leo-mode-list a{display:inline-block;padding-block:10px;min-height:44px}
 
 /* Research exploration: compact controls, stable geometry and clear selection. */
 .research-question{font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.35;text-align:center;max-width:38em;margin:20px auto 12px;font-weight:700}
 .leo-instruction{text-align:center;color:var(--muted)}
-#leo-modes:not([hidden]){justify-content:center}
 #leo-selectors{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #leo-selectors button{font:inherit;font-size:.9rem;padding:6px 9px;border-color:var(--control-border)}
 #leo-selectors button[aria-pressed=true]{border-color:#936400}
@@ -384,21 +376,6 @@ footer{padding-block:14px}
 main h2:not(:is(article *,dialog *,nav *,.hero *)){color:var(--heading-major)}
 main h3:not(:is(article *,dialog *,nav *,.hero *,.timeline *)){color:var(--heading-minor)}
 main .catalog-group>h2{color:var(--heading-major)}
-#leo-mode-graph.leo-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(20px,.22fr) minmax(0,1fr);gap:4px;align-items:stretch}
-.leo-network-column{display:grid;grid-template-rows:auto repeat(6,minmax(78px,auto));gap:5px;min-width:0}
-.leo-network-slot{display:flex;align-items:center;min-height:78px}
-#leo-mode-graph .leo-network-lines{width:100%;height:100%;max-width:none;overflow:visible}
-#leo-mode-graph .leo-mode-edge{stroke:var(--muted);stroke-opacity:.85;vector-effect:non-scaling-stroke}
-#leo-mode-graph .leo-mode-edge.leo-related{stroke:var(--heading-minor);stroke-width:3;stroke-dasharray:none}
-#leo-mode-graph button,#leo-clear-selection{font:inherit;font-size:.88rem;line-height:1.35;min-height:44px;width:100%;padding:8px;overflow-wrap:anywhere;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink);text-align:left}
-#leo-mode-graph button[aria-pressed=true],#leo-mode-graph button.leo-related{outline:2px solid var(--heading-minor);outline-offset:-2px;font-weight:700}
-#leo-mode-graph button[aria-pressed=true]{text-decoration:underline}
-#leo-mode-graph button:focus-visible{outline:3px solid var(--heading-major);outline-offset:2px}
-.leo-time-lane{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:start}
-.leo-time-years{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.leo-time-years button{margin-top:4px}.leo-time-years>div{min-width:0}.leo-time-years>div>div{min-height:44px}
-#leo-publication-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#leo-clear-selection{width:auto;margin-top:8px}
-@media(max-width:480px){.leo-time-lane{grid-template-columns:1fr}.leo-network-column{grid-template-rows:auto repeat(6,minmax(100px,auto))}.leo-network-slot{min-height:100px}#leo-mode-graph button{padding:5px;font-size:.82rem}}
 
 /* Contextual decorative artwork attribution. */
 .hero,.credited-portrait{position:relative}
@@ -456,17 +433,10 @@ main .catalog-group>h2{color:var(--heading-major)}
 #research-themes h3 a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 
 /* Research visualization and leaf resource polish. */
-#leo-mode-graph.leo-network{position:relative}
-#leo-mode-graph .leo-network-lines{position:relative;z-index:0;pointer-events:none}
-.leo-network-column{position:relative;z-index:1;grid-template-rows:auto;grid-auto-rows:minmax(78px,auto)}
-#leo-mode-graph .leo-mode-edge{stroke:var(--muted);stroke-opacity:1;stroke-width:2}
-#leo-mode-graph .leo-mode-edge.leo-related{stroke:var(--heading-minor);stroke-width:3}
-.leo-time-empty{margin:0;align-self:center;color:var(--muted);font-size:.88rem}
 .research-resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0 24px}
 .research-resource-grid article{background:var(--course-surface);border:1px solid var(--control-border);border-radius:12px;box-shadow:var(--course-shadow);padding:16px;overflow-wrap:anywhere}
 .research-resource-grid h3 a{display:inline-flex;align-items:center;min-height:44px}
 .research-resource-grid article:focus-within,.research-resource-grid article:hover{box-shadow:var(--course-hover-shadow);border-color:var(--accent-text)}
-@media(max-width:480px){.leo-network-column{grid-template-rows:auto;grid-auto-rows:minmax(100px,auto)}}
 /* Keep the portrait credit readable at phone widths. */
 .research-overview > .research-intro{margin:0 0 18px}
 .research-overview > .research-intro figure{position:relative;width:100%}
@@ -487,7 +457,7 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-sidebar h3{font:inherit;margin:0}
 .research-sidebar nav a{display:flex;align-items:center;min-height:44px;padding:7px 9px;border-radius:5px;overflow-wrap:anywhere;color:var(--accent-text);font-size:1rem}
 .research-sidebar a[aria-current=page]{background:var(--surface-alt,var(--paper));font-weight:700;text-decoration:underline}
-#leo-controls,#leo-alternative{max-width:none}
+#leo-controls{max-width:none}
 @media(max-width:900px){.research-layout{grid-template-columns:minmax(0,1fr);gap:12px}.research-sidebar{position:static;max-height:none}.research-sidebar nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 
 /* .11.02: readable text and compact cards, without shrinking touch targets. */
@@ -515,7 +485,7 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-layout .scientific-postcard .postcard-question> :is(h4,h5,h6){margin:0;padding:0;min-height:0}
 .research-layout .scientific-postcard .postcard-question{align-content:start}
 .research-layout .research-intro figcaption,.research-layout .constellation-note{font-size:1rem}
-.research-layout #leo-selectors button,.research-layout #leo-modes button,.research-layout #leo-mode-graph button{font-size:1rem}
+.research-layout #leo-selectors button{font-size:1rem}
 
 /* Keep narrow navigation compact and the desktop contextual rail proportional. */
 .research-sidebar nav{align-items:stretch}
@@ -547,12 +517,8 @@ main .catalog-group>h2{color:var(--heading-major)}
 /* .12.02 — Integrated visualization with a bounded contextual rail.
    The original complete results and keyboard selectors remain available below. */
 .research-layout .research-question{font-size:clamp(1.25rem,2.2vw,1.65rem);margin:10px auto 6px;max-width:37em}
-.research-layout #leo-modes:not([hidden]){margin:8px auto 12px}
-.research-layout #leo-modes button{background:var(--course-surface);border-color:var(--control-border)}
-.research-layout #leo-modes button[aria-pressed=true]{border-color:var(--heading-major);box-shadow:inset 0 -3px var(--heading-major)}
 .leo-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 .research-overview .leo-workspace #leo-visualization{width:100%;margin:0 auto}
-.research-layout .leo-workspace #leo-alternative{width:100%;margin:0}
 #leo-glance{display:none}
 @container (min-width:950px){
  .leo-workspace:has(#leo-glance:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,260px)}
@@ -568,19 +534,6 @@ main .catalog-group>h2{color:var(--heading-major)}
 #leo-star-hint{margin:0 0 5px}
 #leo-selectors button{background:var(--course-surface)}
 #leo-selectors button[aria-pressed=true]{box-shadow:inset 3px 0 var(--heading-minor)}
-#leo-mode-graph.leo-network{grid-template-columns:minmax(0,1fr) minmax(26px,.25fr) minmax(0,1fr);gap:0}
-.leo-network-column{grid-auto-rows:minmax(52px,auto);gap:6px}
-.leo-network-slot{min-height:52px}
-#leo-mode-graph .leo-network-lines{overflow:visible}
-#leo-active-lanes:not([hidden]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:1rem}
-#leo-active-lanes input{width:22px;height:22px;flex:none}
-.leo-time-years{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));grid-auto-flow:row}
-.leo-time-lane{gap:8px;padding:5px 0}
-@media(max-width:480px){
- .leo-network-column{grid-auto-rows:minmax(60px,auto)}
- .leo-network-slot{min-height:60px}
- .leo-time-years{grid-template-columns:1fr}
-}
 
 /* .12.03 — Stable catalog card widths and two-column scholarly exhibits. */
 .research-layout .project-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:stretch}
@@ -697,3 +650,36 @@ nav.study-index{display:block}
 .research-opportunity-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
 .research-opportunity-actions a,.research-opportunity-actions button{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal;text-align:left}
 #research-constellation{margin-block:28px 36px}#research-resources{margin-top:28px}
+
+/* Research explorer: closed at first, one topic at a time, and every title is a link to its study. */
+#research-explorer{margin-top:16px;border:1px solid var(--control-border);border-radius:12px;padding:0 14px;overflow-wrap:anywhere}
+#research-explorer[open]{padding-bottom:14px}
+#research-explorer>summary{display:list-item;min-height:44px;padding:10px 0;font-weight:700;color:var(--heading-major);cursor:pointer}
+#research-explorer>summary:focus-visible,#research-explorer a:focus-visible{outline:3px solid var(--heading-minor);outline-offset:2px}
+#research-explorer>p{margin:0 0 10px}
+#explorer-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:12px}
+#explorer-controls label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:1rem;min-width:0;max-width:100%}
+#leo-instruction{margin-bottom:12px}
+#explorer-controls :is(select,button){min-height:44px;max-width:100%;padding:8px 10px;font-size:1rem;border:1px solid var(--control-border);border-radius:8px;background:var(--course-surface);color:var(--ink)}
+#explorer-views button{font-weight:600}
+#explorer-views{display:flex;flex-wrap:wrap;gap:8px;flex:1 0 100%}
+#explorer-views button[aria-pressed=true]{border-color:var(--heading-major);box-shadow:inset 0 -3px var(--heading-major)}
+#explorer-status{margin:0;flex:1 0 100%;font-size:1rem;color:var(--muted)}
+.explorer-lane{border-top:1px solid var(--line);padding:6px 0}
+.explorer-lane h3,#explorer-connected h3{margin:0;font-size:1.125rem}
+#research-explorer ul{list-style:none;margin:0;padding:0}
+.explorer-years>li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 8px}
+.explorer-years strong{padding-top:10px;line-height:24px;font-size:1rem}
+.explorer-lane a{display:inline-block;min-height:44px;padding:10px 0;line-height:24px;font-size:1rem;color:var(--accent-text);text-decoration:underline}
+.explorer-lane h3 a{font-size:inherit;color:inherit}
+.explorer-lane[hidden],.explorer-years>li[hidden]{display:none}
+#explorer-connected:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(26px,.25fr) minmax(0,1fr)}
+#explorer-connected>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+#explorer-connected ul{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}
+#explorer-connected a{display:flex;align-items:center;min-height:44px;padding:6px 10px;font-size:1rem;line-height:1.35;font-weight:600;color:var(--ink);background:var(--course-surface);border:1px solid var(--control-border);border-radius:8px;text-decoration:none}
+#explorer-connected a:is(:hover,.is-related){box-shadow:inset 0 0 0 2px var(--heading-minor)}
+#explorer-connected svg{display:block;width:100%;height:100%;min-height:0;overflow:visible;pointer-events:none}
+#explorer-connected line{stroke:var(--muted);stroke-width:2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+#explorer-connected line.is-related{stroke:var(--heading-minor);stroke-width:3;stroke-dasharray:none}
+@media(max-width:480px){.explorer-years>li{grid-template-columns:3em minmax(0,1fr)}#explorer-connected a{padding:6px}}
+@media(forced-colors:active){#explorer-connected line{stroke:CanvasText}#explorer-connected line.is-related{stroke:Highlight}}

@@ -505,7 +505,7 @@ Still required: a hosted run of this version and author visual review.
 - Homepage screenshots at 1440px light and 390px light match .16 pixel for pixel above the footer.
 - Screenshots reviewed: Exomoons at 1440px light and 390px dark, Circumstellar planets at 1440px dark, and Solar System dynamics, which has no studies, at 390px light.
 - Not verified: playback, content and captions of the Patel et al. interview, because this environment cannot open YouTube; author review of the video description; and the hosted run.
-- Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .21 script review.
+- Known limitation: the optional `tests/http_browser.py --offline` mode, which is not one of the nine suites, fails on its first figure link check. It already failed this way in .16, where published figures were added: the mode embeds images but not the links to them. Real HTTP covers the same checks. Repair or retire the mode in the .22 script review.
 
 ## v0.3.03.18 — Curated stories
 
@@ -544,3 +544,19 @@ Still required: a hosted run of this version and author visual review.
 - The stored entries of all seventeen papers match the output of the formatter code that SciX publishes, apart from line breaks, one apostrophe form and the ADS note.
 - The .19 deployment succeeded (run 80) and the site showed v0.3.03.19.
 - Not verified: the hosted run; the first saved `data/scix-citations.json` and its commit to `main`, which also needs `main` to accept a push from GitHub Actions; whether YouTube recognizes a Premium member in the embedded player, which depends on the reader's browser; and author review of the seven stories.
+
+**Update, December 24, 2026.** The corrected .20 (commit be3c049) was deployed. `data/scix-citations.json` followed in commit 6904a72 with all seventeen papers. It passes the structure checks, and arXiv numbers and identifiers match the reviewed records. Three entries had errors, corrected in .21.
+
+## v0.3.03.21 — Simpler Heart of the Lion
+
+- Baseline: commit 6904a72 on `main`, which equals the corrected .20 plus the saved SciX file.
+- Preflight passed with 159 Python tests and three optional skips, with the real SciX file in place and without it.
+- All nine browser suites passed locally on Chromium 143.0.7499.4 with four workers. `tests/postcard_browser.py` and `tests/scale_browser.py` passed too, and so did the HTTP suite at all four sizes on a private copy set entirely in DejaVu Sans, the hosted runner's font. One wide-font run at 1440px first failed because the resting mouse pointer highlighted an item during the keyboard check. The check now moves the pointer away; the HTTP suite then passed again at all four sizes, and at 1440px in DejaVu Sans.
+- **Same studies either way.** At 1440, 768, 390 and 320px in both themes, the suite compares the study addresses offered by "Research through time" and "Connected research" with the publication records, for one topic, another topic, one year and everything. It also checks that every line joins its paper and topic, that an empty choice says so, the 44px targets, contrast, and that nothing scrolls sideways.
+- **From the explorer to a study and back.** At each size the keyboard opens a study from both views, the study receives focus, and Back restores the open explorer with its view, topic and year. Without JavaScript the list is complete, no unusable control appears, and links reach the studies.
+- The constellation and explorer also work when D3 does not load.
+- With private lists of 50, 100 and 200 studies, both views passed on one topic and on all topics at 1440 and 390px.
+- **Height.** At 1440px the opened explorer is about 690px tall on Circumstellar planets, the topic with the most papers. With all topics it is about 1600px. In .20 the two views made the section 2170 to 2400px tall.
+- **Citations.** After the corrections, the author list, month, volume and number of all seventeen published entries match the reviewed records.
+- Screenshots reviewed: the closed section and both views at 1440px light and 390px dark, in both fonts. In DejaVu Sans the topic menu was wider than a 320px screen; this was fixed before the final runs.
+- Not verified: the hosted run, and the author's opinion of the explorer.

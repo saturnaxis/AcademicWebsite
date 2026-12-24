@@ -55,3 +55,6 @@ v0.3.02.06: shared-paper edges are visible only for the selected endpoint; Regul
 ## v0.3.02.10
 
 v0.3.02.10: labeled native HTML publication and topic controls, SVG membership edges, thematic year lanes, shared canonical details and filter-stable slots. Both renderers share the same controls.
+
+## v0.3.03.21 — constellation and explorer
+The network and evolution modes of .05 and .10 left the constellation. `research_explorer` in `scripts/build.py` writes them as one closed `<details>` with a list by topic and year, and the second part of `js/leo.js` adds the menus and the connected view from that list. The constellation keeps its fixed anchors, topic buttons, summary panel, topic cards and local D3 with the native fallback. The embedded graph data now holds only what the constellation shows. See DESIGN_PRINCIPLES.md for the rules.

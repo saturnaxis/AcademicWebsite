@@ -1,7 +1,7 @@
 import unittest
 from copy import deepcopy
 from scripts import build
-from scripts.publication_merge import merge_fixture, research_projection
+from scripts.publication_merge import merge_fixture, research_projection, scholarly_links
 from scripts.scix_sync import SyncError
 
 class ResearchProjectionTests(unittest.TestCase):
@@ -30,7 +30,8 @@ class ResearchProjectionTests(unittest.TestCase):
     def test_stable_ids_and_links(self):
         candidate=merge_fixture(self.local,{'synthetic':True,'publications':[{'bibcode':'2026ApJ..1234.0456Q','doi':[self.local[0]['links']['publication']],'title':'Fixture','authors':['Fixture']}]})
         graph=build.leo_graph(self.projects,fixture_candidate=candidate)
-        node=next(p for p in graph['papers'] if p['id']==self.local[0]['id'])
-        self.assertEqual(node['result'],self.local[0]['result'])
-        self.assertIn('scix',node['links'])
+        self.assertEqual(graph['papers'],self.base['papers'])
+        record=next(p for p in research_projection(self.local,fixture_candidate=candidate)['associated'] if p['id']==self.local[0]['id'])
+        self.assertEqual(record['result'],self.local[0]['result'])
+        self.assertIn('scix',scholarly_links(record))
         self.assertEqual(graph['shared'],self.base['shared'])

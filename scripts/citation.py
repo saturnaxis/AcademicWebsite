@@ -25,6 +25,7 @@ JOURNALS = {
 }
 MONTHS = ('jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec')
 FIELDS = {'volume','number','page','month'}
+CORRECTABLE = ('author', 'month', 'number')  # In the order SciX prints them.
 ARXIV = re.compile(r'\d{4}\.\d{4,5}')
 LATEX = {'á': r"{\'a}", 'ñ': r'{\~n}', 'α': r'{\ensuremath{\alpha}}', '’': "'", '–': '--',
          '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_'}
@@ -36,8 +37,10 @@ def latex(value):
     return text
 
 def validate_citation(citation, record):
-    """Journal volume, issue, first page or article number, and issue month."""
-    if not isinstance(citation, dict) or set(citation) != FIELDS: raise ValueError('Invalid citation fields')
+    """Journal volume, issue, first page or article number, and issue month. "corrects" names fields SciX has wrong."""
+    if not isinstance(citation, dict) or set(citation)-{'corrects'} != FIELDS: raise ValueError('Invalid citation fields')
+    corrects = citation.get('corrects', ['author'])
+    if not isinstance(corrects, list) or not corrects or corrects != [f for f in CORRECTABLE if f in corrects]: raise ValueError('Invalid citation corrections')
     if record['type'] not in JOURNALS: raise ValueError(f'No citation format for {record["type"]!r}')
     if any(type(citation[k]) is not int or citation[k] < 1 for k in ('volume','number')): raise ValueError('Invalid citation volume or number')
     if citation['month'] not in MONTHS: raise ValueError('Invalid citation month')
@@ -114,6 +117,30 @@ def read_snapshot(path):
     for identifier, entry in saved['entries'].items(): check_entry(identifier, entry)
     return saved
 
+def bibtex_field(text, name):
+    """Where one field starts and ends, without its comma."""
+    return re.search(rf'^ *{name} = .*?(?=,\n *\w+ = |\n\}})', text, re.S | re.M)
+
+def corrected(entry, record):
+    """The SciX entry with the reviewed value in each field that SciX has wrong. The saved file keeps SciX's wording."""
+    corrects = record.get('citation', {}).get('corrects')
+    if not corrects: return entry
+    text, reviewed = entry['bibtex'], bibtex(record)
+    for name in corrects:
+        line, found = bibtex_field(reviewed, name)[0], bibtex_field(text, name)
+        if found: text = text[:found.start()]+line+text[found.end():]
+        else:  # SciX left the field out, so it follows the volume.
+            end = bibtex_field(text, 'volume').end()
+            text = text[:end]+',\n'+line+text[end:]
+    return entry | {'bibtex': text, 'aastex': aastex(record)}
+
+def differences(entry, record):
+    """Fields where the published entry still disagrees with the reviewed record."""
+    if 'citation' not in record: return []
+    published, reviewed = corrected(entry, record)['bibtex'], bibtex(record)
+    value = lambda text, name: ' '.join(found[0].split()) if (found := bibtex_field(text, name)) else None
+    return [name for name in ('author', 'month', 'volume', 'number') if value(published, name) != value(reviewed, name)]
+
 @lru_cache(maxsize=1)
 def _saved_entries(path):
     return read_snapshot(path)['entries'] if path.exists() else {}
@@ -123,4 +150,4 @@ def citation_details(record):
     details = dict(arxiv=record.get('arxiv'), bibcode=None, bibtex=None, aastex=None)
     if 'citation' in record: details.update(bibcode=bibcode(record), bibtex=bibtex(record), aastex=aastex(record))
     entry = _saved_entries(SNAPSHOT).get(doi(record).lower())
-    return details | {k: v for k, v in entry.items() if v} if entry else details
+    return details | {k: v for k, v in corrected(entry, record).items() if v} if entry else details

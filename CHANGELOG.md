@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.03.21 — Simpler Heart of the Lion (in development)
+- Keep the Leo constellation at the center of its section, and move "Research through time" and "Connected research" into an optional explorer below it.
+- Open the explorer on one research topic, so it stays short as papers are added. Topic and year menus widen the view.
+- Link every title in the explorer straight to its study. Back returns to the same view.
+- List every paper by topic and year when JavaScript is off.
+- Correct three citations from SciX: Marie Ygouf's name in Beichman et al. (2025), S. Pete Worden's name in Wagner et al. (2025), and the issue number and month of Kipping et al. (2022).
+
 ## v0.3.03.20 — More studies and long lists (in development)
 - Add stories for the seven remaining papers on the original research page, for seventeen studies in all.
 - Search titles and authors, and filter by video, on Circumstellar planets and Exomoons and tides.

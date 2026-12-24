@@ -50,7 +50,8 @@ class CitationTests(unittest.TestCase):
     def test_validation(self):
         record = RECORDS['wagner-2025-astrometry']
         validate_citation(record['citation'], record)
-        for key, value in (('volume', '991'), ('volume', True), ('number', 0), ('month', 'October'), ('page', '44'), ('page', 44), ('extra', 1)):
+        for key, value in (('volume', '991'), ('volume', True), ('number', 0), ('month', 'October'), ('page', '44'), ('page', 44), ('extra', 1),
+                           ('corrects', []), ('corrects', ['title']), ('corrects', ['number', 'month']), ('corrects', 'author')):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 validate_citation(dict(record['citation'], **{key: value}), record)
         with self.assertRaises(ValueError): validate_citation(None, record)

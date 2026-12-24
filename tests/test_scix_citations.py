@@ -13,7 +13,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from scripts import scix_citations as sc
-from scripts.citation import aastex, bibcode, bibtex, check_entry, citation_details, doi, read_snapshot
+from scripts.citation import SNAPSHOT, aastex, bibcode, bibtex, bibtex_field, check_entry, citation_details, corrected, differences, doi, read_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = 'private-test-marker-0123456789'
@@ -55,6 +55,8 @@ class StandIn:
         threading.Thread(target=self.server.serve_forever, args=(.01,), daemon=True).start(); return self
     def __exit__(self, *args):
         self.server.shutdown(); self.server.server_close()
+
+SAVED = SNAPSHOT  # The file on main; setUp hides it from the other tests.
 
 class SciXCitationTests(unittest.TestCase):
     def setUp(self):
@@ -196,6 +198,37 @@ class SciXCitationTests(unittest.TestCase):
             self.assertEqual(citation_details(RECORDS[0])['bibtex'], bibtex(RECORDS[0]))
         self.assertNotIn('adsnote', postcard(record)); self.assertIn('>Cite</a>', postcard(record))
         html = postcard(new); self.assertNotIn('>Cite</a>', html); self.assertNotIn('>arXiv</a>', html); self.assertIn('>Journal</a>', html)
+
+    def test_reviewed_values_replace_known_scix_errors(self):
+        """SciX had these errors on December 24, 2026; the citation popup never shows them."""
+        one = lambda text, name: ' '.join(bibtex_field(text, name)[0].split())
+        records = {r['id']: r for r in RECORDS}
+        kipping, beichman, wagner = (records[i] for i in ('kipping-2022-exomoon-survey', 'beichman-2025-worlds-next-door', 'wagner-2025-astrometry'))
+        def scix(record, *changes):
+            text = bibtex(record)
+            for old, new in changes: self.assertIn(old, text); text = text.replace(old, new)
+            note = ',\n      adsnote = {Provided by SciX}\n}'
+            return {'arxiv': record['arxiv'], 'bibcode': bibcode(record), 'bibtex': text[:-2]+note, 'aastex': 'old'}
+        cases = ((kipping, scix(kipping, ('month = mar', 'month = jan'), (',\n       number = {3}', '')), ('month = mar', 'number = {3}'), ('month', 'number')),
+                 (beichman, scix(beichman, ('{Ygouf}, Marie', '{Marie Ygouf}')), ('{Ygouf}, Marie and {Zilinskas}, Mantas}',), ('author',)),
+                 (wagner, scix(wagner, ('{Worden}, S. Pete', '{Pete Worden}, S.')), ('{Worden}, S. Pete and',), ('author',)))
+        for record, entry, expected, fields in cases:
+            with self.subTest(record['id']):
+                fixed = corrected(entry, record)
+                for value in expected: self.assertIn(value, ' '.join(fixed['bibtex'].split()))
+                self.assertIn('adsnote', fixed['bibtex']); self.assertEqual(fixed['bibtex'].count('{'), fixed['bibtex'].count('}'))
+                self.assertEqual(fixed['aastex'], aastex(record)); self.assertEqual(differences(entry, record), [])
+                self.assertEqual(corrected(fixed, record), fixed)  # A correction at SciX changes nothing here.
+                unlisted = copy.deepcopy(record); del unlisted['citation']['corrects']
+                self.assertEqual(corrected(entry, unlisted), entry); self.assertEqual(tuple(differences(entry, unlisted)), fields)
+        if SAVED.exists():
+            for record in RECORDS:
+                if (entry := read_snapshot(SAVED)['entries'].get(doi(record))): check_entry(doi(record), corrected(entry, record))
+
+    def test_a_new_difference_is_named_in_the_run_summary(self):
+        with StandIn() as server:
+            server.exports['bibtex'] = server.exports['bibtex'].replace('month = jan', 'month = feb', 1); self.run_step(server)
+        self.assertEqual(self.printed.count('SciX differs from the reviewed month'), 2)  # The warning and the summary.
 
     def test_workflow_boundary(self):
         workflows = {p.name: p.read_text() for p in (ROOT/'.github/workflows').glob('*.yml')}

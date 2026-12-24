@@ -31,7 +31,7 @@ GRID_SELECTOR = '.research-landing #research-themes .research-grid'
 TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
                     '.postcard-links a', '.research-sidebar nav a',
                     '.research-landing #research-themes h3 a',
-                    '.study-index a', '.related-themes a', '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
+                    '.study-index a', '.related-themes a', '#research-explorer>summary', '.explorer-lane a', '#explorer-connected a', '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
                     '.research-opportunity-actions button')
 
 SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')

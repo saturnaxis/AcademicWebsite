@@ -109,6 +109,15 @@ Run selected independent browser suites with two isolated processes sharing the 
 ## Research constellation
 Use right-facing Leo and Regulus as the stable astronomical framework for the evolving research network. Verify coordinates and distinguish astronomical, conceptual and publication-derived relationships. Derive graph data from canonical records, disclose incomplete coverage, prefer local pinned D3 with native JS/SVG fallback and static accessible links. Preserve both themes, reduced motion, privacy and keyboard/touch access. See RESEARCH_CONSTELLATION.md.
 
+### Heart of the Lion and the research explorer (v0.3.03.21)
+The section shows the constellation, its topic buttons and the selected topic. It no longer switches views. "Research through time" and "Connected research" live in one optional explorer below it, titled "Explore papers by topic and year". This supersedes the three-mode control, the in-place paper details and the "Only show topics with papers" choice.
+
+- The explorer is closed when the page loads and opens on one topic: the first, or the one last selected in Leo. "All topics" and a year menu widen or narrow it. Topics without a match are left out, and an empty result says so.
+- Every paper title is an ordinary link to its study, and every topic name to its theme page. Nothing needs a second click. Pointing at or focusing an item in "Connected research" highlights its lines.
+- "Research through time" comes first because it suits phones and needs no drawing. The build writes it as a complete list, so it works without JavaScript, and "Connected research" is drawn from that list. Both views therefore always offer the same studies.
+- Back from a study returns to the open explorer with the same view, topic and year.
+- Targets, contrast and focus follow the shared rules. The lines are decorative for assistive technology; the list carries the same relations in words.
+
 
 Public interactive language explains the research and how to explore it, not implementation details. Scope disclosures remain plain and accurate.
 
@@ -166,7 +175,7 @@ The owner asked on December 23, 2026 to keep postcards compact. This supersedes 
 
 **Action bar.** The owner asked on December 23, 2026 for one dedicated bar at the bottom of each postcard. It replaces "Read paper" and applies to the full, homepage and contextual cards. It runs edge to edge, closes the card, and shows only available actions in this order: arXiv, Journal, Main figure, YouTube or Simulation, GitHub, Audio overview, Cite, then "View" on cards that do not show the full study. The owner chose the short labels "YouTube", "GitHub" and "View" so that the bar stays on one line: that is required from tablets up, also in a wide system font such as DejaVu Sans, while phones may wrap. Cards therefore stand one per row wherever two would break the bar: below 1200px on the homepage, and always in the Leo topic list. arXiv and Journal open in a new tab, because a journal version may need a subscription. The owner asked on December 23, 2026 for consistent buttons that do not look like links, and found "Study page" superfluous (v0.3.03.20): every action has the same solid fill, edge, shape and type without an underline, with visible hover, pressed and focus states, and "Study page" is gone. Resource cards beside the postcards use the same button. The order lives in `tests/design_contract.py`.
 
-**Citation popup.** "Cite" shows a BibTeX and an AASTeX entry in the ADS default formats, each with its own copy button and a spoken confirmation. If the browser refuses to copy, the entry is selected for the reader. The site uses the entries saved from SciX once a month, and entries built from the reviewed record are the backup (see PUBLICATION_SYNC.md). The reader's browser never contacts SciX. Without JavaScript the button opens the paper's SciX record.
+**Citation popup.** "Cite" shows a BibTeX and an AASTeX entry in the ADS default formats, each with its own copy button and a spoken confirmation. If the browser refuses to copy, the entry is selected for the reader. The site uses the entries saved from SciX once a month, with reviewed corrections where SciX has an error, and entries built from the reviewed record are the backup (see PUBLICATION_SYNC.md). The reader's browser never contacts SciX. Without JavaScript the button opens the paper's SciX record.
 
 **Figure popup.** The image fits the window on large screens and is never narrower than 720px, so phones scroll it sideways instead of shrinking its axes. Caption, credit, license, source and a link to the image file stay with it.
 

@@ -111,9 +111,14 @@ def sorted_as_shown(page, records):
 def check_constellation(page, records):
     page.goto(BASE+'research/', wait_until='load')
     loaded = page.evaluate('performance.getEntriesByType("navigation")[0].loadEventEnd')
-    for mode in ('constellation', 'network', 'evolution'):
-        page.locator(f'[data-mode="{mode}"]').click(); expect(page.locator(f'[data-mode="{mode}"]')).to_have_attribute('aria-pressed', 'true')
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (mode, 'overflow')
+    explorer = page.locator('#research-explorer'); explorer.locator('summary').click()
+    topic, status = page.get_by_role('combobox', name='Research topic', exact=True), page.locator('#explorer-status')
+    moons = sum('exomoons' in r['themes'] for r in records)
+    for name in ('Research through time', 'Connected research'):
+        for choice, count in (('exomoons', moons), ('all', len(records))):
+            page.get_by_role('button', name=name, exact=True).click(); topic.select_option(choice)
+            expect(status).to_have_text(f'Showing {count} of {len(records)} selected papers.')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, choice, 'overflow')
     return loaded
 
 def main(sizes):

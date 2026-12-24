@@ -145,3 +145,11 @@ The seven remaining papers from the original research page are public: Satyal et
 During this release the owner limited SciX to paper lists, metadata and citation information; asked for one reading and then monthly updates in a JSON file; moved YouTube videos to youtube.com; and asked for uniform buttons without "Study page".
 
 **Next: v0.3.03.21, Simplify Heart of the Lion.** Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies, and verify the same navigation without the graph. Long lists make the two views tall, so the explorer needs a compact default.
+
+.20 was deployed on December 23, 2026 (commit be3c049), and SciX's answers for all seventeen papers were saved to `main` in commit 6904a72.
+
+## v0.3.03.21 — Simpler Heart of the Lion
+
+The constellation is the only view in its section. "Research through time" and "Connected research" moved to an optional explorer that opens on one topic and links straight to each study. The same list works without the drawing and without JavaScript. Three citation errors in SciX are corrected on the site; see PUBLICATION_SYNC.md.
+
+**Next: v0.3.03.22, review the complete reader experience.** Meet the acceptance checks in ROADMAP.md, collect the author's review of the stories, and propose consolidation of v0.3.03. Include a script review: `tests/http_browser.py --offline` and six older focused scripts (`research_acceptance`, `research_credit`, `research_layout`, `research_projects`, `research_routes` and `research_visual`, each `_browser.py`) are in no gate, and the scripts already failed or could not start before .21. Repair or retire them.

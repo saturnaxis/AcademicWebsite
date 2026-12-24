@@ -1,6 +1,6 @@
-import json, unittest
+import json, re, unittest
 from scripts import build
-from scripts.publication_merge import scix_url, scholarly_links
+from scripts.content import study_href
 
 class LeoTests(unittest.TestCase):
     def test_anchors_and_navigation(self):
@@ -62,22 +62,26 @@ class LeoTests(unittest.TestCase):
         self.assertEqual({p['id'] for p in graph['details']['circumstellar-planets']['related']},{'circumbinary-planets','exomoons','habitability-climate','multiplanet-dynamics'})
         self.assertIn('id="leo-topic-content" hidden',build.render('research'))
 
-    def test_optional_modes(self):
-        projects=build.load()[0]
+    def test_research_explorer(self):
+        """One closed disclosure lists every paper under each of its topics, before any script runs."""
+        projects=build.load()[0]; content=build.load_content(projects); papers=content['publications']
         graph=build.leo_graph(projects)
-        papers=build.load_content(projects)['publications']
-        self.assertEqual(graph['years'],sorted({p['year'] for p in papers}))
-        self.assertEqual(len(graph['papers']),len(papers))
+        self.assertEqual([p['id'] for p in graph['papers']],[p['id'] for p in sorted(papers,key=lambda p:(p['year'],p['id']))])
         for p in papers:
             node=next(n for n in graph['papers'] if n['id']==p['id'])
-            self.assertEqual(node['themes'],sorted(set(p['themes']) & set(graph['counts'])))
-            self.assertEqual(node['year'],p['year'])
-            self.assertEqual(node['authors'],p['authors'])
-            self.assertEqual(node['summary'],p['summary']['about'])
-            self.assertEqual(node['result'],p['result'])
-            self.assertEqual(node['links'],scholarly_links(p))
-            self.assertEqual(node['href'],scix_url(p.get('bibcode')))
-        html=build.render('research')
-        self.assertIn('id="leo-modes" hidden',html)
-        self.assertIn('id="leo-alternative" hidden',html)
-        self.assertIn('data-mode="constellation" aria-pressed="true"',html)
+            self.assertEqual(node,{'id':p['id'],'title':p['title'],'label':build.short_title(p),'year':p['year'],'themes':sorted(set(p['themes']) & set(graph['counts']))})
+            self.assertTrue(p['title'].startswith(node['label']))
+        html=build.render('research'); self.assertEqual(html.count('<details id="research-explorer"><summary>'),1); self.assertNotIn('@@RESEARCH_EXPLORER@@',html)
+        explorer=html[html.index('<details id="research-explorer">'):]; explorer=explorer[:explorer.index('</details>')]
+        self.assertLess(html.index('id="leo-visualization"'),html.index('id="research-explorer"')); self.assertLess(html.index('id="research-explorer"'),html.index('id="research-resources"'))
+        self.assertIn('id="explorer-controls" hidden',explorer); self.assertIn('id="explorer-connected" hidden',explorer)
+        self.assertEqual(explorer.count(' selected>'),1)  # One topic, so the opened list stays short.
+        lanes=explorer.split('<section class="explorer-lane" data-topic="')[1:]; leaves=[r for r in content['research'] if 'children' not in r]
+        self.assertEqual([lane.split('"')[0] for lane in lanes],[r['id'] for r in leaves])
+        for lane,topic in zip(lanes,leaves):
+            self.assertIn(f'<h3><a href="{topic["id"]}/">',lane)
+            expected=sorted((p for p in papers if topic['id'] in p['themes']),key=lambda p:(p['year'],p['id']))
+            self.assertEqual(re.findall(r'data-paper="([^"]+)"',lane),[p['id'] for p in expected])
+            self.assertEqual(re.findall(r'data-year="(\d+)"',lane),[str(y) for y in sorted({p['year'] for p in expected})])
+            for p in expected: self.assertIn(f'<a href="{study_href(content,p,"../")}" data-paper="{p["id"]}">',lane)
+        for retired in ('data-mode=','leo-alternative','leo-mode-graph'): self.assertNotIn(retired,html)

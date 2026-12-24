@@ -92,6 +92,8 @@ class Quiet(SimpleHTTPRequestHandler):
         except (ConnectionResetError,BrokenPipeError):
             if not self.path.endswith('.mp4'): raise
 
+RESEARCH_FIRST=next(iter(RESEARCH))
+
 def verify_leo_selection(controls, ident, data):
     button=controls.locator(f'[data-leo-select="{ident}"]')
     expect(button).to_have_attribute('aria-pressed','true')
@@ -121,22 +123,83 @@ def verify_leo_transitions(controls, data):
         assert geometry()==baseline, ('selection shifted selector geometry',ident)
 
 
-def verify_network_geometry(page, papers):
-    expect(page.locator('#leo-mode-graph .leo-mode-edge')).to_have_count(sum(len(p['themes']) for p in papers))
+def verify_connections(page, papers):
+    """Every line joins the edges of its paper and its topic."""
+    expect(page.locator('#explorer-connected line')).to_have_count(sum(len(leaf_topics(p)) for p in papers))
     # Wait on actual endpoint geometry rather than sleeping or forcing an action.
     page.wait_for_function('''() => {
-            const graph=document.querySelector('#leo-mode-graph');
-            const edges=[...graph.querySelectorAll('.leo-mode-edge')];
-            return edges.length>0 && edges.every(e=>{
+            const view=document.querySelector('#explorer-connected');
+            const lines=[...view.querySelectorAll('line')];
+            return lines.length>0 && lines.every(e=>{
                 const m=e.getScreenCTM();
-                const a=graph.querySelector('button[data-paper="'+e.dataset.paper+'"]').getBoundingClientRect();
-                const b=graph.querySelector('button[data-topic="'+e.dataset.topic+'"]').getBoundingClientRect();
+                const a=view.querySelector('a[data-paper="'+e.dataset.paper+'"]').getBoundingClientRect();
+                const b=view.querySelector('a[data-topic="'+e.dataset.topic+'"]').getBoundingClientRect();
                 const p1=new DOMPoint(+e.getAttribute('x1'),+e.getAttribute('y1')).matrixTransform(m);
                 const p2=new DOMPoint(+e.getAttribute('x2'),+e.getAttribute('y2')).matrixTransform(m);
                 return Math.hypot(p1.x-a.right,p1.y-a.top-a.height/2)<=4 &&
                        Math.hypot(p2.x-b.left,p2.y-b.top-b.height/2)<=4;
             });
         }''')
+
+
+def leaf_topics(paper):
+    """The six topics with a page; an umbrella theme has none."""
+    return [t for t in paper['themes'] if t in RESEARCH]
+
+
+def expected_links(papers, topic='all', year='all'):
+    """Study addresses the explorer offers, from the canonical records."""
+    return {f'../research/{leaf_topics(p)[0]}/#paper-{p["id"]}' for p in papers
+            if topic in ('all',*p['themes']) and year in ('all',str(p['year']))}
+
+
+def explorer_links(scope):
+    return scope.locator('a[data-paper]:visible').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
+
+
+def verify_explorer(page, width, data):
+    """Optional, short at first, and the same studies with and without the lines."""
+    explorer=page.locator('#research-explorer'); summary=explorer.locator('summary')
+    topic=page.get_by_role('combobox',name='Research topic',exact=True); year=page.get_by_role('combobox',name='Publication year',exact=True); status=page.locator('#explorer-status')
+    time,connected=(page.get_by_role('button',name=n,exact=True) for n in ('Research through time','Connected research'))
+    listed,drawn=page.locator('#explorer-time'),page.locator('#explorer-connected')
+    if explorer.get_attribute('open') is not None: summary.click()  # The offline run reuses this document across themes.
+    expect(status).not_to_be_visible(); expect(listed).not_to_be_visible()
+    verify_target(page,summary,width,'explorer summary')
+    summary.focus(); page.keyboard.press('Enter'); expect(explorer).to_have_attribute('open','')
+    for control in (time,connected,topic,year): verify_target(page,control,width,'explorer control')
+    time.click(); year.select_option('all')
+    # Choosing a star or topic in Leo carries over; the default is one topic, not the full list.
+    star=next(s for s in data['stars'] if s['theme']=='exomoons')
+    page.locator(f'[data-leo-select="{star["id"]}"]').click(); expect(topic).to_have_value('exomoons')
+    page.locator('[data-leo-select="regulus"]').click(); expect(topic).to_have_value('exomoons')
+    total=len(PAPERS); first=str(min(p['year'] for p in PAPERS))
+    for chosen,when in ((RESEARCH_FIRST,'all'),('exomoons','all'),('all',first),('all','all')):
+        topic.select_option(chosen); year.select_option(when)
+        links=expected_links(PAPERS,chosen,when); shown=[p for p in PAPERS if (chosen=='all' or chosen in p['themes']) and when in ('all',str(p['year']))]
+        expect(status).to_have_text(f'Showing {len(links)} of {total} selected papers.')
+        time.click(); expect(time).to_have_attribute('aria-pressed','true'); expect(drawn).not_to_be_visible()
+        rows=explorer_links(listed); assert set(rows)==links,(chosen,when)
+        topics={t for p in shown for t in leaf_topics(p)}
+        assert set(listed.locator('.explorer-lane:visible').evaluate_all('es=>es.map(e=>e.dataset.topic)'))==({chosen} if chosen!='all' else topics)
+        if when!='all': assert set(listed.locator('.explorer-years strong:visible').all_inner_texts())=={when}
+        connected.click(); expect(connected).to_have_attribute('aria-pressed','true'); expect(listed).not_to_be_visible()
+        lines=explorer_links(drawn); assert len(lines)==len(links) and set(lines)==links,(chosen,when)
+        assert set(drawn.locator('a[data-topic]').evaluate_all('es=>es.map(e=>e.dataset.topic)'))==topics
+        verify_connections(page,shown)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(chosen,when,'overflow')
+    for link in (drawn.locator('a[data-paper]').first,drawn.locator('a[data-topic]').first): verify_target(page,link,width,'connected view link'); verify_readable(link)
+    # Keyboard focus picks out exactly that paper's connections. A resting pointer would add its own.
+    page.mouse.move(1,1)
+    paper=drawn.locator('a[data-paper]').first; paper.focus(); ident=paper.get_attribute('data-paper')
+    assert drawn.locator('line.is-related').evaluate_all('es=>es.map(e=>e.dataset.paper)')==[ident]*len(leaf_topics(next(p for p in PAPERS if p['id']==ident)))
+    summary.focus(); expect(drawn.locator('.is-related')).to_have_count(0)
+    topic.select_option('solar-system-dynamics'); year.select_option(str(max(p['year'] for p in PAPERS)))
+    expect(status).to_have_text('No papers here match this topic and year.'); expect(drawn.locator('a')).to_have_count(0)
+    time.click(); assert explorer_links(listed)==[]
+    topic.select_option('exomoons'); year.select_option('all')
+    link=listed.locator('a[data-paper]:visible').first; verify_target(page,link,width,'timeline link')
+    for text in (link,summary,status): verify_readable(text)
 
 
 def check_page(page,base,name,width,theme,offline=False):
@@ -253,47 +316,7 @@ def check_page(page,base,name,width,theme,offline=False):
             expect(glance.locator('[data-paper-detail]')).to_have_count(0)
         else:
             expect(glance).not_to_be_visible()
-        modes=page.locator('#leo-modes')
-        modes.locator('[data-mode="network"]').click()
-        expect(page.locator('#leo-alternative')).to_be_visible()
-        expect(page.locator('#leo-visualization')).not_to_be_visible()
-        # Offline checks reuse the document across themes; reset the retained filter.
-        page.locator('#leo-year').select_option('all')
-        expect(page.locator('#leo-mode-instruction')).to_contain_text('publication or topic')
-        verify_network_geometry(page,data['papers'])
-        network_paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
-        network_paper.click()
-        expect(page.locator('#leo-publication-details .scientific-postcard')).to_have_count(1)
-        opener=page.locator('#leo-publication-details [data-paper-detail]')
-        verify_open(page,page.locator('#paper-dialog'),opener,'network postcard')
-        page.keyboard.press('Escape'); verify_closed(page,page.locator('#paper-dialog'),opener,'network postcard')
-        page.locator('#leo-year').select_option(str(data['years'][0]))
-        verify_network_geometry(page,[p for p in data['papers'] if p['year']==data['years'][0]])
-        count=sum(p['year']==data['years'][0] for p in data['papers'])
-        expect(page.locator('#leo-mode-status')).to_contain_text(f'{count} of {data["publication_total"]}')
-        modes.locator('[data-mode="evolution"]').click()
-        expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
-        expect(page.locator('#leo-mode-instruction')).to_contain_text('year, topic or publication')
-        lane_filter=page.locator('#leo-populated-only')
-        expect(lane_filter).to_be_visible()
-        expect(lane_filter).not_to_be_checked()
-        verify_target(page,page.locator('#leo-active-lanes'),width,'populated timeline lane filter')
-        lane_filter.check()
-        expect(lane_filter).to_be_checked()
-        expected_topics={t for p in data['papers'] if p['year']==data['years'][0] for t in p['themes']}
-        assert set(page.locator('.leo-time-lane [data-topic]').evaluate_all('es=>es.map(e=>e.dataset.topic)'))==expected_topics
-        expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
-        lane_filter.uncheck()
-        expect(lane_filter).not_to_be_checked()
-        expect(page.locator('.leo-time-lane')).to_have_count(6)
-        expect(page.locator('#leo-mode-graph button[data-paper]:visible')).to_have_count(sum(len(p['themes']) for p in data['papers'] if p['year']==data['years'][0]))
-        paper=page.locator('#leo-mode-graph button[data-paper]:visible').first
-        paper.focus(); paper.press('Enter')
-        expect(paper).to_have_attribute('aria-pressed','true')
-        expect(page.locator('#leo-publication-details .postcard-title')).to_have_text(next(p['title'] for p in data['papers'] if p['id']==paper.get_attribute('data-paper')))
-        page.locator('#leo-clear-selection').click()
-        expect(page.locator('#leo-mode-graph button[aria-pressed=true]')).to_have_count(0)
-        modes.locator('[data-mode="constellation"]').click()
+        verify_explorer(page,width,data)
         expect(page.locator('#leo-visualization')).to_be_visible()
         assert anchors==page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
     if name=='teaching/':
@@ -426,6 +449,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             else:finish_trace(page,label)
             finally:context.close()
             if focused is None: check_study_links(browser,base,width,height)
+            if focused is None: check_explorer_journey(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
         browser.close()
 def check_study_links(browser,base,width,height):
@@ -487,6 +511,41 @@ def check_study_links(browser,base,width,height):
         opener.click(); page.wait_for_url('**/research/*/#paper-'+ident); expect(page.locator('#paper-'+ident)).to_be_in_viewport()
     finally: context.close()
     print('PASS study links',width,flush=True)
+def check_explorer_journey(browser,base,width,height):
+    """From the explorer to a study and back, with the lines, without them and without scripting."""
+    address=base+'research/'
+    def opened(**options):
+        context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',**options)
+        context.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        page=context.new_page(); page.goto(address,wait_until='load'); return page
+    page=opened()
+    try:
+        explorer=page.locator('#research-explorer'); assert explorer.get_attribute('open') is None
+        for name,scope in (('Research through time','#explorer-time'),('Connected research','#explorer-connected')):
+            if explorer.get_attribute('open') is None: explorer.locator('summary').click()
+            page.get_by_role('button',name=name,exact=True).click()
+            page.get_by_role('combobox',name='Research topic',exact=True).select_option('habitability-climate')
+            page.get_by_role('combobox',name='Publication year',exact=True).select_option('2019')
+            link=page.locator(scope+' a[data-paper]:visible'); expect(link).to_have_count(1); target=urljoin(address,link.get_attribute('href'))
+            link.focus(); page.keyboard.press('Enter'); page.wait_for_url(target)
+            study=page.locator('#'+target.split('#')[1]); expect(study).to_be_focused(); expect(study).to_be_in_viewport()
+            page.go_back(wait_until='load'); expect(explorer).to_have_attribute('open','')
+            expect(page.get_by_role('button',name=name,exact=True)).to_have_attribute('aria-pressed','true')
+            expect(page.get_by_role('combobox',name='Research topic',exact=True)).to_have_value('habitability-climate')
+            expect(page.get_by_role('combobox',name='Publication year',exact=True)).to_have_value('2019'); expect(link).to_have_count(1)
+    finally: page.context.close()
+    # Without scripting the same list is complete, and no unusable control appears.
+    page=opened(java_script_enabled=False)
+    try:
+        explorer=page.locator('#research-explorer'); assert explorer.get_attribute('open') is None
+        explorer.locator('summary').click(); expect(explorer.locator('select:visible,button:visible')).to_have_count(0)
+        rows=explorer_links(explorer); assert set(rows)==expected_links(PAPERS) and len(rows)==sum(len(leaf_topics(p)) for p in PAPERS)
+        for topic,record in RESEARCH.items(): expect(explorer.get_by_role('link',name=record['title'],exact=True)).to_have_attribute('href',topic+'/')
+        link=explorer.locator('a[data-paper]').last; target=urljoin(address,link.get_attribute('href')); link.click(); page.wait_for_url(target)
+        expect(page.locator('#'+target.split('#')[1])).to_be_in_viewport()
+    finally: page.context.close()
+    print('PASS explorer journey',width,flush=True)
+
 def check_player_referrer(browser,base,width,height):
     """YouTube rejects players without a referrer (error 153); send the origin, never the page path."""
     from postcard_fixtures import PLAYER, insert, records

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.publication_merge import scholarly_links, scix_url
+from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
@@ -131,9 +131,36 @@ def leo_graph(projects, *, fixture_candidate=None):
             'references':[resource(i) for i in r.get('references',[])],
             'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode'))} for p in papers if p['id'] in memberships[t]],
             'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
-    data['papers']=[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode')),'themes':sorted(set(p['themes']) & themes),'authors':p['authors'],'summary':(p.get('summary') or {}).get('about'),'result':p.get('result'),'links':scholarly_links(p)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
-    data['years']=sorted({p['year'] for p in data['papers']})
+    data['papers']=[{'id':p['id'],'title':p['title'],'label':short_title(p),'year':p['year'],'themes':sorted(set(p['themes']) & themes)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
     return data
+
+def short_title(paper):
+    """The main title without its subtitle."""
+    return paper['title'].split(':')[0].split(' around an Earth-mass')[0]
+
+def research_explorer(projects):
+    """Papers by topic and year as ordinary links. leo.js adds the choices and the connected view to this list."""
+    content=load_content(projects); records={p['id']:p for p in content['publications']}
+    papers=leo_graph(projects)['papers']; topics=[r for r in content['research'] if 'children' not in r]
+    lanes=[]
+    for topic in topics:
+        years={}
+        for p in papers:
+            if topic['id'] in p['themes']: years.setdefault(p['year'],[]).append(p)
+        if not years: continue
+        rows=''.join(f'<li data-year="{y}"><strong>{y}</strong><ul>'+''.join(f'<li><a href="{esc(study_href(content,records[p["id"]],"../"))}" data-paper="{esc(p["id"])}">{esc(p["label"])}</a></li>' for p in group)+'</ul></li>' for y,group in years.items())
+        lanes.append(f'<section class="explorer-lane" data-topic="{esc(topic["id"])}"><h3><a href="{esc(topic["id"])}/">{esc(topic["title"])}</a></h3><ul class="explorer-years">{rows}</ul></section>')
+    option=lambda value,label,chosen=False: f'<option value="{esc(value)}"{" selected" if chosen else ""}>{esc(label)}</option>'
+    # One topic at a time keeps the opened explorer short however many papers are added.
+    choices=option('all','All topics')+''.join(option(t['id'],t['title'],t is topics[0]) for t in topics)
+    years=option('all','All years')+''.join(option(y,y) for y in sorted({p['year'] for p in papers}))
+    views=''.join(f'<button type="button" data-view="{v}" aria-pressed="{str(v=="time").lower()}">{label}</button>' for v,label in (('time','Research through time'),('connected','Connected research')))
+    return ('<details id="research-explorer"><summary>Explore papers by topic and year</summary>'
+        '<p>Follow my papers through time or see which topics they share. Each title opens its study.</p>'
+        f'<div id="explorer-controls" hidden><div id="explorer-views" role="group" aria-label="Research explorer view">{views}</div>'
+        f'<label>Research topic <select id="explorer-topic">{choices}</select></label><label>Publication year <select id="explorer-year">{years}</select></label>'
+        '<p id="explorer-status" role="status"></p></div>'
+        f'<div id="explorer-connected" hidden></div><div id="explorer-time">{"".join(lanes)}</div></details>')
 
 def leo_preview():
     data=json.loads(read('data/leo-anchors.json'))
@@ -215,7 +242,7 @@ def render(page='home'):
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
-        intro=section('research').replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))) if page=='research' else ''
+        intro=section('research').replace('@@LEO_PREVIEW@@',leo_preview()).replace('@@LEO_DATA@@',safe_json(leo_graph(projects))).replace('@@RESEARCH_EXPLORER@@',research_explorer(projects)) if page=='research' else ''
         if page=='teaching': intro='' 
         catalog=section('catalog');start=catalog.index('<div class="filters"');end=catalog.index('</div>',start)+6;catalog=catalog[:start]+catalog[end:]
         if page=='teaching/dashboard':

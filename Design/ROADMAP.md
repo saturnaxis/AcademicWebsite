@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03.20, wider coverage and scale, is implemented. Seventeen studies are public, and every theme has at least two. SciX is read once and then monthly into `data/scix-citations.json`. Next is v0.3.03.21, Simplify Heart of the Lion. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
+**Current checkpoint** — v0.3.03.21, a simpler Heart of the Lion, is implemented. Leo stays on Research, and an optional explorer lists papers by topic and year. Seventeen studies are public. SciX is read monthly into `data/scix-citations.json`. Next is v0.3.03.22, the review of the complete reader experience. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md and VERIFICATION.md for remaining checks.
 
 ### Delivery order
 
@@ -24,8 +24,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.03.17 | Apply the template to all six theme pages | **Implemented.** Study index and shareable anchors lead directly to readable postcards. Move related software below the studies. Verify keyboard navigation, Back and direct URLs. |
 | v0.3.03.18 | Migrate selected stories and curate the landing page | **Implemented; six stories await author review.** Reconcile the original research page with reviewed records. Choose three complementary studies, verify the media or use text fallbacks, and complete the landing layout. |
 | v0.3.03.19 | Read citations from SciX | **On `main`; monthly since .20.** SciX supplies arXiv numbers and citations by DOI. Answers are checked and saved in one JSON file, with stored values as the backup. SciX's agreement is still open. |
-| v0.3.03.20 | Expand coverage and test scale | **Implemented; seven stories await author review.** Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
-| v0.3.03.21 | Simplify Heart of the Lion | Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
+| v0.3.03.20 | Expand coverage and test scale | **Deployed December 23, 2026; seven stories await author review.** Add reviewed studies in batches. Validate cross-theme reuse, search, video filtering, deep links and performance using private 50-, 100- and 200-record fixtures. |
+| v0.3.03.21 | Simplify Heart of the Lion | **Implemented.** Keep Leo on Research. Move Connected research and Research through time to an optional explorer with direct links back to studies. Verify equivalent navigation without the graph. |
 | v0.3.03.22 | Review the complete reader experience | Meet the acceptance checks below, record outstanding content permissions and obtain hosted and owner review before proposing minor consolidation. |
 
 ### Research landing page
@@ -34,7 +34,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar System dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
 3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
 4. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
-5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Keep all three modes together until .21. Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
+5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Papers by topic and year, and their connections, are in one optional explorer below the constellation (.21). Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
 6. **Software and resources** — Keep the searchable project catalog directly accessible.
 
 ### Theme pages and direct access

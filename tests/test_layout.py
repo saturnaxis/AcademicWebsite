@@ -35,8 +35,7 @@ class LayoutTests(unittest.TestCase):
     def test_research_optimization_static_contract(self):
         html=build.render('research')
         self.assertEqual(html.count('id="leo-glance" hidden'),1)
-        self.assertEqual(html.count('id="leo-populated-only"'),1)
-        self.assertIn('id="leo-mode-instruction"',html)
+        self.assertIn('id="leo-instruction"',html)
         self.assertIn('href="#research-constellation"',html)
         self.assertIn('href="#research-resources"',html)
         self.assertIn('id="research-resources"',html)

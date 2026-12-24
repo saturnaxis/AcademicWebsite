@@ -14,6 +14,16 @@ On December 23, 2026 the owner first asked for arXiv numbers and citations to co
 4. The build, all tests and the browser suites run with the new file. Only after the site is deployed does the `save-citations` job commit that one file to `main` as "Update SciX citations". That job alone may write to the repository, and it receives no SciX token. A push made with the workflow's own token starts no further run.
 5. `citation_details` in `scripts/citation.py` uses the saved entry when there is one, and the stored `arxiv` and `citation` values otherwise. A damaged file stops the build.
 
+**Corrections (v0.3.03.21).** On December 24, 2026 the owner asked for the errors in SciX's entries to be corrected on the site. The saved file keeps SciX's wording. A study's `citation` may name fields in `corrects`: `author`, `month` or `number`. For those, the published BibTeX uses the reviewed value, and the AASTeX entry is built from the reviewed record. A monthly update therefore cannot bring an error back, and a correction at SciX changes nothing.
+
+| Study | SciX on December 24, 2026 | Published |
+|---|---|---|
+| Beichman et al. (2025) | `{Marie Ygouf}` | `{Ygouf}, Marie` |
+| Wagner et al. (2025) | `{Pete Worden}, S.` | `{Worden}, S. Pete` |
+| Kipping et al. (2022) | January, no issue number | March, number 3 |
+
+After each reading the run summary names any study whose published author list, month, volume or number still differs from the reviewed record. Check the journal, then either correct the record or add the field to `corrects`.
+
 If saving fails, the site is still deployed, the run is marked as failed, and the next deployment reads SciX again. To read SciX before the month ends, delete `data/scix-citations.json`; the next deployment creates it again. Changed-files ZIPs never contain this file, so uploading one does not overwrite it. Someone who works in a local copy must pull after a monthly update.
 
 **When SciX cannot be used.** With no token, a refused token, an outage, a busy server or an unexpected answer, the deployment continues with the saved file, or with the stored values where it has no entry, and shows a warning in its summary. A server that is busy or failing is asked once more, after its own Retry-After time of up to 30 seconds. The whole step gives up after about two minutes. One doubtful paper affects only itself: a missing or repeated record, or an identifier or arXiv number that differs from the reviewed one, keeps that study's earlier values and is named in the summary for review.
