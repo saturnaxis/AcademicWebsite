@@ -285,7 +285,7 @@ Approved with the v0.5.00 plan on December 25, 2026.
 - Each entry shows the published title, up to five authors with the owner's name in bold, and the journal, volume and first page. "et al., including" names the owner when their name comes later. Chapters, research notes and preprints say so.
 - Buttons use the postcard action style and stay on one line: View, arXiv, Journal or Publisher, SciX. An unknown link is omitted. View appears only for a study with a story.
 - Buttons sit beside the text from 900px and below it on smaller screens.
-- Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Other topics" holds papers without a research theme.
+- Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs and surveys.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
 - Beside a single paper there is no citation count. The site shows no abstract.

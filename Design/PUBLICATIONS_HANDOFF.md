@@ -15,7 +15,8 @@ Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the aut
 - ORCID 0000-0002-9644-8330 may be shown.
 
 ## Open
-- The owner's review of the topics of the 48 papers that have no study.
+- The owner reviewed the draft topics on December 25, 2026, moved three papers on the three-body problem to circumstellar planets and added "Exoplanet observations". Any further change goes into `data/papers.json`.
+- Whether "Exoplanet observations" also gets a place in the constellation. It has none unless the owner asks.
 - SciX's agreement to regular storage, which now includes the metrics.
 - Google Scholar on About, service and reviewing on About.
 

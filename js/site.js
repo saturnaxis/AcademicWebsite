@@ -512,9 +512,9 @@ document.addEventListener('keydown',event=>{
     const words = plain(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
     papers.forEach(paper => {
-      const topics = paper.dataset.topics.split(' ').filter(Boolean);
+      const topics = paper.dataset.topics.split(' ');
       paper.hidden = !(words.every(word => content.get(paper).includes(word))
-        && (topic.value === 'all' || (topic.value === 'other' ? !topics.length : topics.includes(topic.value)))
+        && (topic.value === 'all' || topics.includes(topic.value))
         && (year.value === 'all' || years.get(paper) === year.value)
         && (!led.checked || 'led' in paper.dataset));
       shown += Number(!paper.hidden);

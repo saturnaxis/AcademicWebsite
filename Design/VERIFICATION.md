@@ -708,4 +708,4 @@ Still required: a hosted run of this version and author visual review.
 - Not verified: SciX pages could not be opened from the build environment, and the author lists of large collaborations come from the CV. v0.5.02 reads both from SciX.
 - The Publications page passed at 1440, 768, 390 and 320 pixels in both themes: every paper once, newest first, all filters alone and together, a shared address, Back, no JavaScript and print. axe reported no problems.
 - The page was repeated with DejaVu Sans, the font of the hosted runner.
-- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files: 185 Python tests.
+- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files: 186 Python tests. After the owner's changes to the topics, only the Publications page was repeated, at all four sizes.

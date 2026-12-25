@@ -15,7 +15,7 @@ class PaperTests(unittest.TestCase):
         for change in (dict(id='Not An ID'),dict(id=study['id']),dict(id=self.papers[1]['id']),dict(title=study['title'].upper()),dict(kind='talk'),dict(year='2026'),dict(month=13),
                        dict(authors=[]),dict(authors=['person@example.edu']),dict(authors=['A. Someone']),dict(more_authors=False),dict(volume='12'),dict(page='pp. 3'),
                        dict(doi='https://doi.org/10.1/x'),dict(doi=study['links']['publication'].removeprefix('https://doi.org/')),dict(arxiv='astro'),dict(bibcode='short'),
-                       dict(themes=['unknown']),dict(themes=['exomoons','exomoons']),dict(citations=5)):
+                       dict(themes=['unknown']),dict(themes=[]),dict(themes=['exomoons','exomoons']),dict(citations=5)):
             papers=copy.deepcopy(self.papers); next(p for p in papers if p['id']=='patel-2025-k2-18b-moons').update(change)
             with self.subTest(change=change),self.assertRaises(ValueError): self.validate(papers)
         for kind,field in (('article','doi'),('preprint','arxiv')):
@@ -32,6 +32,13 @@ class PaperTests(unittest.TestCase):
         for p in self.content['publications']: self.assertRegex(page,rf'href="\.\./research/[a-z-]+/#paper-{p["id"]}"')
         self.assertIn('https://orcid.org/0000-0002-9644-8330',page)
         self.assertFalse('@' in page.split('<main')[1].split('</main>')[0],'No email address belongs in the list')
+
+    def test_owner_topics(self):
+        """Chosen by the owner on 2026-12-25."""
+        found={p['id']:p['themes'] for p in self.papers}
+        for ident in ('quarles-2011-instability-transition','quarles-2012-resonances','musielak-2014-three-body-problem'): self.assertIn('circumstellar-planets',found[ident])
+        self.assertEqual(sum('exoplanet-observations' in themes for themes in found.values()),7)
+        self.assertIn('<option value="exoplanet-observations">Exoplanet observations</option>',build.render('publications'))
 
     def test_corrected_records(self):
         """Links that the source list had wrong; checked on 2026-12-25 against Crossref and OpenAlex."""

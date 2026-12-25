@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KINDS = {'article': '', 'chapter': 'Book chapter', 'note': 'Research note', 'preprint': 'arXiv preprint', 'book': 'Book'}
 REQUIRED = {'id', 'kind', 'year', 'title', 'authors', 'venue', 'themes'}
 OPTIONAL = {'month', 'more_authors', 'volume', 'page', 'doi', 'arxiv', 'bibcode'}
+# Topics of the paper list that have no research page: ID and title.
+LIST_TOPICS = (('exoplanet-observations', 'Exoplanet observations'),)
 OWNER = 'Quarles'
 LISTED = 5  # Authors shown before "et al."
 PROFILES = (('NASA ADS library', 'https://ui.adsabs.harvard.edu/public-libraries/pCTwi4oETLGtJZyPpo3nMw'),
@@ -23,7 +25,7 @@ e = lambda v: escape(str(v), quote=True)
 def surname(name): return name.split(',')[0] if ',' in name else name.split()[-1]
 
 def validate_papers(papers, publications, themes):
-    """themes lists the topic IDs. A paper that also has a study would appear twice, so it stops the build."""
+    """themes lists the IDs of the research themes. A paper that also has a study would appear twice, so it stops the build."""
     check(isinstance(papers, list) and bool(papers), 'Papers must be a list')
     studies = {p['id'] for p in publications}
     known = {doi(p['links'].get('publication')) for p in publications}; titles = {p['title'].casefold() for p in publications}
@@ -43,7 +45,7 @@ def validate_papers(papers, publications, themes):
         check('arxiv' not in r or isinstance(r['arxiv'], str) and ARXIV.fullmatch(r['arxiv']), name+': invalid arXiv number')
         check('bibcode' not in r or scix_url(r['bibcode']), name+': invalid bibcode')
         check('arxiv' in r and 'doi' not in r if r['kind'] == 'preprint' else 'doi' in r, name+': a preprint needs its arXiv number, everything else a DOI')
-        check(isinstance(r['themes'], list) and len(set(r['themes'])) == len(r['themes']) and set(r['themes']) <= set(themes), name+': unknown topic')
+        check(isinstance(r['themes'], list) and len(set(r['themes'])) == len(r['themes']) and set(r['themes']) <= {*themes, *dict(LIST_TOPICS)} and (bool(r['themes']) or r['kind'] == 'book'), name+': missing or unknown topic')
     return papers
 
 def load_papers(content):
@@ -100,8 +102,7 @@ def paper_item(row, heading=3):
 def filters(rows, content):
     option = lambda value, label: f'<option value="{e(value)}">{e(label)}</option>'
     used = {t for r in rows for t in r['themes']}
-    topics = option('all', 'All topics')+''.join(option(t['id'], t['title']) for t in content['research'] if t['id'] in used)
-    if any(not r['themes'] for r in rows): topics += option('other', 'Other topics')
+    topics = option('all', 'All topics')+''.join(option(i, title) for i, title in [*((t['id'], t['title']) for t in content['research']), *LIST_TOPICS] if i in used)
     years = option('all', 'All years')+''.join(option(y, y) for y in dict.fromkeys(r['year'] for r in rows))
     return ('<div class="study-filter paper-filter" role="search" aria-label="Papers" hidden><label class="paper-search">Search titles and authors <input type="search" id="paper-search"></label>'
             f'<label>Topic <select id="paper-topic">{topics}</select></label><label>Year <select id="paper-year">{years}</select></label>'

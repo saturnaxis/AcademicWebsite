@@ -93,7 +93,7 @@ The build cannot check these against the games. Read each repository's README ag
 
 `data/papers.json` lists the papers and books that have no study in `data/publications.json`. A paper belongs in one file only: the build stops on a repeated ID, title or DOI. When a listed paper becomes a study, move it.
 
-- Required: `id` (first author, year, short name; never rename it), `kind` (`article`, `chapter`, `note`, `preprint` or `book`), `year`, `title` as published, `authors`, `venue` (journal or book in full) and `themes` (IDs from `data/research.json`, or an empty list).
+- Required: `id` (first author, year, short name; never rename it), `kind` (`article`, `chapter`, `note`, `preprint` or `book`), `year`, `title` as published, `authors`, `venue` (journal or book in full) and `themes` (IDs from `data/research.json`, or a topic of `LIST_TOPICS` in `scripts/papers.py` such as `exoplanet-observations`; only a book may have none).
 - `authors` is in printed order, as "B. Quarles". Write a surname of several words first: "El Moutamid, M.". Set `more_authors` to `true` when the list is shortened.
 - Optional: `month` (1 to 12, only used for the order within a year; without it the paper comes first), `volume`, `page` (first page or article number), `arxiv` and `bibcode`.
 - `doi` is required, except for a preprint, which needs `arxiv` instead. When a preprint is published, change its `kind`, add the DOI and keep its `id`.

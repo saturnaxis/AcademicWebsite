@@ -366,7 +366,7 @@ def verify_publications(page,width):
     topic.select_option('exomoons'); expect(shown).to_have_count(sum('exomoons' in p['themes'] for p in everything))
     led.check(); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) for p in everything))
     year.select_option('2021'); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) and p['year']==2021 for p in everything))
-    reset.click(); topic.select_option('other'); expect(shown).to_have_count(sum(not p['themes'] for p in everything)); reset.click()
+    reset.click(); topic.select_option(label='Exoplanet observations'); expect(shown).to_have_count(sum('exoplanet-observations' in p['themes'] for p in everything)); reset.click()
     verify_control_sizes(page); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 def check_publications_elsewhere(browser,base):

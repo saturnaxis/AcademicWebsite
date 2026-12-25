@@ -214,4 +214,4 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 
 ## v0.5.01 — The full paper list
 
-`scripts/papers.py` builds the Publications page from `data/papers.json` (48 papers and one book) and the seventeen studies of `data/publications.json`. It replaces `sections/publications.html`. The filters are the last block of `js/site.js`. Topics of the 48 papers are proposals for the owner to review.
+`scripts/papers.py` builds the Publications page from `data/papers.json` (48 papers and one book) and the seventeen studies of `data/publications.json`. It replaces `sections/publications.html`. The filters are the last block of `js/site.js`. The owner reviewed the topics of the 48 papers.
