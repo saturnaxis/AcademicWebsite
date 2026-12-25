@@ -652,3 +652,7 @@ The old cards described each game in general terms and left a visitor to open it
 ## v0.4.02 — Game screenshots
 
 About 130 scenes were captured to choose thirteen. The useful test was not beauty but whether a picture says where the player is without saying what to do there, so views of dials, solved apparatus and notes were set aside. The pictures have three shapes, because the games do; they share one frame and keep their full extent.
+
+## v0.4.02.01 — Details for players
+
+The first popup restated each README: chapter titles with topics, key bindings, a status line. The owner asked for something written for the visitor. Each game now opens with its premise, and each place says what you do there. The physics is still in it, but as something that happens to you.

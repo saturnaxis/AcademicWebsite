@@ -85,6 +85,7 @@ The build checks structure. It cannot confirm that a video exists, belongs to th
 | `controls` | List of `name` and `text`: one entry per input device |
 | `parts_title`, `parts` | Heading and list of `name` and `text`: expeditions, chapters or areas |
 | `screenshots` | Two to six of `path` (`assets/images/game-….webp`, under 150 KB), `alt` (what is in the picture) and `caption` (where in the game it is). Added in v0.4.02 |
-| `more` | Who the game is for, or what it goes with |
+| `story` | The premise, in the second person. The popup shows it instead of the catalog description. Added in v0.4.02.01 |
+| `tips` | Short sentences on saving, difficulty, audience and hints. Added in v0.4.02.01; replaces `more` |
 
 The build cannot check these against the games. Read each repository's README again when a game gains a chapter, an area or a new control.

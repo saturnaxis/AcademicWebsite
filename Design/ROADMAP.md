@@ -35,7 +35,7 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.00 | Research milestone | **Accepted December 24, 2026.** Version and documents only. Its deployment publishes the official GitHub release. |
 | v0.3.06 | In the media | **On `main` December 24, 2026.** |
 | v0.4.01 | Clearer game cards | **On `main` December 24, 2026.** The full Games plan is in GAMES_HANDOFF.md. |
-| v0.4.02 | Game screenshots | **Built December 24, 2026.** |
+| v0.4.02 | Game screenshots | **On `main` December 24, 2026.** v0.4.02.01 widens the popup and rewrites the details for players. |
 
 ### Research landing page
 

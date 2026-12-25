@@ -2,49 +2,61 @@
   "PhysicsQuest": {
     "topics": ["Exoplanets", "Neutron stars", "Organic electronics", "Motion"],
     "devices": "Computer, tablet or phone held sideways",
-    "status": "In development, with all eight expeditions open",
+    "status": "All eight expeditions, with improvements still arriving",
     "download": null,
-    "controls": [
-      {"name": "Keyboard", "text": "Move with the arrow keys or A and D, jump with Space, and scan with E. Press jump again in midair for a second jump."},
-      {"name": "Gamepad", "text": "Move with the left stick, jump with A and scan with X."},
-      {"name": "Touch", "text": "Use the buttons on the screen."}
-    ],
-    "parts_title": "Eight expeditions",
+    "story": "You are a lion cub loose in the universe, with a research scanner and a double jump. Collect samples, dodge hazards and look closely at anything strange. Every level comes from real research in physics and astronomy, so the odd things you meet have a real explanation.",
+    "parts_title": "Pick your first expedition",
     "parts": [
-      {"name": "Exoplanet Explorer", "text": "Planets beyond our Solar System"},
-      {"name": "Transit Light Curve", "text": "Detecting planets through changes in starlight"},
-      {"name": "Surface & Crust", "text": "Matter inside neutron stars"},
-      {"name": "Core Descent", "text": "Superfluids and matter at extreme density"},
-      {"name": "Molecular Materials", "text": "Organic semiconductors and molecular structure"},
-      {"name": "Charge Transport", "text": "Electric fields and organic solar cells"},
-      {"name": "Motion Laboratory", "text": "Motion, velocity and acceleration"},
-      {"name": "Learning Through Discovery", "text": "Learning through scientific experiments"}
+      {"name": "Exoplanet Explorer", "text": "Leap between alien worlds. On the heavier ones, gravity shortens your jump."},
+      {"name": "Transit Light Curve", "text": "Follow a star as its light dims, and learn how that gives away a hidden planet."},
+      {"name": "Surface & Crust", "text": "Set foot on a neutron star, where gravity crushes matter tighter than anywhere on Earth."},
+      {"name": "Core Descent", "text": "Keep going down, into a fluid that flows without friction."},
+      {"name": "Molecular Materials", "text": "Climb through the carbon chains that let plastic-like materials carry electricity."},
+      {"name": "Charge Transport", "text": "Ride along with electric charge inside a solar cell made from organic materials."},
+      {"name": "Motion Laboratory", "text": "Run, stop and turn while the game graphs your every move."},
+      {"name": "Learning Through Discovery", "text": "Guess what an experiment will do. Then try it and find out."}
+    ],
+    "controls": [
+      {"name": "On a keyboard", "text": "Run with the arrow keys, jump with Space and scan with E. Press Space again in midair to jump higher."},
+      {"name": "With a gamepad", "text": "Run with the left stick, jump with A and scan with X."},
+      {"name": "On a touchscreen", "text": "Turn your phone sideways and use the buttons on the screen."}
+    ],
+    "tips": [
+      "Start with any expedition. None of them is locked.",
+      "Fell into a gap? Checkpoints bring you back.",
+      "Finish expeditions to unlock Einstein, Marie Curie and a lion scientist, each with their own abilities."
     ],
     "screenshots": [
       {"path": "assets/images/game-run-exoplanet.webp", "alt": "A lion cub in a lab coat leaps toward a platform in front of a rocky planet, with stars and a satellite behind.", "caption": "Exoplanet Explorer: collect samples between worlds beyond our Solar System."},
       {"path": "assets/images/game-run-transit.webp", "alt": "A dark disk crosses a large red star while the lion cub runs below it.", "caption": "Transit Light Curve: follow the dip in starlight as a planet passes in front of its star."},
       {"path": "assets/images/game-run-core.webp", "alt": "The lion cub runs across dark ground between glowing blue whirlpools.", "caption": "Core Descent: cross the superfluid inside a neutron star."},
       {"path": "assets/images/game-run-molecules.webp", "alt": "The lion cub stands on a green platform under chains of linked hexagons.", "caption": "Molecular Materials: explore the structure of organic semiconductors."}
-    ],
-    "more": "The expeditions follow research in the Department of Physics and Astronomy at East Texas A&M University."
+    ]
   },
   "PhysicsQuest_LostLab": {
-    "topics": ["Measurement and units", "Vectors", "Motion", "Projectiles"],
-    "devices": "Computer or tablet; a phone works best sideways and in full screen",
-    "status": "In development, with a prologue and four chapters open",
-    "download": "About 66 MB on the first visit, so Wi-Fi helps",
-    "controls": [
-      {"name": "Mouse", "text": "Point at objects, doors and the edges of the scene. Click to inspect, operate or travel."},
-      {"name": "Touch", "text": "Tap to do the same. Object list gives every object a larger target."},
-      {"name": "Keyboard", "text": "Many views also work from the keyboard."}
-    ],
-    "parts_title": "Prologue and four chapters",
+    "topics": ["Measurement", "Vectors", "Motion", "Projectiles"],
+    "devices": "Computer or tablet; a phone works best sideways",
+    "status": "Prologue and four chapters, with the story still growing",
+    "download": "Downloads about 66 MB, so Wi-Fi helps",
+    "story": "You wake on a cold stone floor, in front of a silent bronze ring. You don't know how you got here, and everyone else is gone. To find out what happened, search the empty laboratories, read what the last expedition left behind and bring its instruments back to life.",
+    "parts_title": "Where the story takes you",
     "parts": [
-      {"name": "Prologue: Arrival Hall", "text": "Finding clues and learning how the world works"},
-      {"name": "Chapter 1: The Instrument House", "text": "Measurement, units, dimensional analysis and precision"},
-      {"name": "Chapter 2: Cartography Tower", "text": "Vectors, components and projections"},
-      {"name": "Chapter 3: Museum of Motion", "text": "Motion in one dimension, motion graphs and timing"},
-      {"name": "Chapter 4: Coastal Signal Station", "text": "Projectile motion and relative velocity"}
+      {"name": "Prologue: Arrival Hall", "text": "Look around, gather your first clues and find a way out."},
+      {"name": "Chapter 1: The Instrument House", "text": "A house full of stopped machines. Measure carefully and they may run again."},
+      {"name": "Chapter 2: Cartography Tower", "text": "The old maps disagree. Use directions and distances to work out which to trust."},
+      {"name": "Chapter 3: Museum of Motion", "text": "Read the graphs, time the exhibits and find the road to the coast."},
+      {"name": "Chapter 4: Coastal Signal Station", "text": "Launch, aim and predict where things will land, to restore the link to the far shore."}
+    ],
+    "controls": [
+      {"name": "With a mouse", "text": "Point at doors, objects and the edges of a scene. Click to look closer, use something or move on."},
+      {"name": "On a touchscreen", "text": "Tap instead of clicking. Turn on Object list if something is hard to hit."}
+    ],
+    "tips": [
+      "Take your time. Nothing chases you, and a wrong answer costs nothing.",
+      "Keep paper and a calculator nearby.",
+      "Stuck? Highlight interactive objects in your Field Satchel.",
+      "Your progress stays in your browser. Download a checkpoint to continue on another device.",
+      "Taking PHYS 2425? The chapters follow the same ideas as the course."
     ],
     "screenshots": [
       {"path": "assets/images/game-lab-arrival-hall.webp", "alt": "A dim stone hall with a large bronze ring, a desk of papers and a wooden door.", "caption": "Prologue: the Arrival Hall, where the story begins."},
@@ -52,31 +64,36 @@
       {"path": "assets/images/game-lab-cartography-tower.webp", "alt": "A round library with a compass rose in the floor and a brass instrument on a table.", "caption": "Chapter 2: a round room in the Cartography Tower."},
       {"path": "assets/images/game-lab-museum.webp", "alt": "A marble hall under a glass dome, with arches and a tall clock.", "caption": "Chapter 3: the central hall of the Museum of Motion."},
       {"path": "assets/images/game-lab-coastal-station.webp", "alt": "A wooden station with a lit door on a rocky coast, under a gray sky.", "caption": "Chapter 4: the way to the Coastal Signal Station."}
-    ],
-    "more": "The story accompanies Introductory Physics (PHYS 2425). A wrong attempt carries no penalty."
+    ]
   },
   "PhysicsQuestRPG": {
     "topics": ["Mechanics", "Electricity and magnetism", "Astronomy"],
     "devices": "Computer, tablet or phone, upright or sideways",
-    "status": "In development, with three areas open and more planned",
+    "status": "Three areas to explore, with more on the way",
     "download": null,
-    "controls": [
-      {"name": "Keyboard", "text": "Move with the arrow keys or W, A, S and D, interact with E, go back with C and open the notebook with N."},
-      {"name": "Gamepad", "text": "Move with the stick, interact with A, go back with B and open the notebook with X."},
-      {"name": "Touch", "text": "Use the buttons on the screen."}
-    ],
-    "parts_title": "Areas to explore",
+    "story": "Your colleague Mira is stuck on a broken lift outside an old castle, and the machines inside are failing. Play as Rowan or Sage, talk to the people you meet and repair what is broken. Fixing the castle is only the start: the trail leads across a desert and out to another world.",
+    "parts_title": "Where you can go",
     "parts": [
-      {"name": "Mechanics Castle", "text": "Mechanics, and the first area of the adventure"},
-      {"name": "Desert Observatory", "text": "Electricity and magnetism"},
-      {"name": "Nacre", "text": "An astronomy expedition that is still growing"}
+      {"name": "Mechanics Castle", "text": "Your adventure starts here. Free Mira, then get the tracks, the bridge and the water gate working."},
+      {"name": "Desert Observatory", "text": "Four floors of electricity and magnets stand between you and a working telescope."},
+      {"name": "Nacre", "text": "Step onto a crystal world and visit its first town. New destinations here are still being built."}
+    ],
+    "controls": [
+      {"name": "On a keyboard", "text": "Walk with the arrow keys, talk or use things with E and open your notebook with N."},
+      {"name": "With a gamepad", "text": "Walk with the stick, use A to interact and X for your notebook."},
+      {"name": "On a touchscreen", "text": "Use the buttons on the screen."}
+    ],
+    "tips": [
+      "Made for curious players aged 8 and up. You don't need to know any physics.",
+      "Predict first, then test. A failed experiment gives you a hint, not a penalty.",
+      "The game saves in your browser, so you can come back later.",
+      "Look for it in the East Texas A&M planetarium lobby and at Physics Day."
     ],
     "screenshots": [
       {"path": "assets/images/game-rpg-castle.webp", "alt": "Pixel-art students gather below a stalled lift and three numbered weights.", "caption": "Mechanics Castle: a colleague is stranded on the lift."},
       {"path": "assets/images/game-rpg-orchard.webp", "alt": "A student stands beside rows of trees and a small wooden cabin.", "caption": "Alder Orchard: a stop on the road to the desert."},
       {"path": "assets/images/game-rpg-observatory.webp", "alt": "A purple brick hall with a telescope, star charts and four signs that read Offline.", "caption": "Desert Observatory: the lobby, with its instruments offline."},
       {"path": "assets/images/game-rpg-nacre.webp", "alt": "Pixel-art travelers among crystals at night, with a pink planet in the sky.", "caption": "Nacre: the landing site of the astronomy expedition."}
-    ],
-    "more": "Made for the East Texas A&M planetarium lobby and Physics Day, for ages 8 and older. Areas on materials, quantum physics and neutron stars are planned."
+    ]
   }
 }

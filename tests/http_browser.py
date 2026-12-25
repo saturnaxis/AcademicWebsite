@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import GAME_FACTS, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import GAME_FACTS, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -105,12 +105,14 @@ def check_records(page, base, name, width, theme):
         assert box==[width>=700,width<700,True],(ident,width,box)
     for sample in ('.record-date','.record-list h3','.record-list p:not(.record-date)'): verify_readable(main.locator(sample).first)
     index=main.locator('.record-index a'); expect(index).to_have_count({'students':3,'talks':2,'grants':0}[ident])
+    page.evaluate("()=>{addEventListener('scroll',()=>{window.scrollMoving=true});addEventListener('scrollend',()=>{window.scrollMoving=false})}")
     for link in index.all():
         # The reader sees the link before using it; a scroll still on its way to the link would replace the jump.
         target=main.locator(link.get_attribute('href')); link.evaluate("e=>{e.scrollIntoView({behavior:'instant'});e.focus({preventScroll:true})}"); page.keyboard.press('Enter')
-        # The group comes to rest at the top of the window, or as near as the end of the page allows.
+        # The group comes to rest at the top of the window, or as near as the end of the page allows. The last pixels of
+        # a smooth scroll could otherwise cancel the next jump.
         page.wait_for_function('''s=>{const top=document.querySelector(s).getBoundingClientRect().top,page=document.documentElement;
-            return top>=0&&(top<=41||scrollY+innerHeight>=page.scrollHeight-1)}''',arg=link.get_attribute('href'))
+            return !window.scrollMoving&&top>=0&&(top<=41||scrollY+innerHeight>=page.scrollHeight-1)}''',arg=link.get_attribute('href'))
         expect(target.get_by_role('heading',level=2)).to_have_text(link.inner_text())
     papers=main.locator('.record-papers a'); expect(papers).to_have_count(sum(len(r.get('papers',[])) for r in rows))
     for link in papers.all(): verify_target(page,link,width,'student paper'); verify_readable(link)
@@ -298,7 +300,7 @@ def verify_games(page,grid,width):
     dialog=page.locator('#project-dialog')
     for ident,game in games.items():
         card=grid.locator('.project-card').filter(has=page.locator(f'a[data-launch="{ident}"]'))
-        labels=list(GAME_FACTS)+(['Download'] if game['download'] else [])
+        labels=list(GAME_FACTS)+(['First visit'] if game['download'] else [])
         expect(card.locator('.game-facts dt')).to_have_text(labels)
         play=card.locator('a[data-launch]');expect(play).to_have_text('Play ↗');expect(play).to_have_attribute('href',PROJECTS[ident]['homepage'])
         expect(play).to_have_attribute('target','_blank')
@@ -306,7 +308,17 @@ def verify_games(page,grid,width):
         assert not [u for u in requested if any(u.endswith(s['path']) for s in game['screenshots'])],ident
         verify_open(page,dialog,opener,f'{ident} details')
         verify_game_gallery(page,dialog.locator('.game-gallery'),game['screenshots'],width)
-        expect(dialog.locator('.game-parts dt')).to_have_text([r['name'] for key in ('parts','controls') for r in game[key]])
+        expect(dialog.locator('#project-description')).to_have_text(game['story'])
+        expect(dialog.locator('.game-facts dt')).to_have_text(labels)
+        expect(dialog.locator('.game-parts dt')).to_have_text([r['name'] for r in game['parts']])
+        expect(dialog.locator('.game-controls dt')).to_have_text([r['name'] for r in game['controls']])
+        expect(dialog.locator('.game-tips li')).to_have_text(game['tips'])
+        if width>=GAME_POPUP[0]:
+            box=dialog.bounding_box();assert abs(box['width']-min(width*GAME_POPUP[1],GAME_POPUP[2]))<=2,(ident,width,box)
+            sizes=dialog.locator('#project-description,.game-facts dd,.game-parts dd,.game-controls dd,.game-tips li').evaluate_all('es=>es.map(e=>parseFloat(getComputedStyle(e).fontSize))')
+            assert min(sizes)>=GAME_TEXT_PX,(ident,width,min(sizes))
+        story,shots=(dialog.locator(s).bounding_box() for s in ('#project-description','#project-gallery'))
+        assert (story['x']>=shots['x']+shots['width'])==(width>1000),(ident,width,'columns')
         expect(dialog.locator('#project-more')).to_contain_text('separate website')
         actions=dialog.locator('#project-actions a');expect(actions).to_have_text(['Play ↗','GitHub'])
         for action in actions.all(): verify_target(page,action,width,f'{ident} popup action')

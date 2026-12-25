@@ -96,4 +96,4 @@ Taken on December 24, 2026 in Chromium from local builds of the owner's reposito
 | `game-rpg-observatory.webp` | Observatory Lobby |
 | `game-rpg-nacre.webp` | Nacre Landing |
 
-The game repositories do not say how the artwork was made. The Lost Laboratory's code has an MIT license; the other two repositories have none.
+The owner stated on December 24, 2026 that the images were generated using ChatGPT 6.2 Sol, and the credits say so. The game repositories do not mention it. The Lost Laboratory's code has an MIT license; the other two repositories have none.

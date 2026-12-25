@@ -659,3 +659,14 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 first reported that the row of pictures could scroll but not take keyboard focus. It now can, with a name, and no violations remain on the Games page or in a popup at four sizes.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 178 Python tests, none skipped.
 - Not verified: the hosted run, swiping on a real phone, a screen reader used by a person, and other browsers.
+
+## v0.4.02.01 — Game details for players
+
+- Baseline: commit 0f0fccd on `main`, which is v0.4.02. The owner reviewed that version in a desktop browser and asked for this one.
+- The text was rewritten from the same facts as v0.4.01, checked again against the three READMEs. "Keep paper and a calculator nearby" is advice of this site, not of the game.
+- All nine browser suites passed on Chromium 143.0.7499.4. The HTTP suite also passed at 1440 and 390px with DejaVu Sans, the font of the hosted runner.
+- New checks in the HTTP suite, in both themes: from 601px the popup is 92% of the window up to 1120px and its text is at least 18px; above 1000px the story stands beside the pictures and below that under them; and the story, facts, places, controls and tips are all present.
+- The first repeat at 390px failed on the Students page, which this release does not change. The check pressed the next section link during the last pixels of the previous smooth scroll, and Chromium dropped the new jump. With a wider margin the loss was reproduced in 4 of 264 jumps, and in none of 243 when each scroll had ended. The check now also requires the scroll to have ended, which is stricter than before.
+- axe-core 4.14.1 found no violations on the Games page or in a popup at four sizes.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 178 Python tests, none skipped.
+- Not verified: the hosted run, real phones and tablets, a screen reader used by a person, and other browsers.

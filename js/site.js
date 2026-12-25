@@ -224,7 +224,7 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   dialog.dataset.category=p.category;
   $('#project-kind').textContent=category+' · '+p.kind;
   $('#project-group').textContent=p.group||'';
-  $('#project-group').hidden=!p.group;
+  $('#project-group').hidden=!p.group||p.category==='games';
   const image=$('#project-image'), fallback=root+'assets/images/tile-'+p.category+'.svg';
   const artButton=image.parentElement.querySelector('.artwork-info');
   artButton.hidden=!p.artwork;artButton.setAttribute('aria-expanded','false');artButton.nextElementSibling.hidden=true;
@@ -252,6 +252,11 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const gallery=$('#project-more .game-gallery');
   $('#project-gallery').replaceChildren(...(gallery?[gallery]:[]));
   $('#project-gallery').hidden=!gallery;
+  const facts=$('#project-more .game-facts');
+  $('#project-facts').replaceChildren(...(facts?[facts]:[]));
+  $('#project-facts').hidden=!facts;
+  const story=$('#project-more .game-story');
+  if(story){$('#project-description').textContent=story.textContent;story.remove();}
   image.parentElement.hidden=Boolean(gallery);
   $('#project-more').hidden=!details;
   $('#project-developed').hidden=Boolean(details);

@@ -218,13 +218,44 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .games-catalog{margin-top:28px}
 .games-catalog .summary{margin-bottom:12px}
 .project-card .game-facts{margin:0 0 16px}
-.game-facts{display:grid;gap:8px;margin:14px 0;font-size:.9rem}
-.game-facts dt{color:var(--muted);font-size:.8rem;font-weight:700}
+.game-facts{display:grid;gap:8px;margin:14px 0;font-size:.95rem}
+.game-facts dt{color:var(--muted);font-size:.85rem;font-weight:700}
 .game-facts dd{margin:0;overflow-wrap:anywhere}
-#project-more h3{font-size:1.05rem;margin:20px 0 8px}
-.game-parts{display:grid;gap:8px;margin:0;font-size:.95rem}
-.game-parts dt{font-weight:700}
-.game-parts dd{margin:0;color:var(--muted)}
+#project-facts dt{font-weight:700}
+#project-more section{margin-top:22px}
+#project-more h3{font-size:1.2rem;margin:0 0 10px}
+.game-parts,.game-controls{display:grid;gap:12px 28px;margin:0}
+#project-more dt{font-weight:700}
+#project-more dd{margin:2px 0 0}
+.game-tips{display:grid;gap:8px;margin:0;padding-left:1.2em}
+/* Larger reading sizes and a wide popup from tablets up. Phones keep the compact sizes. */
+@media(min-width:601px){
+ .games-catalog .kind{font-size:.95rem}
+ .games-catalog .project-group{font-size:.9rem}
+ .games-catalog .project-card h3{font-size:1.3rem}
+ .games-catalog .summary{font-size:1.0625rem}
+ .games-catalog .game-facts{font-size:1.0625rem;gap:10px}
+ .games-catalog .game-facts dt{font-size:.95rem}
+ .games-catalog .card-actions :is(a,button){font-size:1rem;padding:8px 16px}
+ #project-dialog[data-category=games]{width:min(92vw,1120px);font-size:1.125rem}
+ #project-dialog[data-category=games] .dialog-inner{padding:32px 36px}
+ #project-dialog[data-category=games] h2{font-size:2.1rem}
+ #project-dialog[data-category=games] .muted{font-size:1rem}
+ #project-more h3{font-size:1.4rem}
+ #project-facts .game-facts{font-size:1.125rem}
+ #project-facts dt{font-size:1rem}
+ .game-parts,.game-columns{grid-template-columns:1fr 1fr}
+ .game-columns{display:grid;gap:0 28px}
+}
+/* On a computer the pictures stand beside the story and the Play button. */
+@media(min-width:1001px){
+ #project-dialog[data-category=games] .dialog-inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:0 32px}
+ #project-dialog[data-category=games] .dialog-inner>:not(.close){grid-column:1/-1}
+ #project-dialog[data-category=games] #project-gallery{grid-column:1;grid-row:3/6}
+ #project-dialog[data-category=games] #project-description{grid-column:2;grid-row:3;margin-top:10px}
+ #project-dialog[data-category=games] #project-actions{grid-column:2;grid-row:4}
+ #project-dialog[data-category=games] #project-facts{grid-column:2;grid-row:5}
+}
 #project-dialog .dialog-art[hidden]{display:none}
 /* Screenshots keep their whole picture on one steady frame, whatever their shape. */
 .game-gallery{margin-top:14px}
@@ -232,8 +263,8 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .game-gallery .carousel-track:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .game-gallery li{min-width:0;scroll-snap-align:start}
 .game-gallery figure{margin:0}
-.game-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#160f22;border-radius:8px}
-.game-gallery figcaption{padding:8px 0;color:var(--muted);font-size:.95rem}
+.game-gallery img{display:block;width:100%;height:auto;aspect-ratio:var(--shot);object-fit:contain;background:#160f22;border-radius:8px}
+.game-gallery figcaption{padding:8px 0;color:var(--muted)}
 .game-gallery .carousel-steps{justify-content:space-between;gap:8px}
 .game-gallery .carousel-steps p{min-width:0;white-space:nowrap}
 .game-gallery .carousel-steps button{white-space:nowrap;background:var(--games);border-color:#523573}

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.02.01 — Game details for players (in development)
+- Read about each game as a player: the story, where you can go, how to play and what is good to know.
+- See the pictures beside the story in a much wider popup on computers and tablets, with larger text there and on the cards.
+- Find the artwork credit: the games' images were generated with ChatGPT 6.2 Sol.
+
 ## v0.4.02 — Game screenshots
 - See a real screenshot of each game on its card.
 - Browse four or five more in Details, from each expedition, chapter or area, with a short caption. No puzzle answers are shown.

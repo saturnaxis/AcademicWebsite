@@ -327,7 +327,7 @@
     "category": "games",
     "title": "Physics Quest: Research Run",
     "kind": "Side-scrolling platformer",
-    "description": "Run, jump and use a research scanner through science-inspired levels, collecting discoveries while navigating hazards.",
+    "description": "Race across alien planets, neutron stars and tiny molecules. Jump, scan and collect samples in levels built from real research.",
     "repo": "https://github.com/saturnaxis/PhysicsQuest",
     "homepage": "https://saturnaxis.github.io/PhysicsQuest/",
     "public": true,
@@ -336,7 +336,7 @@
     "artwork": {
       "path": "assets/images/game-run-card.webp",
       "alt": "A lion cub leaps between floating platforms in front of a rocky planet.",
-      "credit": "Screenshot of the game by Billy Quarles."
+      "credit": "Screenshot of the game by Billy Quarles. Its artwork was generated with ChatGPT 6.2 Sol."
     }
   },
   {
@@ -344,7 +344,7 @@
     "category": "games",
     "title": "Physics Quest: The Lost Laboratory",
     "kind": "Point-and-click puzzle adventure",
-    "description": "Explore mysterious rooms, inspect scientific instruments and solve apparatus-based puzzles using physics principles.",
+    "description": "You wake in an empty laboratory with no memory of arriving. Explore, find clues and repair strange instruments to learn what happened.",
     "repo": "https://github.com/saturnaxis/PhysicsQuest_LostLab",
     "homepage": "https://saturnaxis.github.io/PhysicsQuest_LostLab/",
     "public": true,
@@ -353,7 +353,7 @@
     "artwork": {
       "path": "assets/images/game-lab-card.webp",
       "alt": "A dim stone hall with a large bronze ring, a desk of papers and a wooden door.",
-      "credit": "Screenshot of the game by Billy Quarles."
+      "credit": "Screenshot of the game by Billy Quarles. Its artwork was generated with ChatGPT 6.2 Sol."
     }
   },
   {
@@ -361,7 +361,7 @@
     "category": "games",
     "title": "PhysicsQuest RPG",
     "kind": "Role-playing adventure",
-    "description": "Explore a science-inspired role-playing world, encounter characters and investigate physics and astronomy through an original adventure.",
+    "description": "A rescue at an old castle grows into a journey to another world. Meet its people, test your ideas and fix what is broken.",
     "repo": "https://github.com/saturnaxis/PhysicsQuestRPG",
     "homepage": "https://saturnaxis.github.io/PhysicsQuestRPG/",
     "public": true,
@@ -370,7 +370,7 @@
     "artwork": {
       "path": "assets/images/game-rpg-card.webp",
       "alt": "Pixel-art students gather below a stalled lift and three numbered weights.",
-      "credit": "Screenshot of the game by Billy Quarles."
+      "credit": "Screenshot of the game by Billy Quarles. Its artwork was generated with ChatGPT 6.2 Sol."
     }
   }
 ]
