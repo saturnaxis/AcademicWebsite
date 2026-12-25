@@ -6,7 +6,7 @@ Education artwork uses original subject-specific schematic illustrations (not sc
 
 Research illustrations are conceptual, not quantitative figures. Do not imply that schematic orbits, curves or points are measured or simulated results.
 
-Games artwork uses purple-and-gold conceptual illustrations of gameplay genres, not actual screenshots.
+Games artwork uses real screenshots since v0.4.02. The purple-and-gold illustrations `tile-game-lab.svg`, `tile-game-rpg.svg` and `tile-game-run.svg` are no longer shown; `tile-games.svg` remains the fallback.
 
 ## Asset-level inventory — 0.0.04.04
 
@@ -76,3 +76,24 @@ Simulation previews: `simulation-early-solar-system.webp` is the frame at 45 sec
 `figure-barnes-2016-venus-tilt.webp` (v0.3.03.24) is © Mary Ann Liebert, Inc. and shown by an author with attribution.
 
 Figures from the original research page (v0.3.03.23), © AAS and shown by permission of an author; sources and checksums are in FIGURE_ACCEPTANCE.md: `figure-hong-2019-hidden-planet.jpg`, `figure-quarles-2016-around-both.webp`, `figure-quarles-2016-shapes.webp`, `figure-quarles-2016-sky.webp`, `figure-quarles-2016-tilts.webp`, `figure-quarles-2017-trappist-orbits.webp`, `figure-quarles-2018-circumbinary-grid.webp`, `figure-quarles-2018-circumbinary-limits.webp`, `figure-quarles-2018-matched-backward.webp`, `figure-quarles-2018-matched-forward.webp`, `figure-quarles-2018-matched-lifetimes.webp`, `figure-quarles-2018-matched-map.webp`, `figure-quarles-2018-packing-a-circular.webp`, `figure-quarles-2018-packing-a-matched.webp`, `figure-quarles-2018-packing-b-circular.webp`, `figure-quarles-2018-packing-b-matched.webp`, `figure-quarles-2019-obliquity-maps.webp`, `figure-quarles-2020-sample-paths.webp`, `figure-quarles-2020-stability-limits.webp`.
+
+## v0.4.02 — Game screenshots
+Taken on December 24, 2026 in Chromium from local builds of the owner's repositories: Research Run 0.7.12, The Lost Laboratory 0.4.24 and PhysicsQuest RPG 0.3.03. The owner approved publishing screenshots that day. Research Run used its Enhanced graphics, without the page's own "Full screen" button. Later rooms were reached with the games' own development or test functions, so a room may show an earlier state than a player would see. Nothing was drawn, removed or recolored; pictures were only cropped, resized and saved as WebP.
+
+| Asset | Scene |
+|---|---|
+| `game-run-card.webp`, `game-run-exoplanet.webp` | Exoplanet Explorer |
+| `game-run-transit.webp` | Transit Light Curve |
+| `game-run-core.webp` | Core Descent |
+| `game-run-molecules.webp` | Molecular Materials |
+| `game-lab-card.webp`, `game-lab-arrival-hall.webp` | Prologue, Arrival Hall |
+| `game-lab-instrument-house.webp` | Chapter 1, fitting workshop |
+| `game-lab-cartography-tower.webp` | Chapter 2, round upper room |
+| `game-lab-museum.webp` | Chapter 3, central hall |
+| `game-lab-coastal-station.webp` | Chapter 4, station approach |
+| `game-rpg-card.webp`, `game-rpg-castle.webp` | Castle approach |
+| `game-rpg-orchard.webp` | Alder Orchard |
+| `game-rpg-observatory.webp` | Observatory Lobby |
+| `game-rpg-nacre.webp` | Nacre Landing |
+
+The game repositories do not say how the artwork was made. The Lost Laboratory's code has an MIT license; the other two repositories have none.

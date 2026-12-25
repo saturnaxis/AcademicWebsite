@@ -649,3 +649,13 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 found no violations on the Games page or in a game's popup at four sizes. The text spacing of WCAG 1.4.12 causes no sideways overflow.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 177 Python tests, none skipped.
 - Not verified: the hosted run, the games on real phones, a screen reader used by a person, and other browsers.
+
+## v0.4.02 — Game screenshots
+
+- Baseline: commit c10289b on `main`, which is v0.4.01.
+- Sixteen pictures from local builds of the three game repositories; scenes, versions and method are in PROJECT_ARTWORK.md. Each was looked at for answers, codes and clue text. The weights and signs that are visible are labels a player sees on entering the room.
+- All nine browser suites passed on Chromium 143.0.7499.4. The HTTP suite also passed at 1440 and 390px with DejaVu Sans, the font of the hosted runner.
+- New checks in the HTTP suite, in both themes at 1440, 768, 390 and 320px: no screenshot of a gallery is requested before its popup opens; every image loads and decodes; Previous, Next and the arrow keys go through all of them and around the end with the right caption; and the button labels stay on one line.
+- axe-core 4.14.1 first reported that the row of pictures could scroll but not take keyboard focus. It now can, with a name, and no violations remain on the Games page or in a popup at four sizes.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 178 Python tests, none skipped.
+- Not verified: the hosted run, swiping on a real phone, a screen reader used by a person, and other browsers.

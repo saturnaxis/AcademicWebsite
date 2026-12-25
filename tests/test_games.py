@@ -14,7 +14,7 @@ class GameTests(unittest.TestCase):
         with self.assertRaises(ValueError): check_catalog({k:v for k,v in list(self.games.items())[1:]},self.projects)
         with self.assertRaises(ValueError): check_catalog({**self.games,'Unknown':{}},self.projects)
     def test_invalid_details(self):
-        changes=(('topics',[]),('topics',['Motion','Motion']),('devices',''),('status',None),('download',''),('controls',[]),('parts',[{'name':'Only a name'}]),('extra','x'))
+        changes=(('topics',[]),('topics',['Motion','Motion']),('devices',''),('status',None),('download',''),('controls',[]),('parts',[{'name':'Only a name'}]),('screenshots',[]),('screenshots',[{'path':'assets/images/portrait.jpg','alt':'a','caption':'b'}]*2),('screenshots',[{'path':'assets/images/game-missing.webp','alt':'a','caption':'b'}]*2),('extra','x'))
         for key,value in changes:
             games=copy.deepcopy(self.games);next(iter(games.values()))[key]=value
             with self.subTest(key=key,value=value),self.assertRaises(ValueError): validate_games(games)
@@ -35,6 +35,16 @@ class GameTests(unittest.TestCase):
         self.assertNotIn('game-details-',build.render('publications'))
     def test_no_game_loads_inside_the_site(self):
         for page in ('games','teaching','teaching/dashboard'): self.assertNotIn('<iframe',build.render(page))
+    def test_screenshots(self):
+        shown=[s['path'] for g in self.games.values() for s in g['screenshots']]
+        self.assertEqual(len(set(shown)),len(shown))
+        page=build.render('games');start=page.index('<template id="game-details-')
+        for path in shown:
+            self.assertEqual(page.count('src="../'+path+'"'),1)
+            self.assertGreater(page.index(path),start)  # Requested only when a popup opens.
+            self.assertLess((ROOT/path).stat().st_size,150_000)
+        for p in self.projects:
+            if p['category']=='games': self.assertTrue(p['artwork']['path'].endswith('-card.webp') and p['artwork']['alt'] and 'Screenshot' in p['artwork']['credit'])
     def test_names(self):
         self.assertEqual({p['id']:p['title'] for p in self.projects}['PhysicsQuestRPG'],'PhysicsQuest RPG')
 if __name__=='__main__': unittest.main()

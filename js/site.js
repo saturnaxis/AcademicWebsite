@@ -147,11 +147,10 @@ $('#figure-dialog').addEventListener('keydown',event=>{
   event.preventDefault();
   showFigure(figureShown+step);
 });
-// Media carousel on the homepage and About. A swipe scrolls it without help; the buttons move it by the cards in view. Nothing advances by itself.
-(() => {
-  const track=$('.carousel-track');
-  if(!track)return;
-  const cards=[...track.children], steps=$('.carousel-steps');
+// Carousel of media coverage, and of screenshots in a game's popup. A swipe scrolls it without help; the buttons move it by the cards in view. Nothing advances by itself.
+function carousel(root){
+  const track=root.querySelector('.carousel-track');
+  const cards=[...track.children], steps=root.querySelector('.carousel-steps');
   let first=0, inView=1, target=null; // target: where a button is taking the track.
   const place=i=>cards[i].offsetLeft-cards[0].offsetLeft;
   function mark(){
@@ -167,7 +166,7 @@ $('#figure-dialog').addEventListener('keydown',event=>{
     first=Math.max(0,Math.min(start,cards.length-inView));
     const last=first+inView;
     cards.forEach((card,i)=>{card.inert=i<first||i>=last;}); // Tab reaches only the cards in view.
-    $('.carousel-steps p').textContent=(inView>1?`${first+1}–${last}`:first+1)+` of ${cards.length}`;
+    steps.querySelector('p').textContent=(inView>1?`${first+1}–${last}`:first+1)+` of ${cards.length}`;
   }
   function move(step){
     const end=cards.length-inView;
@@ -192,7 +191,8 @@ $('#figure-dialog').addEventListener('keydown',event=>{
   new ResizeObserver(()=>{target=null;mark();}).observe(track);
   steps.hidden=false;
   mark();
-})();
+}
+if($('#in-the-media'))carousel($('#in-the-media'));
 // Copy an entry; if the browser refuses, select it so that one keystroke copies it.
 $('#citation-dialog').addEventListener('click',async event=>{
   const button=event.target.closest('[data-copy]');
@@ -248,12 +248,18 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-repo').textContent=isGame?'GitHub':'GitHub repository';
   $('#project-actions').classList.toggle('postcard-links',isGame);
   const details=isGame?document.getElementById('game-details-'+p.id):null;
-  $('#project-more').replaceChildren(...(details?[details.content.cloneNode(true)]:[]));
+  $('#project-more').replaceChildren(...(details?[document.importNode(details.content,true)]:[]));
+  const gallery=$('#project-more .game-gallery');
+  $('#project-gallery').replaceChildren(...(gallery?[gallery]:[]));
+  $('#project-gallery').hidden=!gallery;
+  image.parentElement.hidden=Boolean(gallery);
   $('#project-more').hidden=!details;
   $('#project-developed').hidden=Boolean(details);
   $('#project-repo').setAttribute('aria-label','GitHub repository: '+p.title+' (opens in new tab)');
   $('#project-repo').dataset.launch=p.id;
-  openDialog($('#project-dialog'),b);event('project_detail_view',{project_id:p.id,project_category:p.category});
+  openDialog($('#project-dialog'),b);
+  if(gallery)carousel(gallery);
+  event('project_detail_view',{project_id:p.id,project_category:p.category});
 }));
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-launch]');

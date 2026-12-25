@@ -273,8 +273,27 @@ def verify_explorer(page, width, data):
     for text in (link,summary,status): verify_readable(text)
 
 
+def verify_game_gallery(page,gallery,shots,width):
+    """One screenshot in view with its caption; the buttons and arrow keys go through all of them and around the end."""
+    expect(gallery.locator('img')).to_have_count(len(shots)); expect(page.locator('#project-dialog .dialog-art')).to_be_hidden()
+    status=gallery.get_by_role('status'); following,previous=(gallery.get_by_role('button',name=n,exact=True) for n in ('Next','Previous'))
+    def settled(number):
+        expect(status).to_have_text(f'{number+1} of {len(shots)}')
+        shown=gallery.locator('li:not([inert])'); expect(shown).to_have_count(1)
+        expect(shown.locator('figcaption')).to_have_text(shots[number]['caption']); expect(shown.locator('img')).to_have_attribute('alt',shots[number]['alt'])
+        page.wait_for_function("e=>Math.abs(e.getBoundingClientRect().left-e.closest('ul').getBoundingClientRect().left)<=2",arg=shown.element_handle())
+        verify_image(page,shown.locator('img'),'game screenshot')
+    settled(0)
+    for button in (following,previous):
+        verify_target(page,button,width,'screenshot button')
+        assert button.evaluate("e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length}")==1,(width,'button label wraps')
+    for number in range(1,len(shots)): following.click(); settled(number)
+    following.press('ArrowRight'); settled(0)
+    previous.click(); settled(len(shots)-1)
+
 def verify_games(page,grid,width):
-    """Each card says what the game teaches, runs on and how finished it is; its popup adds the parts and the controls."""
+    """Each card says what the game teaches, runs on and how finished it is; its popup adds screenshots, the parts and the controls."""
+    requested=[]; page.on('request',lambda r: requested.append(r.url))
     games=json.loads((ROOT/'data/games.json').read_text())
     dialog=page.locator('#project-dialog')
     for ident,game in games.items():
@@ -284,7 +303,9 @@ def verify_games(page,grid,width):
         play=card.locator('a[data-launch]');expect(play).to_have_text('Play ↗');expect(play).to_have_attribute('href',PROJECTS[ident]['homepage'])
         expect(play).to_have_attribute('target','_blank')
         opener=card.locator('.card-actions [data-project-detail]')
+        assert not [u for u in requested if any(u.endswith(s['path']) for s in game['screenshots'])],ident
         verify_open(page,dialog,opener,f'{ident} details')
+        verify_game_gallery(page,dialog.locator('.game-gallery'),game['screenshots'],width)
         expect(dialog.locator('.game-parts dt')).to_have_text([r['name'] for key in ('parts','controls') for r in game[key]])
         expect(dialog.locator('#project-more')).to_contain_text('separate website')
         actions=dialog.locator('#project-actions a');expect(actions).to_have_text(['Play ↗','GitHub'])

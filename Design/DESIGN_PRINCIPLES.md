@@ -218,6 +218,8 @@ The owner approved the Games plan on December 24, 2026. A visitor should know wh
 - Every game card states its topics, the devices it suits and its status, in that order, then a large download if there is one. The summary and the status come from the game's own repository. Do not state a game version, because it would soon be wrong.
 - "Play" replaces "Visit project" for games everywhere. It opens the game's own site in a new tab. No game, or part of one, loads inside this site.
 - The Details popup adds the expeditions, chapters or areas, the controls for each device, and one line saying that a game is a separate website. Play and GitHub share one button style, that of the postcard action bar in the Games color. Give away no puzzle answers.
+- Since v0.4.02 a card shows a real screenshot, cropped to 16:9 so that its subject is clear at card size. The popup starts with a gallery of up to six, one at a time, with a caption that says where in the game it is. It is the "In the media" carousel in one-card form: Previous, Next, arrow keys and swiping, and nothing advances by itself. The images are requested when the popup opens. Letterbox a picture of another shape instead of cropping it.
+- Choose scenes that show a place, not a solution: no solved apparatus, code, clue text or final area. Give each a short description for readers who cannot see it.
 - The Games page has no search or project count, because three cards do not need them. Add them again if the list outgrows two rows.
 - The role-playing game is named "PhysicsQuest RPG". Mechanics Castle is its first area, not its name.
 

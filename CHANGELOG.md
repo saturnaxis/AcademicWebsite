@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.02 — Game screenshots
+- See a real screenshot of each game on its card.
+- Browse four or five more in Details, from each expedition, chapter or area, with a short caption. No puzzle answers are shown.
+
 ## v0.4.01 — Clearer game cards
 - Start a game with the new Play button. It opens in a new tab.
 - See the physics topics, the devices each game suits and how far its development has come before you play.

@@ -648,3 +648,7 @@ The owner asked for a media carousel on the homepage. A first draft showed resea
 ## v0.4.01 — Clearer game cards
 
 The old cards described each game in general terms and left a visitor to open it to learn whether it would run on a phone. Everything the new cards say was already in the games' own documents. The owner also corrected a name: the third game is PhysicsQuest RPG, and Mechanics Castle, which its browser tab still shows, is only the first place to explore. Adding a search to three cards had cost more space than it saved time, so it went.
+
+## v0.4.02 — Game screenshots
+
+About 130 scenes were captured to choose thirteen. The useful test was not beauty but whether a picture says where the player is without saying what to do there, so views of dials, solved apparatus and notes were set aside. The pictures have three shapes, because the games do; they share one frame and keep their full extent.

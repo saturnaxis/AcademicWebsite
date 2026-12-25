@@ -48,10 +48,11 @@ class TestBuild(unittest.TestCase):
     path=root/'index.html' if page=='home' else root/page/'index.html';source=path.read_text();p=Parser();p.feed(source)
     self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
     if count or page=="teaching":
-     tiles=[a for a in p.images if 'tile-' in a.get('src','')]
+     alts={x["artwork"]["path"].split('/')[-1]:x["artwork"]["alt"] for x in projects}
+     tiles=[a for a in p.images if a.get('src','').split('/')[-1] in alts]
      self.assertEqual(len(tiles),count+(4 if page=="teaching" else 0))
      for a in tiles:
-      self.assertEqual(a['alt'],'');self.assertEqual(a['width'],'640');self.assertEqual(a['height'],'360');self.assertTrue((path.parent/a['src']).is_file())
+      name=a['src'].split('/')[-1];self.assertEqual(a['alt'],alts[name]);self.assertEqual(bool(a['alt']),not name.startswith('tile-'));self.assertEqual(a['width'],'640');self.assertEqual(a['height'],'360');self.assertTrue((path.parent/a['src']).is_file())
     for link in p.links:
      if link.startswith('#'):self.assertIn(link[1:],p.ids)
      elif not link.startswith('https://'):self.assertTrue((path.parent/link.split("#",1)[0]).exists(),link)

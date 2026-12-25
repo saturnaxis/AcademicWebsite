@@ -334,9 +334,9 @@
     "featured": true,
     "group": "Research-inspired action",
     "artwork": {
-      "path": "assets/images/tile-game-run.svg",
-      "alt": "",
-      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+      "path": "assets/images/game-run-card.webp",
+      "alt": "A lion cub leaps between floating platforms in front of a rocky planet.",
+      "credit": "Screenshot of the game by Billy Quarles."
     }
   },
   {
@@ -351,9 +351,9 @@
     "featured": true,
     "group": "Physics puzzles and exploration",
     "artwork": {
-      "path": "assets/images/tile-game-lab.svg",
-      "alt": "",
-      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+      "path": "assets/images/game-lab-card.webp",
+      "alt": "A dim stone hall with a large bronze ring, a desk of papers and a wooden door.",
+      "credit": "Screenshot of the game by Billy Quarles."
     }
   },
   {
@@ -368,9 +368,9 @@
     "featured": true,
     "group": "Science fiction and exploration",
     "artwork": {
-      "path": "assets/images/tile-game-rpg.svg",
-      "alt": "",
-      "credit": "Original conceptual game illustration for AcademicWebsite; not a gameplay screenshot."
+      "path": "assets/images/game-rpg-card.webp",
+      "alt": "Pixel-art students gather below a stalled lift and three numbered weights.",
+      "credit": "Screenshot of the game by Billy Quarles."
     }
   }
 ]

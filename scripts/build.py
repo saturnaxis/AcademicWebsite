@@ -277,7 +277,7 @@ def render(page='home'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)+(media_carousel(load_mentions()) if page=='about' else '')
     body=body.replace('@@CARDS@@','\n'.join(cards))
-    body+=''.join(game_details(ident,game) for ident,game in games.items() if f'data-project-detail="{ident}"' in body)
+    body+=''.join(game_details(ident,game,root) for ident,game in games.items() if f'data-project-detail="{ident}"' in body)
     if page in ('home','research'):
         content=load_content(projects); records=content['publications']
         ids=({h['target'] for h in load_content(projects)['highlights'] if h['kind']=='publications'} if page=='home' else {p['id'] for p in leo_graph(projects)['papers']})

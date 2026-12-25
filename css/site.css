@@ -225,6 +225,18 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .game-parts{display:grid;gap:8px;margin:0;font-size:.95rem}
 .game-parts dt{font-weight:700}
 .game-parts dd{margin:0;color:var(--muted)}
+#project-dialog .dialog-art[hidden]{display:none}
+/* Screenshots keep their whole picture on one steady frame, whatever their shape. */
+.game-gallery{margin-top:14px}
+.game-gallery .carousel-track{--in-view:1;padding:0;border-radius:8px;scrollbar-width:none}
+.game-gallery .carousel-track:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.game-gallery li{min-width:0;scroll-snap-align:start}
+.game-gallery figure{margin:0}
+.game-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#160f22;border-radius:8px}
+.game-gallery figcaption{padding:8px 0;color:var(--muted);font-size:.95rem}
+.game-gallery .carousel-steps{justify-content:space-between;gap:8px}
+.game-gallery .carousel-steps p{min-width:0;white-space:nowrap}
+.game-gallery .carousel-steps button{white-space:nowrap;background:var(--games);border-color:#523573}
 /* A game's popup ends its summary with the postcard action bar, in the Games color. */
 #project-actions.postcard-links{--pc-action:var(--games);--pc-action-hover:#523573;--pc-action-edge:#523573;--pc-action-ink:#fff;margin-top:16px;border-top:0;padding-top:0;gap:8px}
 #project-actions.postcard-links a{flex:0 1 auto;justify-content:center;background:var(--pc-action);color:var(--pc-action-ink);padding:8px 16px;font-size:1rem}
