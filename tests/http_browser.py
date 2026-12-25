@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import GAME_FACTS, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -294,28 +294,28 @@ def verify_game_gallery(page,gallery,shots,width):
     previous.click(); settled(len(shots)-1)
 
 def verify_games(page,grid,width):
-    """Each card says what the game teaches, runs on and how finished it is; its popup adds screenshots, the parts and the controls."""
+    """Each tile stays compact: kind, title, one sentence and two buttons. Its popup holds the screenshots, a synopsis and the facts, and nothing more."""
     requested=[]; page.on('request',lambda r: requested.append(r.url))
     games=json.loads((ROOT/'data/games.json').read_text())
     dialog=page.locator('#project-dialog')
     for ident,game in games.items():
         card=grid.locator('.project-card').filter(has=page.locator(f'a[data-launch="{ident}"]'))
         labels=list(GAME_FACTS)+(['First visit'] if game['download'] else [])
-        expect(card.locator('.game-facts dt')).to_have_text(labels)
+        expect(card.locator('.summary')).to_have_text(PROJECTS[ident]['description'])
+        expect(card.locator('.game-facts,.project-group')).to_have_count(0)
+        assert card.bounding_box()['height']<=GAME_TILE_HEIGHT[width>600],(ident,width,card.bounding_box())
         play=card.locator('a[data-launch]');expect(play).to_have_text('Play ↗');expect(play).to_have_attribute('href',PROJECTS[ident]['homepage'])
         expect(play).to_have_attribute('target','_blank')
         opener=card.locator('.card-actions [data-project-detail]')
         assert not [u for u in requested if any(u.endswith(s['path']) for s in game['screenshots'])],ident
         verify_open(page,dialog,opener,f'{ident} details')
         verify_game_gallery(page,dialog.locator('.game-gallery'),game['screenshots'],width)
-        expect(dialog.locator('#project-description')).to_have_text(game['story'])
+        expect(dialog.locator('#project-description')).to_have_text(game['synopsis'])
         expect(dialog.locator('.game-facts dt')).to_have_text(labels)
-        expect(dialog.locator('.game-parts dt')).to_have_text([r['name'] for r in game['parts']])
-        expect(dialog.locator('.game-controls dt')).to_have_text([r['name'] for r in game['controls']])
-        expect(dialog.locator('.game-tips li')).to_have_text(game['tips'])
+        expect(dialog.locator('h3')).to_have_count(0);expect(dialog.locator('#project-more>*')).to_have_count(1)
         if width>=GAME_POPUP[0]:
             box=dialog.bounding_box();assert abs(box['width']-min(width*GAME_POPUP[1],GAME_POPUP[2]))<=2,(ident,width,box)
-            sizes=dialog.locator('#project-description,.game-facts dd,.game-parts dd,.game-controls dd,.game-tips li').evaluate_all('es=>es.map(e=>parseFloat(getComputedStyle(e).fontSize))')
+            sizes=dialog.locator('#project-description,.game-facts dd').evaluate_all('es=>es.map(e=>parseFloat(getComputedStyle(e).fontSize))')
             assert min(sizes)>=GAME_TEXT_PX,(ident,width,min(sizes))
         story,shots=(dialog.locator(s).bounding_box() for s in ('#project-description','#project-gallery'))
         assert (story['x']>=shots['x']+shots['width'])==(width>1000),(ident,width,'columns')
@@ -325,6 +325,19 @@ def verify_games(page,grid,width):
         assert len(set(actions.evaluate_all("es=>es.map(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.fontSize].join()})")))==1,ident
         assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth'),(ident,width)
         page.keyboard.press('Escape');verify_closed(page,dialog,opener,f'{ident} details')
+
+def verify_guides(page,base,width):
+    """The event guides: one link down to each, its advice and a Play button."""
+    guides=json.loads((ROOT/'data/game-guides.json').read_text())
+    links=page.locator('.guide-links a');expect(links).to_have_text([g['title'] for g in guides])
+    for link,guide in zip(links.all(),guides):
+        section=page.locator('#'+guide['id']);verify_target(page,link,width,'guide link')
+        link.click();expect(section).to_be_in_viewport();expect(page).to_have_url(base+'games/#'+guide['id'])
+        expect(section.locator('h2')).to_have_text(guide['title'])
+        expect(section.locator('.guide-tips dt')).to_have_text([t['name'] for t in guide['tips']])
+        play=section.locator('.guide-actions a');expect(play).to_have_attribute('href',PROJECTS[guide['game']]['homepage']);verify_target(page,play,width,'guide play button')
+        assert play.evaluate('e=>getComputedStyle(e).backgroundColor')==page.locator('.games-catalog [data-launch]').first.evaluate('e=>getComputedStyle(e).backgroundColor'),'guide button color'
+    page.evaluate('window.scrollTo(0,0)')
 
 def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
@@ -508,8 +521,8 @@ def check_page(page,base,name,width,theme):
         grid=page.locator('.games-catalog .project-grid')
         expect(grid).to_have_count(1)
         expect(grid.locator('.project-card')).to_have_count(3)
-        columns=grid.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-        assert columns==research_columns(width),columns
+        columns,room=grid.evaluate("e=>[getComputedStyle(e).gridTemplateColumns.split(' ').filter(c=>parseFloat(c)).length,e.clientWidth]")
+        assert columns==(1 if width<=600 else min(3,(room+GAME_TILE[1])//sum(GAME_TILE))),(width,columns)
         cards=grid.locator('.project-card').all()
         rows={}
         for card in cards:
@@ -520,6 +533,7 @@ def check_page(page,base,name,width,theme):
             assert max(x[1] for x in row)-min(x[1] for x in row)<1,row
         expect(page.locator('main .search')).to_have_count(0)
         verify_games(page,grid,width)
+        verify_guides(page,base,width)
     for search in page.locator('.search input').all():
         ratio=search.evaluate(r'''e=>{const lum=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x=Number(x)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const a=lum(getComputedStyle(e,'::placeholder').color),b=lum(getComputedStyle(e).backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}''')
         assert ratio>=4.5,ratio

@@ -82,10 +82,9 @@ The build checks structure. It cannot confirm that a video exists, belongs to th
 | `devices` | What the game plays on, in one phrase |
 | `status` | How far development has come, in one phrase without a version number |
 | `download` | A note on a large first download, or null |
-| `controls` | List of `name` and `text`: one entry per input device |
-| `parts_title`, `parts` | Heading and list of `name` and `text`: expeditions, chapters or areas |
 | `screenshots` | Two to six of `path` (`assets/images/game-….webp`, under 150 KB), `alt` (what is in the picture) and `caption` (where in the game it is). Added in v0.4.02 |
-| `story` | The premise, in the second person. The popup shows it instead of the catalog description. Added in v0.4.02.01 |
-| `tips` | Short sentences on saving, difficulty, audience and hints. Added in v0.4.02.01; replaces `more` |
+| `synopsis` | The style of play and how the story begins, at most 280 characters. The popup shows it; the tile shows the one-sentence `description` of `data/projects.json`. Since v0.4.03; replaces `story`, `parts`, `controls` and `tips` |
 
-The build cannot check these against the games. Read each repository's README again when a game gains a chapter, an area or a new control.
+`data/game-guides.json` (v0.4.03) lists the guides below the tiles. Each has `id` (the address on the page), `game`, `title`, `lead` and `tips` (`name` and `text`).
+
+The build cannot check these against the games. Read each repository's README again when a game gains a chapter or an area.

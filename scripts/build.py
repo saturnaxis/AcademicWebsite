@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
-from scripts.games import check_catalog, game_details, game_facts, load_games
+from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
 from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
@@ -248,7 +248,8 @@ def render(page='home'):
             cards.append(f'<section class="catalog-group"><h2>{esc(group)}</h2><div class="project-grid">')
             previous_group=group
         action='Play' if p['category']=='games' else 'Visit project' if p['homepage'] else 'View repository'
-        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p>{game_facts(games[p['id']]) if page=='games' and p['id'] in games else ''}<div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{action}: {esc(p['title'])} (opens in new tab)">{action} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
+        tile=page=='games'
+        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") and not tile else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{action}: {esc(p['title'])} (opens in new tab)">{action} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+media_carousel(load_mentions(),'about/#in-the-media')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
@@ -261,7 +262,7 @@ def render(page='home'):
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
         # Three cards need no search.
-        if page=='games': catalog='<div id="project-grid" class="catalog-groups">@@CARDS@@</div>'
+        if page=='games': guides=load_guides(games);catalog=guide_links(guides)+'<div id="project-grid" class="catalog-groups">@@CARDS@@</div>'+game_guides(guides,projects)
         body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Games portfolio" if page=="games" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore my research on planetary systems." if page=="research" else "Learn physics by playing. Each game runs in your browser, with nothing to install and no account."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
         if page=='research':
             body=intro.replace('@@RESEARCH_CATALOG@@',catalog)

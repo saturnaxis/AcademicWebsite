@@ -656,3 +656,11 @@ About 130 scenes were captured to choose thirteen. The useful test was not beaut
 ## v0.4.02.01 — Details for players
 
 The first popup restated each README: chapter titles with topics, key bindings, a status line. The owner asked for something written for the visitor. Each game now opens with its premise, and each place says what you do there. The physics is still in it, but as something that happens to you.
+
+## v0.4.03 — Compact games page
+
+The plan was a pair of guides, for a class and for an event. While they were being checked, the owner asked whether the tiles would become unwieldy as more games are added. They would: each repeated what its popup says. A tile now carries one sentence on what the game is about, and Details holds the rest.
+
+Details was too long as well. The places, controls and tips of v0.4.02.01 went, and a synopsis took their place. The first synopses reassured the player more than they described the game, so the owner asked for the style of play and a sentence or two of story, drawn from the story bibles.
+
+The class guide was written and then taken out. The Lost Laboratory is not finished, and an unfinished game should not be offered to teachers. The match between its chapters and the course book is kept in GAMES_HANDOFF.md for that day. The game is now listed under PHYS 2425 only.

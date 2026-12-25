@@ -212,40 +212,36 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 @media(min-width:901px) and (max-width:1200px){.hero-inner{grid-template-columns:minmax(0,55%) minmax(150px,220px)}.hero{background-image:linear-gradient(90deg,#101d30 0%,#101d30f5 58%,#101d3000 84%),var(--hero-art)}:root[data-theme=light] .hero{background-image:linear-gradient(90deg,#fffef5 0%,#fffef5f5 58%,#fffef500 84%),var(--hero-art)}}
 @media(min-width:601px) and (max-width:900px){.hero-inner{grid-template-columns:minmax(0,65%) minmax(120px,180px)}.hero{background-image:linear-gradient(90deg,#101d30 0%,#101d30f5 66%,#101d3000 95%),var(--hero-art)}:root[data-theme=light] .hero{background-image:linear-gradient(90deg,#fffef5 0%,#fffef5f5 66%,#fffef500 95%),var(--hero-art)}}
 @media(max-width:600px){.hero-inner{grid-template-columns:minmax(0,1fr) 84px;gap:14px}.hero{background-image:linear-gradient(0deg,#101d30 0%,#101d30f5 80%,#101d30d9 100%),var(--hero-art);background-position:center,center top}:root[data-theme=light] .hero{background-image:linear-gradient(0deg,#fffef5 0%,#fffef5f5 80%,#fffef5d9 100%),var(--hero-art)}}
-.games-catalog .project-grid{align-items:stretch}
-.games-catalog .project-group{margin-top:0}
+/* Compact tiles: picture, kind, title, one sentence and two buttons. Everything else is in Details, so the page stays short as games are added. */
+.games-catalog .project-grid{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.games-catalog .project-body{padding:12px 14px 14px}
+.games-catalog .kind{margin-bottom:4px}
+.games-catalog .project-card h3{margin-bottom:4px}
+.games-catalog .summary{margin-bottom:12px;font-size:.95rem}
 .games-catalog .card-actions{padding-top:4px}
 .games-catalog{margin-top:28px}
-.games-catalog .summary{margin-bottom:12px}
-.project-card .game-facts{margin:0 0 16px}
 .game-facts{display:grid;gap:8px;margin:14px 0;font-size:.95rem}
 .game-facts dt{color:var(--muted);font-size:.85rem;font-weight:700}
 .game-facts dd{margin:0;overflow-wrap:anywhere}
 #project-facts dt{font-weight:700}
-#project-more section{margin-top:22px}
-#project-more h3{font-size:1.2rem;margin:0 0 10px}
-.game-parts,.game-controls{display:grid;gap:12px 28px;margin:0}
-#project-more dt{font-weight:700}
-#project-more dd{margin:2px 0 0}
-.game-tips{display:grid;gap:8px;margin:0;padding-left:1.2em}
+@media(max-width:600px){
+ .games-catalog .project-grid{grid-template-columns:1fr}
+ .games-catalog .project-card{flex-direction:row}
+ .games-catalog .project-art{width:30%;flex:none;aspect-ratio:auto}
+ .games-catalog .project-art img{object-position:36% center}
+}
 /* Larger reading sizes and a wide popup from tablets up. Phones keep the compact sizes. */
 @media(min-width:601px){
  .games-catalog .kind{font-size:.95rem}
- .games-catalog .project-group{font-size:.9rem}
- .games-catalog .project-card h3{font-size:1.3rem}
+ .games-catalog .project-card h3{font-size:1.2rem}
  .games-catalog .summary{font-size:1.0625rem}
- .games-catalog .game-facts{font-size:1.0625rem;gap:10px}
- .games-catalog .game-facts dt{font-size:.95rem}
  .games-catalog .card-actions :is(a,button){font-size:1rem;padding:8px 16px}
  #project-dialog[data-category=games]{width:min(92vw,1120px);font-size:1.125rem}
  #project-dialog[data-category=games] .dialog-inner{padding:32px 36px}
  #project-dialog[data-category=games] h2{font-size:2.1rem}
  #project-dialog[data-category=games] .muted{font-size:1rem}
- #project-more h3{font-size:1.4rem}
  #project-facts .game-facts{font-size:1.125rem}
  #project-facts dt{font-size:1rem}
- .game-parts,.game-columns{grid-template-columns:1fr 1fr}
- .game-columns{display:grid;gap:0 28px}
 }
 /* On a computer the pictures stand beside the story and the Play button. */
 @media(min-width:1001px){
@@ -268,6 +264,19 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .game-gallery .carousel-steps{justify-content:space-between;gap:8px}
 .game-gallery .carousel-steps p{min-width:0;white-space:nowrap}
 .game-gallery .carousel-steps button{white-space:nowrap;background:var(--games);border-color:#523573}
+/* Guides below the tiles, for a host. */
+.guide-links ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0 0;padding:0;list-style:none}
+.guide-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:650}
+.game-guide{margin-top:36px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-top:4px solid var(--games);border-radius:12px;background:var(--surface);scroll-margin-top:16px}
+.game-guide h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.game-guide .lead{max-width:80ch}
+.guide-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:22px 0 0}
+.guide-tips dt{font-weight:700}
+.guide-tips dd{margin:2px 0 0}
+.game-guide .guide-actions{--pc-action:var(--games);--pc-action-hover:#523573;--pc-action-edge:#523573;--pc-action-ink:#fff;margin-top:18px;padding-top:0;border-top:0}
+.guide-actions a{padding:8px 16px;font-size:1rem}
+@media(min-width:601px){.guide-tips{font-size:1.0625rem}}
+@media(max-width:800px){.guide-tips{grid-template-columns:1fr}}
 /* A game's popup ends its summary with the postcard action bar, in the Games color. */
 #project-actions.postcard-links{--pc-action:var(--games);--pc-action-hover:#523573;--pc-action-edge:#523573;--pc-action-ink:#fff;margin-top:16px;border-top:0;padding-top:0;gap:8px}
 #project-actions.postcard-links a{flex:0 1 auto;justify-content:center;background:var(--pc-action);color:var(--pc-action-ink);padding:8px 16px;font-size:1rem}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "at-events",
+    "game": "PhysicsQuestRPG",
+    "title": "Bring PhysicsQuest RPG to an event",
+    "lead": "This adventure was made for the East Texas A&M planetarium lobby and Physics Day. It suits curious visitors aged 8 and up.",
+    "tips": [
+      {
+        "name": "Set up a computer",
+        "text": "Open the game in Chrome or Edge, full screen. A keyboard, gamepad or touchscreen will do. The menu turns the music down or off."
+      },
+      {
+        "name": "Prepare for weak Wi-Fi",
+        "text": "Open the game while you are online and wait until it says Offline ready. After that it runs without a connection."
+      },
+      {
+        "name": "Welcome the next player",
+        "text": "Choose Reset saved progress on the title screen, and the story starts from the beginning."
+      }
+    ]
+  }
+]

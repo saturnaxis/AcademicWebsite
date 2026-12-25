@@ -1,6 +1,13 @@
 # Changelog
 
-## v0.4.02.01 — Game details for players (in development)
+## v0.4.03 — Compact games page
+- Compare the games at a glance: each compact tile says in one sentence what the game is about.
+- Read in Details how a game plays and how its story begins, next to its pictures.
+- See Physics Education among the research topics of Research Run.
+- Set up PhysicsQuest RPG for visitors to an event: full screen, weak Wi-Fi and the next player in line.
+- Find The Lost Laboratory under University Physics I, the course it was made for.
+
+## v0.4.02.01 — Game details for players
 - Read about each game as a player: the story, where you can go, how to play and what is good to know.
 - See the pictures beside the story in a much wider popup on computers and tablets, with larger text there and on the cards.
 - Find the artwork credit: the games' images were generated with ChatGPT 6.2 Sol.

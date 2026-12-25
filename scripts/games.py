@@ -1,13 +1,17 @@
-"""What each game teaches, runs on and contains: a short summary on its card, the rest in its Details popup."""
+"""What each game teaches and how it plays: a synopsis and the facts for its Details popup.
+
+The guides below the cards help a host bring a game to an event."""
 import json
 import re
 from html import escape
 from pathlib import Path
 from scripts.content import check, image_size, text
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = {'topics','devices','status','download','story','parts_title','parts','controls','tips','screenshots'}
+FIELDS = {'topics','synopsis','devices','status','download','screenshots'}
 SHOT_FIELDS = {'path','alt','caption'}
 MAX_SHOTS = 6
+MAX_SYNOPSIS = 280
+GUIDE_FIELDS = {'id','game','title','lead','tips'}
 SEPARATE_SITE = 'The game opens in a new tab. It is a separate website, so the privacy settings here do not apply to it.'
 ARTWORK = 'Game by Billy Quarles, with artwork generated with ChatGPT 6.2 Sol.'
 
@@ -16,13 +20,9 @@ def validate_games(games):
     for ident,g in games.items():
         check(isinstance(g,dict) and set(g)==FIELDS,f'{ident}: invalid game fields')
         check(isinstance(g['topics'],list) and bool(g['topics']) and all(text(t) for t in g['topics']) and len(set(g['topics']))==len(g['topics']),f'{ident}: invalid topics')
-        check(all(text(g[k]) for k in ('devices','status','story','parts_title')),f'{ident}: missing game text')
+        check(all(text(g[k]) for k in ('synopsis','devices','status')),f'{ident}: missing game text')
+        check(len(g['synopsis'])<=MAX_SYNOPSIS,f'{ident}: a synopsis has at most {MAX_SYNOPSIS} characters')
         check(g['download'] is None or text(g['download']),f'{ident}: invalid download note')
-        check(isinstance(g['tips'],list) and bool(g['tips']) and all(text(t) for t in g['tips']),f'{ident}: invalid tips')
-        for key in ('controls','parts'):
-            check(isinstance(g[key],list) and bool(g[key]),f'{ident}: {key} must be a list')
-            check(all(isinstance(r,dict) and set(r)=={'name','text'} and text(r['name']) and text(r['text']) for r in g[key]),f'{ident}: invalid {key}')
-            check(len({r['name'] for r in g[key]})==len(g[key]),f'{ident}: repeated {key}')
         shots=g['screenshots']
         check(isinstance(shots,list) and 2<=len(shots)<=MAX_SHOTS,f'{ident}: two to {MAX_SHOTS} screenshots')
         for shot in shots:
@@ -59,10 +59,35 @@ def gallery(game, root):
             '<p role="status"></p><button type="button" data-carousel-step="1">Next</button></div></div>')
 
 def game_details(ident, game, root):
-    """A closed copy for the popup, written for someone deciding whether to play. The page itself shows only the card."""
-    rows=lambda items:terms((r['name'],r['text']) for r in items)
-    return (f'<template id="game-details-{escape(ident)}">{gallery(game,root)}<p class="game-story">{escape(game["story"])}</p>{game_facts(game)}'
-            f'<section><h3>{escape(game["parts_title"])}</h3><dl class="game-parts">{rows(game["parts"])}</dl></section>'
-            f'<div class="game-columns"><section><h3>How to play</h3><dl class="game-controls">{rows(game["controls"])}</dl></section>'
-            f'<section><h3>Good to know</h3><ul class="game-tips">{"".join(f"<li>{escape(t)}</li>" for t in game['tips'])}</ul></section></div>'
+    """A closed copy for the popup: pictures, how the game plays and the facts. The page itself shows only a compact tile."""
+    return (f'<template id="game-details-{escape(ident)}">{gallery(game,root)}<p class="game-synopsis">{escape(game["synopsis"])}</p>{game_facts(game)}'
             f'<p class="muted">{SEPARATE_SITE} {ARTWORK}</p></template>')
+
+def validate_guides(guides, games):
+    check(isinstance(guides,list) and all(isinstance(g,dict) and set(g)==GUIDE_FIELDS for g in guides),'Invalid game guide fields')
+    check(len({g['id'] for g in guides})==len(guides) and len({g['game'] for g in guides})==len(guides),'Repeated game guide')
+    for g in guides:
+        ident=g['id']
+        check(isinstance(ident,str) and bool(re.fullmatch(r'[a-z]+(-[a-z]+)*',ident)) and g['game'] in games,f'{ident}: invalid game guide')
+        check(text(g['title']) and text(g['lead']),f'{ident}: missing guide text')
+        check(isinstance(g['tips'],list) and bool(g['tips']) and all(isinstance(t,dict) and set(t)=={'name','text'} and text(t['name']) and text(t['text']) for t in g['tips']),f'{ident}: invalid guide tips')
+    return guides
+
+def load_guides(games):
+    return validate_guides(json.loads((ROOT/'data/game-guides.json').read_text(encoding='utf-8')),games)
+
+def guide_links(guides):
+    """A way down to the guides for readers who came for an event."""
+    return ('<nav class="guide-links" aria-label="Using the games with others"><ul>'
+            +''.join(f'<li><a href="#{escape(g["id"])}">{escape(g["title"])}</a></li>' for g in guides)+'</ul></nav>')
+
+def game_guides(guides, projects):
+    catalog={p['id']:p for p in projects}
+    html=''
+    for g in guides:
+        game=catalog[g['game']]
+        html+=(f'<section class="game-guide" id="{escape(g["id"])}" aria-labelledby="{escape(g["id"])}-title"><h2 id="{escape(g["id"])}-title">{escape(g["title"])}</h2>'
+               f'<p class="lead">{escape(g["lead"])}</p>'
+               f'<dl class="guide-tips">{terms((t["name"],t["text"]) for t in g["tips"])}</dl>'
+               f'<p class="postcard-links guide-actions"><a href="{escape(game["homepage"],quote=True)}" target="_blank" rel="noopener noreferrer">Play {escape(game["title"])} ↗<span class="sr-only"> (opens in new tab)</span></a></p></section>')
+    return html

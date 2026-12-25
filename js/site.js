@@ -255,8 +255,8 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   const facts=$('#project-more .game-facts');
   $('#project-facts').replaceChildren(...(facts?[facts]:[]));
   $('#project-facts').hidden=!facts;
-  const story=$('#project-more .game-story');
-  if(story){$('#project-description').textContent=story.textContent;story.remove();}
+  const synopsis=$('#project-more .game-synopsis');
+  if(synopsis){$('#project-description').textContent=synopsis.textContent;synopsis.remove();}
   image.parentElement.hidden=Boolean(gallery);
   $('#project-more').hidden=!details;
   $('#project-developed').hidden=Boolean(details);

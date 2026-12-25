@@ -42,6 +42,9 @@ GAME_FACTS = ('Explore', 'Play on', 'Ready now')
 # Widest game popup: (window from, share of the window, limit), and its reading size there.
 GAME_POPUP = (601, .92, 1120)
 GAME_TEXT_PX = 18
+# Game tiles on the Games page: narrowest width with the picture on top, gap, and the greatest height on (phones, wider windows) with one sentence.
+GAME_TILE = (230, 14)
+GAME_TILE_HEIGHT = (400, 530)
 MEDIA_IN_VIEW = ((640, 1), (1000, 2), (None, 3))
 
 SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')

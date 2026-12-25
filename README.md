@@ -27,7 +27,7 @@ Research also has pages for students, talks and grants. Edit `data/students.json
 
 ## Update project listings
 
-Edit `data/projects.json` and rebuild. The catalog is curated rather than imported automatically. It is intended for public, non-fork repositories belonging to saturnaxis; current eligibility is subject to verification. A project with a Pages URL opens that site; a code-only project opens its repository. Details link back to the project's README/release information instead of guessing development versions. A game also needs an entry in `data/games.json` with its topics, devices, status, parts and controls; `Design/CONTENT_SCHEMA.md` describes the fields.
+Edit `data/projects.json` and rebuild. The catalog is curated rather than imported automatically. It is intended for public, non-fork repositories belonging to saturnaxis; current eligibility is subject to verification. A project with a Pages URL opens that site; a code-only project opens its repository. Details link back to the project's README/release information instead of guessing development versions. A game also needs an entry in `data/games.json` with its topics, synopsis, devices and status; `Design/CONTENT_SCHEMA.md` describes the fields. The event guide on the Games page is in `data/game-guides.json`.
 
 ## Deploy
 

@@ -213,16 +213,19 @@ The owner asked on December 24, 2026 for a homepage carousel of articles that me
 - Tab reaches only the cards in view. Without JavaScript the buttons are hidden, and every card can be reached by scrolling or with Tab.
 
 ### Game cards and details (v0.4.01)
-The owner approved the Games plan on December 24, 2026. A visitor should know what a game teaches, whether it runs on their device and how finished it is before opening it.
+The owner approved the Games plan on December 24, 2026. A visitor should be able to learn what a game teaches, whether it runs on their device and how finished it is before opening it.
 
-- Every game card states what to explore, the devices it suits and what is ready to play, in that order, then a large first download if there is one. The facts come from the game's own repository, in words written for a player. Do not state a game version, because it would soon be wrong.
+- Game tiles are compact since v0.4.03 (owner, December 24, 2026), so that the page stays short as games are added: the picture, the kind of game, the title, one sentence on what the game is about, Play and Details. A new row starts when a tile would be narrower than 230px. Up to 600px wide a tile is a row, with the picture at the left. All other information is in Details.
+- Details states what to explore, the devices the game suits and what is ready to play, in that order, then a large first download if there is one. The facts come from the game's own repository, in words written for a player. Do not state a game version, because it would soon be wrong.
 - "Play" replaces "Visit project" for games everywhere. It opens the game's own site in a new tab. No game, or part of one, loads inside this site.
-- The Details popup speaks to a player, not a developer (owner, December 24, 2026): the story in the second person, where you can go, how to play and what is good to know. Do not repeat the README. End with one line saying that a game is a separate website, and the artwork credit.
-- From 601px wide the popup takes 92% of the window, up to 1120px, with 18px text; cards use about 17px. Above 1000px the pictures stand beside the story, the buttons and the facts. Phones keep one column and the compact sizes.
+- The Details popup stays short (owner, December 24 and 25, 2026): the pictures, a synopsis, the facts, Play and GitHub. The synopsis has at most 280 characters: the style of play, then one or two sentences on how the story begins, taken from the game's story bible, without spoilers. Do not reassure the reader ("nothing chases you", "a wrong answer costs nothing"), and leave places, controls and tips to the game itself. End with one line saying that a game is a separate website, and the artwork credit.
+- From 601px wide the popup takes 92% of the window, up to 1120px, with 18px text; tiles use 17px for their sentence. Above 1000px the pictures stand beside the synopsis, the buttons and the facts. Phones keep one column and the compact sizes.
 - Play and GitHub share one button style, that of the postcard action bar in the Games color. Give away no puzzle answers.
 - Since v0.4.02 a card shows a real screenshot, cropped to 16:9 so that its subject is clear at card size. The popup starts with a gallery of up to six, one at a time, with a caption that says where in the game it is. It is the "In the media" carousel in one-card form: Previous, Next, arrow keys and swiping, and nothing advances by itself. The images are requested when the popup opens. The frame takes the shape of the game's first picture; letterbox a picture of another shape instead of cropping it.
 - Choose scenes that show a place, not a solution: no solved apparatus, code, clue text or final area. Give each a short description for readers who cannot see it.
-- The Games page has no search or project count, because three cards do not need them. Add them again if the list outgrows two rows.
+- The Games page has no search or project count, because a few tiles do not need them. Add them again if the list outgrows two rows on a computer.
+- Since v0.4.03 a guide to PhysicsQuest RPG at an event follows the tiles, with a link under the page introduction. Give at most three pieces of advice, each under a bold name and addressed to the host.
+- The Lost Laboratory belongs to PHYS 2425 only. Do not promote its use in class until the owner says that the game is finished (owner, December 25, 2026).
 - The role-playing game is named "PhysicsQuest RPG". Mechanics Castle is its first area, not its name.
 
 ### Steady loading and printing (v0.3.05)

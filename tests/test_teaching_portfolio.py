@@ -11,8 +11,8 @@ class TeachingPortfolioTests(unittest.TestCase):
         for c in courses.values(): self.assertIn('id="'+c['id']+'"',html)
         self.assertIn('Planned offering · Spring 2027',html)
         self.assertNotIn('class="course-grid"',build.render('teaching/dashboard'))
-        self.assertEqual(html.count('class="course-resource"'),11)
-        self.assertEqual(sum(len(c['resources']) for c in courses.values()),11)
+        self.assertEqual(html.count('class="course-resource"'),10)
+        self.assertEqual(sum(len(c['resources']) for c in courses.values()),10)
     def test_invalid_status(self):
         projects,_=build.load(); data=content.load(projects);data['courses'][0]['status']='current'
         with self.assertRaises(ValueError):content.validate(data,projects)
@@ -48,7 +48,7 @@ class TeachingPortfolioTests(unittest.TestCase):
             self.assertEqual(set(c['resources']),set(c.get('resource_roles',{})))
             if not c['id'].startswith('etamu-'): self.assertFalse(c['resources'] or c.get('resource_roles'))
         for roles in ({'college-physics':'unknown','lost-laboratory':'game'}, {'college-physics':'primary'}, {'college-physics':'game','lost-laboratory':'game'}):
-            data['courses'][0]['resource_roles']=roles
+            data['courses'][0].update(resources=['college-physics','lost-laboratory'],resource_roles=roles)
             with self.assertRaises(ValueError): content.validate(data,projects)
 
     def test_reference_diagnostics(self):

@@ -6,13 +6,11 @@
     "code": "PHYS 1401",
     "description": "Algebra-based mechanics, connecting physical concepts with quantitative problem solving.",
     "resources": [
-      "college-physics",
-      "lost-laboratory"
+      "college-physics"
     ],
     "status": "taught",
     "resource_roles": {
-      "college-physics": "primary",
-      "lost-laboratory": "game"
+      "college-physics": "primary"
     },
     "summary": "Explore algebra-based mechanics through quantitative problem-solving and physical reasoning, connecting fundamental concepts to practical applications."
   },

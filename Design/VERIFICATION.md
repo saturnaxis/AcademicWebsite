@@ -670,3 +670,14 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 found no violations on the Games page or in a popup at four sizes.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 178 Python tests, none skipped.
 - Not verified: the hosted run, real phones and tablets, a screen reader used by a person, and other browsers.
+
+## v0.4.03 — Compact games page
+
+- Baseline: commit aa9b7e2 on `main`, which is v0.4.02.01.
+- The synopses come from the story bibles of The Lost Laboratory and PhysicsQuest RPG and from the README of Research Run, which has no story bible. Nothing after the opening scene is told.
+- Event advice was checked in the code of PhysicsQuest RPG: "Reset saved progress" clears the run and its checkpoints, and "Offline ready" is the message the game shows.
+- All nine browser suites passed on Chromium 143.0.7499.4. The HTTP suite also passed at 1440 and 390px with DejaVu Sans, the font of the hosted runner.
+- Checks changed with the owner's request for compact tiles and a short Details popup: a tile holds one sentence and no facts and has a greatest height; the facts, now only in the popup, are checked there; the popup has no further sections. The checks of the removed lists went with the lists. New checks cover the event guide and that The Lost Laboratory is listed with PHYS 2425 only.
+- axe-core 4.14.1 found no violations on the Games page or in the PHYS 2425 popup at four sizes.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 181 Python tests, none skipped.
+- Not verified: the games themselves being played through, the hosted run, real phones and tablets, a screen reader used by a person, and other browsers.
