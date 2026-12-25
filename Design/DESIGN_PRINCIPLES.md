@@ -212,6 +212,15 @@ The owner asked on December 24, 2026 for a homepage carousel of articles that me
 - Three cards are in view on wide windows, two up to 1000px and one up to 640px. "Previous" and "Next" move by the cards in view, with "4–6 of 21" between them; the last cards lead back to the first. The arrow keys do the same on the buttons, and a swipe or trackpad scrolls the cards. Nothing advances by itself, and the movement is instant for readers who prefer reduced motion.
 - Tab reaches only the cards in view. Without JavaScript the buttons are hidden, and every card can be reached by scrolling or with Tab.
 
+### Game cards and details (v0.4.01)
+The owner approved the Games plan on December 24, 2026. A visitor should know what a game teaches, whether it runs on their device and how finished it is before opening it.
+
+- Every game card states its topics, the devices it suits and its status, in that order, then a large download if there is one. The summary and the status come from the game's own repository. Do not state a game version, because it would soon be wrong.
+- "Play" replaces "Visit project" for games everywhere. It opens the game's own site in a new tab. No game, or part of one, loads inside this site.
+- The Details popup adds the expeditions, chapters or areas, the controls for each device, and one line saying that a game is a separate website. Play and GitHub share one button style, that of the postcard action bar in the Games color. Give away no puzzle answers.
+- The Games page has no search or project count, because three cards do not need them. Add them again if the list outgrows two rows.
+- The role-playing game is named "PhysicsQuest RPG". Mechanics Castle is its first area, not its name.
+
 ### Steady loading and printing (v0.3.05)
 On phones the theme menu and the section menu close while the page is read, before `site.js` arrives, so the text below does not jump. Without JavaScript both stay open.
 

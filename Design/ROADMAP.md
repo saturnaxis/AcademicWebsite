@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. Next is Games, v0.4.00; see GAMES_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
+**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. v0.4.01 starts the Games milestone, v0.4.00, with clearer game cards; see GAMES_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
 
 ### Delivery order
 
@@ -33,6 +33,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.3.04 | Students, Talks and Grants | **On `main` December 24, 2026.** Three pages under Research, from the owner's CV. The owner confirmed that the students agree to be named. Linked from Research opportunities and the theme page menu. |
 | v0.3.05 | Check all Research pages | **Deployed December 24, 2026.** Links, reading order, accessibility, text, speed, loading and printing on ten pages. See VERIFICATION.md. |
 | v0.3.00 | Research milestone | **Accepted December 24, 2026.** Version and documents only. Its deployment publishes the official GitHub release. |
+| v0.3.06 | In the media | **On `main` December 24, 2026.** |
+| v0.4.01 | Clearer game cards | **Built December 24, 2026.** The full Games plan is in GAMES_HANDOFF.md. |
 
 ### Research landing page
 

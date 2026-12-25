@@ -359,7 +359,7 @@
   {
     "id": "PhysicsQuestRPG",
     "category": "games",
-    "title": "Physics Quest RPG",
+    "title": "PhysicsQuest RPG",
     "kind": "Role-playing adventure",
     "description": "Explore a science-inspired role-playing world, encounter characters and investigate physics and astronomy through an original adventure.",
     "repo": "https://github.com/saturnaxis/PhysicsQuestRPG",

@@ -53,8 +53,11 @@ with sync_playwright() as p:
      links=page.locator('.card-actions a');names=links.evaluate_all('(xs)=>xs.map(x=>x.getAttribute("aria-label"))');assert all(names) and len(set(names))==len(names)
      assert all(x['height']>=MIN_TARGET_PX for x in [link.bounding_box() for link in links.all()])
      assert page.locator('.catalog-group h2').count()>0
-     page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
-     page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0
+     if name=='games':
+      assert page.locator('#search').count()==0
+     else:
+      page.locator('#search').fill('zz-no-results');assert page.locator('#empty').is_visible();assert page.locator('.catalog-group:visible').count()==0
+      page.locator('#search').fill('');assert page.locator('.catalog-group:visible').count()>0
      img=page.locator('img[data-fallback]').first
      img.evaluate("x=>{x.src='data:image/png;base64,broken';}")
      page.wait_for_function("()=>!document.querySelector('.project-art img').hasAttribute('data-fallback') && document.querySelector('.project-art img').naturalWidth>0")

@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.games import check_catalog, game_details, game_facts, load_games
 from scripts.media_mentions import load_mentions, media_carousel
 from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
@@ -230,6 +231,7 @@ def binary_guide(projects):
 
 def render(page='home'):
     projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page=='teaching/dashboard' or page.startswith('research/') else '../';cards=[]
+    games=load_games()
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
     selected=[p for p in projects if p['category']==category]
     if category in GROUPS:
@@ -245,7 +247,8 @@ def render(page='home'):
             if previous_group is not None: cards.append('</div></section>')
             cards.append(f'<section class="catalog-group"><h2>{esc(group)}</h2><div class="project-grid">')
             previous_group=group
-        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p><div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{'Visit project' if p['homepage'] else 'View repository'}: {esc(p['title'])} (opens in new tab)">{'Visit project' if p['homepage'] else 'View repository'} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
+        action='Play' if p['category']=='games' else 'Visit project' if p['homepage'] else 'View repository'
+        cards.append(f'''<article class="project-card" data-category="{esc(p['category'])}" data-theme-group="{esc(group)}" data-search="{esc(words+' '+group.lower())}">{project_art(p,root)}<div class="project-body"><p class="kind">{esc(p['kind'])}</p>{f'<p class="project-group">{esc(p["group"])}</p>' if p.get("group") else ""}<h3><button type="button" data-project-detail="{esc(p['id'])}">{esc(p['title'])}</button></h3><p class="summary">{esc(p['description'])}</p>{game_facts(games[p['id']]) if page=='games' and p['id'] in games else ''}<div class="card-actions"><a href="{esc(link)}" target="_blank" rel="noopener noreferrer" data-launch="{esc(p['id'])}" aria-label="{action}: {esc(p['title'])} (opens in new tab)">{action} ↗</a><button type="button" data-project-detail="{esc(p['id'])}" aria-label="Details for {esc(p['title'])}">Details</button></div></div></article>''')
     if previous_group is not None or page=='games': cards.append('</div></section>')
     if page=='home':body=section('home')+section('projects')+media_carousel(load_mentions(),'about/#in-the-media')+recent_activity(load_content(projects),projects,root)
     elif page in PAGE_CATEGORIES or page=='teaching/dashboard':
@@ -257,7 +260,9 @@ def render(page='home'):
             filters='<div class="filters" role="group" aria-label="Filter teaching themes">'+''.join(f'<button type="button" data-filter="{esc(t)}" aria-pressed="{str(t=="all").lower()}">{esc("All" if t=="all" else t)}</button>' for t in ('all',*TEACHING_THEMES))+'</div>'
             catalog=catalog[:start]+filters+catalog[end:]
         if page=='teaching': catalog=''
-        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore my research on planetary systems." if page=="research" else "Explore Physics Quest adventures: platforming, apparatus puzzles and role-playing. Search by gameplay style or scientific topic."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
+        # Three cards need no search.
+        if page=='games': catalog='<div id="project-grid" class="catalog-groups">@@CARDS@@</div>'
+        body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Games portfolio" if page=="games" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore my research on planetary systems." if page=="research" else "Learn physics by playing. Each game runs in your browser, with nothing to install and no account."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
         if page=='research':
             body=intro.replace('@@RESEARCH_CATALOG@@',catalog)
             body=body.replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects)))
@@ -272,6 +277,7 @@ def render(page='home'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)+(media_carousel(load_mentions()) if page=='about' else '')
     body=body.replace('@@CARDS@@','\n'.join(cards))
+    body+=''.join(game_details(ident,game) for ident,game in games.items() if f'data-project-detail="{ident}"' in body)
     if page in ('home','research'):
         content=load_content(projects); records=content['publications']
         ids=({h['target'] for h in load_content(projects)['highlights'] if h['kind']=='publications'} if page=='home' else {p['id'] for p in leo_graph(projects)['papers']})
@@ -320,6 +326,7 @@ def build(out):
     from scripts.media import verify
     verify(ROOT)
     projects,_=load()
+    check_catalog(load_games(),projects)
     for page in (*PAGES,*research_routes(projects)):
         directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(version_assets(render(page)),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)

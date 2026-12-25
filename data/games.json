@@ -1,0 +1,63 @@
+{
+  "PhysicsQuest": {
+    "topics": ["Exoplanets", "Neutron stars", "Organic electronics", "Motion"],
+    "devices": "Computer, tablet or phone held sideways",
+    "status": "In development, with all eight expeditions open",
+    "download": null,
+    "controls": [
+      {"name": "Keyboard", "text": "Move with the arrow keys or A and D, jump with Space, and scan with E. Press jump again in midair for a second jump."},
+      {"name": "Gamepad", "text": "Move with the left stick, jump with A and scan with X."},
+      {"name": "Touch", "text": "Use the buttons on the screen."}
+    ],
+    "parts_title": "Eight expeditions",
+    "parts": [
+      {"name": "Exoplanet Explorer", "text": "Planets beyond our Solar System"},
+      {"name": "Transit Light Curve", "text": "Detecting planets through changes in starlight"},
+      {"name": "Surface & Crust", "text": "Matter inside neutron stars"},
+      {"name": "Core Descent", "text": "Superfluids and matter at extreme density"},
+      {"name": "Molecular Materials", "text": "Organic semiconductors and molecular structure"},
+      {"name": "Charge Transport", "text": "Electric fields and organic solar cells"},
+      {"name": "Motion Laboratory", "text": "Motion, velocity and acceleration"},
+      {"name": "Learning Through Discovery", "text": "Learning through scientific experiments"}
+    ],
+    "more": "The expeditions follow research in the Department of Physics and Astronomy at East Texas A&M University."
+  },
+  "PhysicsQuest_LostLab": {
+    "topics": ["Measurement and units", "Vectors", "Motion", "Projectiles"],
+    "devices": "Computer or tablet; a phone works best sideways and in full screen",
+    "status": "In development, with a prologue and four chapters open",
+    "download": "About 66 MB on the first visit, so Wi-Fi helps",
+    "controls": [
+      {"name": "Mouse", "text": "Point at objects, doors and the edges of the scene. Click to inspect, operate or travel."},
+      {"name": "Touch", "text": "Tap to do the same. Object list gives every object a larger target."},
+      {"name": "Keyboard", "text": "Many views also work from the keyboard."}
+    ],
+    "parts_title": "Prologue and four chapters",
+    "parts": [
+      {"name": "Prologue: Arrival Hall", "text": "Finding clues and learning how the world works"},
+      {"name": "Chapter 1: The Instrument House", "text": "Measurement, units, dimensional analysis and precision"},
+      {"name": "Chapter 2: Cartography Tower", "text": "Vectors, components and projections"},
+      {"name": "Chapter 3: Museum of Motion", "text": "Motion in one dimension, motion graphs and timing"},
+      {"name": "Chapter 4: Coastal Signal Station", "text": "Projectile motion and relative velocity"}
+    ],
+    "more": "The story accompanies Introductory Physics (PHYS 2425). A wrong attempt carries no penalty."
+  },
+  "PhysicsQuestRPG": {
+    "topics": ["Mechanics", "Electricity and magnetism", "Astronomy"],
+    "devices": "Computer, tablet or phone, upright or sideways",
+    "status": "In development, with three areas open and more planned",
+    "download": null,
+    "controls": [
+      {"name": "Keyboard", "text": "Move with the arrow keys or W, A, S and D, interact with E, go back with C and open the notebook with N."},
+      {"name": "Gamepad", "text": "Move with the stick, interact with A, go back with B and open the notebook with X."},
+      {"name": "Touch", "text": "Use the buttons on the screen."}
+    ],
+    "parts_title": "Areas to explore",
+    "parts": [
+      {"name": "Mechanics Castle", "text": "Mechanics, and the first area of the adventure"},
+      {"name": "Desert Observatory", "text": "Electricity and magnetism"},
+      {"name": "Nacre", "text": "An astronomy expedition that is still growing"}
+    ],
+    "more": "Made for the East Texas A&M planetarium lobby and Physics Day, for ages 8 and older. Areas on materials, quantum physics and neutron stars are planned."
+  }
+}

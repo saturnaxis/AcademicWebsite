@@ -72,3 +72,18 @@ The build checks structure. It cannot confirm that a video exists, belongs to th
 
 ## v0.3.03.23 further figures and upright videos
 `gallery` is an optional publication list of one to five figures, shown after `figure` in the same popup. It requires a `story` and a `figure`, each entry follows the figure schema above, and no image may appear twice in a study. `video` accepts one optional field, `vertical`, which must be `true` and marks a YouTube Short.
+
+## Game details (v0.4.01)
+`data/games.json` holds one object per game, keyed by its project identifier in `data/projects.json`. The build stops if a game has no details or the details have no game.
+
+| Field | Meaning |
+|---|---|
+| `topics` | Physics topics, most important first |
+| `devices` | What the game plays on, in one phrase |
+| `status` | How far development has come, in one phrase without a version number |
+| `download` | A note on a large first download, or null |
+| `controls` | List of `name` and `text`: one entry per input device |
+| `parts_title`, `parts` | Heading and list of `name` and `text`: expeditions, chapters or areas |
+| `more` | Who the game is for, or what it goes with |
+
+The build cannot check these against the games. Read each repository's README again when a game gains a chapter, an area or a new control.

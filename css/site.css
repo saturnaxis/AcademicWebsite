@@ -215,6 +215,20 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .games-catalog .project-grid{align-items:stretch}
 .games-catalog .project-group{margin-top:0}
 .games-catalog .card-actions{padding-top:4px}
+.games-catalog{margin-top:28px}
+.games-catalog .summary{margin-bottom:12px}
+.project-card .game-facts{margin:0 0 16px}
+.game-facts{display:grid;gap:8px;margin:14px 0;font-size:.9rem}
+.game-facts dt{color:var(--muted);font-size:.8rem;font-weight:700}
+.game-facts dd{margin:0;overflow-wrap:anywhere}
+#project-more h3{font-size:1.05rem;margin:20px 0 8px}
+.game-parts{display:grid;gap:8px;margin:0;font-size:.95rem}
+.game-parts dt{font-weight:700}
+.game-parts dd{margin:0;color:var(--muted)}
+/* A game's popup ends its summary with the postcard action bar, in the Games color. */
+#project-actions.postcard-links{--pc-action:var(--games);--pc-action-hover:#523573;--pc-action-edge:#523573;--pc-action-ink:#fff;margin-top:16px;border-top:0;padding-top:0;gap:8px}
+#project-actions.postcard-links a{flex:0 1 auto;justify-content:center;background:var(--pc-action);color:var(--pc-action-ink);padding:8px 16px;font-size:1rem}
+#project-actions.postcard-links a:hover{background:var(--pc-action-hover)}
 /* Integrated hero: one continuous artwork layer, with a localized contrast scrim. */
 .portrait img{aspect-ratio:1;object-fit:cover;object-position:center}
 .search input::placeholder{color:var(--muted);opacity:1}

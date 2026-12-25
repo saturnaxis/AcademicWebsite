@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import GAME_FACTS, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -273,6 +273,26 @@ def verify_explorer(page, width, data):
     for text in (link,summary,status): verify_readable(text)
 
 
+def verify_games(page,grid,width):
+    """Each card says what the game teaches, runs on and how finished it is; its popup adds the parts and the controls."""
+    games=json.loads((ROOT/'data/games.json').read_text())
+    dialog=page.locator('#project-dialog')
+    for ident,game in games.items():
+        card=grid.locator('.project-card').filter(has=page.locator(f'a[data-launch="{ident}"]'))
+        labels=list(GAME_FACTS)+(['Download'] if game['download'] else [])
+        expect(card.locator('.game-facts dt')).to_have_text(labels)
+        play=card.locator('a[data-launch]');expect(play).to_have_text('Play ↗');expect(play).to_have_attribute('href',PROJECTS[ident]['homepage'])
+        expect(play).to_have_attribute('target','_blank')
+        opener=card.locator('.card-actions [data-project-detail]')
+        verify_open(page,dialog,opener,f'{ident} details')
+        expect(dialog.locator('.game-parts dt')).to_have_text([r['name'] for key in ('parts','controls') for r in game[key]])
+        expect(dialog.locator('#project-more')).to_contain_text('separate website')
+        actions=dialog.locator('#project-actions a');expect(actions).to_have_text(['Play ↗','GitHub'])
+        for action in actions.all(): verify_target(page,action,width,f'{ident} popup action')
+        assert len(set(actions.evaluate_all("es=>es.map(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.fontSize].join()})")))==1,ident
+        assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth'),(ident,width)
+        page.keyboard.press('Escape');verify_closed(page,dialog,opener,f'{ident} details')
+
 def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -465,9 +485,8 @@ def check_page(page,base,name,width,theme):
         for row in rows.values():
             assert max(x[0] for x in row)-min(x[0] for x in row)<1,row
             assert max(x[1] for x in row)-min(x[1] for x in row)<1,row
-        search=page.locator('#search');search.fill('zz-no-results');expect(grid).not_to_be_visible();search.fill('');expect(grid).to_be_visible()
-        opener=grid.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog')
-        verify_open(page,dialog,opener,'games layout');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'games layout')
+        expect(page.locator('main .search')).to_have_count(0)
+        verify_games(page,grid,width)
     for search in page.locator('.search input').all():
         ratio=search.evaluate(r'''e=>{const lum=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x=Number(x)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const a=lum(getComputedStyle(e,'::placeholder').color),b=lum(getComputedStyle(e).backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}''')
         assert ratio>=4.5,ratio

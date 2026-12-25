@@ -37,6 +37,8 @@ TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
 # Homepage order, its newest media cards, and media cards in view: (widest window, cards).
 NEWEST_MEDIA = 9
 HOME_SECTIONS = ('home', 'projects', 'in-the-media', 'recent-activity')
+# What every game card states, in this order. A large download is added at the end.
+GAME_FACTS = ('Topics', 'Plays on', 'Status')
 MEDIA_IN_VIEW = ((640, 1), (1000, 2), (None, 3))
 
 SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.footer-inner button', '.close')

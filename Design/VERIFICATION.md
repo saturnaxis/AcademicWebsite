@@ -638,3 +638,14 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 found no violations on the homepage. On About it reports that "Academic background" skips a heading level; that is older than this release and belongs to the About page of v0.5.00. The text spacing of WCAG 1.4.12 cuts off nothing.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 171 Python tests, none skipped.
 - Not verified: the hosted run, the links on a real phone, a screen reader used by a person, and other browsers.
+
+## v0.4.01 — Clearer game cards
+
+- Baseline: commit 876d1cb on `main`, which is v0.3.06.
+- Topics, devices, controls, chapters and status come from the README, change history and design documents of the three game repositories, read on December 24, 2026: Research Run 0.7.12, The Lost Laboratory 0.4.24 and PhysicsQuest RPG 0.3.03. The games were built and opened from those repositories; their later chapters were not played through.
+- The Lost Laboratory's download is its built page after compression, about 66 MB. It was not measured on the live site.
+- All nine browser suites passed on Chromium 143.0.7499.4. The HTTP suite also passed at 1440 and 390px with DejaVu Sans, the font of the hosted runner.
+- New checks in the HTTP suite, in both themes at 1440, 768, 390 and 320px: each card states topics, devices and status in order and a Play link to the game; each popup lists every part and control and says that the game is a separate website; and its two buttons share one style and are at least 44px high. The search assertions for Games went with the search box; Research and the Teaching Dashboard keep theirs.
+- axe-core 4.14.1 found no violations on the Games page or in a game's popup at four sizes. The text spacing of WCAG 1.4.12 causes no sideways overflow.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 177 Python tests, none skipped.
+- Not verified: the hosted run, the games on real phones, a screen reader used by a person, and other browsers.

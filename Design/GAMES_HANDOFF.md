@@ -3,10 +3,19 @@
 Baseline: accepted Research v0.3.00. Confirm its release on GitHub first; see RESEARCH_ACCEPTANCE.md. DESIGN_PRINCIPLES.md stays the authority on design, and DEVELOPMENT_WORKFLOW.md on versions, packages and checks.
 
 ## What exists
-The Games page lists three Physics Quest games from `data/projects.json`, with artwork, a search and a details dialog. Teaching also lists the games that support a course.
+The Games page lists three games from `data/projects.json`, with topics, devices and status from `data/games.json`. Details shows the parts, the controls and GitHub. Teaching also lists the games.
 
-## To settle with the owner before building
-- What the Games milestone should contain. The roadmap says only "Games portfolio".
-- Which screenshots or clips may be shown, with recorded permission.
+## Plan approved by the owner, December 24, 2026
+| Version | Scope | State |
+|---|---|---|
+| v0.4.01 | Clearer game cards and details | Built |
+| v0.4.02 | Real screenshots on the cards and a small gallery in each Details popup, without puzzle answers | Next |
+| v0.4.03 | Lost Laboratory chapters matched to PHYS 2425, the RPG for the planetarium lobby and Physics Day, links from Teaching | Planned |
+| v0.4.04 | Check of all Games pages and popups | Planned |
+| v0.4.00 | Games milestone | Planned |
+
+Out of scope: changes to the game repositories, games embedded in this site and gameplay videos.
+
+The owner allows screenshots of the games. Still open for v0.4.02: how to credit the game artwork, and whether AI tools helped to make it.
 
 Keep the shared header, themes, dialogs, analytics rules and privacy rules. Load no game or player before a reader asks for it. Work in this thread unless the owner allows a handoff.

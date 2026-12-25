@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.01 — Clearer game cards
+- Start a game with the new Play button. It opens in a new tab.
+- See the physics topics, the devices each game suits and how far its development has come before you play.
+- Open Details for the controls, the expeditions, chapters or areas, and the GitHub page.
+- Know in advance that The Lost Laboratory is a large download.
+- Find the role-playing game under its own name, PhysicsQuest RPG.
+
 ## v0.3.06 — In the media
 - See the nine newest articles and videos about Billy Quarles's work in a carousel on the homepage.
 - Browse all 21, from 2012 to 2026, in the carousel on the About page.

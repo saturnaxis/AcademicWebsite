@@ -644,3 +644,7 @@ As with Teaching, the milestone number comes after its minor versions: v0.3.01 t
 ## v0.3.06 — In the media
 
 The owner asked for a media carousel on the homepage. A first draft showed research figures, until the owner explained that they meant press coverage. The CV already listed it with links, so nothing had to be searched for or chosen: the site shows that list. Some articles describe a study without naming every author, so the introduction speaks of "studies I contributed to" and does not promise a mention. After seeing it, the owner suggested a short set on the homepage and the full one elsewhere. About was chosen because it already tells who the owner is, and the header needs no seventh link. The release keeps the numbers v0.4.01 onward free for the Games plan.
+
+## v0.4.01 — Clearer game cards
+
+The old cards described each game in general terms and left a visitor to open it to learn whether it would run on a phone. Everything the new cards say was already in the games' own documents. The owner also corrected a name: the third game is PhysicsQuest RPG, and Mechanics Castle, which its browser tab still shows, is only the first place to explore. Adding a search to three cards had cost more space than it saved time, so it went.
