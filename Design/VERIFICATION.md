@@ -708,4 +708,11 @@ Still required: a hosted run of this version and author visual review.
 - Not verified: SciX pages could not be opened from the build environment, and the author lists of large collaborations come from the CV. v0.5.02 reads both from SciX.
 - The Publications page passed at 1440, 768, 390 and 320 pixels in both themes: every paper once, newest first, all filters alone and together, a shared address, Back, no JavaScript and print. axe reported no problems.
 - The page was repeated with DejaVu Sans, the font of the hosted runner.
-- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files: 186 Python tests. After the owner's changes to the topics, only the Publications page was repeated, at all four sizes.
+- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files: 185 Python tests.
+
+### v0.5.01.01 — Topics on the paper list
+- Only topics changed, chosen by the owner on December 25, 2026. The Publications page passed again at all four sizes in both themes, and preflight passed on clean copies of `main` with these files, with and without the retired files: 186 Python tests. The other browser suites were not repeated locally.
+
+### v0.5.01.02 — arXiv and Journal buttons
+- 43 arXiv numbers were found on December 25, 2026 by searching arxiv.org for each title and comparing the result with the list. Two were posted under an earlier title: Welsh et al. (2015) as "KIC 9632895" and Kipping et al. (2025) as "A Reply to: Large Exomoons unlikely around Kepler-1625 b and Kepler-1708 b" (author list compared). v0.5.02 compares all of them with SciX.
+- No arXiv version was found of the research note by Sanghi et al. (2025) or of the 2017 book, so they have none.

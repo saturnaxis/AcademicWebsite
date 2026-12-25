@@ -37,8 +37,20 @@ class PaperTests(unittest.TestCase):
         """Chosen by the owner on 2026-12-25."""
         found={p['id']:p['themes'] for p in self.papers}
         for ident in ('quarles-2011-instability-transition','quarles-2012-resonances','musielak-2014-three-body-problem'): self.assertIn('circumstellar-planets',found[ident])
-        self.assertEqual(sum('exoplanet-observations' in themes for themes in found.values()),7)
+        discoveries=('kostov-2021-tic-172900988','kostov-2020-single-conjunction','kostov-2020-toi-1338','socia-2020-kepler-1661b','orosz-2019-kepler-47','kostov-2016-kepler-1647b','welsh-2015-kepler-453b')
+        for ident in discoveries: self.assertLessEqual({'circumbinary-planets','exoplanet-observations'},set(found[ident]))
+        self.assertEqual(sum('exoplanet-observations' in themes for themes in found.values()),14)
         self.assertIn('<option value="exoplanet-observations">Exoplanet observations</option>',build.render('publications'))
+
+    def test_paper_buttons(self):
+        """The owner asked on 2026-12-25 for an arXiv button on every paper and one name, Journal, for the published version."""
+        rows=all_papers(self.content,self.papers)
+        self.assertEqual([r['id'] for r in rows if 'arxiv' not in r],['sanghi-2025-alpha-centauri-miri'])  # No arXiv version was found.
+        numbers=[r['arxiv'] for r in rows if 'arxiv' in r]; self.assertEqual(len(set(numbers)),len(numbers))
+        page=build.render('publications')
+        for number in numbers: self.assertIn(f'href="https://arxiv.org/abs/{number}"',page)
+        self.assertEqual(page.count('>Journal<'),sum('doi' in r for r in rows)+1)  # And the book.
+        self.assertNotIn('Publisher',page.split('<main')[1].split('</main>')[0])
 
     def test_corrected_records(self):
         """Links that the source list had wrong; checked on 2026-12-25 against Crossref and OpenAlex."""

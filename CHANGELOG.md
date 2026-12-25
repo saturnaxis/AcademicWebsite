@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.01.02 — An arXiv button for every paper (in development)
+- Open the free arXiv version of 43 more papers and book chapters.
+- Every published version, also a book or chapter, now opens from a button named Journal.
+
+## v0.5.01.01 — Topics on the paper list (in development)
+- Choose Exoplanet observations to see planet and binary-star catalogs, surveys, and the discoveries of planets that orbit two stars.
+- Find three papers on the three-body problem under Circumstellar planets.
+
 ## v0.5.01 — The full paper list
 - Find any of 65 papers and book chapters, newest first, on the Publications page.
 - Search by title or author, and choose a topic, a year or the papers that Billy Quarles led.

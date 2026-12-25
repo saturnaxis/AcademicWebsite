@@ -86,7 +86,7 @@ def paper_links(row):
     name = row['title']
     links = [f'<a href="{e(row["study"])}" aria-label="View: {e(name)}">View</a>'] if row.get('study') else []
     for label, href in (('arXiv', 'https://arxiv.org/abs/'+row['arxiv'] if 'arxiv' in row else None),
-                        ('Publisher' if row['kind'] in ('book', 'chapter') else 'Journal', 'https://doi.org/'+row['doi'] if 'doi' in row else None),
+                        ('Journal', 'https://doi.org/'+row['doi'] if 'doi' in row else None),
                         ('SciX', scix_url(row.get('bibcode')))):
         if href: links.append(scholarly_anchor(label, href, name))
     return '<div class="postcard-links paper-links" role="group" aria-label="Paper links">'+''.join(links)+'</div>'
