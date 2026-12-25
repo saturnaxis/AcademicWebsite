@@ -681,3 +681,15 @@ Still required: a hosted run of this version and author visual review.
 - axe-core 4.14.1 found no violations on the Games page or in the PHYS 2425 popup at four sizes.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 181 Python tests, none skipped.
 - Not verified: the games themselves being played through, the hosted run, real phones and tablets, a screen reader used by a person, and other browsers.
+
+## v0.4.04 — Games acceptance check
+
+- Baseline: commit 0e63712 on `main`, which is v0.4.03. Checked: the Games page, its three Details popups, and the same popups on Teaching and the Teaching Dashboard.
+- Links: Play and GitHub lead to the addresses in `data/projects.json`. The published pages of Research Run and PhysicsQuest RPG answered on December 25, 2026. The Lost Laboratory's page could not be read from here, probably because it is one very large file.
+- Reading order: one main heading, no skipped level, and a description for every picture.
+- Accessibility: axe-core 4.14.1 found no violations in the popups on all three pages, at 1440 and 390px in both themes. No overflow at nine window sizes from 320 to 1920px, also with the text spacing of WCAG 1.4.12.
+- Speed: the page loads 243 KB. On a slow 4G connection with a processor slowed four times the first picture appears in 1.4 seconds, and nothing moves while it loads. The larger pictures, up to 491 KB for a game, are requested when a popup opens.
+- Corrected: on a phone held sideways the picture in Details was taller than the popup; the event guide was split between two printed sheets; without JavaScript the Details buttons did nothing and are now hidden; the page description for search engines named a kind of game that does not exist.
+- New checks in the HTTP suite cover the first three. All nine browser suites passed on Chromium 143.0.7499.4, and the HTTP suite also passed at 1440 and 390px with DejaVu Sans.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 181 Python tests, none skipped.
+- Not verified: the hosted run, real phones, printers, a screen reader used by a person, and other browsers.

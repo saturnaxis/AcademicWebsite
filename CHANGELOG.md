@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.04 — Games acceptance check
+- See a game's whole picture beside its synopsis on a phone held sideways.
+- Print the Games page with the event guide on one sheet.
+- Without JavaScript, find only buttons that work.
+
 ## v0.4.03 — Compact games page
 - Compare the games at a glance: each compact tile says in one sentence what the game is about.
 - Read in Details how a game plays and how its story begins, next to its pictures.

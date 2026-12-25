@@ -599,6 +599,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             if focused is None: check_steady_and_print(browser,base,width,height)
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
+            if focused in (None,'games/') and width==390: check_games_elsewhere(browser,base)
         browser.close()
 def check_study_links(browser,base,width,height):
     """Shared addresses, filters, Back and pages without scripting, using a private long list."""
@@ -739,7 +740,7 @@ def check_steady_and_print(browser,base,width,height):
         page.goto(base+'research/',wait_until='load')
         expect(page.locator('#research-links')).to_be_visible(visible=width>900); expect(page.locator('#contents-toggle')).to_be_visible(visible=width<=900)
         page.emulate_media(media='print')
-        for name in ('research/','research/students/','research/exomoons/','teaching/'):
+        for name in ('research/','research/students/','research/exomoons/','games/','teaching/'):
             page.goto(base+name,wait_until='load')
             wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
             assert not wrong,(name,wrong[:3])
@@ -748,6 +749,27 @@ def check_steady_and_print(browser,base,width,height):
         for title in page.locator('.course-card [data-course-detail]').all(): expect(title).to_be_visible()
         print('PASS steady menus and print',width,flush=True)
     finally: context.close()
+
+def check_games_elsewhere(browser,base):
+    """On a phone held sideways, the way most games ask for, a whole picture fits in the popup. Without scripting only Play is offered."""
+    page=browser.new_page(viewport={'width':844,'height':390})
+    try:
+        page.goto(base+'games/',wait_until='load'); dialog=page.locator('#project-dialog')
+        for opener in page.locator('.games-catalog .card-actions [data-project-detail]').all():
+            verify_open(page,dialog,opener,'sideways details')
+            shot=dialog.locator('.game-gallery img').first; verify_image(page,shot,'sideways picture')
+            assert shot.bounding_box()['height']<=390*.88,shot.bounding_box()
+            assert dialog.locator('#project-description').bounding_box()['x']>=shot.bounding_box()['x']+shot.bounding_box()['width']
+            assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth')
+            page.keyboard.press('Escape'); verify_closed(page,dialog,opener,'sideways details')
+    finally: page.close()
+    context=browser.new_context(java_script_enabled=False); page=context.new_page()
+    try:
+        page.goto(base+'games/',wait_until='load')
+        expect(page.locator('.games-catalog [data-launch]:visible')).to_have_count(len(json.loads((ROOT/'data/games.json').read_text())))
+        expect(page.locator('.card-actions button:visible')).to_have_count(0)
+    finally: context.close()
+    print('PASS games sideways and without scripting',flush=True)
 
 def check_talk_player(browser,base,width,height):
     """One activation opens a talk's player, closing it stops the request, and without scripting the link reaches YouTube."""

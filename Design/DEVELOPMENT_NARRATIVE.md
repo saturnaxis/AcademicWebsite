@@ -664,3 +664,7 @@ The plan was a pair of guides, for a class and for an event. While they were bei
 Details was too long as well. The places, controls and tips of v0.4.02.01 went, and a synopsis took their place. The first synopses reassured the player more than they described the game, so the owner asked for the style of play and a sentence or two of story, drawn from the story bibles.
 
 The class guide was written and then taken out. The Lost Laboratory is not finished, and an unfinished game should not be offered to teachers. The match between its chapters and the course book is kept in GAMES_HANDOFF.md for that day. The game is now listed under PHYS 2425 only.
+
+## v0.4.04 — Games acceptance check
+
+The useful question was how a player holds the device. Two of the three games ask for a phone held sideways, and in that position the Details picture was taller than the popup. The two columns of the computer layout solve it, chosen by the height of the window as well as its width.

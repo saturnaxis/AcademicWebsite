@@ -219,7 +219,7 @@ The owner approved the Games plan on December 24, 2026. A visitor should be able
 - Details states what to explore, the devices the game suits and what is ready to play, in that order, then a large first download if there is one. The facts come from the game's own repository, in words written for a player. Do not state a game version, because it would soon be wrong.
 - "Play" replaces "Visit project" for games everywhere. It opens the game's own site in a new tab. No game, or part of one, loads inside this site.
 - The Details popup stays short (owner, December 24 and 25, 2026): the pictures, a synopsis, the facts, Play and GitHub. The synopsis has at most 280 characters: the style of play, then one or two sentences on how the story begins, taken from the game's story bible, without spoilers. Do not reassure the reader ("nothing chases you", "a wrong answer costs nothing"), and leave places, controls and tips to the game itself. End with one line saying that a game is a separate website, and the artwork credit.
-- From 601px wide the popup takes 92% of the window, up to 1120px, with 18px text; tiles use 17px for their sentence. Above 1000px the pictures stand beside the synopsis, the buttons and the facts. Phones keep one column and the compact sizes.
+- From 601px wide the popup takes 92% of the window, up to 1120px, with 18px text; tiles use 17px for their sentence. Above 1000px, and on a window at least 601px wide but at most 600px high, such as a phone held sideways, the pictures stand beside the synopsis, the buttons and the facts. Upright phones keep one column and the compact sizes.
 - Play and GitHub share one button style, that of the postcard action bar in the Games color. Give away no puzzle answers.
 - Since v0.4.02 a card shows a real screenshot, cropped to 16:9 so that its subject is clear at card size. The popup starts with a gallery of up to six, one at a time, with a caption that says where in the game it is. It is the "In the media" carousel in one-card form: Previous, Next, arrow keys and swiping, and nothing advances by itself. The images are requested when the popup opens. The frame takes the shape of the game's first picture; letterbox a picture of another shape instead of cropping it.
 - Choose scenes that show a place, not a solution: no solved apparatus, code, clue text or final area. Give each a short description for readers who cannot see it.
@@ -231,7 +231,9 @@ The owner approved the Games plan on December 24, 2026. A visitor should be able
 ### Steady loading and printing (v0.3.05)
 On phones the theme menu and the section menu close while the page is read, before `site.js` arrives, so the text below does not jump. Without JavaScript both stay open.
 
-Every page prints in black on white, whichever theme is on. Menus, search, and buttons are left out, except a button that is also a title. An entry of a list is not split between two sheets when it fits on one.
+Every page prints in black on white, whichever theme is on. Menus, search, and buttons are left out, except a button that is also a title. An entry of a list or a guide is not split between two sheets when it fits on one.
+
+A button that needs JavaScript is hidden without it. Play, a plain link, stays.
 
 ### Scientific terminology
 In the site's own text write "Solar System", and use "Luna-mass" instead of "Moon-mass" or "Moon-sized". Published titles and quotations stay as printed.
