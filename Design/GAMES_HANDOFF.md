@@ -11,8 +11,8 @@ The Games page lists three games from `data/projects.json`, as compact tiles wit
 | v0.4.01 | Clearer game cards and details | On `main` |
 | v0.4.02 | Real screenshots on the cards and a small gallery in each Details popup, without puzzle answers | On `main`, with .01, which revises the popup and the text |
 | v0.4.03 | Compact tiles, short Details, PhysicsQuest RPG at events | On `main` |
-| v0.4.04 | Check of all Games pages and popups | In development |
-| v0.4.00 | Games milestone | Next |
+| v0.4.04 | Check of all Games pages and popups | On `main` |
+| v0.4.00 | Games milestone | Accepted December 25, 2026; see GAMES_ACCEPTANCE.md |
 
 Postponed by the owner on December 25, 2026, until The Lost Laboratory is finished: its use in class. Its chapters 1 to 4 go with chapters 1 to 4 of the PHYS 2425 book (Units and Measurement, Vectors, Motion along 1D, Motion in 2D and 3D).
 

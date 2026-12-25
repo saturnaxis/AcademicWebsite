@@ -668,3 +668,7 @@ The class guide was written and then taken out. The Lost Laboratory is not finis
 ## v0.4.04 — Games acceptance check
 
 The useful question was how a player holds the device. Two of the three games ask for a phone held sideways, and in that position the Details picture was taller than the popup. The two columns of the computer layout solve it, chosen by the height of the window as well as its width.
+
+## v0.4.00 — Games milestone (accepted December 25, 2026)
+
+Every step of this milestone took something away. The first cards listed topics, devices, controls and chapters. The owner asked four times for less: words for a player instead of a README, compact tiles, a synopsis instead of lists, and no class guide for a game that is not finished. What is left answers one question, whether to press Play.

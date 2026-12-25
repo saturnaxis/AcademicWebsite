@@ -693,3 +693,12 @@ Still required: a hosted run of this version and author visual review.
 - New checks in the HTTP suite cover the first three. All nine browser suites passed on Chromium 143.0.7499.4, and the HTTP suite also passed at 1440 and 390px with DejaVu Sans.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts: 181 Python tests, none skipped.
 - Not verified: the hosted run, real phones, printers, a screen reader used by a person, and other browsers.
+
+## v0.4.00 — Games milestone
+
+- Baseline: commit 1fbd1d0 on `main`, which is v0.4.04.
+- The milestone changes the version and documents. The generated site was compared file by file with v0.4.04: only the version number in the footer differs. The browser results of v0.4.04 therefore stand, and the nine suites were not repeated here; GitHub runs all nine for a milestone before it deploys. The HTTP suite passed on the Games page with the new version, at 1440 and 390px.
+- The steps of the release workflow were tried locally: the version is recognized as a milestone, the release notes are taken from the changelog, and no tag v0.4.00 exists yet.
+- Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts, and on the full source archive with the media files added: 181 Python tests, none skipped.
+- The repository was searched for email addresses, keys and tokens. It holds only SciX's public help address and a made-up test address.
+- Not verified: the hosted run and the published release.

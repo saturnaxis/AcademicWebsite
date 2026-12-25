@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. v0.4.01 starts the Games milestone, v0.4.00, with clearer game cards, and v0.4.02 adds screenshots; see GAMES_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
+**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. v0.4.01 to v0.4.04 built the Games page, and the owner accepted the Games milestone, v0.4.00, on December 25, 2026; see GAMES_ACCEPTANCE.md. Next is Publications and About, v0.5.00; see PUBLICATIONS_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
 
 ### Delivery order
 
@@ -37,7 +37,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.4.01 | Clearer game cards | **On `main` December 24, 2026.** The full Games plan is in GAMES_HANDOFF.md. |
 | v0.4.02 | Game screenshots | **On `main` December 24, 2026.** v0.4.02.01, on `main` the same day, widens the popup and rewrites the details for players. |
 | v0.4.03 | Compact games page | **On `main` December 25, 2026.** |
-| v0.4.04 | Check all Games pages | In development. See VERIFICATION.md. |
+| v0.4.04 | Check all Games pages | **On `main` December 25, 2026.** See VERIFICATION.md. |
+| v0.4.00 | Games milestone | **Accepted December 25, 2026.** Version and documents only. Its deployment publishes the official GitHub release. |
 
 ### Research landing page
 
@@ -148,7 +149,7 @@ System preference is the default; explicit light/dark choices persist locally in
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
 
 ## Current milestone status
-Research v0.3.00 accepted by owner December 24, 2026; its release is published by its deployment. Next milestone v0.4.00 Games; see GAMES_HANDOFF.md. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
+Games v0.4.00 accepted by owner December 25, 2026; its release is published by its deployment. Next milestone v0.5.00 Publications and About; see PUBLICATIONS_HANDOFF.md. Research v0.3.00 was accepted by owner December 24, 2026 and tagged. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
 
 Research development initiated at v0.3.01.01; see RESEARCH_PLAN.md for scoped subreleases.
 

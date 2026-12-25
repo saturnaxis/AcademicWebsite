@@ -207,3 +207,7 @@ The audit covered the Research landing page, six themes, Students, Talks and Gra
 ## v0.3.00 — Accepted Research milestone
 
 The owner accepted the milestone on December 24, 2026, based on v0.3.05. RESEARCH_ACCEPTANCE.md lists what was accepted and what is still open. Eight browser scripts in `tests/` are no longer run by any check. The full source archive leaves them out, and the owner can delete them from `main`.
+
+## v0.4.00 — Accepted Games milestone
+
+The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_ACCEPTANCE.md lists what was accepted, what is postponed and what is still open.

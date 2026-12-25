@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.00 — Games milestone
+- Choose between three physics games: a research platformer, a point-and-click mystery and a role-playing adventure.
+- Compare them at a glance, each with a picture, one sentence and a Play button. Every game runs in the browser.
+- Open Details for screenshots, how the game plays, how its story begins, the devices it suits and how far it has come.
+- Bring PhysicsQuest RPG to an event with a short guide for the host.
+- Use the Games page on a phone, with a keyboard, on paper or without JavaScript.
+- Find articles and videos about Billy Quarles's work on the homepage and the About page.
+
 ## v0.4.04 — Games acceptance check
 - See a game's whole picture beside its synopsis on a phone held sideways.
 - Print the Games page with the event guide on one sheet.
