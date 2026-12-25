@@ -24,6 +24,7 @@ NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('P
 RESEARCH = {r['id']:r for r in json.loads((ROOT/'data/research.json').read_text()) if 'children' not in r}
 PROJECTS = {r['id']:r for r in json.loads((ROOT/'data/projects.json').read_text())}
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
+LISTED_PAPERS = json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8'))
 MENTIONS = json.loads((ROOT/'data/media-mentions.json').read_text())
 RECORDS = {name.split('/')[1]:json.loads((ROOT/'data'/(name.split('/')[1]+'.json')).read_text()) for name in RECORD_ROUTES}
 
@@ -339,6 +340,57 @@ def verify_guides(page,base,width):
         assert play.evaluate('e=>getComputedStyle(e).backgroundColor')==page.locator('.games-catalog [data-launch]').first.evaluate('e=>getComputedStyle(e).backgroundColor'),'guide button color'
     page.evaluate('window.scrollTo(0,0)')
 
+def verify_publications(page,width):
+    """Every paper once, newest first, with working filters and one line of buttons."""
+    main=page.locator('main'); rows=main.locator('#paper-years .paper-list>li'); shown=main.locator('#paper-years .paper-list>li:visible')
+    count=page.locator('#paper-count'); search=page.get_by_role('searchbox',name='Search titles and authors'); reset=page.get_by_role('button',name='Show all',exact=True)
+    topic=page.get_by_role('combobox',name='Topic',exact=True); year=page.get_by_role('combobox',name='Year',exact=True); led=page.get_by_role('checkbox',name='Papers I led')
+    listed=[p for p in LISTED_PAPERS if p['kind']!='book']; total=len(PAPERS)+len(listed)
+    expect(rows).to_have_count(total); expect(count).to_have_text(f'{total} papers'); expect(reset).not_to_be_visible()
+    assert sorted(rows.locator('h3').all_inner_texts())==sorted(p['title'] for p in (*PAPERS,*listed))
+    headings=[int(t) for t in main.locator('#paper-years h2').all_inner_texts()]; assert headings==sorted(set(headings),reverse=True)
+    for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title'],exact=True)).to_be_visible()
+    # Buttons sit beside the text from 900px and below it on smaller screens, always on one line.
+    for box in rows.evaluate_all('''es=>es.map(e=>{const [t,b]=[...e.children].map(c=>c.getBoundingClientRect()),y=[...e.lastElementChild.children].map(a=>a.getBoundingClientRect().top);return [t.right<=b.left,t.bottom<=b.top+1,new Set(y).size===1]})'''):
+        assert box==[width>=900,width<900,True],(width,box)
+    for link in rows.first.locator('a').all(): verify_target(page,link,width,'paper link'); verify_readable(link)
+    for control in (search,topic,year): verify_target(page,control,width,'paper filter')
+    for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count'): verify_readable(main.locator(sample).first)
+    # Choices combine, and an author behind "et al." is found without accents or capitals.
+    height=main.locator('.paper-filter').bounding_box()['height']
+    search.fill('MALIN cygni'); expect(shown).to_have_count(1); expect(count).to_have_text(f'1 of {total} papers'); expect(reset).to_be_visible(); verify_target(page,reset,width,'show all papers')
+    assert abs(main.locator('.paper-filter').bounding_box()['height']-height)<=1  # The list stays in place.
+    search.fill('zz-no-match'); expect(shown).to_have_count(0); expect(count).to_have_text('No papers match.'); expect(main.locator('#paper-years h2:visible')).to_have_count(0)
+    reset.click(); expect(shown).to_have_count(total); expect(search).to_be_focused(); expect(search).to_have_value('')
+    leads=lambda p: p['authors'][0].split()[-1]=='Quarles'; everything=[*PAPERS,*listed]
+    topic.select_option('exomoons'); expect(shown).to_have_count(sum('exomoons' in p['themes'] for p in everything))
+    led.check(); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) for p in everything))
+    year.select_option('2021'); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) and p['year']==2021 for p in everything))
+    reset.click(); topic.select_option('other'); expect(shown).to_have_count(sum(not p['themes'] for p in everything)); reset.click()
+    verify_control_sizes(page); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+def check_publications_elsewhere(browser,base):
+    """A shared address reveals its paper, Back keeps the choices, and the list is complete without scripting."""
+    address=base+'publications/'; last=LISTED_PAPERS[-2]; total=len(PAPERS)+sum(p['kind']!='book' for p in LISTED_PAPERS)
+    context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); page=context.new_page()
+    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    shown=page.locator('#paper-years .paper-list>li:visible')
+    try:
+        page.goto(address+'#paper-'+last['id'],wait_until='load'); row=page.locator('#paper-'+last['id'])
+        expect(row).to_be_focused(); expect(row).to_be_in_viewport()
+        page.get_by_role('combobox',name='Topic',exact=True).select_option('exomoons'); expect(row).not_to_be_visible()
+        page.evaluate('h=>{location.hash=""; location.hash=h}','#paper-'+last['id']); expect(shown).to_have_count(total); expect(row).to_be_focused(); expect(row).to_be_in_viewport()
+        page.get_by_role('combobox',name='Topic',exact=True).select_option('exomoons'); chosen=shown.count(); assert 0<chosen<total
+        view=shown.get_by_role('link',name=re.compile('^View: ')).first; target=view.evaluate('a=>a.href'); view.click(); page.wait_for_url(target)
+        expect(page.locator(target[target.index('#'):])).to_be_in_viewport()
+        page.go_back(wait_until='load'); expect(page.get_by_role('combobox',name='Topic',exact=True)).to_have_value('exomoons'); expect(shown).to_have_count(chosen)
+    finally: context.close()
+    context=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=False); page=context.new_page()
+    try:
+        page.goto(address,wait_until='load'); expect(page.locator('.paper-filter')).not_to_be_visible(); expect(page.locator('#paper-years .paper-list>li:visible')).to_have_count(total)
+    finally: context.close()
+    print('PASS publications elsewhere',flush=True)
+
 def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -553,6 +605,7 @@ def check_page(page,base,name,width,theme):
         more=page.locator('#in-the-media .carousel-more a'); expect(more).to_have_text(f'See all {len(MENTIONS)} articles and videos')
         assert urljoin(base,more.get_attribute('href'))==base+'about/#in-the-media'; verify_target(page,more,width,'link to all media coverage')
         verify_home_artwork(page, theme)
+    if name=='publications/': verify_publications(page,width)
     if name=='about/':
         check_media_carousel(page,width,MENTIONS); expect(page.locator('.carousel-more')).to_have_count(0)
 
@@ -600,6 +653,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
             if focused in (None,'games/') and width==390: check_games_elsewhere(browser,base)
+            if focused in (None,'publications/') and width==390: check_publications_elsewhere(browser,base)
         browser.close()
 def check_study_links(browser,base,width,height):
     """Shared addresses, filters, Back and pages without scripting, using a private long list."""
@@ -740,7 +794,7 @@ def check_steady_and_print(browser,base,width,height):
         page.goto(base+'research/',wait_until='load')
         expect(page.locator('#research-links')).to_be_visible(visible=width>900); expect(page.locator('#contents-toggle')).to_be_visible(visible=width<=900)
         page.emulate_media(media='print')
-        for name in ('research/','research/students/','research/exomoons/','games/','teaching/'):
+        for name in ('research/','research/students/','research/exomoons/','games/','teaching/','publications/'):
             page.goto(base+name,wait_until='load')
             wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
             assert not wrong,(name,wrong[:3])

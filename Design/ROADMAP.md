@@ -9,7 +9,7 @@
 
 This plan supersedes the earlier restrictions on featured studies and landing-page tiles, the two-column publication grid and the requirement to open details for the main story. Earlier entries below record previous decisions and test results. Keep a single theme directory on each page. Retain existing routes, stable IDs and shared components.
 
-**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. v0.4.01 to v0.4.04 built the Games page, and the owner accepted the Games milestone, v0.4.00, on December 25, 2026; see GAMES_ACCEPTANCE.md. Next is Publications and About, v0.5.00; see PUBLICATIONS_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
+**Current checkpoint** — v0.3.03 is consolidated with the owner's approval of December 23, 2026, after v0.3.03.24 passed the hosted checks and was deployed. v0.3.04 added Students, Talks and Grants and is on `main` since December 24, 2026, and so is v0.3.05, the acceptance check of all Research pages. The owner accepted the Research milestone, v0.3.00, the same day; see RESEARCH_ACCEPTANCE.md. v0.3.06 adds carousels of media coverage to the homepage and About, which the owner asked for on December 24, 2026. v0.4.01 to v0.4.04 built the Games page, and the owner accepted the Games milestone, v0.4.00, on December 25, 2026; see GAMES_ACCEPTANCE.md. Publications and About, v0.5.00, is in progress: the owner approved its plan on December 25, 2026, and v0.5.01 builds the paper list; see PUBLICATIONS_HANDOFF.md. Earlier checkpoints below are historical. See DEVELOPMENT_MAP.md for what remains open.
 
 ### Delivery order
 
@@ -90,7 +90,7 @@ The owner confirmed CC BY 4.0 reuse of the four selected figures on December 23,
 
 Check Research and all six theme routes at 1440, 768, 390 and 320 CSS pixels in both themes. Verify direct access, readable plots and captions, 44 px controls, keyboard order, Escape and focus restoration, touch, contrast, reduced motion, no-JavaScript links and zero unsolicited video requests. Confirm optional media loads only as needed. Update superseded layout assertions with equivalent reader-task checks. Preserve privacy, Teaching and the full two-worker hosted gate.
 
-Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations and full-record visualization expansion, without citation metrics. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, was moved forward to v0.3.03.19 by the owner, ahead of wider coverage. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
+Keep the remaining Research milestone work for Students, Talks, Grants and opportunities in scope. v0.5.00 owns the complete searchable bibliography, citations, overall metrics and a constellation of three papers per theme. v0.6.00 retains reviewed synchronization and verified citation relationships. The basic SciX connection, which supplies arXiv numbers and citations during deployment, was moved forward to v0.3.03.19 by the owner, ahead of wider coverage. Adding a bibliography entry does not automatically create an interpreted postcard or an inferred theme association.
 
 ## Historical roadmap and implementation notes
 
@@ -160,7 +160,7 @@ v0.3.01 architecture consolidated locally; hosted verification pending. The owne
 
 ## v0.3.02.10
 
-v0.5.00 development: expand the network and thematic timeline with the complete reviewed bibliography, clustering, zoom and year-range filters. v0.6.00 development: synchronize reviewed bibliographic records and introduce citation edges only from verified relationships.
+v0.5.00 development (revised by the owner on December 25, 2026): the constellation shows three papers for each theme, the most cited, the most interesting and the newest, instead of the complete bibliography. v0.6.00 development: synchronize reviewed bibliographic records and introduce citation edges only from verified relationships.
 
 ## v0.3.02 consolidation
 v0.3.02 consolidated on owner authorization; visual acceptance complete, hosted regression pending. Next minor release v0.3.03: scientific postcards and research figures, after successful hosted verification.

@@ -497,3 +497,51 @@ document.addEventListener('keydown',event=>{
     if (!back) reveal();
   });
 })();
+
+// Publications: filter the paper list, and always reveal the paper named in a shared address.
+(() => {
+  const list = document.querySelector('#paper-years');
+  if (!list) return;
+  const papers = [...list.querySelectorAll('.paper-list > li')];
+  const search = $('#paper-search'), topic = $('#paper-topic'), year = $('#paper-year'), led = $('#paper-led'), reset = $('#paper-reset');
+  const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const content = new Map(papers.map(paper => [paper, plain(paper.querySelector('h3').textContent + ' '
+    + paper.querySelector('.paper-authors').textContent + ' ' + (paper.dataset.authors || ''))]));
+  const years = new Map(papers.map(paper => [paper, paper.closest('.paper-year').querySelector('h2').textContent]));
+  function apply() {
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    papers.forEach(paper => {
+      const topics = paper.dataset.topics.split(' ').filter(Boolean);
+      paper.hidden = !(words.every(word => content.get(paper).includes(word))
+        && (topic.value === 'all' || (topic.value === 'other' ? !topics.length : topics.includes(topic.value)))
+        && (year.value === 'all' || years.get(paper) === year.value)
+        && (!led.checked || 'led' in paper.dataset));
+      shown += Number(!paper.hidden);
+    });
+    list.querySelectorAll('.paper-year').forEach(section => { section.hidden = !section.querySelector('.paper-list > li:not([hidden])'); });
+    $('#paper-count').textContent = shown === papers.length ? papers.length + ' papers'
+      : shown ? shown + ' of ' + papers.length + ' papers' : 'No papers match.';
+    reset.hidden = shown === papers.length;
+  }
+  function clear() { search.value = ''; topic.value = 'all'; year.value = 'all'; led.checked = false; apply(); }
+  function reveal() {
+    const paper = document.getElementById(location.hash.slice(1));
+    if (!paper?.matches('.paper-list > li')) return;
+    if (paper.hidden || paper.closest('.paper-year').hidden) { clear(); paper.scrollIntoView(); }
+    // Continue keyboard navigation from the paper without moving the page again.
+    paper.tabIndex = -1;
+    paper.focus({preventScroll:true});
+  }
+  document.querySelector('.paper-filter').hidden = false;
+  search.addEventListener('input', apply);
+  [topic, year, led].forEach(control => control.addEventListener('change', apply));
+  reset.addEventListener('click', () => { clear(); search.focus(); });
+  apply();
+  window.addEventListener('hashchange', reveal);
+  window.addEventListener('pageshow', event => {
+    apply(); // Browsers restore field values on Back; match the list to them.
+    const back = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    if (!back) reveal();
+  });
+})();

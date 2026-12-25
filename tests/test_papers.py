@@ -1,0 +1,51 @@
+import copy, json, sys, unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
+from scripts import build
+from scripts.papers import all_papers, authors_line, load_papers, source_line, validate_papers
+
+class PaperTests(unittest.TestCase):
+    def setUp(self):
+        self.content=build.load_content(build.load()[0]); self.papers=load_papers(self.content)
+        self.topics=[t['id'] for t in self.content['research']]
+    def validate(self, papers): return validate_papers(papers,self.content['publications'],self.topics)
+
+    def test_invalid_papers_stop_the_build(self):
+        study=self.content['publications'][0]
+        for change in (dict(id='Not An ID'),dict(id=study['id']),dict(id=self.papers[1]['id']),dict(title=study['title'].upper()),dict(kind='talk'),dict(year='2026'),dict(month=13),
+                       dict(authors=[]),dict(authors=['person@example.edu']),dict(authors=['A. Someone']),dict(more_authors=False),dict(volume='12'),dict(page='pp. 3'),
+                       dict(doi='https://doi.org/10.1/x'),dict(doi=study['links']['publication'].removeprefix('https://doi.org/')),dict(arxiv='astro'),dict(bibcode='short'),
+                       dict(themes=['unknown']),dict(themes=['exomoons','exomoons']),dict(citations=5)):
+            papers=copy.deepcopy(self.papers); next(p for p in papers if p['id']=='patel-2025-k2-18b-moons').update(change)
+            with self.subTest(change=change),self.assertRaises(ValueError): self.validate(papers)
+        for kind,field in (('article','doi'),('preprint','arxiv')):
+            papers=copy.deepcopy(self.papers); del next(p for p in papers if p['kind']==kind)[field]
+            with self.subTest(kind=kind),self.assertRaises(ValueError): self.validate(papers)
+
+    def test_complete_list_newest_first(self):
+        rows=all_papers(self.content,self.papers)
+        self.assertEqual(len(rows),len(self.content['publications'])+len(self.papers)-1)  # The book has its own place.
+        self.assertEqual([r['year'] for r in rows],sorted((r['year'] for r in rows),reverse=True))
+        for field in ('id','title'): self.assertEqual(len({r[field] for r in rows}),len(rows))
+        page=build.render('publications')
+        for r in rows: self.assertEqual(page.count(f'<li id="paper-{r["id"]}"'),1)
+        for p in self.content['publications']: self.assertRegex(page,rf'href="\.\./research/[a-z-]+/#paper-{p["id"]}"')
+        self.assertIn('https://orcid.org/0000-0002-9644-8330',page)
+        self.assertFalse('@' in page.split('<main')[1].split('</main>')[0],'No email address belongs in the list')
+
+    def test_corrected_records(self):
+        """Links that the source list had wrong; checked on 2026-12-25 against Crossref and OpenAlex."""
+        found={p['id']:p for p in self.papers}
+        for ident,doi in {'rowe-2015-planetary-candidates-v':'10.1088/0067-0049/217/1/16','mullally-2015-planetary-candidates-vi':'10.1088/0067-0049/217/2/31',
+                          'beichman-2026-hd-80606b':'10.3847/1538-3881/ae9a8c','patel-2025-k2-18b-moons':'10.1093/mnrasl/slaf077'}.items(): self.assertEqual(found[ident]['doi'],doi)
+        for ident in ('beichman-2026-hd-80606b','patel-2025-k2-18b-moons'): self.assertNotIn('bibcode',found[ident])  # SciX supplies the final ones.
+        self.assertEqual((found['martin-2020-alpha-centauri-b-disc']['volume'],found['kostov-2020-toi-1338']['volume']),(496,159))
+
+    def test_authors_and_sources(self):
+        row=dict(authors=['A. One','El Two, B.','C. D. Three','B. Quarles'],kind='article',venue='A & B',volume=3,page='5-9')
+        self.assertEqual(authors_line(row).replace('\N{NO-BREAK SPACE}',' '),'One, A., El Two, B., Three, C. D., <strong>Quarles, B.</strong>')
+        self.assertEqual(source_line(row),'A &amp; B 3, 5')
+        short=authors_line(dict(row,authors=['A. One'],more_authors=True)).replace('\N{NO-BREAK SPACE}',' ')
+        self.assertEqual(short,'One, A., et al., including <strong>Quarles, B.</strong>')
+        self.assertEqual(source_line(dict(row,kind='preprint',arxiv='2609.32893')),'arXiv preprint 2609.32893')
+if __name__=='__main__': unittest.main()

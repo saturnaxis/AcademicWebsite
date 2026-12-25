@@ -10,6 +10,7 @@ from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
+from scripts.papers import load_papers, publications_page
 from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
@@ -276,6 +277,8 @@ def render(page='home'):
         body=record_page(page.split('/')[1],load_records(content['publications']),content,binary_guide(projects),root)
     elif page.startswith('research/'):
         body=research_theme_page(load_content(projects),projects,page.split('/',1)[1])
+    elif page=='publications':
+        content=load_content(projects); body=publications_page(content,load_papers(content),profile)
     else:body=section(page).replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)+(media_carousel(load_mentions()) if page=='about' else '')
     body=body.replace('@@CARDS@@','\n'.join(cards))
     body+=''.join(game_details(ident,game,root) for ident,game in games.items() if f'data-project-detail="{ident}"' in body)
@@ -291,7 +294,7 @@ def render(page='home'):
     credits=artwork_credits(page,body,projects)
     body=decorate_artwork(page,body,projects)
     result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)
-    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Play physics games by Billy Quarles in your browser: a research platformer, a point-and-click mystery and a role-playing adventure.', 'publications':'Find Billy Quarles’s scholarly publications and bibliographic resources.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
+    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Play physics games by Billy Quarles in your browser: a research platformer, a point-and-click mystery and a role-playing adventure.', 'publications':'Search papers by Billy Quarles on exoplanets, exomoons, binary star systems and planetary dynamics.', 'about':'Learn about Billy Quarles’s academic background, teaching and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])

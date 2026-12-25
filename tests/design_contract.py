@@ -33,7 +33,7 @@ TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
                     '.postcard-links a', '.research-sidebar nav a',
                     '.research-landing #research-themes h3 a',
                     '.study-index a', '.related-themes a', '#research-explorer>summary', '.explorer-lane a', '#explorer-connected a', '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
-                    '.research-opportunity-actions button', '.record-links a', '.record-index a', '.record-papers a', '.carousel-steps button')
+                    '.research-opportunity-actions button', '.record-links a', '.record-index a', '.record-papers a', '.paper-profiles a', '.carousel-steps button')
 # Homepage order, its newest media cards, and media cards in view: (widest window, cards).
 NEWEST_MEDIA = 9
 HOME_SECTIONS = ('home', 'projects', 'in-the-media', 'recent-activity')

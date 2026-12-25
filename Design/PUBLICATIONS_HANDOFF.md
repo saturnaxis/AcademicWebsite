@@ -1,19 +1,26 @@
 # Publications and About milestone continuity — v0.5.00
 
-Baseline: accepted Games v0.4.00. Confirm its release on GitHub first; see GAMES_ACCEPTANCE.md. DESIGN_PRINCIPLES.md stays the authority on design, DEVELOPMENT_WORKFLOW.md on versions, packages and checks, and PUBLICATION_SYNC.md on SciX.
+Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the authority on design, DEVELOPMENT_WORKFLOW.md on versions, packages and checks, and PUBLICATION_SYNC.md on SciX. The owner approved this plan on December 25, 2026.
 
-## What exists
-The Publications page links to the ADS library and other profiles. `data/publications.json` holds the seventeen studies of the Research pages, with citations read from SciX once a month. The About page has the profile and all media coverage.
+## Versions
+1. **v0.5.01, the full paper list.** Built; see "Publications list" in DESIGN_PRINCIPLES.md and "Papers" in CONTENT_SCHEMA.md.
+2. **v0.5.02, details and metrics from SciX.** Read full author lists, arXiv numbers, SciX addresses and citation entries for every listed DOI, once and then monthly. Add Cite to every paper, and one line with the paper count, total citations and h-index above the list. Replace a preprint when its journal version appears. Report possible new papers; never add them automatically. Remove the unused offline fixtures.
+3. **v0.5.03, the constellation.** Three papers for each of the seven themes: the most cited, the most interesting and the newest. The owner chooses the most interesting. If one paper fits two places, the next in line fills the second. A paper chosen for two themes appears once.
+4. **v0.5.04, About.** Biography, positions, service, collaborations, profile links and a web CV for printing. Ask the owner before showing service and reviewing.
+5. **v0.5.05, final check**, then the milestone.
 
 ## Settled
-- Publications becomes a complete searchable list, without citation metrics (ROADMAP.md).
-- SciX supplies paper lists, metadata and citations only. It is read once in full, then once a month, and saved as JSON.
-- Publish no paper that the owner has not confirmed. Do not publish the owner's email address or private CV.
+- The owner's CV is the complete list, with the 61 Cygni preprint added.
+- Never publish the owner's email address or private CV.
+- ORCID 0000-0002-9644-8330 may be shown.
 
-## To settle with the owner before building
-- Which list is complete: the ADS library or the CV. The owner confirms the papers before they are published.
-- Whether conference abstracts, theses and preprints belong in it.
-- What About should contain beyond the present page.
+## Open
+- The owner's review of the topics of the 48 papers that have no study.
+- SciX's agreement to regular storage, which now includes the metrics.
+- Google Scholar on About, service and reviewing on About.
+
+## How the records were checked
+On December 25, 2026 every paper was compared with public Crossref and OpenAlex records. The final SciX addresses of Beichman et al. (2026) and Patel et al. (2025, K2-18b) were not available, so both have no SciX button until v0.5.02. Author lists of large collaborations are shortened as in the CV until then.
 
 ## Known fault
 On About, "Academic background" skips a heading level.

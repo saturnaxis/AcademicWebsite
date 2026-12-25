@@ -25,6 +25,10 @@ Research introduces seventeen studies in plain language. Each has an overview, i
 
 Research also has pages for students, talks and grants. Edit `data/students.json`, `data/talks.json` and `data/grants.json` to update them; `Design/CONTENT_SCHEMA.md` describes the fields. Name a student only with their permission.
 
+## Publications
+
+Publications lists every paper, with search and filters. Papers with a story come from `data/publications.json`; add any other paper to `data/papers.json`. `Design/CONTENT_SCHEMA.md` describes the fields.
+
 ## Update project listings
 
 Edit `data/projects.json` and rebuild. The catalog is curated rather than imported automatically. It is intended for public, non-fork repositories belonging to saturnaxis; current eligibility is subject to verification. A project with a Pages URL opens that site; a code-only project opens its repository. Details link back to the project's README/release information instead of guessing development versions. A game also needs an entry in `data/games.json` with its topics, synopsis, devices and status; `Design/CONTENT_SCHEMA.md` describes the fields. The event guide on the Games page is in `data/game-guides.json`.

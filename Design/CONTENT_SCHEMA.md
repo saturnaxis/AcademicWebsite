@@ -88,3 +88,12 @@ The build checks structure. It cannot confirm that a video exists, belongs to th
 `data/game-guides.json` (v0.4.03) lists the guides below the tiles. Each has `id` (the address on the page), `game`, `title`, `lead` and `tips` (`name` and `text`).
 
 The build cannot check these against the games. Read each repository's README again when a game gains a chapter or an area.
+
+## Papers (v0.5.01)
+
+`data/papers.json` lists the papers and books that have no study in `data/publications.json`. A paper belongs in one file only: the build stops on a repeated ID, title or DOI. When a listed paper becomes a study, move it.
+
+- Required: `id` (first author, year, short name; never rename it), `kind` (`article`, `chapter`, `note`, `preprint` or `book`), `year`, `title` as published, `authors`, `venue` (journal or book in full) and `themes` (IDs from `data/research.json`, or an empty list).
+- `authors` is in printed order, as "B. Quarles". Write a surname of several words first: "El Moutamid, M.". Set `more_authors` to `true` when the list is shortened.
+- Optional: `month` (1 to 12, only used for the order within a year; without it the paper comes first), `volume`, `page` (first page or article number), `arxiv` and `bibcode`.
+- `doi` is required, except for a preprint, which needs `arxiv` instead. When a preprint is published, change its `kind`, add the DOI and keep its `id`.

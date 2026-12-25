@@ -688,6 +688,27 @@ nav.study-index{display:block}
 .study-video{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .study-video input{width:20px;height:20px}
 .study-filter p{margin:0;flex-basis:100%;color:var(--muted)}
+/* Publications: text and buttons side by side on wide screens, stacked on phones. */
+.paper-profiles{display:flex;flex-wrap:wrap;gap:0 24px;margin:8px 0 20px}
+.paper-profiles a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--accent-text);text-decoration:underline}
+.paper-filter:not([hidden]){align-items:end;margin-block:24px 8px;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.paper-filter label:not(.study-video){display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%}
+.paper-filter .paper-search{flex:1 1 240px}
+.paper-filter :is(select,button){min-height:44px;max-width:100%;padding:8px 12px;font-size:1rem;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink)}
+/* The count and the reset button share one line of a fixed height, so the list does not move when a choice is made. */
+.paper-filter p{flex:1 0 calc(100% - 8rem);display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.paper-year{margin-top:28px}
+.paper-year h2{margin:0 0 6px;font-size:1.5rem;color:var(--heading-major)}
+.paper-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.paper-list>li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;scroll-margin-top:16px}
+.paper-list>li:target{outline:3px solid var(--heading-minor);outline-offset:4px;border-radius:4px}
+.paper-list>li:focus:not(:target){outline:none}
+.paper-list h3{margin:0 0 4px;font-size:1.125rem;line-height:1.35;color:var(--heading-minor)}
+.paper-list p{margin:0;font-size:1rem}
+.paper-source{color:var(--muted)}
+.paper-list .paper-links{margin:0;padding:0;border:0}
+.paper-links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(min-width:900px){.paper-list>li{grid-template-columns:minmax(0,1fr) max-content}}
 #figure-dialog{width:min(96vw,1500px)}
 #citation-dialog{width:min(96vw,860px)}
 #citation-dialog-body p{margin:0}
@@ -819,9 +840,9 @@ nav.study-index{display:block}
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
- .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions{display:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
- .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide{break-inside:avoid}
+ .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}
  .carousel-track{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
  h1,h2,h3{break-after:avoid}
 }

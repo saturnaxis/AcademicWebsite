@@ -211,3 +211,7 @@ The owner accepted the milestone on December 24, 2026, based on v0.3.05. RESEARC
 ## v0.4.00 — Accepted Games milestone
 
 The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_ACCEPTANCE.md lists what was accepted, what is postponed and what is still open.
+
+## v0.5.01 — The full paper list
+
+`scripts/papers.py` builds the Publications page from `data/papers.json` (48 papers and one book) and the seventeen studies of `data/publications.json`. It replaces `sections/publications.html`. The filters are the last block of `js/site.js`. Topics of the 48 papers are proposals for the owner to review.

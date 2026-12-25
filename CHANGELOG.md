@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.01 — The full paper list
+- Find any of 65 papers and book chapters, newest first, on the Publications page.
+- Search by title or author, and choose a topic, a year or the papers that Billy Quarles led.
+- Open each paper at its journal, and on arXiv or SciX where a link is known. View opens the story behind seventeen of them.
+- Find the book on the three-body problem, and links to ORCID, the NASA ADS library and Dimensions.
+- Read or print the complete list without JavaScript.
+
 ## v0.4.00 — Games milestone
 - Choose between three physics games: a research platformer, a point-and-click mystery and a role-playing adventure.
 - Compare them at a glance, each with a picture, one sentence and a Play button. Every game runs in the browser.

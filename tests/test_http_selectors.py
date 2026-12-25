@@ -74,6 +74,7 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
              patch.object(http, 'check_player_referrer') as player, \
              patch.object(http, 'check_games_elsewhere') as games, \
+             patch.object(http, 'check_publications_elsewhere') as publications, \
              patch.object(http, 'check_study_links') as studies, \
              patch.object(http, 'check_records') as records, \
              patch.object(http, 'check_steady_and_print') as steady, \
@@ -89,6 +90,7 @@ class HTTPSelectors(unittest.TestCase):
             self.assertEqual(steady.call_args_list, studies.call_args_list)
             player.assert_called_once_with(browser, base, 390, 844)
             games.assert_called_once_with(browser, base)
+            publications.assert_called_once_with(browser, base)
             expected = [call(page, base, name, width, theme)
                         for width in (1440, 390) for theme in ('light', 'dark')
                         for name in http.PAGES]

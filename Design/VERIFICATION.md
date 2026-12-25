@@ -702,3 +702,10 @@ Still required: a hosted run of this version and author visual review.
 - Preflight passed on clean copies of `main` with these files, with and without the eight retired scripts, and on the full source archive with the media files added: 181 Python tests, none skipped.
 - The repository was searched for email addresses, keys and tokens. It holds only SciX's public help address and a made-up test address.
 - Not verified: the hosted run and the published release.
+
+### v0.5.01 — The full paper list
+- Every one of the 64 papers in the owner's CV was compared with public Crossref and OpenAlex records on December 25, 2026: journal, volume and first page. Four links were corrected. For Quarles et al. (2022, Milankovitch cycles) those records give no volume, so the CV's volume and page are used.
+- Not verified: SciX pages could not be opened from the build environment, and the author lists of large collaborations come from the CV. v0.5.02 reads both from SciX.
+- The Publications page passed at 1440, 768, 390 and 320 pixels in both themes: every paper once, newest first, all filters alone and together, a shared address, Back, no JavaScript and print. axe reported no problems.
+- The page was repeated with DejaVu Sans, the font of the hosted runner.
+- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files: 185 Python tests.

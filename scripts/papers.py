@@ -1,0 +1,125 @@
+"""The complete paper list of the Publications page.
+
+data/papers.json holds the papers without a study on the Research pages. The studies come from
+data/publications.json, so no paper is described twice.
+"""
+import json
+import re
+from html import escape
+from pathlib import Path
+from scripts.citation import ARXIV, MONTHS, citation_details
+from scripts.content import check, ident, postcard_authors, scholarly_anchor, study_href, text
+from scripts.publication_merge import doi, scix_url
+ROOT = Path(__file__).resolve().parents[1]
+KINDS = {'article': '', 'chapter': 'Book chapter', 'note': 'Research note', 'preprint': 'arXiv preprint', 'book': 'Book'}
+REQUIRED = {'id', 'kind', 'year', 'title', 'authors', 'venue', 'themes'}
+OPTIONAL = {'month', 'more_authors', 'volume', 'page', 'doi', 'arxiv', 'bibcode'}
+OWNER = 'Quarles'
+LISTED = 5  # Authors shown before "et al."
+PROFILES = (('NASA ADS library', 'https://ui.adsabs.harvard.edu/public-libraries/pCTwi4oETLGtJZyPpo3nMw'),
+            ('Dimensions', 'https://app.dimensions.ai/discover/publication?or_facet_publication_type=article&and_facet_researcher=ur.014631672246.00&order=times_cited'))
+e = lambda v: escape(str(v), quote=True)
+
+def surname(name): return name.split(',')[0] if ',' in name else name.split()[-1]
+
+def validate_papers(papers, publications, themes):
+    """themes lists the topic IDs. A paper that also has a study would appear twice, so it stops the build."""
+    check(isinstance(papers, list) and bool(papers), 'Papers must be a list')
+    studies = {p['id'] for p in publications}
+    known = {doi(p['links'].get('publication')) for p in publications}; titles = {p['title'].casefold() for p in publications}
+    for r in papers:
+        check(isinstance(r, dict) and REQUIRED <= set(r) <= REQUIRED | OPTIONAL, 'Paper: invalid fields')
+        name = f'Paper {r["id"]}'
+        check(ident(r['id']) and r['id'] not in studies, name+': invalid or repeated ID'); studies.add(r['id'])
+        check(r['kind'] in KINDS and text(r['title']) and text(r['venue']), name+': invalid kind, title or venue')
+        check(r['title'].casefold() not in titles, name+': repeated title'); titles.add(r['title'].casefold())
+        check(type(r['year']) is int and 1990 <= r['year'] <= 2100 and ('month' not in r or type(r['month']) is int and 1 <= r['month'] <= 12), name+': invalid date')
+        check(isinstance(r['authors'], list) and bool(r['authors']) and all(text(a) and '@' not in a for a in r['authors']), name+': invalid authors')
+        check(r.get('more_authors', True) is True and ('more_authors' in r or OWNER in map(surname, r['authors'])), name+': the owner is not among the authors')
+        check('volume' not in r or type(r['volume']) is int and r['volume'] > 0, name+': invalid volume')
+        check('page' not in r or isinstance(r['page'], str) and re.fullmatch(r'[A-Za-z]*\d+(?:-\d+)?', r['page']), name+': invalid page')
+        if 'doi' in r:
+            check(isinstance(r['doi'], str) and doi(r['doi']) == r['doi'] and r['doi'] not in known, name+': invalid or repeated DOI'); known.add(r['doi'])
+        check('arxiv' not in r or isinstance(r['arxiv'], str) and ARXIV.fullmatch(r['arxiv']), name+': invalid arXiv number')
+        check('bibcode' not in r or scix_url(r['bibcode']), name+': invalid bibcode')
+        check('arxiv' in r and 'doi' not in r if r['kind'] == 'preprint' else 'doi' in r, name+': a preprint needs its arXiv number, everything else a DOI')
+        check(isinstance(r['themes'], list) and len(set(r['themes'])) == len(r['themes']) and set(r['themes']) <= set(themes), name+': unknown topic')
+    return papers
+
+def load_papers(content):
+    return validate_papers(json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8')), content['publications'], [t['id'] for t in content['research']])
+
+def study_row(p, content):
+    """A study with a story, in the form of a paper."""
+    details, citation = citation_details(p), p.get('citation', {})
+    row = {'id': p['id'], 'kind': 'article', 'year': p['year'], 'title': p['title'], 'authors': p['authors'], 'venue': p['type'],
+           'themes': p['themes'], 'study': study_href(content, p, '../')}
+    if citation: row.update(volume=citation['volume'], page=citation['page'], month=MONTHS.index(citation['month'])+1)
+    return row | {k: v for k, v in (('doi', doi(p['links'].get('publication'))), ('arxiv', details['arxiv']), ('bibcode', details['bibcode'])) if v}
+
+def all_papers(content, papers):
+    """Newest first. A paper without a month comes first in its year."""
+    rows = [study_row(p, content) for p in content['publications']]+[p for p in papers if p['kind'] != 'book']
+    return sorted(rows, key=lambda r: (-r['year'], -r.get('month', 13), r['id']))
+
+def authors_line(row):
+    # Each name stays on one line.
+    name = lambda a: e(postcard_authors([a]).replace(' ', '\N{NO-BREAK SPACE}'))
+    mark = lambda a: f'<strong>{name(a)}</strong>' if surname(a) == OWNER else name(a)
+    shown = row['authors'][:LISTED]; line = ', '.join(map(mark, shown))
+    if len(row['authors']) > LISTED or 'more_authors' in row:
+        line += ', et al.'
+        if OWNER not in map(surname, shown): line += ', including '+mark('B. Quarles')
+    return line
+
+def source_line(row):
+    place = ', '.join(v for v in (str(row.get('volume', '')), row.get('page', '').split('-')[0]) if v)
+    if row['kind'] == 'preprint': return KINDS['preprint']+' '+e(row['arxiv'])
+    if row['kind'] == 'book': return f'{e(row["venue"])}, {row["year"]}'
+    parts = [e(row['venue'])+(' '+e(place) if 'volume' in row else ', '+e(place) if place else '')]
+    if KINDS[row['kind']]: parts.append(KINDS[row['kind']])
+    return ' · '.join(parts)
+
+def paper_links(row):
+    name = row['title']
+    links = [f'<a href="{e(row["study"])}" aria-label="View: {e(name)}">View</a>'] if row.get('study') else []
+    for label, href in (('arXiv', 'https://arxiv.org/abs/'+row['arxiv'] if 'arxiv' in row else None),
+                        ('Publisher' if row['kind'] in ('book', 'chapter') else 'Journal', 'https://doi.org/'+row['doi'] if 'doi' in row else None),
+                        ('SciX', scix_url(row.get('bibcode')))):
+        if href: links.append(scholarly_anchor(label, href, name))
+    return '<div class="postcard-links paper-links" role="group" aria-label="Paper links">'+''.join(links)+'</div>'
+
+def paper_item(row, heading=3):
+    led = ' data-led' if surname(row['authors'][0]) == OWNER else ''
+    # Every listed author can be searched, also those behind "et al."
+    hidden = [postcard_authors([a]) for a in row['authors'][LISTED:]]
+    more = f' data-authors="{e(", ".join(hidden))}"' if hidden else ''
+    return (f'<li id="paper-{e(row["id"])}" data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
+            f'<p class="paper-authors">{authors_line(row)}</p><p class="paper-source">{source_line(row)}</p></div>{paper_links(row)}</li>')
+
+def filters(rows, content):
+    option = lambda value, label: f'<option value="{e(value)}">{e(label)}</option>'
+    used = {t for r in rows for t in r['themes']}
+    topics = option('all', 'All topics')+''.join(option(t['id'], t['title']) for t in content['research'] if t['id'] in used)
+    if any(not r['themes'] for r in rows): topics += option('other', 'Other topics')
+    years = option('all', 'All years')+''.join(option(y, y) for y in dict.fromkeys(r['year'] for r in rows))
+    return ('<div class="study-filter paper-filter" role="search" aria-label="Papers" hidden><label class="paper-search">Search titles and authors <input type="search" id="paper-search"></label>'
+            f'<label>Topic <select id="paper-topic">{topics}</select></label><label>Year <select id="paper-year">{years}</select></label>'
+            '<label class="study-video"><input type="checkbox" id="paper-led"> Papers I led</label>'
+            f'<p id="paper-count" role="status">{len(rows)} papers</p><button type="button" id="paper-reset" hidden>Show all</button></div>')
+
+def publications_page(content, papers, profile):
+    rows = all_papers(content, papers); books = [p for p in papers if p['kind'] == 'book']
+    years = {}
+    for r in rows: years.setdefault(r['year'], []).append(r)
+    links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']), *PROFILES]
+    parts = ['<section id="publications" class="section wrap"><p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
+             f'<p class="lead">My {len(rows)} papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>'
+             '<div class="paper-profiles" role="group" aria-label="My research profiles">'+''.join(scholarly_anchor(label, href) for label, href in links if href)+'</div>']
+    if books:
+        parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'
+                     +''.join(map(paper_item, books))+'</ul></section>')
+    parts.append('<h2 id="papers" class="sr-only">Papers by year</h2>'+filters(rows, content)+'<div id="paper-years">')
+    for year, group in years.items():
+        parts.append(f'<section class="paper-year" aria-labelledby="year-{year}"><h2 id="year-{year}">{year}</h2><ul class="paper-list">'+''.join(map(paper_item, group))+'</ul></section>')
+    return ''.join(parts)+'</div></section>'
