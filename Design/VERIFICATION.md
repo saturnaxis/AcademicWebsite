@@ -716,3 +716,9 @@ Still required: a hosted run of this version and author visual review.
 ### v0.5.01.02 — arXiv and Journal buttons
 - 43 arXiv numbers were found on December 25, 2026 by searching arxiv.org for each title and comparing the result with the list. Two were posted under an earlier title: Welsh et al. (2015) as "KIC 9632895" and Kipping et al. (2025) as "A Reply to: Large Exomoons unlikely around Kepler-1625 b and Kepler-1708 b" (author list compared). v0.5.02 compares all of them with SciX.
 - No arXiv version was found of the research note by Sanghi et al. (2025) or of the 2017 book, so they have none.
+
+### v0.5.02 — SciX details and metrics
+- The reading was tested against a local stand-in for SciX: all 66 works, the older saved file, refused tokens, busy servers, doubtful records, a published preprint, other author lists and new papers. No real SciX answer was available, so the first deployment is the first real test.
+- Publications passed at 1440, 768, 390 and 320 CSS pixels in both themes, with the current saved file and with a simulated full reading, and again with the wider DejaVu Sans font. axe-core found no violations. All nine browser suites passed with the current saved file.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.
+- Not verified: the real author lists, counts and identifiers, which arrive with the first deployment.

@@ -1,7 +1,7 @@
-"""BibTeX and AASTeX entries for each study.
+"""BibTeX and AASTeX entries for every paper.
 
-SciX supplies them once a month through data/scix-citations.json (scripts/scix_citations.py). Entries built here from reviewed
-journal metadata are the backup and follow the same default formats:
+SciX supplies them once a month through data/scix-citations.json (scripts/scix_citations.py). For a study, entries built here from
+reviewed journal metadata are the backup and follow the same default formats:
 https://github.com/adsabs/export_service
 An unmapped character stops the build, so a published entry always compiles.
 """
@@ -96,9 +96,28 @@ def aastex(record):
 def doi(record):
     return record['links'].get('publication', '').removeprefix('https://doi.org/')
 
+def work_key(record):
+    """What a study or a listed paper is saved under: its DOI, or the arXiv number of a preprint."""
+    return (doi(record) if 'links' in record else record.get('doi') or record.get('arxiv', '')).lower()
+
+def check_published(published):
+    """The journal version of a preprint."""
+    if not isinstance(published, dict) or not {'doi', 'venue', 'year'} <= set(published) <= {'doi', 'venue', 'year', 'month', 'volume', 'page'}: raise ValueError('Invalid journal version')
+    venue, valid = published['venue'], lambda value, low, high: type(value) is int and low <= value <= high
+    if not re.fullmatch(r'10\.\d{4,9}/[^\s<>"\\]+', str(published['doi'])) or not isinstance(venue, str) or not venue.strip() or len(venue) > 200 or not venue.isprintable(): raise ValueError('Invalid journal version')
+    if not valid(published['year'], 1990, 2100) or not valid(published.get('month', 1), 1, 12) or not valid(published.get('volume', 1), 1, 10**6): raise ValueError('Invalid journal version')
+    if not re.fullmatch(r'[A-Za-z]*\d+', str(published.get('page', '1'))): raise ValueError('Invalid journal version')
+
 def check_entry(identifier, entry):
     """Structure of one SciX answer. Nothing else from SciX reaches a page."""
-    if not isinstance(entry, dict) or set(entry) != {'arxiv', 'bibcode', 'bibtex', 'aastex'}: raise ValueError('Invalid SciX entry fields')
+    required = {'arxiv', 'bibcode', 'bibtex', 'aastex'}
+    if not isinstance(entry, dict) or not required <= set(entry) <= required | {'citations', 'authors', 'published'}: raise ValueError('Invalid SciX entry fields')
+    if 'citations' in entry and (type(entry['citations']) is not int or entry['citations'] < 0): raise ValueError('Invalid SciX citation count')
+    if 'authors' in entry:
+        names = entry['authors']
+        if not isinstance(names, list) or not names or not all(isinstance(n, str) and n.strip() and len(n) < 200 and n.isprintable() and '@' not in n for n in names): raise ValueError('Invalid SciX authors')
+    identifiers = [identifier]
+    if 'published' in entry: check_published(entry['published']); identifiers.append(entry['published']['doi'])
     key = entry['bibcode']
     if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9.&]{19}', key): raise ValueError('Invalid SciX identifier')
     if entry['arxiv'] is not None and not (isinstance(entry['arxiv'], str) and ARXIV.fullmatch(entry['arxiv'])): raise ValueError('Invalid SciX arXiv number')
@@ -106,7 +125,7 @@ def check_entry(identifier, entry):
     for kind, shape in shapes.items():
         text = entry[kind]
         if not isinstance(text, str) or len(text) > 50_000 or not re.fullmatch(shape, text, re.S): raise ValueError(f'Invalid SciX {kind} entry')
-        if not all(c.isprintable() or c == '\n' for c in text) or identifier not in text.replace('\\', '').lower(): raise ValueError(f'Invalid SciX {kind} entry')
+        if not all(c.isprintable() or c == '\n' for c in text) or not any(i in text.replace('\\', '').lower() for i in identifiers): raise ValueError(f'Invalid SciX {kind} entry')
 
 def read_snapshot(path):
     """The saved SciX answers. A damaged file stops the build instead of reaching a page."""
@@ -120,6 +139,12 @@ def read_snapshot(path):
 def bibtex_field(text, name):
     """Where one field starts and ends, without its comma."""
     return re.search(rf'^ *{name} = .*?(?=,\n *\w+ = |\n\}})', text, re.S | re.M)
+
+def plain_field(text, name):
+    """The value of one field without braces, or nothing."""
+    return re.sub(r'^.*? = |[{}"]', '', found[0]) if (found := bibtex_field(text, name)) else ''
+
+def first_page(text): return (plain_field(text, 'eid') or plain_field(text, 'pages')).split('-')[0]
 
 def corrected(entry, record):
     """The SciX entry with the reviewed value in each field that SciX has wrong. The saved file keeps SciX's wording."""
@@ -142,12 +167,24 @@ def differences(entry, record):
     return [name for name in ('author', 'month', 'volume', 'number') if value(published, name) != value(reviewed, name)]
 
 @lru_cache(maxsize=1)
-def _saved_entries(path):
-    return read_snapshot(path)['entries'] if path.exists() else {}
+def _saved(path):
+    return read_snapshot(path) if path.exists() else {'retrieved': None, 'entries': {}}
+
+def saved_entry(record):
+    """The saved SciX answer for a study or a listed paper, or an empty one."""
+    entries = _saved(SNAPSHOT)['entries']
+    # A preprint that was just updated to its journal version is still saved under its arXiv number.
+    return entries.get(work_key(record)) or entries.get(record.get('arxiv'), {})
+
+def metrics(records):
+    """Total citations and h-index of these works on the day of the last reading, or None before the first full one."""
+    counts = sorted((c for r in records if (c := saved_entry(r).get('citations')) is not None), reverse=True)
+    if not counts: return None
+    return {'retrieved': _saved(SNAPSHOT)['retrieved'], 'citations': sum(counts), 'h': sum(c >= n for n, c in enumerate(counts, 1)), 'counted': len(counts), 'works': len(records)}
 
 def citation_details(record):
     """What the arXiv and Cite buttons show: the saved SciX values when there are any, otherwise the stored ones."""
     details = dict(arxiv=record.get('arxiv'), bibcode=None, bibtex=None, aastex=None)
     if 'citation' in record: details.update(bibcode=bibcode(record), bibtex=bibtex(record), aastex=aastex(record))
-    entry = _saved_entries(SNAPSHOT).get(doi(record).lower())
-    return details | {k: v for k, v in corrected(entry, record).items() if v} if entry else details
+    entry = saved_entry(record)
+    return details | {k: v for k, v in corrected(entry, record).items() if v and k in details} if entry else details

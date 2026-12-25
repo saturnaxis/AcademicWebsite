@@ -691,6 +691,8 @@ nav.study-index{display:block}
 /* Publications: text and buttons side by side on wide screens, stacked on phones. */
 .paper-profiles{display:flex;flex-wrap:wrap;gap:0 24px;margin:8px 0 20px}
 .paper-profiles a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--accent-text);text-decoration:underline}
+.paper-metrics{margin:14px 0 0;font-size:1.125rem}
+.paper-metrics-source{max-width:730px;margin:4px 0 0;font-size:1rem;color:var(--muted)}
 .paper-filter:not([hidden]){align-items:end;margin-block:24px 8px;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
 .paper-filter label:not(.study-video){display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%}
 .paper-filter .paper-search{flex:1 1 240px}
@@ -709,6 +711,8 @@ nav.study-index{display:block}
 .paper-list .paper-links{margin:0;padding:0;border:0}
 .paper-links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(min-width:900px){.paper-list>li{grid-template-columns:minmax(0,1fr) max-content}}
+/* Five buttons still share one line on the narrowest phones. */
+@media(max-width:360px){.paper-list .paper-links{gap:4px}.paper-links a{justify-content:center;padding-inline:4px}}
 #figure-dialog{width:min(96vw,1500px)}
 #citation-dialog{width:min(96vw,860px)}
 #citation-dialog-body p{margin:0}

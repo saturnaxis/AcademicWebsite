@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.02 — Citations for every paper
+- Copy a BibTeX or AASTeX entry of every paper from its new Cite button.
+- See the number of papers, their total citations and the h-index at the top of Publications, with SciX as the source and the date.
+- Find any author of a large collaboration with the search, also those behind "et al."
+- A preprint shows its journal version once it is published.
+
 ## v0.5.01.02 — An arXiv button for every paper (in development)
 - Open the free arXiv version of 43 more papers and book chapters.
 - Every published version, also a book or chapter, now opens from a button named Journal.

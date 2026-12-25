@@ -4,7 +4,7 @@ Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the aut
 
 ## Versions
 1. **v0.5.01, the full paper list.** Built; see "Publications list" in DESIGN_PRINCIPLES.md and "Papers" in CONTENT_SCHEMA.md.
-2. **v0.5.02, details and metrics from SciX.** Read full author lists, arXiv numbers, SciX addresses and citation entries for every listed DOI, once and then monthly. Add Cite to every paper, and one line with the paper count, total citations and h-index above the list. Replace a preprint when its journal version appears. Report possible new papers; never add them automatically. Remove the unused offline fixtures.
+2. **v0.5.02, details and metrics from SciX.** Built; see "Full reading" in PUBLICATION_SYNC.md. After its first deployment, read the run summary: it names differences and possible new papers.
 3. **v0.5.03, the constellation.** Three papers for each of the seven themes: the most cited, the most interesting and the newest. The owner chooses the most interesting. If one paper fits two places, the next in line fills the second. A paper chosen for two themes appears once.
 4. **v0.5.04, About.** Biography, positions, service, collaborations, profile links and a web CV for printing. Ask the owner before showing service and reviewing.
 5. **v0.5.05, final check**, then the milestone.
@@ -21,7 +21,7 @@ Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the aut
 - Google Scholar on About, service and reviewing on About.
 
 ## How the records were checked
-On December 25, 2026 every paper was compared with public Crossref and OpenAlex records. The final SciX addresses of Beichman et al. (2026) and Patel et al. (2025, K2-18b) were not available, so both have no SciX button until v0.5.02. Author lists of large collaborations are shortened as in the CV until then.
+On December 25, 2026 every paper was compared with public Crossref and OpenAlex records. The final SciX addresses of Beichman et al. (2026) and Patel et al. (2025, K2-18b) were not available, so both have no SciX button until the first reading of v0.5.02. Author lists of large collaborations are shortened as in the CV until then.
 
 ## Known fault
 On About, "Academic background" skips a heading level.

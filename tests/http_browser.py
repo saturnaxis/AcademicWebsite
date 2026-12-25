@@ -355,7 +355,13 @@ def verify_publications(page,width):
         assert box==[width>=900,width<900,True],(width,box)
     for link in rows.first.locator('a').all(): verify_target(page,link,width,'paper link'); verify_readable(link)
     for control in (search,topic,year): verify_target(page,control,width,'paper filter')
-    for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count'): verify_readable(main.locator(sample).first)
+    for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
+    from scripts.citation import citation_details
+    expect(main.locator('.paper-metrics')).to_contain_text(f'{total} papers and book chapters')
+    # Cite opens the same popup as on a study, for a study and for the paper with the longest entry.
+    cited=[p for p in LISTED_PAPERS if citation_details(p)['bibtex']]
+    expect(main.locator('.paper-list a[data-media-open=citation]')).to_have_count(len(PAPERS)+len(cited))
+    for record in (PAPERS[0],*sorted(cited,key=lambda p:-len(citation_details(p)['bibtex']))[:1]): verify_citation_popup(page,main.locator('#paper-'+record['id']),record)
     # Choices combine, and an author behind "et al." is found without accents or capitals.
     height=main.locator('.paper-filter').bounding_box()['height']
     search.fill('MALIN cygni'); expect(shown).to_have_count(1); expect(count).to_have_text(f'1 of {total} papers'); expect(reset).to_be_visible(); verify_target(page,reset,width,'show all papers')

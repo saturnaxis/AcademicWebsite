@@ -1,8 +1,9 @@
 import copy, json, sys, unittest
 from pathlib import Path
+from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from scripts import build
-from scripts.papers import all_papers, authors_line, load_papers, source_line, validate_papers
+from scripts.papers import all_papers, authors_line, listed_row, load_papers, source_line, validate_papers
 
 class PaperTests(unittest.TestCase):
     def setUp(self):
@@ -31,7 +32,7 @@ class PaperTests(unittest.TestCase):
         for r in rows: self.assertEqual(page.count(f'<li id="paper-{r["id"]}"'),1)
         for p in self.content['publications']: self.assertRegex(page,rf'href="\.\./research/[a-z-]+/#paper-{p["id"]}"')
         self.assertIn('https://orcid.org/0000-0002-9644-8330',page)
-        self.assertFalse('@' in page.split('<main')[1].split('</main>')[0],'No email address belongs in the list')
+        self.assertNotRegex(page.split('<main')[1].split('</main>')[0],r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|mailto:')
 
     def test_owner_topics(self):
         """Chosen by the owner on 2026-12-25."""
@@ -51,6 +52,18 @@ class PaperTests(unittest.TestCase):
         for number in numbers: self.assertIn(f'href="https://arxiv.org/abs/{number}"',page)
         self.assertEqual(page.count('>Journal<'),sum('doi' in r for r in rows)+1)  # And the book.
         self.assertNotIn('Publisher',page.split('<main')[1].split('</main>')[0])
+
+    def test_metrics_and_cite(self):
+        """One line with the paper count, and SciX's counts with their date once it has been read. No count stands beside a paper."""
+        works=len(self.content['publications'])+len(self.papers); total=works-1
+        with patch('scripts.papers.metrics',return_value=None): page=build.render('publications')
+        self.assertIn(f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p>',page); self.assertNotIn('h-index',page)
+        for counted,scope in ((works,'all the work listed here'),(works-2,f'{works-2} of the {works} works listed here')):
+            with patch('scripts.papers.metrics',return_value=dict(retrieved='2027-01-01',citations=1234,h=22,counted=counted,works=works)): page=build.render('publications')
+            self.assertIn('<strong>1,234</strong> citations · h-index <strong>22</strong>',page); self.assertIn(f'Citations of {scope}, counted by SciX on January 1, 2027.',page)
+        rows=all_papers(self.content,self.papers); cited=sum(bool(r.get('cite',{}).get('bibtex')) for r in rows)
+        self.assertGreaterEqual(cited,len(self.content['publications'])); books=sum('cite' in listed_row(p) for p in self.papers if p['kind']=='book')
+        self.assertEqual(page.count('<template data-media="citation"'),cited+books)
 
     def test_corrected_records(self):
         """Links that the source list had wrong; checked on 2026-12-25 against Crossref and OpenAlex."""

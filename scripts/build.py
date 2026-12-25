@@ -107,13 +107,10 @@ def teaching_groups(projects):
     require(all(p['id'] in ids for p in eligible.values() if p['category']=='education'),'Unclassified teaching resource')
     return [(theme,eligible[i]) for theme,group in mapping.items() for i in group]
 
-def leo_graph(projects, *, fixture_candidate=None):
+def leo_graph(projects):
     data=json.loads(read('data/leo-anchors.json'))
     content=load_content(projects)
-    from scripts.publication_merge import research_projection
-    collection=research_projection(content['publications'], fixture_candidate=fixture_candidate)
-    papers=collection['associated']
-    data['bibliography_total']=collection['bibliography_total']
+    papers=content['publications']; data['bibliography_total']=len(papers)
     themes={s['theme'] for s in data['stars'] if s['theme']}
     memberships={t:{p['id'] for p in papers if t in p['themes']} for t in sorted(themes)}
     data['publication_total']=len({p['id'] for p in papers})

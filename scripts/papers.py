@@ -5,10 +5,12 @@ data/publications.json, so no paper is described twice.
 """
 import json
 import re
+import unicodedata
+from datetime import date
 from html import escape
 from pathlib import Path
-from scripts.citation import ARXIV, MONTHS, citation_details
-from scripts.content import check, ident, postcard_authors, scholarly_anchor, study_href, text
+from scripts.citation import ARXIV, MONTHS, citation_details, first_page, metrics, plain_field, saved_entry
+from scripts.content import check, ident, postcard_authors, postcard_citation, scholarly_anchor, study_href, text
 from scripts.publication_merge import doi, scix_url
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = {'article': '', 'chapter': 'Book chapter', 'note': 'Research note', 'preprint': 'arXiv preprint', 'book': 'Book'}
@@ -23,6 +25,12 @@ PROFILES = (('NASA ADS library', 'https://ui.adsabs.harvard.edu/public-libraries
 e = lambda v: escape(str(v), quote=True)
 
 def surname(name): return name.split(',')[0] if ',' in name else name.split()[-1]
+
+def folded(value):
+    """Without accents and capitals."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', value) if not unicodedata.combining(c)).casefold()
+
+def load_listed(): return json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8'))
 
 def validate_papers(papers, publications, themes):
     """themes lists the IDs of the research themes. A paper that also has a study would appear twice, so it stops the build."""
@@ -49,7 +57,7 @@ def validate_papers(papers, publications, themes):
     return papers
 
 def load_papers(content):
-    return validate_papers(json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8')), content['publications'], [t['id'] for t in content['research']])
+    return validate_papers(load_listed(), content['publications'], [t['id'] for t in content['research']])
 
 def study_row(p, content):
     """A study with a story, in the form of a paper."""
@@ -57,11 +65,27 @@ def study_row(p, content):
     row = {'id': p['id'], 'kind': 'article', 'year': p['year'], 'title': p['title'], 'authors': p['authors'], 'venue': p['type'],
            'themes': p['themes'], 'study': study_href(content, p, '../')}
     if citation: row.update(volume=citation['volume'], page=citation['page'], month=MONTHS.index(citation['month'])+1)
-    return row | {k: v for k, v in (('doi', doi(p['links'].get('publication'))), ('arxiv', details['arxiv']), ('bibcode', details['bibcode'])) if v}
+    return row | {k: v for k, v in (('doi', doi(p['links'].get('publication'))), ('arxiv', details['arxiv']), ('bibcode', details['bibcode'])) if v} | {'cite': details}
+
+def listed_row(p):
+    """A listed paper with what SciX adds: the identifier, both entries, the full author list and the journal version of a preprint."""
+    entry = saved_entry(p); row = dict(p)
+    if not entry: return row
+    details = citation_details(p)
+    row.update(cite=details, bibcode=details['bibcode'])
+    if details['arxiv']: row['arxiv'] = details['arxiv']
+    if 'authors' in entry:
+        row['authors'] = p['authors']+entry['authors'][len(p['authors']):]; row.pop('more_authors', None)
+    if p['kind'] == 'preprint':
+        if 'published' in entry: row.update(kind='article', **entry['published'])
+    elif p['kind'] == 'article' and 'volume' not in p and (volume := plain_field(entry['bibtex'], 'volume')).isdigit():
+        row['volume'] = int(volume)  # Published after the list was written.
+        if re.fullmatch(r'[A-Za-z]*\d+', page := first_page(entry['bibtex'])): row['page'] = page
+    return row
 
 def all_papers(content, papers):
     """Newest first. A paper without a month comes first in its year."""
-    rows = [study_row(p, content) for p in content['publications']]+[p for p in papers if p['kind'] != 'book']
+    rows = [study_row(p, content) for p in content['publications']]+[listed_row(p) for p in papers if p['kind'] != 'book']
     return sorted(rows, key=lambda r: (-r['year'], -r.get('month', 13), r['id']))
 
 def authors_line(row):
@@ -89,15 +113,19 @@ def paper_links(row):
                         ('Journal', 'https://doi.org/'+row['doi'] if 'doi' in row else None),
                         ('SciX', scix_url(row.get('bibcode')))):
         if href: links.append(scholarly_anchor(label, href, name))
-    return '<div class="postcard-links paper-links" role="group" aria-label="Paper links">'+''.join(links)+'</div>'
+    popup = ''
+    if row.get('cite', {}).get('bibtex') and scix_url(row['cite']['bibcode']):
+        button, popup = postcard_citation(row, row['cite'], name); links.append(button)
+    return '<div class="postcard-links paper-links" role="group" aria-label="Paper links">'+''.join(links)+'</div>', popup
 
 def paper_item(row, heading=3):
     led = ' data-led' if surname(row['authors'][0]) == OWNER else ''
     # Every listed author can be searched, also those behind "et al."
     hidden = [postcard_authors([a]) for a in row['authors'][LISTED:]]
     more = f' data-authors="{e(", ".join(hidden))}"' if hidden else ''
-    return (f'<li id="paper-{e(row["id"])}" data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
-            f'<p class="paper-authors">{authors_line(row)}</p><p class="paper-source">{source_line(row)}</p></div>{paper_links(row)}</li>')
+    links, popup = paper_links(row)
+    return (f'<li id="paper-{e(row["id"])}" data-media-card data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
+            f'<p class="paper-authors">{authors_line(row)}</p><p class="paper-source">{source_line(row)}</p>{popup}</div>{links}</li>')
 
 def filters(rows, content):
     option = lambda value, label: f'<option value="{e(value)}">{e(label)}</option>'
@@ -109,13 +137,22 @@ def filters(rows, content):
             '<label class="study-video"><input type="checkbox" id="paper-led"> Papers I led</label>'
             f'<p id="paper-count" role="status">{len(rows)} papers</p><button type="button" id="paper-reset" hidden>Show all</button></div>')
 
+def metrics_line(content, papers, total):
+    """The number of papers, and SciX's counts once it has been read."""
+    found = metrics([*content['publications'], *papers]); line = f'<strong>{total}</strong> papers and book chapters'
+    if not found: return f'<p class="paper-metrics">{line}</p>'
+    day = date.fromisoformat(found['retrieved']); h = found['h']
+    scope = 'all the work listed here' if found['counted'] == found['works'] else f'{found["counted"]} of the {found["works"]} works listed here'
+    return (f'<p class="paper-metrics">{line} · <strong>{found["citations"]:,}</strong> citations · h-index <strong>{h}</strong></p>'
+            f'<p class="paper-metrics-source">Citations of {scope}, counted by SciX on {day:%B} {day.day}, {day.year}. An h-index of {h} means that {h} of these works have at least {h} citations each.</p>')
+
 def publications_page(content, papers, profile):
-    rows = all_papers(content, papers); books = [p for p in papers if p['kind'] == 'book']
+    rows = all_papers(content, papers); books = [listed_row(p) for p in papers if p['kind'] == 'book']
     years = {}
     for r in rows: years.setdefault(r['year'], []).append(r)
     links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']), *PROFILES]
     parts = ['<section id="publications" class="section wrap"><p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
-             f'<p class="lead">My {len(rows)} papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>'
+             f'<p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}'
              '<div class="paper-profiles" role="group" aria-label="My research profiles">'+''.join(scholarly_anchor(label, href) for label, href in links if href)+'</div>']
     if books:
         parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'

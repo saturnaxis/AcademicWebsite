@@ -1,15 +1,15 @@
 # SciX publication synchronization — architecture v0.3.03.04
 
-Status: design only; live retrieval and public redistribution are NOT enabled. SciX is the sole external bibliographic provider. Existing curated records remain authoritative until a reviewed merge is implemented.
+Status: in use since v0.3.03.19. "Monthly citations" and "Full reading" describe what runs; later sections are the original design. SciX is the sole external bibliographic provider, and curated records stay authoritative.
 
 ## Monthly citations (v0.3.03.20)
-On December 23, 2026 the owner first asked for arXiv numbers and citations to come from SciX during deployment (.19), then asked for one full reading at the first deployment and one query a month after that, kept in a JSON file. This limits the traffic to SciX. It supersedes the per-deployment reading of .19, and the disabled live job and "no API calls during builds" below for deployments from `main` only. Local builds, tests, pull requests and releases stay offline. Fixture-only modules named below are unchanged.
+On December 23, 2026 the owner first asked for arXiv numbers and citations to come from SciX during deployment (.19), then asked for one full reading at the first deployment and one query a month after that, kept in a JSON file. This limits the traffic to SciX. It supersedes the per-deployment reading of .19, and the disabled live job and "no API calls during builds" below for deployments from `main` only. Local builds, tests, pull requests and releases stay offline.
 
 `data/scix-citations.json` holds the date of the last reading and, for each DOI, the arXiv number, the ADS identifier and the two entries. It contains no token and nothing else from SciX. Every build reads it when it exists, local builds included.
 
 `scripts/scix_citations.py` runs as one step of `pages.yml`, before the build:
 1. It contacts SciX only when the file does not exist, or in the scheduled run at 09:23 UTC on the first of the month when the file is from an earlier month. Every other deployment uses the file and says "SciX was not contacted".
-2. It searches for the DOIs in `data/publications.json` and reads only `bibcode`, `doi` and `identifier`, then requests the default BibTeX and AASTeX exports. Seventeen studies need three requests.
+2. It searches for the listed papers and requests the default BibTeX and AASTeX exports; see "Full reading".
 3. It checks every answer and writes the accepted entries to the file. A paper without a new answer keeps its last one.
 4. The build, all tests and the browser suites run with the new file. Only after the site is deployed does the `save-citations` job commit that one file to `main` as "Update SciX citations". That job alone may write to the repository, and it receives no SciX token. A push made with the workflow's own token starts no further run.
 5. `citation_details` in `scripts/citation.py` uses the saved entry when there is one, and the stored `arxiv` and `citation` values otherwise. A damaged file stops the build.
@@ -32,9 +32,16 @@ If saving fails, the site is still deployed, the run is marked as failed, and th
 
 **Token.** Only that step receives `SCIX_API_TOKEN`. It is sent only to `api.adsabs.harvard.edu`, which SciX shares with ADS, and redirects are refused. Messages are fixed text without headers, answers or the token.
 
-**Revised scope, December 25, 2026.** The owner asked for overall metrics on Publications: the number of papers, total citations and h-index. v0.5.02 adds them to the first full reading and the monthly reading, with SciX and the date named. Single papers get no counts, and abstracts, full text and figures stay out. When a listed preprint is published, the monthly reading replaces its entry with the journal version. New papers are reported to the owner and never added automatically. The permission question below covers the metrics too.
+**Full reading (v0.5.02).** On December 25, 2026 the owner asked for overall metrics on Publications: the number of papers, total citations and h-index. The reading now covers every study and every entry of `data/papers.json`.
+- `due` also reads SciX when the saved file holds no citation counts, so the first deployment of v0.5.02 replaces the file of December 24, 2026 once. After that the monthly rule applies.
+- One reading takes ten requests: a search and two exports for each group of up to 50 DOIs and for the preprints, and one search for new papers.
+- An entry is saved under its DOI, or under the arXiv number of a preprint. Beside the arXiv number, identifier and two entries it may hold `citations`, `authors` (the full list, only when the stored one is shortened and its first names agree) and `published` (the journal version of a preprint, only when SciX calls it a refereed article with one DOI).
+- `metrics` in `scripts/citation.py` adds up the saved counts and computes the h-index from them, so both always describe the works on the page. SciX's own profile may include conference abstracts and can differ. The metrics service is not used. No page shows the count of a single paper; v0.5.03 needs them to find the most cited paper of a theme.
+- Papers that SciX links to the owner's ORCID and the site does not list are named in the run summary by address. They are never added automatically. Papers without an ORCID claim are not found this way.
+- A listed paper keeps its reviewed year, volume and page; differences are named in the summary. A different SciX identifier is accepted, because the DOI was checked, and named too.
+- Trouble with the preprints or the search for new papers does not affect the other papers.
 
-**Scope until then.** The owner limited SciX on December 23, 2026 to paper lists, metadata and citation information. "Citation information" means the arXiv number and the BibTeX and AASTeX entries. Citation counts, the h-index and other metrics, abstracts, full text and figures are out of scope. This supersedes the metrics plans below and in ROADMAP.md. The offline metrics fixtures in `scripts/scix_sync.py` and the disabled SciX figure probe have no planned use; remove them when v0.5.02 extends the reading to the paper list.
+**Limits.** No abstracts, full text, figures or metrics beside single papers. The offline fixtures (`scripts/scix_sync.py`, `scripts/sync_workflow.py`, `sync-publications.yml`, their tests, `merge_fixture`) and the disabled SciX figure probe were removed in v0.5.02. The sections below from "Policy and activation gate" on are history where they describe them.
 
 **Activation.** The owner has saved the repository secret, so the connection has been on since the first .19 deployment. The [terms](https://adsabs.github.io/scixhelp/policies-scix/terms), read on December 23, 2026, ask developers to make contact before downloading and storing data regularly, and bar redistribution to third parties. Record the reply here. Removing the secret turns the connection off.
 

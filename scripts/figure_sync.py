@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded arXiv staging and disabled SciX probe; never promotes assets."""
+"""Bounded arXiv staging; never promotes assets."""
 import argparse
 import hashlib
 import json
@@ -42,17 +42,6 @@ def stage(manifest, directory, transport=fetch):
         except Exception:
             failures.append(entry['publication_id'])
     return failures
-
-
-def probe_request(bibcode):
-    require(re.fullmatch(r'[A-Za-z0-9.&]{19}', bibcode), 'Reviewed bibcode required')
-    from urllib.parse import quote
-    return 'https://api.adsabs.harvard.edu/v1/resolver/' + quote(bibcode, safe='') + '/graphics'
-
-
-def live_probe(*args, **kwargs):
-    # No credential read, no network, no raw response logging until reviewed.
-    raise RuntimeError('Live SciX graphics probe disabled')
 
 
 def main():

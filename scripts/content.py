@@ -4,7 +4,7 @@ from datetime import date
 from html import escape
 from urllib.parse import urlsplit
 from pathlib import Path
-from scripts.publication_merge import scholarly_links, scix_url, research_projection
+from scripts.publication_merge import scholarly_links, scix_url
 from scripts.citation import ARXIV, aastex, bibtex, citation_details, validate_citation
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
@@ -450,7 +450,7 @@ def research_theme_page(data, projects, theme_id):
     parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"></figure></div>'
-    papers=[p for p in research_projection(data['publications'])['associated'] if theme_id in p['themes']]
+    papers=[p for p in data['publications'] if theme_id in p['themes']]
     parts.append(browse_studies(papers) if papers else '<p>For more work on this topic, browse my publications.</p>')
     for key,title in [('projects','Software and projects'),('references','Research guides and methods')]:
         if not r.get(key): continue
