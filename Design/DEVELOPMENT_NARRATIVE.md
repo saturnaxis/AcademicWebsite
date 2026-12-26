@@ -677,3 +677,8 @@ Every step of this milestone took something away. The first cards listed topics,
 
 This milestone was about where facts come from. The paper list began as the owner's CV, and comparing it with public records corrected links, authors and one title. Numbers that change are read once a month and saved, so a visitor never waits for another service. The CV is built from the same records as the pages, so it cannot fall behind them.
 The owner's review changed the tone more than the content: a biography that opens with Star Trek, a note that explains an h-index to someone who has never met one, and a way through long pages without scrolling.
+
+## v0.6.00 — Contact and analytics milestone (December 26, 2026)
+
+Until this milestone the site sent nothing anywhere. Now it has two connections, and most of the work went into their edges: what a visitor reads when a message fails, and what never leaves the browser.
+Analytics changed direction within a day. It began with a question to every visitor. The owner saw it in place, compared it with the old site, and chose to count visits by default with a way to turn it off. The regional rule keeps cookies away where they need agreement.

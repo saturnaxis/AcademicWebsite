@@ -41,9 +41,11 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.4.00 | Games milestone | **Accepted December 25, 2026.** Version and documents only. Its deployment publishes the official GitHub release. |
 | v0.5.01–v0.5.05 | Publications and About | **On `main` December 26, 2026.** The steps are in PUBLICATIONS_HANDOFF.md. |
 | v0.5.00 | Publications and About milestone | **Released December 26, 2026.** Version and documents only. |
-| v0.6.01 | Contact form | **On `main` December 26, 2026.** The first real message is open. |
+| v0.6.01 | Contact form | **On `main` December 26, 2026.** The owner received real messages from a phone and a computer. |
 | v0.6.02 | Visitor counts with permission | **On `main` December 26, 2026.** |
-| v0.6.02.01 | Visitor counts without a banner | **Built.** |
+| v0.6.02.01 | Visitor counts without a banner | **On `main` December 26, 2026.** The owner saw a visit arrive. |
+| v0.6.03 | Final check | **Done December 26, 2026.** Nothing to change, so not released. |
+| v0.6.00 | Contact and analytics milestone | **Built.** Version and documents only. Its deployment publishes the official GitHub release. |
 
 ### Research landing page
 
@@ -154,7 +156,7 @@ System preference is the default; explicit light/dark choices persist locally in
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
 
 ## Current milestone status
-Publications and About v0.5.00 accepted by owner December 26, 2026; its release is published by its deployment. Next milestone v0.6.00, contact and analytics. Games v0.4.00 was accepted by owner December 25, 2026 and tagged. Research v0.3.00 was accepted by owner December 24, 2026 and tagged. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
+Publications and About v0.5.00 accepted by owner December 26, 2026; and tagged. Contact and analytics v0.6.00 is built; see CONTACT_ACCEPTANCE.md. Next milestone v0.7.00, which opens with the UI/UX audit. Games v0.4.00 was accepted by owner December 25, 2026 and tagged. Research v0.3.00 was accepted by owner December 24, 2026 and tagged. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
 
 Research development initiated at v0.3.01.01; see RESEARCH_PLAN.md for scoped subreleases.
 

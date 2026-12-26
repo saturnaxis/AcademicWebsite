@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.00 — Contact and analytics milestone
+- Send a message from any page. If it cannot be sent, the form says why and keeps your text.
+- Google Analytics counts visits without advertising features. Turn it off at any time under Privacy, at the bottom of each page.
+- Read under Privacy what is counted, who delivers a message and where it is stored.
+
 ## v0.6.02.01 — Visitor counts without a banner (in development)
 - The question at the bottom of the page is gone. Google Analytics counts visits, and Privacy lets you turn it off.
 - No analytics cookies in the European Economic Area, the United Kingdom and Switzerland unless you agree to them.

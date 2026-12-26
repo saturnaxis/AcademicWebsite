@@ -811,3 +811,15 @@ Still required: a hosted run of this version and author visual review.
 - All nine browser suites passed. An axe check of the privacy window reported nothing.
 - Google's documentation was read for the regional defaults. How Google decides a visitor's region is its own matter and was not tested.
 - Not verified: visits arriving at Google Analytics, and the owner's Enhanced measurement setting.
+
+### v0.6.03 — Final check of contact and analytics
+- The live site showed v0.6.02.01, and `main` matched the prepared files.
+- The owner sent real messages from a phone and a computer, replied to one, and saw a visit under Realtime. All three worked.
+- When Formspree does not answer, the form stops after 20 seconds, says that no confirmation arrived and keeps the message. This was tried with a stand-in that never answers.
+
+## v0.6.00 — Contact and analytics milestone
+- Baseline: commit f2daab3 on `main`, which is v0.6.02.01.
+- The milestone changes the version and the documents. The generated site was compared file by file with the one that passed all nine browser suites: only the version number in the footer and the made-up measurement ID of the test copy differ. The suites were not repeated.
+- The version is recognized as a milestone, and the release notes are taken from the changelog.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files, and on the full source archive with the media files added.
+- Not verified: the hosted run and the published release.

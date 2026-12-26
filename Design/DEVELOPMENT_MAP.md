@@ -229,3 +229,7 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 ## v0.5.00 — Accepted Publications and About milestone
 
 The owner accepted the milestone on December 26, 2026, based on v0.5.05.06. PUBLICATIONS_ACCEPTANCE.md lists what was accepted and what is still open. Next: v0.6.00, contact and analytics. v0.6.01 is the contact form, v0.6.02 Google Analytics with permission and v0.6.03 the final check.
+
+## v0.6.00 — Contact and analytics milestone
+
+Built on December 26, 2026, from v0.6.02.01, after the owner tried the form and the analytics on the live site. CONTACT_ACCEPTANCE.md lists what was accepted and what is still open. Next: v0.7.00, which opens with the UI/UX audit of the whole site.
