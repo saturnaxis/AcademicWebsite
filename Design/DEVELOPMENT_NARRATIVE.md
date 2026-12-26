@@ -672,3 +672,8 @@ The useful question was how a player holds the device. Two of the three games as
 ## v0.4.00 — Games milestone (accepted December 25, 2026)
 
 Every step of this milestone took something away. The first cards listed topics, devices, controls and chapters. The owner asked four times for less: words for a player instead of a README, compact tiles, a synopsis instead of lists, and no class guide for a game that is not finished. What is left answers one question, whether to press Play.
+
+## v0.5.00 — Publications and About milestone (accepted December 26, 2026)
+
+This milestone was about where facts come from. The paper list began as the owner's CV, and comparing it with public records corrected links, authors and one title. Numbers that change are read once a month and saved, so a visitor never waits for another service. The CV is built from the same records as the pages, so it cannot fall behind them.
+The owner's review changed the tone more than the content: a biography that opens with Star Trek, a note that explains an h-index to someone who has never met one, and a way through long pages without scrolling.

@@ -223,4 +223,8 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 
 ## v0.5.03 — The constellation
 
-`constellation` and `paper_card` in `scripts/papers.py` choose and draw the papers, and `leo_graph` in `scripts/build.py` passes them to `js/leo.js`. About and the CV (v0.5.04) come from `scripts/career.py` and `data/career.json`. The final check (v0.5.05) is done. Next: the owner's acceptance, then milestone v0.5.00.
+`constellation` and `paper_card` in `scripts/papers.py` choose and draw the papers, and `leo_graph` in `scripts/build.py` passes them to `js/leo.js`. About and the CV (v0.5.04) come from `scripts/career.py` and `data/career.json`. The final check (v0.5.05) is done.
+
+## v0.5.00 — Accepted Publications and About milestone
+
+The owner accepted the milestone on December 26, 2026, based on v0.5.05.06. PUBLICATIONS_ACCEPTANCE.md lists what was accepted and what is still open. Next: a plan for v0.6.00, contact and analytics.

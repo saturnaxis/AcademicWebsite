@@ -779,3 +779,12 @@ Still required: a hosted run of this version and author visual review.
 - About and Publications passed at 1440, 768, 390 and 320 in both themes, also with the wider font of the hosted runner. That font made the citation numbers wrap inside the box at 320px, so the box has 14px instead of 20px at its sides up to 480px. An axe check of both pages reported nothing.
 - The section list check pressed Enter while the page was still scrolling the last link into view, and about one run in six failed at 320px. A person cannot be that quick. The check now waits for the page to rest, and passed 48 times in a row.
 - The whole-site UI/UX audit is recorded at the start of v0.7.00. It has not begun.
+
+## v0.5.00 — Publications and About milestone
+- Baseline: commit 1ccafbb on `main`, which is v0.5.05.06. The deployed About page showed that version on December 26, 2026.
+- The milestone changes the version, the documents and one browser check. The generated site was compared file by file with v0.5.05.06: only the version number in the footer differs.
+- All nine browser suites ran on these files. Everything passed except the 320px HTTP run, which stopped in the section list check: the correction in v0.5.05.06 had made its timing failure rarer without removing it. Repeated under load, the old check failed 8 of 24 times. The check now brings the link into view at once before it presses Enter, and passed 100 of 100 times on Teaching, Publications and About. The complete 320px run then passed.
+- The steps of the release workflow were tried locally: the version is recognized as a milestone, and the release notes are taken from the changelog. No tag v0.5.00 exists yet.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files, and on the full source archive with the media files added.
+- The repository was searched for email addresses. It holds only SciX's public help address and made-up test addresses.
+- Not verified: the hosted run and the published release.

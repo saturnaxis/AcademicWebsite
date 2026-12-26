@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.00 — Publications and About milestone
+- Find any of 65 papers and book chapters by title, author, topic or year, and open each one on arXiv, at its journal or on SciX.
+- Copy a BibTeX or AASTeX citation of every paper.
+- See the citations and h-index from SciX and Google Scholar, updated once a month.
+- Explore each research topic through its most cited, most interesting and newest paper.
+- Read about Billy Quarles's path into astronomy, positions, honors and service, and print the full CV.
+- Jump to any section of Teaching, Publications and About from a list beside the page, or from a menu on tablets and phones.
+
 ## v0.5.05.06 — Raised boxes on About and Publications (in development)
 - Education begins beside the biography, and the page title has the full width above both.
 - Education and the introduction to Publications stand in raised boxes with a border, a lit edge and a shadow.
