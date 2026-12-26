@@ -185,15 +185,16 @@ def load_scholar(): return validate_scholar(json.loads(SCHOLAR.read_text(encodin
 def metrics_line(content, papers, total):
     """The number of papers, then the counts of SciX, once it has been read, and of Google Scholar."""
     found = metrics([*content['publications'], *papers]); scholar = load_scholar()
-    day = lambda v: f'{(d := date.fromisoformat(v)):%B} {d.day}, {d.year}'
+    month = lambda v: f'{date.fromisoformat(v["retrieved"]):%B %Y}'
     count = lambda source, v: f'<li><span>{source}</span> <span><strong>{v["citations"]:,}</strong> citations · h-index <strong>{v["h"]}</strong></span></li>'
-    lines, notes = [], []
+    lines, notes, updated = [], [], month(scholar)
     if found:
-        scope = 'all the work listed here' if found['counted'] == found['works'] else f'{found["counted"]} of the {found["works"]} works listed here'
-        lines.append(count('SciX', found)); notes.append(f'SciX counted the citations of {scope} on {day(found["retrieved"])}.')
+        lines.append(count('SciX', found))
+        if scholar['citations'] > found['citations']: notes.append('SciX focuses on astronomy and related sciences. Google Scholar searches more widely, so it finds more citations.')
+        if found['counted'] < found['works']: notes.append(f'The SciX numbers cover {found["counted"]} of the {found["works"]} publications listed here.')
+        if month(found) != updated: updated = f'{month(found)} (SciX) and {updated} (Google Scholar)'
     lines.append(count('Google Scholar', scholar))
-    notes.append(f'The Google Scholar numbers are from my profile on {day(scholar["retrieved"])}'+('. They are higher because Google Scholar also counts citations from sources that SciX does not cover.' if found and scholar['citations'] > found['citations'] else '.'))
-    h = (found or scholar)['h']; notes.append(f'An h-index of {h} means that {h} works have at least {h} citations each.')
+    h = (found or scholar)['h']; notes += [f'An h-index of {h} means that {h} publications have each been cited at least {h} times.', f'Last updated in {updated}.']
     return (f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts">{"".join(lines)}</ul>'
             f'<p class="paper-metrics-source">{" ".join(notes)}</p>')
 

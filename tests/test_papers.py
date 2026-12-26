@@ -74,16 +74,17 @@ class PaperTests(unittest.TestCase):
         for change in (dict(retrieved='12/25/2026'),dict(retrieved='2026-13-01'),dict(retrieved=None),dict(citations='4,074'),dict(citations=0),dict(h=True),dict(h=65),dict(i10=46),dict(source='other')):
             with self.subTest(change=change),self.assertRaises(ValueError): validate_scholar(found|change)
         for page in ('publications','about/cv'):
-            text=build.render(page); self.assertIn(f'<span>Google Scholar</span> <span><strong>{found["citations"]:,}</strong> citations · h-index <strong>{found["h"]}</strong>',text); self.assertIn('from my profile on ',text)
+            text=build.render(page); self.assertIn(f'<span>Google Scholar</span> <span><strong>{found["citations"]:,}</strong> citations · h-index <strong>{found["h"]}</strong>',text); self.assertIn('Last updated in ',text)
 
     def test_metrics_and_cite(self):
-        """One line with the paper count, and SciX's counts with their date once it has been read. No count stands beside a paper."""
+        """One line with the paper count, and SciX's counts once it has been read. No count stands beside a paper."""
         works=len(self.content['publications'])+len(self.papers); total=works-1
         with patch('scripts.papers.metrics',return_value=None): page=build.render('publications')
-        self.assertIn(f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts"><li><span>Google Scholar</span>',page); self.assertNotIn('SciX counted',page); self.assertNotIn('<span>SciX</span>',page)
-        for counted,scope in ((works,'all the work listed here'),(works-2,f'{works-2} of the {works} works listed here')):
+        self.assertIn(f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts"><li><span>Google Scholar</span>',page); self.assertNotIn('SciX focuses',page); self.assertNotIn('<span>SciX</span>',page)
+        for counted,scope in ((works,''),(works-2,f'The SciX numbers cover {works-2} of the {works} publications listed here.')):
             with patch('scripts.papers.metrics',return_value=dict(retrieved='2027-01-01',citations=1234,h=22,counted=counted,works=works)): page=build.render('publications')
-            self.assertIn('<li><span>SciX</span> <span><strong>1,234</strong> citations · h-index <strong>22</strong></span></li><li><span>Google Scholar</span>',page); self.assertIn(f'SciX counted the citations of {scope} on January 1, 2027.',page)
+            self.assertIn('<li><span>SciX</span> <span><strong>1,234</strong> citations · h-index <strong>22</strong></span></li><li><span>Google Scholar</span>',page); self.assertEqual('The SciX numbers cover' in page,bool(scope)); self.assertIn(scope,page)
+            self.assertIn('so it finds more citations. ',page); self.assertIn('An h-index of 22 means that 22 publications have each been cited at least 22 times. Last updated in January 2027 (SciX) and ',page)
         rows=all_papers(self.content,self.papers); cited=sum(bool(r.get('cite',{}).get('bibtex')) for r in rows)
         self.assertGreaterEqual(cited,len(self.content['publications'])); books=sum('cite' in listed_row(p) for p in self.papers if p['kind']=='book')
         self.assertEqual(page.count('<template data-media="citation"'),cited+books)

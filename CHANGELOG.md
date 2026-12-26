@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.05.04 — A clearer note on the citation numbers (in development)
+- The note below the numbers explains to visitors why the two sources differ, what an h-index is and when the numbers were last updated.
+
 ## v0.5.05.03 — Monthly Google Scholar numbers (in development)
 - The Google Scholar citations and h-index update once a month, like those of SciX. If an update fails, the last numbers stay with their date.
 

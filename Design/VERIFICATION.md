@@ -762,3 +762,7 @@ Still required: a hosted run of this version and author visual review.
 - The reading was tested against a local stand-in with the form of SerpApi's documentation: the first reading, one a month, a missing, refused and unusable key, no searches left, outages, a redirect, and twelve doubtful answers. The key never appears in a message or file.
 - The generated pages are the same as in v0.5.05.02 except for the version, so the browser checks of that version stand. Preflight passed on clean copies of `main` with these files, with and without the retired files.
 - Not verified: a real answer. The first deployment with the key is the first real test; its run summary says what was read.
+
+### v0.5.05.04 — A clearer note on the citation numbers
+- Baseline: commit 28dadd3 on `main`, which is v0.5.05.03 with its first automatic update: SerpApi answered on December 26, 2026 with 4,074 citations and an h-index of 26, and the workflow saved them.
+- Publications and the CV passed at 1440, 768, 390 and 320 in both themes. Preflight passed on clean copies of `main` with these files, with and without the retired files.
