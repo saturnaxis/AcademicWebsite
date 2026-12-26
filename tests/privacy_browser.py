@@ -11,13 +11,14 @@ with sync_playwright() as p:
  context=browser.new_context(); page=context.new_page()
  start_trace(page)
  try:
-  page.set_content(source);assert page.locator('#send-button').is_disabled();assert page.locator('#contact-form').get_attribute('method')=='dialog'
+  # Nothing may leave the browser, even if a mock is missing.
+  page.route('**/*',lambda route:route.abort());page.set_content(source);assert page.locator('#send-button').is_disabled();assert page.locator('#contact-form').get_attribute('method')=='dialog'
   def setup(config):
    saved=page.evaluate("window.mockConsent ?? null")
    # New document via a fresh page, with an explicitly simulated storage and transport.
    page.set_content(source)
    page.locator('#site-config').evaluate('(e,c)=>e.textContent=JSON.stringify(c)',config)
-   page.evaluate("""saved=>{window.mockConsent=saved;window.mockRequests=[];Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:()=>window.mockConsent,setItem:(k,v)=>window.mockConsent=v}});window.fetch=async (url,opts)=>{window.mockRequests.push([url,opts.method]);return {ok:true}};const append=document.head.append.bind(document.head);document.head.append=(node)=>{if(node.tagName==='SCRIPT'&&node.src.includes('googletagmanager')){node.type='application/json';}return append(node)};}""",saved)
+   page.evaluate("""saved=>{window.mockConsent=saved;window.mockRequests=[];Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:()=>window.mockConsent,setItem:(k,v)=>window.mockConsent=v}});window.fetch=async (url,opts)=>{window.mockRequests.push([url,opts.method]);return {ok:true,status:200,json:async()=>({next:'/thanks'})}};const append=document.head.append.bind(document.head);document.head.append=(node)=>{if(node.tagName==='SCRIPT'&&node.src.includes('googletagmanager')){node.type='application/json';}return append(node)};}""",saved)
    page.add_script_tag(content='(()=>{'+js+';window.testEvent=event;})();')
   config={'analyticsMeasurementId':'G-MOCK123','contactEndpoint':''};setup(config)
   assert page.locator('script[src*=googletagmanager]').count()==0;assert page.evaluate("window['ga-disable-G-MOCK123']") is True
@@ -35,7 +36,7 @@ with sync_playwright() as p:
    for key,value in [('name','Mock User'),('email','mock@example.invalid'),('message','Mock only')]:page.locator(f'[name={key}]').fill(value)
    page.locator('[name=subject]').select_option(label='Other');page.locator('#send-button').click()
   fill();assert 'No message' in page.locator('#form-status').inner_text();assert page.evaluate('mockRequests.length')==0
-  setup({'analyticsMeasurementId':'','contactEndpoint':'https://formspree.io/f/mock123'});fill();page.wait_for_function("document.querySelector('#form-status').textContent.includes('Message sent')")
+  setup({'analyticsMeasurementId':'','contactEndpoint':'https://formspree.io/f/mock123'});fill();page.wait_for_function("document.querySelector('#form-status').textContent.includes('Your message was sent')")
   assert page.evaluate('mockRequests')==[['https://formspree.io/f/mock123','POST']];assert page.url=='about:blank'
  except BaseException:
   finish_trace(page,"privacy-mock",True);raise

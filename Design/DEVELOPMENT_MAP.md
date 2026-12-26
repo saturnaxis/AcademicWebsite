@@ -22,7 +22,7 @@ Owner accepted the architecture after the v0.0.11 hosted audit. Packaging local;
 - Add current publication catalog from approved BibTeX/ADS source, searchable by year/topic and optionally student coauthorship.
 
 ## v0.6.00–v0.7.00 — functional services and optimization
-- Set up Formspree (or approved equivalent), configure spam/rate limits, validate real delivery privately.
+- v0.6.01 connects the contact form to Formspree. After it is deployed, the owner sends the first real message.
 - Set up GA4, test consent and events without personal data.
 - Begin v0.7.00 with a UI/UX audit of the whole site (approved by the owner on December 26, 2026). It covers navigation, visual consistency, readability and how easily visitors find things, on every page. It follows v0.6.00, so that the contact form and analytics are included, and leaves time for fixes before the May 15, 2027 launch target.
 - Then check SEO metadata, accessibility, legacy URLs, and mobile/tablet layouts.
@@ -227,4 +227,4 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 
 ## v0.5.00 — Accepted Publications and About milestone
 
-The owner accepted the milestone on December 26, 2026, based on v0.5.05.06. PUBLICATIONS_ACCEPTANCE.md lists what was accepted and what is still open. Next: a plan for v0.6.00, contact and analytics.
+The owner accepted the milestone on December 26, 2026, based on v0.5.05.06. PUBLICATIONS_ACCEPTANCE.md lists what was accepted and what is still open. Next: v0.6.00, contact and analytics. v0.6.01 is the contact form, v0.6.02 analytics (the owner chooses the service) and v0.6.03 the final check.

@@ -788,3 +788,10 @@ Still required: a hosted run of this version and author visual review.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files, and on the full source archive with the media files added.
 - The repository was searched for email addresses. It holds only SciX's public help address and made-up test addresses.
 - Not verified: the hosted run and the published release.
+
+### v0.6.01 — Contact form
+- Baseline: commit 7e7bad0 on `main`, which is v0.5.00. The tag v0.5.00 exists.
+- The form was tested against a stand-in that answers in Formspree's place, at 1440, 768, 390 and 320: an accepted message, an email address to correct, too many messages, a service problem, an inactive form, an error inside a successful answer, no connection, and a filled hidden field. The text stays after every failure, the referrer is the site's origin only, and the request holds the four fields. The answer format was taken from Formspree's own library, @formspree/core 4.0.0. The wait of 20 seconds without an answer was not tested.
+- The changelog no longer names the owner, employers, places or biography; a new check keeps it so, and was seen to fail on the previous text. Its wording is the only change after the browser suites.
+- All nine browser suites passed. About also passed with the wider font of the hosted runner. An axe check of the contact window reported nothing, in both themes at 1000 and 390 pixels.
+- Not verified: a real message, how Formspree answers when the monthly limit is reached, and the owner's settings at Formspree.

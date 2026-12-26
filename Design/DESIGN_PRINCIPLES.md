@@ -246,6 +246,15 @@ The owner asked on December 26, 2026 for the Education box to begin at the biogr
 - On About the title spans the page; the biography and Education start level below it. On phones Education follows the biography.
 - On Publications the box holds the introduction, the counts, their note and the profile links. The title stays above it.
 
+### Contact form (v0.6.01)
+The owner connected the form to Formspree on December 26, 2026. `data/config.json` holds the form's public address. The owner's email address exists only at Formspree.
+
+- The request sends the site's origin as its referrer, never the page's path. Formspree's domain restriction needs the origin and marks messages without it as spam. No cookies are sent.
+- Every outcome has its own sentence below the button: sent, an email address to correct, too many messages, a problem at the service, no messages accepted, no connection, and no confirmation within 20 seconds. After a failure the text stays in the form.
+- The button keeps the keyboard focus while a message is on its way, and a second press does nothing.
+- The privacy window names Formspree and what it receives, exactly when the form can send.
+- Automatic checks answer in Formspree's place. They must never send a real message.
+
 ### Game cards and details (v0.4.01)
 The owner approved the Games plan on December 24, 2026. A visitor should be able to learn what a game teaches, whether it runs on their device and how finished it is before opening it.
 

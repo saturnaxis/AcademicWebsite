@@ -14,10 +14,12 @@ v0.5.00 changes the version, the documents and the timing of one browser check; 
 
 ## Open after acceptance
 - SciX's agreement to regular storage of its data. The owner decided not to send the drafted email for now.
-- The six "most interesting" papers in `data/constellation.json`, which are proposals until the owner confirms them.
-- A click on the SciX library link, which could not be opened during development, and a look at the New Scientist link.
+- A look at the New Scientist link.
 - The retired files listed in DEVELOPMENT_MAP.md (v0.3.00, v0.5.01 and v0.5.02), which the owner can delete from `main`. No check uses them.
 - Checks by a person with a screen reader, on real phones, tablets and printers, and in browsers other than Chromium.
+
+## Settled after acceptance
+- On December 26, 2026 the owner confirmed the six "most interesting" papers in `data/constellation.json` and that the SciX library link opens correctly.
 
 ## Planned later
 - The whole-site UI/UX audit opens v0.7.00; see DEVELOPMENT_MAP.md.

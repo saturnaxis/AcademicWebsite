@@ -1,11 +1,16 @@
 # Changelog
 
+## v0.6.01 — Contact form
+- Send a message from any page.
+- If a message cannot be sent, the form says why and what to do next, and keeps your text.
+- Privacy explains who delivers a message and where it is stored.
+
 ## v0.5.00 — Publications and About milestone
 - Find any of 65 papers and book chapters by title, author, topic or year, and open each one on arXiv, at its journal or on SciX.
 - Copy a BibTeX or AASTeX citation of every paper.
 - See the citations and h-index from SciX and Google Scholar, updated once a month.
 - Explore each research topic through its most cited, most interesting and newest paper.
-- Read about Billy Quarles's path into astronomy, positions, honors and service, and print the full CV.
+- Read the new About page, and print the CV.
 - Jump to any section of Teaching, Publications and About from a list beside the page, or from a menu on tablets and phones.
 
 ## v0.5.05.06 — Raised boxes on About and Publications (in development)
@@ -26,24 +31,24 @@
 ## v0.5.05.02 — Google Scholar numbers (in development)
 - See the citations and h-index of Google Scholar beside those of SciX, on Publications and the CV.
 
-## v0.5.05.01 — A personal opening for the biography (in development)
-- Read on About how an interest in science fiction became a career in planetary science.
-- The TESS working groups are listed until 2021.
+## v0.5.05.01 — A new opening on About (in development)
+- The About page has a new opening paragraph.
+- One list on About is up to date.
 
 ## v0.5.05 — Final check of Publications and About
 - NASA ADS became SciX in November 2026, so the link to the ADS library now opens the SciX library.
-- Two book chapters show their volume, and the title of the 2022 paper on Milankovitch cycles matches the journal.
+- Two book chapters show their volume, and one title matches the journal.
 - Headings and media buttons stay inside narrow phones with wide letter spacing.
 - Without JavaScript, the contact buttons on the pages are hidden instead of doing nothing.
 
 ## v0.5.04 — About and CV
-- See positions, honors, research collaborations, service and reviewing on the About page.
-- Read the full CV on its own page, and print it or save it as a PDF. It follows the lists of papers, talks, grants and students.
+- Find more sections on the About page.
+- Read the CV on its own page, and print it or save it as a PDF.
 - Open the Google Scholar profile from About and Publications.
 
 ## v0.5.03 — Three papers for each research topic
 - Select a star or topic in the Heart of the Lion to see its most cited, most interesting and newest paper.
-- The rings and dashed lines now count all my papers, so they show how much I work on each topic and which topics share papers.
+- The rings and dashed lines now count all papers, so they show the size of each topic and which topics share papers.
 - Papers without a story open in the same popup, with their arXiv, Journal, SciX and Cite buttons.
 - Corrected the first authors of three papers and completed their author lists.
 
@@ -63,7 +68,7 @@
 
 ## v0.5.01 — The full paper list
 - Find any of 65 papers and book chapters, newest first, on the Publications page.
-- Search by title or author, and choose a topic, a year or the papers that Billy Quarles led.
+- Search by title or author, and choose a topic, a year or the papers led by the site's author.
 - Open each paper at its journal, and on arXiv or SciX where a link is known. View opens the story behind seventeen of them.
 - Find the book on the three-body problem, and links to ORCID, the NASA ADS library and Dimensions.
 - Read or print the complete list without JavaScript.
@@ -74,7 +79,7 @@
 - Open Details for screenshots, how the game plays, how its story begins, the devices it suits and how far it has come.
 - Bring PhysicsQuest RPG to an event with a short guide for the host.
 - Use the Games page on a phone, with a keyboard, on paper or without JavaScript.
-- Find articles and videos about Billy Quarles's work on the homepage and the About page.
+- Find media coverage on the homepage and the About page.
 
 ## v0.4.04 — Games acceptance check
 - See a game's whole picture beside its synopsis on a phone held sideways.
@@ -105,17 +110,17 @@
 - Find the role-playing game under its own name, PhysicsQuest RPG.
 
 ## v0.3.06 — In the media
-- See the nine newest articles and videos about Billy Quarles's work in a carousel on the homepage.
-- Browse all 21, from 2012 to 2026, in the carousel on the About page.
+- See the nine newest articles and videos in a carousel on the homepage.
+- Browse all of them in the carousel on the About page.
 - See the outlet, headline and date of each one, and open it in a new tab.
 - Move through them with the buttons, the arrow keys or a swipe. Nothing moves by itself.
 
 ## v0.3.00 — Research milestone
-- Explore Billy Quarles's research through six themes and seventeen studies told in plain language.
+- Explore the research through six themes and seventeen studies told in plain language.
 - See 24 published figures, two simulations and three YouTube videos, each with its caption and source.
 - Find a study by theme, title, author or video, share a direct link to it, and copy its citation.
 - Follow the constellation Leo to see how the research topics connect.
-- Meet the students, browse the talks and see the grants behind the research.
+- Find pages for students, talks and grants.
 - Read every Research page on a phone, with a keyboard, without JavaScript or on paper.
 
 ## v0.3.05 — Research acceptance check
@@ -124,14 +129,14 @@
 - Name the constellation graphic for screen readers.
 
 ## v0.3.04 — Students, talks and grants
-- Meet current and former students on the new Students page, with links to the papers they wrote with Billy Quarles.
-- Browse 20 invited talks and 29 conference talks on the new Talks page, and watch three of them in a popup.
-- See ten grants and observing programs on the new Grants page, with the role and years of each.
+- Find the new Students page, with links to the papers that students co-wrote.
+- Browse invited and conference talks on the new Talks page, and watch three of them in a popup.
+- See grants and observing programs on the new Grants page.
 - Reach all three pages from Research opportunities and from the menu on every research theme page.
 
 ## v0.3.03 — Research stories, figures and videos
 - Open Research with a short introduction, six direct theme links and three featured studies.
-- Present seventeen studies as postcards with an approachable headline, an overview and the main finding, reviewed by the author.
+- Present seventeen studies as postcards with an approachable headline, an overview and the main finding, reviewed before publication.
 - Show 24 published figures, two simulations and three YouTube videos in popups, with captions, credits and sources.
 - Find a study by theme, title, author or video, and share a direct link to it.
 - Copy BibTeX and AASTeX citations, refreshed from SciX once a month.
@@ -143,33 +148,33 @@
 - Introduce theme-aware blue/gold section headings and credited research portraits.
 - Provide page-scoped footer credits, image-local artwork overlays and compact active-theme hero attribution popovers.
 - Improve CI timing diagnostics and suite scheduling; synchronize regression contracts and conditional-control accessibility checks without weakening gates.
-- Consolidate fifteen subreleases with owner visual acceptance; final hosted nine-suite verification remains pending.
+- Consolidate fifteen subreleases with visual acceptance; final hosted nine-suite verification remains pending.
 
 ## v0.3.01 — Research inventory and architecture
 - Start Research development from accepted Teaching source; place research overview before the existing software catalog.
 - Align shared footer utilities and professional profiles on one desktop row, retaining mobile wrapping and keyboard access.
-- Inventory existing research records and establish six CV-grounded canonical themes; retain the stellar-binaries umbrella and existing publication associations.
+- Inventory existing research records and establish six canonical themes; retain the stellar-binaries umbrella and existing publication associations.
 - Validate research project and reference roles; add six static theme routes and refine Alpha Centauri publication associations without expanding umbrella references.
 - Extend integrated HTTP checks to all six leaf routes with complementary desktop/mobile theme coverage and canonical link and empty-state assertions.
 
 ## v0.2.00 — Teaching milestone acceptance
-- Accept the institutional portfolio of 21 courses, accessible details dialogs and ETAMU-only resource associations.
+- Accept the teaching portfolio of 21 courses, accessible details dialogs and course resource associations.
 - Deliver the curated Teaching action bar and thematic dashboard, with responsive layouts and coordinated themes.
-- Integrate the UNK laboratory video with persistent media management and privacy safeguards.
+- Integrate the laboratory video with persistent media management and privacy safeguards.
 - Retain comprehensive deployment gates and two-worker browser verification, measured at 161.91 seconds versus 312 seconds sequentially.
 - Consolidate acceptance and Research continuity documentation; publish automatically only after successful milestone verification and Pages deployment.
 
 ## v0.2.12 — Browser regression performance and Teaching progress
 - Correct the deployed v0.2.00.12 version label without rewriting history; Teaching milestone acceptance was pending at that release.
 - Hosted browser verification improved from 312 s to 161.91 s with two workers (48.1% reduction).
-- Add ETAMU, Valdosta State and Nebraska at Kearney teaching portfolios with verified historical appointments, typed canonical resource relationships and distinct planned offerings; expand historical descriptions and teaching methods from private syllabi, separate UNK physics courses and add VSU Directed Studies.
+- Add teaching portfolios by institution, typed canonical resource relationships and distinct planned offerings; expand course descriptions and teaching methods, and separate individual physics courses.
 - Organize the dedicated dashboard by five themes, cross-list educational games and add theme filters.
 - Automatically publish accepted milestone releases after successful main deployment; support exact-commit recovery.
 - Add four curated Teaching project tiles and a distinct dashboard action using canonical project metadata.
 - Retire the short-lived Education route; retain stable internal project classifications.
-- Establish validated Teaching routes and content relationships; compact the shared header, move utilities to the right, remove redundant navigation and feature the teaching caricature; integrate manually managed UNK video and exclude large media from custom milestone archives; synchronize course data and improve reference diagnostics; center UNK course tiles alongside compact video with accessible play overlay; synchronize browser course counts, IDs and UNK column expectations; tier CI verification and reuse verified milestone deployment; remove UNK course links and frame the laboratory video in a matching card.
+- Establish validated Teaching routes and content relationships; compact the shared header, move utilities to the right, remove redundant navigation and feature the teaching caricature; integrate manually managed laboratory video and exclude large media from custom milestone archives; synchronize course data and improve reference diagnostics; center course tiles alongside compact video with accessible play overlay; synchronize browser course counts, IDs and column expectations; tier CI verification and reuse verified milestone deployment; remove outdated course links and frame the laboratory video in a matching card.
 
-- Compact all 21 course tiles with concise summaries and accessible details dialogs; retain full descriptions, methods and ETAMU resource links.
+- Compact all 21 course tiles with concise summaries and accessible details dialogs; retain full descriptions, methods and resource links.
 
 - Add theme-aware teaching tile elevation, simplify homepage category tiles and abbreviate postcard authors while preserving canonical metadata.
 

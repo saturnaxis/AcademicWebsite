@@ -432,6 +432,52 @@ def verify_page_contents(page,width,name):
         page.get_by_role('button',name='Show all',exact=True).click(); expect(menu).to_have_count(len(entries))
     page.evaluate("()=>{history.replaceState(null,'',location.pathname);document.activeElement.blur();scrollTo({top:0,behavior:'instant'})}")
 
+def verify_contact_delivery(browser,base,width,height):
+    """Every answer of the delivery service, from a stand-in: no message ever leaves this computer."""
+    endpoint=json.loads((ROOT/'data/config.json').read_text())['contactEndpoint']
+    origin=base.split('AcademicWebsite')[0]
+    context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce'); page=context.new_page()
+    sent=[]; answer={}
+    def route(r):
+        if r.request.url.startswith(base): r.continue_(); return
+        sent.append((r.request.method,r.request.url,r.request.all_headers().get('referer'),r.request.post_data or ''))
+        if answer.get('drop'): r.abort(); return
+        r.fulfill(status=answer['status'],headers={'Access-Control-Allow-Origin':'*'},content_type='application/json',body=json.dumps(answer['body']))
+    context.route('**/*',route)
+    values={'name':'Test Visitor','email':'visitor@example.edu','message':'A test message.'}
+    try:
+        page.goto(base+'about/',wait_until='load'); page.locator('.about-actions [data-contact]').click()
+        dialog=page.get_by_role('dialog',name='Contact Billy Quarles'); form=dialog.locator('form'); send=dialog.get_by_role('button',name='Send message',exact=True); status=dialog.get_by_role('status')
+        expect(dialog.locator('#contact-note')).to_contain_text('Formspree delivers your message to me.')
+        send.click(); assert not sent,sent  # Empty fields stop the message.
+        def fill():
+            for key,value in values.items(): form.locator(f'[name={key}]').fill(value)
+            form.locator('[name=subject]').select_option('Research collaboration')
+        fill()
+        for change,text in (({'status':422,'body':{'errors':[{'code':'TYPE_EMAIL','field':'email','message':'should be an email'}]}},'Please check your email address'),
+                            ({'status':429,'body':{'error':'Too many requests'}},'Please try again in a few minutes'),
+                            ({'status':503,'body':{}},'Please try again later'),
+                            ({'status':403,'body':{'errors':[{'code':'INACTIVE','message':'Form not active'}]}},'Please try again another day'),
+                            ({'status':200,'body':{'error':'Blocked'}},'Please try again another day'),
+                            ({'drop':True},'Please check your connection')):
+            answer.clear(); answer.update(change); before=len(sent); send.click()
+            expect(status).to_contain_text(text); expect(status).to_contain_text('Your message is still in the form.'); assert len(sent)==before+1,sent
+            assert {k:form.locator(f'[name={k}]').input_value() for k in values}==values
+            expect(status).to_be_in_viewport(ratio=1); verify_readable(status)
+            assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth')
+            form.locator('[name=name]').press('End'); form.locator('[name=name]').press('Space'); expect(status).to_have_text(''); form.locator('[name=name]').fill(values['name'])
+        answer.clear(); answer.update(status=200,body={'next':'/thanks'}); send.focus(); page.keyboard.press('Enter')
+        expect(status).to_have_text('Thank you. Your message was sent.'); expect(send).to_be_focused(); expect(form.locator('[name=message]')).to_have_value('')
+        method,url,referrer,body=sent[-1]
+        # The domain restriction needs the origin; the page's path stays private.
+        assert (method,url,referrer)==('POST',endpoint,origin),(method,url,referrer)
+        for value in (*values.values(),'Research collaboration'): assert value in body,(value,body)
+        count=len(sent); fill(); form.locator('[name=_gotcha]').evaluate("e=>{e.value='spam'}"); send.click(); expect(status).to_contain_text('could not be sent'); assert len(sent)==count
+        page.keyboard.press('Escape'); page.locator('footer [data-privacy]').click()
+        expect(page.get_by_role('dialog',name='Privacy & analytics')).to_contain_text('Formspree receives your name, email address, subject and message.')
+        print('PASS contact form, with a stand-in for delivery',width,flush=True)
+    finally: context.close()
+
 def verify_raised(panel):
     """A border, a lit top edge, a shaded bottom edge and a shadow below; readable, and nothing sticks out."""
     style=panel.evaluate("e=>{const s=getComputedStyle(e);return {border:s.borderTopWidth,shadow:s.boxShadow,image:s.backgroundImage,fits:e.scrollWidth<=e.clientWidth}}")
@@ -747,6 +793,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             if focused is None: check_steady_and_print(browser,base,width,height)
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
+            if focused in (None,'about/'): verify_contact_delivery(browser,base,width,height)
             if focused in (None,'games/') and width==390: check_games_elsewhere(browser,base)
             if focused in (None,'publications/') and width==390: check_publications_elsewhere(browser,base)
         browser.close()

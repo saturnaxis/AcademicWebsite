@@ -5,7 +5,7 @@ Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the aut
 ## Versions
 1. **v0.5.01, the full paper list.** Built; see "Publications list" in DESIGN_PRINCIPLES.md and "Papers" in CONTENT_SCHEMA.md.
 2. **v0.5.02, details and metrics from SciX.** Built; see "Full reading" in PUBLICATION_SYNC.md. After its first deployment, read the run summary: it names differences and possible new papers.
-3. **v0.5.03, the constellation.** Built for the six topics with a star; see "Three papers for each topic" in DESIGN_PRINCIPLES.md. The entries of `data/constellation.json` are proposals until the owner confirms them.
+3. **v0.5.03, the constellation.** Built for the six topics with a star; see "Three papers for each topic" in DESIGN_PRINCIPLES.md. The owner confirmed the entries of `data/constellation.json` on December 26, 2026.
 4. **v0.5.04, About.** Built; see "About and the CV" in DESIGN_PRINCIPLES.md and "Career" in CONTENT_SCHEMA.md.
 5. **v0.5.05, final check.** Done; see VERIFICATION.md. Revisions v0.5.05.01 to .06 followed the owner's review.
 6. **v0.5.00, the milestone.** Accepted December 26, 2026; see PUBLICATIONS_ACCEPTANCE.md.

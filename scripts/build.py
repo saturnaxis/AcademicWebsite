@@ -18,6 +18,8 @@ PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
 CATEGORY_PAGES={category:page for page,category in PAGE_CATEGORIES.items()}
 RECORD_ROUTES=tuple('research/'+name for name in RECORD_PAGES)
 PAGES=('home','teaching','research','publications','games','about','about/cv','teaching/dashboard',*RECORD_ROUTES)
+CONTACT_PRIVACY=('<p class="muted">When you send the contact form, Formspree receives your name, email address, subject and message. '
+                 'It delivers them to me and stores a copy on servers in the United States. Nothing is sent before you press Send message.</p>')
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def esc(value):return html.escape(str(value),quote=True)
 def safe_json(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
@@ -304,7 +306,7 @@ def render(page='home'):
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')

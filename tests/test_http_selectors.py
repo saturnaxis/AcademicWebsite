@@ -73,6 +73,7 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'choose_theme'), patch.object(http, 'start_trace'), \
              patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
              patch.object(http, 'check_player_referrer') as player, \
+             patch.object(http, 'verify_contact_delivery') as contact, \
              patch.object(http, 'check_games_elsewhere') as games, \
              patch.object(http, 'check_publications_elsewhere') as publications, \
              patch.object(http, 'check_study_links') as studies, \
@@ -88,6 +89,7 @@ class HTTPSelectors(unittest.TestCase):
             self.assertEqual(explorer.call_args_list, studies.call_args_list)
             self.assertEqual(talks.call_args_list, studies.call_args_list)
             self.assertEqual(steady.call_args_list, studies.call_args_list)
+            self.assertEqual(contact.call_args_list, studies.call_args_list)
             player.assert_called_once_with(browser, base, 390, 844)
             games.assert_called_once_with(browser, base)
             publications.assert_called_once_with(browser, base)

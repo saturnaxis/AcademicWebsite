@@ -273,19 +273,39 @@ document.addEventListener('click',e=>{
 $$('[data-print]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print());});
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));
 $$('[data-privacy]').forEach(b=>b.addEventListener('click',()=>openDialog($('#privacy-dialog'),b)));
-if(endpointValid){$('#contact-note').textContent='A separate service will deliver your message and contact details to me.';$('#send-button').textContent='Send message';}
+if(endpointValid){$('#contact-note').textContent='Formspree delivers your message to me. Please give an email address where I can reply.';$('#send-button').textContent='Send message';}
+const contactStatus=$('#form-status');
+let sending=false;
+function contactResult(text,failed=false){
+  contactStatus.textContent=text;contactStatus.classList.toggle('failed',failed);
+  contactStatus.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+// Formspree answers {next} for an accepted message and {errors:[{code,field,message}]} or {error} otherwise.
+function contactProblem(status,answer){
+  if((answer?.errors||[]).some(e=>e.field==='email'||e.code==='TYPE_EMAIL')){$('#contact-form').elements.email.focus();return 'Please check your email address, then send the message again.';}
+  if(status===429)return 'Too many messages are arriving right now. Please try again in a few minutes.';
+  if(status>=500)return 'The delivery service has a problem right now. Please try again later.';
+  return 'The form cannot take messages right now. Please try again another day.';
+}
 $('#contact-form').addEventListener('submit',async e=>{
-  e.preventDefault();const form=e.currentTarget;const status=$('#form-status');const submit=$('#send-button');
-  if(!form.reportValidity())return;
-  if(!endpointValid){form.reset();status.textContent='Preview complete. No message was sent or stored.';return;}
-  if(form.elements._gotcha.value){form.reset();status.textContent='Unable to send. Please try again later.';return;}
-  submit.disabled=true;status.textContent='Sending…';
+  e.preventDefault();const form=e.currentTarget;const submit=$('#send-button');
+  if(sending||!form.reportValidity())return;
+  if(!endpointValid){form.reset();contactResult('Preview complete. No message was sent or stored.');return;}
+  const kept=' Your message is still in the form.';
+  if(form.elements._gotcha.value){contactResult('The message could not be sent.'+kept,true);return;}
+  // The button keeps the keyboard focus while the message is on its way, so it is not disabled.
+  sending=true;submit.setAttribute('aria-disabled','true');contactResult('Sending…');
   try{
-    const response=await fetch(config.contactEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw new Error('Delivery failed');
-    status.textContent='Message sent. Thank you.';form.reset();event('contact_submit');
-  }catch{status.textContent='Unable to send. Please try again later.';}finally{submit.disabled=false;}
+    // Formspree accepts messages from this site only, so it needs the site's origin. It never receives the page's path.
+    const response=await fetch(config.contactEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'strict-origin-when-cross-origin',signal:AbortSignal.timeout(20000)});
+    const answer=await response.json().catch(()=>null);
+    if(response.ok&&!answer?.errors&&!answer?.error){form.reset();contactResult('Thank you. Your message was sent.');event('contact_submit');}
+    else contactResult(contactProblem(response.status,answer)+kept,true);
+  }catch(error){
+    contactResult((error.name==='TimeoutError'?'No confirmation arrived, so your message may or may not have been sent. Please wait a few minutes before sending it again.':'The message could not be sent. Please check your connection and try again.')+kept,true);
+  }finally{sending=false;submit.removeAttribute('aria-disabled');}
 });
+$('#contact-form').addEventListener('input',()=>{if(!sending)contactStatus.textContent='';});
 // Enable controls only after the safe submit handler is installed.
 $('#contact-fields').disabled=false;
 $('#send-button').disabled=false;

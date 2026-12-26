@@ -889,6 +889,14 @@ nav.study-index{display:block}
 @media(prefers-reduced-motion:no-preference){.carousel-track{scroll-behavior:smooth}}
 @media(forced-colors:active){.mention{border-color:CanvasText}}
 
+/* The contact form says what happened below its button. */
+#contact-fields{display:grid;gap:14px}
+#contact-fields :is(input,select,textarea){font-weight:400}
+#send-button{justify-self:start}
+#form-status{min-height:1.6em;font-weight:600;scroll-margin:12px}
+#form-status.failed{padding-left:10px;border-left:4px solid var(--heading-minor)}
+#send-button[aria-disabled=true]{opacity:.6;cursor:progress}
+
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
