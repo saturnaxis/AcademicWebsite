@@ -240,16 +240,23 @@ def verify_research_layout(page, width):
 
 
 def verify_research_contents(page, width):
-    from design_contract import CONTENTS_BREAKPOINT, RESEARCH_SECTIONS, SECTION_LABELS
+    from design_contract import RESEARCH_SECTIONS, SECTION_LABELS
+    verify_contents(page, width, 'Research sections', RESEARCH_SECTIONS, SECTION_LABELS, RESEARCH_SECTIONS[1])
+
+
+def verify_contents(page, width, name, sections, labels, chosen):
+    """"On this page": a list beside the content, or a menu button that stays at the top of tablets and phones."""
+    from design_contract import CONTENTS_BREAKPOINT
     from playwright.sync_api import expect
     page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     rail=page.locator('.research-contents')
     expect(rail).to_have_css('position','sticky')
     toggle=rail.locator('#contents-toggle')
-    nav=rail.get_by_role('navigation',name='Research sections',exact=True)
+    nav=rail.get_by_role('navigation',name=name,exact=True)
     mobile=width<=CONTENTS_BREAKPOINT
     if mobile:
         expect(toggle).to_have_accessible_name('On this page')
+        expect(toggle).to_contain_text('☰')
         expect(toggle).to_have_attribute('aria-expanded','false')
         expect(nav).to_have_count(0)
         verify_target(page,toggle,width,'Collapsed section menu')
@@ -259,8 +266,8 @@ def verify_research_contents(page, width):
     else:
         expect(toggle).to_be_hidden()
     links=nav.get_by_role('link')
-    expect(links).to_have_text(list(SECTION_LABELS))
-    for link,ident in zip(links.all(),RESEARCH_SECTIONS):
+    expect(links).to_have_text(list(labels))
+    for link,ident in zip(links.all(),sections):
         expect(link).to_have_attribute('href','#'+ident)
         verify_target(page,link,width,'Open section menu')
     touch=page.evaluate('navigator.maxTouchPoints>0')
@@ -271,20 +278,20 @@ def verify_research_contents(page, width):
         expect(toggle).to_be_focused()
         expect(nav).to_have_count(0)
         toggle.tap() if touch else toggle.click()
-    featured=links.nth(1)
+    link=links.nth(list(sections).index(chosen))
     if touch:
-        featured.tap()
+        link.tap()
     else:
-        featured.focus()
+        link.focus()
         page.keyboard.press('Enter')
-    target=page.locator('#featured-research')
+    target=page.locator('#'+chosen)
     expect(target).to_be_focused()
     if mobile:
         expect(toggle).to_have_attribute('aria-expanded','false')
         expect(nav).to_have_count(0)
-    page.wait_for_function("""() => location.hash === '#featured-research' &&
-        document.querySelector('#research-links [aria-current=location]')?.hash === location.hash &&
-        document.querySelector('#featured-research').getBoundingClientRect().top < innerHeight""")
+    page.wait_for_function("""id => location.hash === '#'+id &&
+        document.querySelector('.research-contents [aria-current=location]')?.hash === location.hash &&
+        document.getElementById(id).getBoundingClientRect().top < innerHeight""",arg=chosen)
     box=rail.bounding_box()
     assert 0<=box['y']<=17, box
     assert target.bounding_box()['y'] >= (box['y']+box['height'] if mobile else 0), (target.bounding_box(),box)

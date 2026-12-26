@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
-from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.content import load as load_content, institution_id, page_contents, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
 from scripts.career import CV_DESCRIPTION, CV_TITLE, about_page, cv_page, load_career
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
@@ -269,6 +269,10 @@ def render(page='home'):
             body=body.replace('@@BINARY_GUIDE@@',esc(binary_guide(projects)))
         if page=="teaching":
             start=body.index('<p class="eyebrow'); end=body.index('<section class="teaching-featured'); body=body[:start]+'<div class="teaching-intro"><div>'+body[start:end]+'</div><img src="../assets/images/teaching-caricature.webp" width="384" height="480" alt="Caricature of Billy Quarles with physics and astronomy motifs" decoding="async"></div>'+body[end:]
+            courses=load_content(projects)['courses']; first={c['institution']:c for c in reversed(courses)}
+            links=[('teaching-featured-title','Featured projects'),*((institution_id(first[i]),i) for i in dict.fromkeys(c['institution'] for c in courses))]
+            opening='<section class="wrap section" id="projects">'; require(body.startswith(opening) and body.endswith('</section>'),'Unexpected Teaching page')
+            body='<section class="wrap section contents-layout" id="projects">'+page_contents('Teaching sections',links,body[len(opening):-len('</section>')])+'</section>'
     elif page in RECORD_ROUTES:
         content=load_content(projects)
         body=record_page(page.split('/')[1],load_records(content['publications']),content,binary_guide(projects),root)

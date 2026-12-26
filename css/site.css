@@ -700,7 +700,7 @@ nav.study-index{display:block}
 /* On phones the numbers move below their source, never apart. */
 .paper-counts span:first-child{min-width:10.5rem;font-weight:600}
 .paper-counts span:last-child{white-space:nowrap}
-@media(max-width:480px){.paper-counts span:first-child{width:100%}}
+@media(max-width:480px){.paper-counts span:first-child{width:100%} .paper-counts span:last-child{white-space:normal}}
 .paper-metrics-source{max-width:730px;margin:4px 0 0;font-size:1rem;color:var(--muted)}
 .paper-filter:not([hidden]){align-items:end;margin-block:24px 8px;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
 .paper-filter label:not(.study-video){display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%}
@@ -719,7 +719,7 @@ nav.study-index{display:block}
 .paper-source{color:var(--muted)}
 .paper-list .paper-links{margin:0;padding:0;border:0}
 .paper-links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media(min-width:900px){.paper-list>li{grid-template-columns:minmax(0,1fr) max-content}}
+@media(min-width:1100px){.paper-list>li{grid-template-columns:minmax(0,1fr) max-content}}
 /* Five buttons still share one line on the narrowest phones. */
 @media(max-width:360px){.paper-list .paper-links{gap:4px}.paper-links a{justify-content:center;padding-inline:4px}}
 #figure-dialog{width:min(96vw,1500px)}
@@ -793,13 +793,28 @@ nav.study-index{display:block}
 /* Long words and the media buttons stay inside a narrow phone, also with wide letter spacing. */
 @media(max-width:360px){main h1{overflow-wrap:anywhere}main .carousel-steps{gap:6px}main .carousel-steps button{padding-inline:8px}}
 
+/* "On this page" on Teaching, Publications and About: the section index of Research beside the page. */
+.contents-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:start}
+.contents-main{grid-area:1/1;min-width:0}
+.contents-main .wrap{width:100%}
+.research-contents a[hidden]{display:none}
+/* Years are short, so two share a row and the whole list fits the window. */
+.page-contents nav:has([href^="#year-"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.page-contents nav:has([href^="#year-"]) a:not([href^="#year-"]){grid-column:1/-1}
+.contents-main [tabindex="-1"]:focus{outline:none}
+.contents-main [tabindex="-1"]:focus-visible{outline:3px solid var(--heading-major);outline-offset:3px;border-radius:4px}
+.contents-main :is(.record-section,#in-the-media,#about){scroll-margin-top:0}
+#paper-search{scroll-margin-top:3rem}
+@media(max-width:900px){.contents-layout{display:block}.contents-main{margin-top:12px}.page-contents nav:has([href^="#year-"]){grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}}
+
 /* About and the CV */
 .about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .about-actions .button{display:inline-flex;align-items:center;min-height:44px;margin:0}
 .about-section .paper-profiles{margin-top:16px}
 .about-section h1{margin-bottom:12px}
 .about-section .timeline{align-self:start}
-.about-career{padding-bottom:0}
+.contents-main>:is(.about-section,#in-the-media){padding-block:0;background:none;border:0}
+.about-career{margin-top:32px}
 .cv-page{font-size:1rem}
 .cv-back a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text)}
 .cv-page .record-index{margin-top:16px}
@@ -871,6 +886,7 @@ nav.study-index{display:block}
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
  .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
+ .contents-layout{display:block}
  .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}
  .carousel-track{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
  h1,h2,h3{break-after:avoid}

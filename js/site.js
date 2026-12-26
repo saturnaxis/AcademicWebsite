@@ -382,10 +382,11 @@ document.addEventListener('keydown',event=>{
   const contents = document.querySelector('.research-contents');
   if (!contents) return;
   const toggle = contents.querySelector('#contents-toggle');
-  const nav = contents.querySelector('#research-links');
+  const nav = contents.querySelector('nav');
   const narrow = matchMedia('(max-width:900px)');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const margins = sections.map(section => parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
   const setOpen = open => {
     nav.hidden = narrow.matches && !open;
     toggle.setAttribute('aria-expanded', String(!nav.hidden));
@@ -416,7 +417,7 @@ document.addEventListener('keydown',event=>{
   });
   links.forEach((link, i) => {
     const target = sections[i];
-    target.tabIndex = -1;
+    if (!target.matches('input')) target.tabIndex = -1;
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       setOpen(false);
@@ -428,8 +429,13 @@ document.addEventListener('keydown',event=>{
     const edge = (narrow.matches ? toggle.offsetHeight : 0) + 32;
     let current = -1;
     sections.forEach((section, i) => {
-      if (section.getBoundingClientRect().top <= edge) current = i;
+      if (!links[i].hidden && section.getBoundingClientRect().top - margins[i] <= edge) current = i;
     });
+    // The last sections cannot reach the top of a tall window: at the end of the page, mark the chosen one or the last.
+    if (current >= 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const chosen = links.findIndex(link => link.hash === location.hash);
+      current = chosen > current ? chosen : links.findLastIndex(link => !link.hidden);
+    }
     links.forEach((link, i) => {
       if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -444,7 +450,15 @@ document.addEventListener('keydown',event=>{
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
-  markCurrent();
+  // A search on Publications hides years without a match; their links go with them.
+  function sync() {
+    links.forEach((link, i) => { link.hidden = Boolean(sections[i].closest('[hidden]')); });
+    markCurrent();
+  }
+  // Watch only the content: changing the links themselves must not start this again.
+  const content = document.querySelector('.contents-main');
+  if (content) new MutationObserver(sync).observe(content, {subtree:true, attributes:true, attributeFilter:['hidden']});
+  sync();
 })();
 
 // Theme pages: filter studies, and always reveal the one named in a shared address.

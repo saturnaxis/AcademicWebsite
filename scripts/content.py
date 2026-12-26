@@ -353,7 +353,7 @@ def teaching_portfolio(data, projects):
     parts=['<p class="lead">I recommend these resources for extra practice and reference. Materials used in past classes may differ.</p>']
     for institution in dict.fromkeys(c['institution'] for c in data['courses']):
         courses=[c for c in data['courses'] if c['institution']==institution]
-        section_id='institution-'+courses[0]['id']
+        section_id=institution_id(courses[0])
         parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}"><h2 id="{escape(section_id)}">{escape(institution)}</h2>')
         if institution=='East Texas A&M University':
             parts.append('<p class="lead">Assistant Professor · August 2024–present. Courses taught and planned; this is not a current-semester schedule.</p>')
@@ -387,6 +387,17 @@ def teaching_portfolio(data, projects):
         parts.append('</section>')
     return ''.join(parts)
 
+
+def page_contents(label, links, main, scripted=()):
+    """"On this page", as on Research, beside the content. Links to targets that need scripting stay hidden without it."""
+    items=''.join(f'<a href="#{escape(target)}"{" hidden" if target in scripted else ""}>{escape(title)}</a>' for target,title in links)
+    return ('<aside class="research-contents page-contents" aria-label="On this page"><strong>On this page</strong>'
+            '<button type="button" id="contents-toggle" hidden aria-expanded="false" aria-controls="page-links"><span aria-hidden="true">☰</span> On this page</button>'
+            f'<nav id="page-links" aria-label="{escape(label)}">{items}</nav>'
+            "<script>if(matchMedia('(max-width:900px)').matches){document.querySelector('.research-contents').classList.add('enhanced');document.getElementById('contents-toggle').hidden=false;document.getElementById('page-links').hidden=true}</script></aside>"
+            f'<div class="contents-main">{main}</div>')
+
+def institution_id(course): return 'institution-'+course['id']
 
 def research_theme_cards(data):
     """Render canonical leaf themes; umbrella IDs remain valid publication references."""

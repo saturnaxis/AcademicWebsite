@@ -10,7 +10,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from scripts.citation import ARXIV, MONTHS, citation_details, first_page, metrics, plain_field, saved_entry
-from scripts.content import check, ident, postcard_authors, postcard_citation, scholarly_anchor, study_href, text
+from scripts.content import check, ident, page_contents, postcard_authors, postcard_citation, scholarly_anchor, study_href, text
 from scripts.publication_merge import doi, scix_url
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = {'article': '', 'chapter': 'Book chapter', 'note': 'Research note', 'preprint': 'arXiv preprint', 'book': 'Book'}
@@ -207,7 +207,8 @@ def publications_page(content, papers, profile):
     rows = all_papers(content, papers); books = [listed_row(p) for p in papers if p['kind'] == 'book']
     years = {}
     for r in rows: years.setdefault(r['year'], []).append(r)
-    parts = ['<section id="publications" class="section wrap"><p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
+    links = [('books', 'Book' if len(books) == 1 else 'Books')]*bool(books)+[('paper-search', 'Search papers')]+[(f'year-{y}', str(y)) for y in years]
+    parts = ['<p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
              f'<p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}{profile_links(profile)}']
     if books:
         parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'
@@ -215,4 +216,4 @@ def publications_page(content, papers, profile):
     parts.append('<h2 id="papers" class="sr-only">Papers by year</h2>'+filters(rows, content)+'<div id="paper-years">')
     for year, group in years.items():
         parts.append(f'<section class="paper-year" aria-labelledby="year-{year}"><h2 id="year-{year}">{year}</h2><ul class="paper-list">'+''.join(map(paper_item, group))+'</ul></section>')
-    return ''.join(parts)+'</div></section>'
+    return '<section id="publications" class="section wrap contents-layout">'+page_contents('Publications sections', links, ''.join(parts)+'</div>', ('paper-search',))+'</section>'

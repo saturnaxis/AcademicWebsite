@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.05.05 — On this page (in development)
+- Jump to a section of Teaching, Publications or About from a list beside the page, which stays in view and marks where you are.
+- On tablets and phones the list opens from a menu button that stays at the top of the window.
+- Publications lists every year and leads to the search. While you search, only the years with a match remain.
+
 ## v0.5.05.04 — A clearer note on the citation numbers (in development)
 - The note below the numbers explains to visitors why the two sources differ, what an h-index is and when the numbers were last updated.
 

@@ -766,3 +766,10 @@ Still required: a hosted run of this version and author visual review.
 ### v0.5.05.04 — A clearer note on the citation numbers
 - Baseline: commit 28dadd3 on `main`, which is v0.5.05.03 with its first automatic update: SerpApi answered on December 26, 2026 with 4,074 citations and an h-index of 26, and the workflow saved them.
 - Publications and the CV passed at 1440, 768, 390 and 320 in both themes. Preflight passed on clean copies of `main` with these files, with and without the retired files.
+
+### v0.5.05.05 — On this page
+- Baseline: commit ab9e3d0 on `main`, which is v0.5.05.04.
+- Found by the new search check and fixed before release: hiding the link of a year started the same check again without end, which froze Publications during a search. The page now watches only its content, not the list of links.
+- Corrected on phones: with enlarged letter spacing, the citation numbers were 5px too wide for a 320px screen. They may now wrap.
+- All nine browser suites passed, at 1440, 768, 390 and 320 in both themes. The first 320px run stopped at a measurement taken while the page was still scrolling back from a closed popup; it is now taken in one step, and the whole 320px run passed. Teaching, Publications and About also passed with the wider font of the hosted runner. An axe check of Publications and About reported nothing.
+- Not verified: a real tablet or phone, and a screen reader.

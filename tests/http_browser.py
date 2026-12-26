@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import CONTENTS_BREAKPOINT, CONTENTS_WIDTH, GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -12,7 +12,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
+from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_contents, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -350,9 +350,9 @@ def verify_publications(page,width):
     assert sorted(rows.locator('h3').all_inner_texts())==sorted(p['title'] for p in (*PAPERS,*listed))
     headings=[int(t) for t in main.locator('#paper-years h2').all_inner_texts()]; assert headings==sorted(set(headings),reverse=True)
     for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title'],exact=True)).to_be_visible()
-    # Buttons sit beside the text from 900px and below it on smaller screens, always on one line.
+    # Buttons sit beside the text from 1100px and below it on smaller screens, always on one line.
     for box in rows.evaluate_all('''es=>es.map(e=>{const [t,b]=[...e.children].map(c=>c.getBoundingClientRect()),y=[...e.lastElementChild.children].map(a=>a.getBoundingClientRect().top);return [t.right<=b.left,t.bottom<=b.top+1,new Set(y).size===1]})'''):
-        assert box==[width>=900,width<900,True],(width,box)
+        assert box==[width>=1100,width<1100,True],(width,box)
     for link in rows.first.locator('a').all(): verify_target(page,link,width,'paper link'); verify_readable(link)
     for control in (search,topic,year): verify_target(page,control,width,'paper filter')
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
@@ -408,6 +408,28 @@ def verify_dated_rows(rows,width):
     """The date is beside its line from 700px wide and above it on phones, and nothing sticks out."""
     for box in rows.evaluate_all("""es=>es.map(e=>{const [d,t]=[...e.children].map(c=>c.getBoundingClientRect());return [d.right<=t.left,d.bottom<=t.top+1,e.scrollWidth<=e.clientWidth]})"""):
         assert box==[width>=700,width<700,True],(width,box)
+
+def verify_page_contents(page,width,name):
+    """The section list of Teaching, Publications and About, from the first choice to the last."""
+    if name=='teaching/':
+        label='Teaching sections'; first={}
+        for ident,institution in ((ids[0],i) for i,ids in course_groups().items()): first['institution-'+ident]=institution
+        entries={'teaching-featured-title':'Featured projects',**first}
+    elif name=='publications/':
+        label='Publications sections'; years=sorted({p['year'] for p in (*PAPERS,*LISTED_PAPERS) if p.get('kind')!='book'},reverse=True)
+        entries={'books':'Book','paper-search':'Search papers',**{f'year-{y}':str(y) for y in years}}
+    else:
+        label='About sections'; entries={'about':'Biography','positions':'Positions','honors':'Honors','collaborations':'Research collaborations','service':'Service','reviewing':'Reviewing','in-the-media':'In the media'}
+    # Measure in the same step as the scroll: closing a course popup just before may still be returning the page to its button.
+    outer,main,rail=page.evaluate("""()=>{scrollTo({top:0,behavior:'instant'});return ['.contents-layout','.contents-main','.research-contents'].map(s=>{const {x,y,width,height}=document.querySelector(s).getBoundingClientRect();return {x,y,width,height}})}""")
+    if width>CONTENTS_BREAKPOINT: assert abs(rail['width']-CONTENTS_WIDTH)<=1 and abs(main['width']+20+rail['width']-outer['width'])<=1 and rail['x']>main['x']+main['width'],(outer,main,rail)
+    else: assert abs(main['width']-outer['width'])<=1 and rail['y']+rail['height']<=main['y'],(outer,main,rail)
+    for chosen in (list(entries)[1],list(entries)[-1]): verify_contents(page,width,label,list(entries),list(entries.values()),chosen)
+    if name=='publications/':  # A search hides the years without a match, and their links.
+        page.get_by_role('searchbox',name='Search titles and authors').fill('TRAPPIST'); menu=page.locator('#page-links a:not([hidden])')
+        expect(menu).to_have_text(['Book','Search papers',*page.locator('#paper-years .paper-year:visible h2').all_inner_texts()]); assert menu.count()<len(entries)
+        page.get_by_role('button',name='Show all',exact=True).click(); expect(menu).to_have_count(len(entries))
+    page.evaluate("()=>{history.replaceState(null,'',location.pathname);document.activeElement.blur();scrollTo({top:0,behavior:'instant'})}")
 
 def verify_about(page,width):
     main=page.locator('main'); expect(main.locator('h1')).to_have_text('Scientist & educator')
@@ -663,6 +685,7 @@ def check_page(page,base,name,width,theme):
         more=page.locator('#in-the-media .carousel-more a'); expect(more).to_have_text(f'See all {len(MENTIONS)} articles and videos')
         assert urljoin(base,more.get_attribute('href'))==base+'about/#in-the-media'; verify_target(page,more,width,'link to all media coverage')
         verify_home_artwork(page, theme)
+    if name in ('teaching/','publications/','about/'): verify_page_contents(page,width,name)
     if name=='publications/': verify_publications(page,width)
     if name=='about/cv/': verify_cv(page,width)
     if name=='about/':
@@ -773,8 +796,10 @@ def check_study_links(browser,base,width,height):
         page.goto(base,wait_until='load'); expect(page.locator('.carousel-steps')).not_to_be_visible()
         final=page.locator('.mention a').last; final.focus(); expect(final).to_be_in_viewport()  # The track scrolls without scripting.
         # Buttons that need scripting are not offered, and everything else is there.
-        for name,rows in (('about/','#positions .record-list>li'),('about/cv/','#publications .cv-list>li')):
-            page.goto(base+name,wait_until='load'); expect(page.locator('main button:visible')).to_have_count(0); expect(page.locator(rows).last).to_be_visible()
+        for name,rows in (('about/','#positions .record-list>li'),('about/cv/','#publications .cv-list>li'),('publications/','#page-links a'),('teaching/','#page-links a')):
+            page.goto(base+name,wait_until='load'); expect(page.locator(rows).last).to_be_visible()
+            if name.startswith('about'): expect(page.locator('main button:visible')).to_have_count(0)
+            if '#page-links' in rows: expect(page.locator('#contents-toggle')).not_to_be_visible(); expect(page.locator('[href="#paper-search"]:visible')).to_have_count(0)
         page.goto(base,wait_until='load')
         opener=page.locator('[data-paper-detail]').first; ident=opener.get_attribute('data-paper-detail')
         opener.click(); page.wait_for_url('**/research/*/#paper-'+ident); expect(page.locator('#paper-'+ident)).to_be_in_viewport()

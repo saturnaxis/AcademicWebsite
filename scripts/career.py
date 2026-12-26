@@ -2,7 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
-from scripts.content import check, ident, scholarly_anchor, text
+from scripts.content import check, ident, page_contents, scholarly_anchor, text
 from scripts.media_mentions import load_mentions, media_carousel
 from scripts.papers import all_papers, authors_line, listed_row, metrics_line, profile_links, source_line
 from scripts.records import LEVELS, ROLES, TALK_KINDS, is_month, is_year, joined, month
@@ -94,8 +94,9 @@ def about_page(markup, career, profile):
              part('collaborations', 'Research collaborations', listing(''.join(collaboration_row(r, 3) for r in career['collaborations']))),
              part('service', 'Service', listing(''.join(service_row(r, 3) for r in career['service']), undated)),
              part('reviewing', 'Reviewing', listing(review_rows(career['reviewing'], 3), undated))]
-    return (markup.replace('@@EDUCATION@@', education).replace('@@PROFILES@@', profile_links(profile))
-            +'<div class="wrap section about-career">'+''.join(parts)+'</div>'+media_carousel(load_mentions()))
+    links = (('about', 'Biography'), ('positions', 'Positions'), ('honors', 'Honors'), ('collaborations', 'Research collaborations'), ('service', 'Service'), ('reviewing', 'Reviewing'), ('in-the-media', 'In the media'))
+    return '<div class="wrap section contents-layout">'+page_contents('About sections', links, markup.replace('@@EDUCATION@@', education).replace('@@PROFILES@@', profile_links(profile))
+            +'<div class="about-career">'+''.join(parts)+'</div>'+media_carousel(load_mentions()))+'</div>'
 
 def paper_row(r):
     href = 'https://doi.org/'+r['doi'] if 'doi' in r else 'https://arxiv.org/abs/'+r['arxiv'] if 'arxiv' in r else None

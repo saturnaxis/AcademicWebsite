@@ -231,6 +231,14 @@ The owner chose on December 25, 2026 to show service, reviewing and working grou
 - On paper the CV has no menu, links or buttons, and dates stay beside their lines.
 - Neither page shows an email, office address or telephone number. Contact uses the form. Never copy the owner's own CV into the repository.
 
+### On this page on Teaching, Publications and About (v0.5.05.05)
+The owner asked on December 26, 2026 for the "On this page" sidebar on these three pages, to reduce scrolling, and for a hamburger menu on tablets and phones. It is the section index of Research, with the same width, breakpoint, targets, focus and dismissal; see v0.3.03.14.09.
+
+- Teaching lists the featured projects and each institution; Publications the book, the search and every year; About each section. Years stand two in a row, so that the whole list fits a laptop window.
+- When a search hides a year, its link disappears too. The link to the search is offered only with JavaScript.
+- At the end of a page the chosen section is marked as current, or the last one, because the last sections cannot reach the top of a tall window.
+- The page itself keeps the remaining width: on About the biography no longer has a band across the window, and on Publications the buttons stand below a paper up to 1100px instead of 900px.
+
 ### Game cards and details (v0.4.01)
 The owner approved the Games plan on December 24, 2026. A visitor should be able to learn what a game teaches, whether it runs on their device and how finished it is before opening it.
 
@@ -303,7 +311,7 @@ Approved with the v0.5.00 plan on December 25, 2026.
 - The page lists every reviewed paper once: the studies of `data/publications.json` and the other papers of `data/papers.json`. Papers are grouped by year, newest first. The book has its own section above the list.
 - Each entry shows the published title, up to five authors with the owner's name in bold, and the journal, volume and first page. "et al., including" names the owner when their name comes later. Chapters, research notes and preprints say so.
 - Buttons use the postcard action style and stay on one line: View, arXiv, Journal, SciX, Cite. Cite opens the same popup as on a study, once SciX has supplied the entry (v0.5.02). Up to 360px the buttons sit closer together. Journal is the label for every published version, also a book or chapter (owner, December 25, 2026). Every paper on arXiv has an arXiv button; an unknown link is omitted. View appears only for a study with a story.
-- Buttons sit beside the text from 900px and below it on smaller screens.
+- Buttons sit beside the text from 1100px (900px before v0.5.05.05) and below it on smaller screens.
 - Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
