@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.05.06 — Raised boxes on About and Publications (in development)
+- Education begins beside the biography, and the page title has the full width above both.
+- Education and the introduction to Publications stand in raised boxes with a border, a lit edge and a shadow.
+
 ## v0.5.05.05 — On this page (in development)
 - Jump to a section of Teaching, Publications or About from a list beside the page, which stays in view and marks where you are.
 - On tablets and phones the list opens from a menu button that stays at the top of the window.

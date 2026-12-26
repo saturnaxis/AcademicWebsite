@@ -209,7 +209,7 @@ def publications_page(content, papers, profile):
     for r in rows: years.setdefault(r['year'], []).append(r)
     links = [('books', 'Book' if len(books) == 1 else 'Books')]*bool(books)+[('paper-search', 'Search papers')]+[(f'year-{y}', str(y)) for y in years]
     parts = ['<p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
-             f'<p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}{profile_links(profile)}']
+             f'<div class="raised-panel"><p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}{profile_links(profile)}</div>']
     if books:
         parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'
                      +''.join(map(paper_item, books))+'</ul></section>')

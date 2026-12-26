@@ -773,3 +773,9 @@ Still required: a hosted run of this version and author visual review.
 - Corrected on phones: with enlarged letter spacing, the citation numbers were 5px too wide for a 320px screen. They may now wrap.
 - All nine browser suites passed, at 1440, 768, 390 and 320 in both themes. The first 320px run stopped at a measurement taken while the page was still scrolling back from a closed popup; it is now taken in one step, and the whole 320px run passed. Teaching, Publications and About also passed with the wider font of the hosted runner. An axe check of Publications and About reported nothing.
 - Not verified: a real tablet or phone, and a screen reader.
+
+### v0.5.05.06 — Raised boxes on About and Publications
+- Baseline: commit 724cfd3 on `main`, which is v0.5.05.05.
+- About and Publications passed at 1440, 768, 390 and 320 in both themes, also with the wider font of the hosted runner. That font made the citation numbers wrap inside the box at 320px, so the box has 14px instead of 20px at its sides up to 480px. An axe check of both pages reported nothing.
+- The section list check pressed Enter while the page was still scrolling the last link into view, and about one run in six failed at 320px. A person cannot be that quick. The check now waits for the page to rest, and passed 48 times in a row.
+- The whole-site UI/UX audit is recorded at the start of v0.7.00. It has not begun.

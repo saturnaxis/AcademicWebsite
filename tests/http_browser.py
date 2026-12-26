@@ -358,6 +358,7 @@ def verify_publications(page,width):
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
     from scripts.citation import citation_details
     expect(main.locator('.paper-metrics')).to_have_text(f'{total} papers and book chapters')
+    verify_raised(main.locator('.raised-panel')); expect(main.locator('.raised-panel').locator('.lead,.paper-metrics,.paper-counts,.paper-profiles')).to_have_count(4)
     scholar=json.loads((ROOT/'data/scholar-metrics.json').read_text(encoding='utf-8')); counts=main.locator('.paper-counts>li')
     expect(counts.last).to_have_text(f'Google Scholar {scholar["citations"]:,} citations · h-index {scholar["h"]}'); verify_readable(counts.last)
     # The numbers of both sources start at the same place and never break: beside the source, or below it on phones.
@@ -431,10 +432,21 @@ def verify_page_contents(page,width,name):
         page.get_by_role('button',name='Show all',exact=True).click(); expect(menu).to_have_count(len(entries))
     page.evaluate("()=>{history.replaceState(null,'',location.pathname);document.activeElement.blur();scrollTo({top:0,behavior:'instant'})}")
 
+def verify_raised(panel):
+    """A border, a lit top edge, a shaded bottom edge and a shadow below; readable, and nothing sticks out."""
+    style=panel.evaluate("e=>{const s=getComputedStyle(e);return {border:s.borderTopWidth,shadow:s.boxShadow,image:s.backgroundImage,fits:e.scrollWidth<=e.clientWidth}}")
+    assert style['border']=='1px' and style['shadow'].count('inset')==2 and style['shadow'].count('rgb')==4 and style['image']=='none' and style['fits'],style
+    for text in panel.locator('p:visible').all(): verify_readable(text)
+
 def verify_about(page,width):
     main=page.locator('main'); expect(main.locator('h1')).to_have_text('Scientist & educator')
     expect(main.locator('.timeline h2')).to_have_text('Education'); expect(main.locator('.timeline strong')).to_have_text([r['degree'] for r in CAREER['education']])
     expect(main.locator('h2')).to_have_text(['Education','Positions','Honors','Research collaborations','Service','Reviewing','In the media'])
+    # Education starts level with the first line of the biography, beside it, or follows it on phones.
+    biography,box,heading=[main.locator(s).bounding_box() for s in ('.split>div:first-child','.timeline','h1')]
+    if width>600: assert abs(biography['y']-box['y'])<=1 and box['x']>=biography['x']+biography['width'] and heading['y']+heading['height']<=box['y'],(biography,box,heading)
+    else: assert box['y']>=biography['y']+biography['height'],(biography,box)
+    verify_raised(main.locator('.timeline'))
     expect(main.locator('#positions .record-list>li')).to_have_count(sum(r['kind']!='early' for r in CAREER['positions']))
     expect(main.locator('#service h3')).to_have_text([r['institution'] for r in CAREER['service']])
     verify_dated_rows(main.locator('#positions .record-list>li,#collaborations .record-list>li'),width)

@@ -239,6 +239,13 @@ The owner asked on December 26, 2026 for the "On this page" sidebar on these thr
 - At the end of a page the chosen section is marked as current, or the last one, because the last sections cannot reach the top of a tall window.
 - The page itself keeps the remaining width: on About the biography no longer has a band across the window, and on Publications the buttons stand below a paper up to 1100px instead of 900px.
 
+### Raised boxes on About and Publications (v0.5.05.06)
+The owner asked on December 26, 2026 for the Education box to begin at the biography, and for a 3D appearance with highlights and shadows on it and on the introduction to Publications.
+
+- `.raised-panel` has a border, a lit top edge, a shaded bottom edge and a shadow below, in both themes. Its color stays flat, so that text contrast is the same everywhere in the box. It does not react to the pointer, because it is not a control.
+- On About the title spans the page; the biography and Education start level below it. On phones Education follows the biography.
+- On Publications the box holds the introduction, the counts, their note and the profile links. The title stays above it.
+
 ### Game cards and details (v0.4.01)
 The owner approved the Games plan on December 24, 2026. A visitor should be able to learn what a game teaches, whether it runs on their device and how finished it is before opening it.
 

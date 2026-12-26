@@ -283,6 +283,11 @@ def verify_contents(page, width, name, sections, labels, chosen):
         link.tap()
     else:
         link.focus()
+        # Focus scrolls a link below the fold into view. Press Enter once that scroll is over, as a person would.
+        expect(link).to_be_in_viewport(ratio=1)
+        page.wait_for_function('''() => new Promise(done => { const y = scrollY; let frames = 0;
+            const look = () => scrollY !== y ? done(false) : ++frames > 4 ? done(true) : requestAnimationFrame(look);
+            requestAnimationFrame(look); })''')
         page.keyboard.press('Enter')
     target=page.locator('#'+chosen)
     expect(target).to_be_focused()
