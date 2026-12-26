@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.02 — Visitor counts with permission
+- Choose whether Google Analytics may count a visit. Nothing is sent before you allow it.
+- Change your mind at any time under Privacy at the bottom of each page.
+- Privacy explains what is counted and what is never sent.
+
 ## v0.6.01 — Contact form
 - Send a message from any page.
 - If a message cannot be sent, the form says why and what to do next, and keeps your text.

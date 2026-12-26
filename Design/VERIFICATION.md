@@ -795,3 +795,12 @@ Still required: a hosted run of this version and author visual review.
 - The changelog no longer names the owner, employers, places or biography; a new check keeps it so, and was seen to fail on the previous text. Its wording is the only change after the browser suites.
 - All nine browser suites passed. About also passed with the wider font of the hosted runner. An axe check of the contact window reported nothing, in both themes at 1000 and 390 pixels.
 - Not verified: a real message, how Formspree answers when the monthly limit is reached, and the owner's settings at Formspree.
+
+### v0.6.02 — Visitor counts with permission
+- Baseline: commit b6e52e2 on `main`, which is v0.6.01.
+- The question was tried with a stand-in for Google and a made-up measurement ID, at 1440, 768, 390 and 320: no request before permission; one request to Google after it; the page address without query and fragment; the event for an opened paper; no search words; declining later, which expires the cookies; an answer in the privacy window and in another tab; focus; and a browser that sends Global Privacy Control.
+- The browser suites ran on a copy with the made-up ID, so every page was tried with analytics ready. An axe check of the question reported nothing, in both themes at 1280, 768 and 390 pixels.
+- Eight of the nine browser suites passed. The ninth, the responsive check, opened the hidden question's privacy button; it now uses the visible one and passed on its second run.
+- Publications also ran with the wider font of the hosted runner. That showed Allow narrower than Decline; both now have one fixed width, and the question passed again at all four widths with both fonts. This width was changed after the suites.
+- The owner's measurement ID was set after the suites; no check sent anything to Google.
+- Not verified: visits arriving at Google Analytics, and the owner's Enhanced measurement setting.

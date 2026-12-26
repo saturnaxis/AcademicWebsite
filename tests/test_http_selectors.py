@@ -74,6 +74,7 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'finish_trace'), patch.object(http, 'check_page') as check, \
              patch.object(http, 'check_player_referrer') as player, \
              patch.object(http, 'verify_contact_delivery') as contact, \
+             patch.object(http, 'verify_consent') as consent, \
              patch.object(http, 'check_games_elsewhere') as games, \
              patch.object(http, 'check_publications_elsewhere') as publications, \
              patch.object(http, 'check_study_links') as studies, \
@@ -84,7 +85,10 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'check_research') as leaf:
             browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
             page = browser.new_context.return_value.new_page.return_value
+            fresh = browser.new_context
             http.run(base, ((1440, 900), (390, 844)))
+            # The question is tried with a visitor who has not answered yet.
+            self.assertEqual(consent.call_args_list, [call(fresh, base, 1440, 900), call(fresh, base, 390, 844)])
             self.assertEqual(studies.call_args_list, [call(browser, base, 1440, 900), call(browser, base, 390, 844)])
             self.assertEqual(explorer.call_args_list, studies.call_args_list)
             self.assertEqual(talks.call_args_list, studies.call_args_list)

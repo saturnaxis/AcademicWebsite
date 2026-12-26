@@ -17,7 +17,7 @@ class TestBuild(unittest.TestCase):
   for page in build.PAGES:
    source=build.render(page); self.assertIn(f"© {datetime.now(timezone.utc).year} Billy Quarles",source); self.assertIn("v"+build.read("VERSION").strip(),source)
  def test_catalog(self):
-  projects,config=build.load();self.assertTrue(projects);self.assertEqual(config['analyticsMeasurementId'],'');self.assertRegex(config['contactEndpoint'],r'^https://formspree\.io/f/[a-z]+$')
+  projects,config=build.load();self.assertTrue(projects);self.assertRegex(config['analyticsMeasurementId'],r'^(?:G-[A-Z0-9]+)?$');self.assertRegex(config['contactEndpoint'],r'^https://formspree\.io/f/[a-z]+$')
  def test_education(self):
   projects,_=build.load(); edu=[p for p in projects if p["category"]=="education"]; self.assertEqual(len({p["artwork"]["path"] for p in edu}),len(edu)); self.assertEqual({p["group"] for p in edu},{"Current course resources","Companion references","Course archives"}); self.assertIn("Course archives",build.render("teaching/dashboard"))
  def test_research(self):

@@ -40,7 +40,8 @@ with sync_playwright() as p:
     page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
     for order in (("[data-contact]",), ("[data-privacy]",), ("[data-project-detail]",), ("[data-course-detail]",), ("[data-contact]","[data-privacy]","[data-project-detail]"), ("[data-project-detail]","[data-privacy]","[data-contact]")):
      for selector in order:
-      opener=page.locator(selector).first
+      # The analytics question is hidden here, so its own privacy button cannot open anything.
+      opener=page.locator(selector+':not(#consent *)').first
       if not opener.count():continue
       d=page.locator({"[data-contact]":"#contact-dialog","[data-privacy]":"#privacy-dialog","[data-project-detail]":"#project-dialog","[data-course-detail]":"#course-dialog"}[selector]);verify_open(page,d,opener,f"{name} {width}x{height} {selector}");r=d.bounding_box();assert r['width']<=width and r['height']<=height,(name,width,selector,r)
       assert d.locator('.close').bounding_box()['height']>=MIN_TARGET_PX

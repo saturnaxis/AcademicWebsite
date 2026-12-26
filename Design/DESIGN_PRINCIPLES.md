@@ -246,6 +246,16 @@ The owner asked on December 26, 2026 for the Education box to begin at the biogr
 - On About the title spans the page; the biography and Education start level below it. On phones Education follows the biography.
 - On Publications the box holds the introduction, the counts, their note and the profile links. The title stays above it.
 
+### Visitor counts (v0.6.02)
+The owner chose Google Analytics on December 26, 2026 and kept the rule that it runs only with permission. The measurement ID is in `data/config.json`; without it there is no question and no analytics.
+
+- The question stands at the bottom of the window until it is answered. Allow and Decline look alike. It covers nothing for good: the page ends above it, and focused controls scroll clear of it. It comes right after the skip link in the reading order.
+- It is asked once. A browser that sends Global Privacy Control or Do Not Track is not asked, and neither is one that cannot keep the answer.
+- Before permission no request reaches Google. Declining later stops the counting and expires Google's cookies.
+- Counted: page addresses without query and fragment, the referring page likewise, and `select_content` events. Their `content_type` is a kind of project, "paper: arXiv", "paper: Journal" or "paper: SciX", and their `content_id` is the record's id. Opening the form and sending a message are counted without any content.
+- Never sent: names, email addresses, messages and search words. Advertising storage, Google signals and personalization are off. Enhanced measurement must be off at Google, because it would record activity in the contact form.
+- Browser checks play a visitor who has declined. `verify_consent` alone tries the question, with a stand-in for Google.
+
 ### Contact form (v0.6.01)
 The owner connected the form to Formspree on December 26, 2026. `data/config.json` holds the form's public address. The owner's email address exists only at Formspree.
 

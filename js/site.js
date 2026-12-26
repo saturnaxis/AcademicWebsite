@@ -20,25 +20,63 @@ function applyConsent(allowed){
 function event(name, params = {}){
   if(analyticsLoaded && analyticsConsent && typeof window.gtag === 'function') window.gtag('event',name,params);
 }
+// Addresses go to Google without their query and fragment, which could hold more than the page.
+function plainAddress(address){try{const url=new URL(address);return url.origin+url.pathname;}catch{return '';}}
 function enableAnalytics(){
   if(!analyticsValid || !analyticsConsent || analyticsLoaded) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments);};
+  window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   window.gtag('js',new Date());
-  window.gtag('config',config.analyticsMeasurementId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+  window.gtag('config',config.analyticsMeasurementId,{send_page_view:true,page_location:plainAddress(location.href),page_referrer:plainAddress(document.referrer),cookie_expires:31536000,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script'); script.async=true;
   script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(config.analyticsMeasurementId);
   document.head.append(script);analyticsLoaded=true;
 }
+// Google sets its cookies for the widest domain that a browser accepts, so expire them for each one.
+function expireAnalyticsCookies(){
+  try{
+    const parts=location.hostname.split('.');
+    const names=document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(name=>/^_ga(_|$)/.test(name));
+    const domains=['',...parts.map((_,i)=>';domain='+parts.slice(i).join('.'))];
+    names.forEach(name=>domains.forEach(domain=>{document.cookie=name+'=;max-age=0;path=/'+domain;}));
+  }catch{}
+}
 function analyticsStatus(){
-  $('#analytics-status').textContent=!analyticsValid?'Analytics is currently unavailable.':analyticsConsent?'Optional analytics is enabled.':'Optional analytics is off.';
+  $('#analytics-status').textContent=!analyticsValid?'Analytics is currently unavailable.':analyticsConsent?'Your visits are counted.':'Your visits are not counted.';
   $('#allow-analytics').disabled=!analyticsValid;
   $('#deny-analytics').disabled=!analyticsValid;
 }
-$('#allow-analytics').addEventListener('click',()=>{if(analyticsValid){setConsent('allow');applyConsent(true);}});
-$('#deny-analytics').addEventListener('click',()=>{setConsent('deny');applyConsent(false);});
-window.addEventListener('storage',e=>{if(e.key==='bq-analytics'||e.key===null)applyConsent(getConsent()==='allow');});
+const consentBanner=$('#consent');
+function hideConsentBanner(){
+  if(!consentBanner||consentBanner.hidden)return;
+  const focused=consentBanner.contains(document.activeElement);
+  consentBanner.hidden=true;document.documentElement.classList.remove('asking');
+  if(focused)$('#main').focus({preventScroll:true});
+}
+function chooseAnalytics(allowed){
+  setConsent(allowed?'allow':'deny');applyConsent(allowed);
+  if(!allowed)expireAnalyticsCookies();
+  hideConsentBanner();
+}
+// Ask once, and only when the answer can be kept. A browser that already says "do not track" has answered.
+function askConsent(){
+  if(!consentBanner||!analyticsValid||getConsent()!==null||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  try{localStorage.setItem('bq-storage','1');localStorage.removeItem('bq-storage');}catch{return;}
+  consentBanner.hidden=false;document.documentElement.classList.add('asking');
+  // Nothing stays hidden behind the banner: the page ends above it, and focused controls scroll clear of it.
+  new ResizeObserver(()=>document.documentElement.style.setProperty('--consent-height',consentBanner.offsetHeight+'px')).observe(consentBanner);
+}
+$('#allow-analytics').addEventListener('click',()=>{if(analyticsValid)chooseAnalytics(true);});
+$('#deny-analytics').addEventListener('click',()=>chooseAnalytics(false));
+$$('[data-consent]').forEach(b=>b.addEventListener('click',()=>chooseAnalytics(b.dataset.consent==='allow')));
+window.addEventListener('storage',e=>{
+  if(e.key!=='bq-analytics'&&e.key!==null)return;
+  applyConsent(getConsent()==='allow');
+  if(getConsent()!==null)hideConsentBanner();
+});
 applyConsent(getConsent()==='allow');
+askConsent();
 
 function filter(category){
   active=(categories.includes(category)||$$('[data-filter]').some(b=>b.dataset.filter===category))?category:'all';
@@ -58,7 +96,7 @@ function filter(category){
   $('#empty').hidden=count!==0;
 }
 function choose(category){
-  filter(category); event('project_category_select',{project_category:category});
+  filter(category); event('select_content',{content_type:'category',content_id:category});
 }
 $$('[data-filter]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.filter)));
 $$('.category[data-category]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.category)));
@@ -70,7 +108,8 @@ const aboveOpenDialogs=opener=>$$('dialog[open]').every(dialog=>dialog.contains(
 function restoreDialogFocus(dialog){
   const opener=dialogOpeners.get(dialog);
   dialogOpeners.delete(dialog);
-  if(!dialog.open && opener?.isConnected && aboveOpenDialogs(opener))opener.focus({preventScroll:true});
+  // An answer in the privacy window also hides the banner that may have opened it.
+  if(!dialog.open && opener?.isConnected && aboveOpenDialogs(opener))(opener.closest('[hidden]')?$('#main'):opener).focus({preventScroll:true});
 }
 function closeDialog(dialog){
   if(!dialog.open)return;
@@ -264,11 +303,14 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-repo').dataset.launch=p.id;
   openDialog($('#project-dialog'),b);
   if(gallery)carousel(gallery);
-  event('project_detail_view',{project_id:p.id,project_category:p.category});
+  event('select_content',{content_type:p.category+' details',content_id:p.id});
 }));
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-launch]');
-  if(link){const p=projects.find(x=>x.id===link.dataset.launch);if(p)event('project_click',{project_id:p.id,project_category:p.category});}
+  if(link){const p=projects.find(x=>x.id===link.dataset.launch);if(p)event('select_content',{content_type:p.category,content_id:p.id});}
+  // Which paper was opened, and where: arXiv, Journal or SciX.
+  const paper=e.target.closest('.postcard-links a[href^="http"]'), card=paper?.closest('[id^="paper-"]');
+  if(card)event('select_content',{content_type:'paper: '+paper.firstChild.textContent.trim(),content_id:card.id.slice(6)});
 });
 $$('[data-print]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print());});
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));
