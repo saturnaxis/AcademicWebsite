@@ -307,11 +307,12 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
         parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}']
         if variant=='full':
             for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
-        parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main result</h{heading+1}><p>{e(r["result"])}</p></div>')
+        parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(r["result"])}</p></div>')
     bar=[]; popups=[]; links=scholarly_links(r); details=citation_details(r)
     def popup(pair): bar.append(pair[0]); popups.append(pair[1])
     def link(label,href):
         if href: bar.append(scholarly_anchor(label,href,name))
+    if study: bar.append(f'<a href="{e(study)}" data-paper-detail="{e(r["id"])}" aria-label="View: {e(name)}">View</a>')
     link('arXiv','https://arxiv.org/abs/'+details['arxiv'] if details['arxiv'] else None)
     link('Journal',links.get('publication'))
     if f is not None: popup(postcard_figure([f,*r.get('gallery',[])],name,root))
@@ -319,7 +320,6 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
     if 'simulation' in r: popup(postcard_simulation(r['simulation'],name,root))
     for key,label in [('video','Video'),('scix','SciX'),('software','GitHub'),('audio','Audio overview')]: link(label,links.get(key))
     if details['bibcode']: popup(postcard_citation(r,details,name))
-    if study: bar.append(f'<a href="{e(study)}" data-paper-detail="{e(r["id"])}" aria-label="View: {e(name)}">View</a>')
     parts.extend(popups)
     if bar: parts.append('<div class="postcard-links postcard-actions" role="group" aria-label="Paper, media and citation">'+''.join(bar)+'</div>')
     return ''.join(parts)+'</article>'
@@ -458,7 +458,7 @@ def research_theme_page(data, projects, theme_id):
     r=next(x for x in data['research'] if x['id']==theme_id and 'children' not in x)
     e=lambda v:escape(str(v),quote=True)
     catalog={p['id']:p for p in projects}
-    parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← All research themes</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
+    parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← Research overview</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"></figure></div>'
     papers=[p for p in data['publications'] if theme_id in p['themes']]

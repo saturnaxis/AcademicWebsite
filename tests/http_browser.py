@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import CONTENTS_BREAKPOINT, CONTENTS_WIDTH, GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, HOME_SECTIONS, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import CONTENTS_BREAKPOINT, CONTENTS_WIDTH, GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, GROUP_TITLE_PX, HOME_SECTIONS, LEAST_TEXT_PX, MAIN_BUTTON, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, PAGE_TITLE, SECTION_TITLE, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -80,7 +80,7 @@ def check_research(page, base, name, theme):
             verify_story_postcard(card,paper); verify_media_popups(page,card,paper); verify_citation_popup(page,card,paper)
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('For more work on this topic, browse my publications.',exact=True)).to_have_count(int(not papers))
-    for label,target in [('← All research themes','research/'),('View publications','publications/')]:
+    for label,target in [('← Research overview','research/'),('View publications','publications/')]:
         link=main.get_by_role('link',name=label,exact=True)
         assert urljoin(base+name,link.get_attribute('href'))==base+target
         link.focus();expect(link).to_be_focused()
@@ -581,6 +581,22 @@ def verify_cv(page,width):
     for sample in ('.record-date','.cv-list strong','.cv-list a'): verify_readable(main.locator(sample).first)
     page.evaluate('()=>{window.printed=0;window.print=()=>{window.printed++}}'); button.click(); assert page.evaluate('window.printed')==1
 
+def verify_one_look(page,name,width,theme):
+    """Every page shares its title sizes, its smallest text and the fill of its main buttons."""
+    page.mouse.move(0,0)  # The pointer may still rest on a button from the page before, which would show its hover color.
+    title,section=[min(most,max(least,share*page.evaluate('innerWidth'))) for least,share,most in (PAGE_TITLE,SECTION_TITLE)]
+    found=page.evaluate("""()=>{const shown=e=>e.checkVisibility()&&!e.closest('.sr-only'), size=e=>parseFloat(getComputedStyle(e).fontSize), text=e=>e.textContent.trim().slice(0,40);
+      return {h1:[...document.querySelectorAll('main h1:not(.hero h1)')].map(size),
+        h2:[...document.querySelectorAll('main h2:not(.research-intro h2)')].filter(e=>shown(e)&&!e.matches('.research-layout .catalog-group>h2,.paper-year h2')).map(e=>[text(e),size(e)]),
+        group:[...document.querySelectorAll('main .research-layout .catalog-group>h2,main .paper-year h2')].filter(shown).map(e=>[text(e),size(e)]),
+        small:[...document.querySelectorAll('body *')].filter(e=>shown(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>size(e)<LEAST).map(e=>[text(e),size(e)]),
+        fills:[...document.querySelectorAll('main .postcard-links a,main .dark-primary,main .project-card[data-category]:not([data-category=games]) .card-actions a,main .carousel-steps button,main .research-opportunity-actions>*')].filter(e=>shown(e)&&!e.closest('.game-guide')).map(e=>getComputedStyle(e).backgroundColor)}}""".replace('LEAST',str(LEAST_TEXT_PX)))
+    assert all(abs(v-title)<.1 for v in found['h1']),(name,width,title,found['h1'])
+    assert all(abs(v-section)<.1 for _,v in found['h2']),(name,width,section,found['h2'])
+    assert all(abs(v-GROUP_TITLE_PX)<.1 for _,v in found['group']),(name,width,found['group'])
+    assert not found['small'],(name,width,found['small'][:8])
+    assert set(found['fills'])<={MAIN_BUTTON[theme]},(name,theme,set(found['fills']))
+
 def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -842,6 +858,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
+                        verify_one_look(page,name,width,theme)
                         if name in RECORD_ROUTES: check_records(page,base,name,width,theme)
                         elif name.startswith("research/") and name!="research/":
                             check_research(page,base,name,theme)

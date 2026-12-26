@@ -41,7 +41,8 @@ with sync_playwright() as p:
    for paper in papers.all():
     expect(paper).to_have_attribute('data-postcard-variant','condensed')
     expect(paper.locator('.postcard-question')).to_have_count(1)
-    expect(paper.locator('.postcard-actions a').first).to_have_text('arXiv'); verify_action_bar(paper)
+    for place,label in enumerate(('View','arXiv')): expect(paper.locator('.postcard-actions a').nth(place)).to_have_text(label)
+    verify_action_bar(paper)
     record=next(r for r in RECORDS if r['id']==paper.locator('[data-paper-detail]').get_attribute('data-paper-detail'))
     verify_citation_popup(page,paper,record)
     opener=paper.locator('[data-paper-detail]'); opener.focus(); opener.press('Enter')

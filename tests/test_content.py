@@ -8,7 +8,7 @@ class ContentTests(unittest.TestCase):
   self.data['publications']=[self.record]
  def test_valid(self): self.assertEqual(validate(self.data,self.projects),self.data)
  def test_render(self):
-  h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main result',h); self.assertNotIn('Audio overview',h); self.assertNotIn('data-media',h); self.assertIn('Main result',postcard(self.record,compact=True))
+  h=postcard(self.record); self.assertIn('&lt;not science&gt;',h); self.assertIn('Main finding',h); self.assertNotIn('Audio overview',h); self.assertNotIn('data-media',h); self.assertIn('Main finding',postcard(self.record,compact=True))
  def test_optional(self):
   self.record['links']['audio']='https://example.org/audio'; self.record['figure']=self.approved_figure(); validate(self.data,self.projects); h=postcard(self.record,'../'); self.assertIn('Audio overview',h); self.assertIn('alt="Fixture alt"',h); self.assertIn('Fixture caption',h)
  def approved_figure(self):
@@ -223,7 +223,7 @@ class ContentTests(unittest.TestCase):
   self.assertEqual(h.count('data-paper-detail='),4)
   self.assertEqual(h.count('class="scientific-postcard"'),4)
   self.assertEqual(h.count('class="activity-resource"'),2)
-  self.assertEqual(h.count('Main result'),4)
+  self.assertEqual(h.count('Main finding'),4)
   self.assertIn('A Physicist’s Guide to Calculus',h)
   self.assertIn('Physics Quest: The Lost Laboratory',h)
   self.assertNotIn('fixture',h.lower())

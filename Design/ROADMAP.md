@@ -45,7 +45,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.6.02 | Visitor counts with permission | **On `main` December 26, 2026.** |
 | v0.6.02.01 | Visitor counts without a banner | **On `main` December 26, 2026.** The owner saw a visit arrive. |
 | v0.6.03 | Final check | **Done December 26, 2026.** Nothing to change, so not released. |
-| v0.6.00 | Contact and analytics milestone | **Built.** Version and documents only. Its deployment publishes the official GitHub release. |
+| v0.6.00 | Contact and analytics milestone | **On `main` December 26, 2026.** Version and documents only. |
+| v0.7.01 | One look | **Built.** |
 
 ### Research landing page
 

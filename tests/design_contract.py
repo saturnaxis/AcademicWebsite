@@ -52,5 +52,11 @@ SHARED_TARGETS = ('.header nav a', '.header nav button', '.footer-inner a', '.fo
 def research_columns(width):
     return next(cols for limit, cols in RESEARCH_GRID if limit is None or width <= limit)
 # Every postcard ends with one action bar. Only available actions appear, always in this order.
-POSTCARD_ACTIONS = ('arXiv', 'Journal', 'Main figure', 'Figures', 'YouTube', 'Simulation', 'Video', 'SciX', 'GitHub',
-                    'Audio overview', 'Cite', 'View')
+POSTCARD_ACTIONS = ('View', 'arXiv', 'Journal', 'Main figure', 'Figures', 'YouTube', 'Simulation', 'Video', 'SciX', 'GitHub',
+                    'Audio overview', 'Cite')
+# One look (v0.7.01): title sizes as (least, share of the window, most) in px, the smallest text, and the fill of a main button.
+PAGE_TITLE = (32, .04, 48)
+SECTION_TITLE = (25.6, .026, 32)
+GROUP_TITLE_PX = 22.4
+LEAST_TEXT_PX = 14
+MAIN_BUTTON = {'light': 'rgb(23, 75, 136)', 'dark': 'rgb(47, 86, 136)'}

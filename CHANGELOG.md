@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.01 — One look
+- Page titles share one size, and so do section titles. Only the name on the home page is larger.
+- Main buttons share one blue. Purple stays for games.
+- Buttons for a paper stand in one order on every page, starting with View, and every study card says "Main finding".
+- Each tile on the Teaching Dashboard has one label, and its search box says what it searches.
+- Small text is larger: nothing is below 14 pixels.
+
 ## v0.6.00 — Contact and analytics milestone
 - Send a message from any page. If it cannot be sent, the form says why and keeps your text.
 - Google Analytics counts visits without advertising features. Turn it off at any time under Privacy, at the bottom of each page.

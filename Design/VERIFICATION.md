@@ -823,3 +823,9 @@ Still required: a hosted run of this version and author visual review.
 - The version is recognized as a milestone, and the release notes are taken from the changelog.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files, and on the full source archive with the media files added.
 - Not verified: the hosted run and the published release.
+
+### v0.7.01 — One look
+- Baseline: commit 0401163 on `main`, which is v0.6.00.
+- A new check measures title sizes, the smallest text and the fill of main buttons on every page, in both themes at 1440, 768, 390 and 320. It fails on the pages of v0.6.00.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.
+- All nine browser suites passed. Two checks needed a correction on the way: one read a button's color while the pointer rested on it, and one still expected arXiv as the first button. Both parts were run again. Home, Teaching, the dashboard and Publications also passed with the wider font of the hosted runner.
