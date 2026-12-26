@@ -119,7 +119,7 @@ class DesignCompliance(unittest.TestCase):
         self.assertTrue(check_copy('<span aria-label="Research constellation framework"></span>'))
         self.assertTrue(check_copy("node.textContent='explicitly associated papers'",javascript=True))
         self.assertFalse(check_copy('<script type="application/json">"during the migration"</script>'))
-        self.assertIn('only the papers shown here',self.html)
+        self.assertIn('its most cited, most interesting and newest paper',self.html)
         self.assertIn('This form cannot send messages',self.html)
         self.assertIn('Contact information and message text are never sent to analytics',self.html)
         self.assertIn('wizard-inspired creative artwork',self.html)

@@ -58,3 +58,6 @@ v0.3.02.10: labeled native HTML publication and topic controls, SVG membership e
 
 ## v0.3.03.21 — constellation and explorer
 The network and evolution modes of .05 and .10 left the constellation. `research_explorer` in `scripts/build.py` writes them as one closed `<details>` with a list by topic and year, and the second part of `js/leo.js` adds the menus and the connected view from that list. The constellation keeps its fixed anchors, topic buttons, summary panel, topic cards and local D3 with the native fallback. The embedded graph data now holds only what the constellation shows. See DESIGN_PRINCIPLES.md for the rules.
+
+## v0.5.03 — three papers for each topic
+Counts, rings and shared lines come from the complete list of papers. The embedded data holds up to three papers for each topic with their reasons. See DESIGN_PRINCIPLES.md for the rules.

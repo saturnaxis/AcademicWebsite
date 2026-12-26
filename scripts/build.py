@@ -10,7 +10,7 @@ from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
-from scripts.papers import load_papers, publications_page
+from scripts.papers import all_papers, constellation, load_papers, paper_card, publications_page
 from scripts.records import RECORD_PAGES, load_records, record_page
 ROOT=Path(__file__).resolve().parents[1]
 PAGE_CATEGORIES={'teaching':'education','research':'research','games':'games'}
@@ -110,7 +110,7 @@ def teaching_groups(projects):
 def leo_graph(projects):
     data=json.loads(read('data/leo-anchors.json'))
     content=load_content(projects)
-    papers=content['publications']; data['bibliography_total']=len(papers)
+    papers=all_papers(content,load_papers(content)); picks=constellation(content,papers,json.loads(read('data/constellation.json')))
     themes={s['theme'] for s in data['stars'] if s['theme']}
     memberships={t:{p['id'] for p in papers if t in p['themes']} for t in sorted(themes)}
     data['publication_total']=len({p['id'] for p in papers})
@@ -131,19 +131,18 @@ def leo_graph(projects):
         data['details'][t]={'title':r['title'],'overview':r['overview'],
             'projects':[resource(i) for i in r.get('projects',[])],
             'references':[resource(i) for i in r.get('references',[])],
-            'papers':[{'id':p['id'],'title':p['title'],'year':p['year'],'href':scix_url(p.get('bibcode'))} for p in papers if p['id'] in memberships[t]],
+            'papers':[{'id':p['id'],'title':p['title'],'label':short_title(p),'year':p['year'],'reason':' · '.join(reasons)} for p,reasons in picks[t]],
             'related':[{'id':i,'title':records[i]['title'],'shared':len(memberships[t]&memberships[i])} for i in sorted(related)]}
-    data['papers']=[{'id':p['id'],'title':p['title'],'label':short_title(p),'year':p['year'],'themes':sorted(set(p['themes']) & themes)} for p in sorted(papers,key=lambda p:(p['year'],p['id']))]
     return data
 
 def short_title(paper):
     """The main title without its subtitle."""
-    return paper['title'].split(':')[0].split(' around an Earth-mass')[0]
+    return paper['title'].removeprefix('Main-sequence systems: ').split(':')[0].split(' around an Earth-mass')[0]
 
 def research_explorer(projects):
     """Papers by topic and year as ordinary links. leo.js adds the choices and the connected view to this list."""
     content=load_content(projects); records={p['id']:p for p in content['publications']}
-    papers=leo_graph(projects)['papers']; topics=[r for r in content['research'] if 'children' not in r]
+    papers=[{**p,'label':short_title(p)} for p in sorted(records.values(),key=lambda p:(p['year'],p['id']))]; topics=[r for r in content['research'] if 'children' not in r]
     lanes=[]
     for topic in topics:
         years={}
@@ -281,12 +280,15 @@ def render(page='home'):
     body+=''.join(game_details(ident,game,root) for ident,game in games.items() if f'data-project-detail="{ident}"' in body)
     if page in ('home','research'):
         content=load_content(projects); records=content['publications']
-        ids=({h['target'] for h in load_content(projects)['highlights'] if h['kind']=='publications'} if page=='home' else {p['id'] for p in leo_graph(projects)['papers']})
+        shown={p['id'] for d in leo_graph(projects)['details'].values() for p in d['papers']} if page=='research' else set()
+        ids=shown or {h['target'] for h in content['highlights'] if h['kind']=='publications'}
         for p in records:
             if p['id'] not in ids: continue
             body+=f'<template id="paper-detail-{esc(p["id"])}">{postcard(p,root,anchor=False)}</template>'
             if page=='research':
                 body+=f'<template id="paper-preview-{esc(p["id"])}">{postcard(p,root,variant="contextual",heading=5,anchor=False,study=study_href(content,p,root))}</template>'
+        for row in all_papers(content,load_papers(content)):
+            if row['id'] in shown and 'study' not in row: body+=f'<template id="paper-detail-{esc(row["id"])}">{paper_card(row,3)}</template><template id="paper-preview-{esc(row["id"])}">{paper_card(row)}</template>'
 
     credits=artwork_credits(page,body,projects)
     body=decorate_artwork(page,body,projects)

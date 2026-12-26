@@ -29,7 +29,8 @@
     if (d3) { const selection = d3.select(node); for (const [k,v] of Object.entries(attrs)) selection.attr(k,v); }
     else for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
   }
-  const radius = d3 ? d3.scaleSqrt().domain([0, Math.max(1,data.publication_total)]).range([7,14]).clamp(true) : n => 7+7*Math.sqrt(n/Math.max(1,data.publication_total));
+  const most = Math.max(1, ...Object.values(data.counts));
+  const radius = d3 ? d3.scaleSqrt().domain([0, most]).range([7,14]).clamp(true) : n => 7+7*Math.sqrt(n/most);
   const sharedLines = [];
   for (const edge of data.shared) {
     const a=anchors.get(edge.source), b=anchors.get(edge.target);
@@ -59,9 +60,10 @@
   let selectedHint = "";
   const buttons = new Map();
   const marks = new Map();
-  function preview(parent, id) {
+  function preview(parent, {id, reason}) {
     const template=document.getElementById('paper-preview-'+id);
     if (!template) return;
+    const why=document.createElement('p'); why.className='paper-reason'; why.textContent=reason; parent.append(why);
     const card=template.content.cloneNode(true);
     parent.append(card);
   }
@@ -95,14 +97,14 @@
     const paragraph=value=>{const p=document.createElement('p');p.textContent=value;glance.append(p);};
     if(!item)paragraph('Select a star or research topic to see its connections here.');
     else {
-      const papers=data.papers.filter(p=>p.themes.includes(item.theme));
-      paragraph(papers.length+' selected publication'+(papers.length===1?'':'s'));
+      const papers=data.details[item.theme].papers;
+      paragraph(papers.length+' of '+data.counts[item.theme]+' papers');
       const a=document.createElement('a'); a.href=item.href; a.textContent='Explore theme'; glance.append(a);
       const list=document.createElement('ul');
       for(const p of papers){
         const li=document.createElement('li'), b=document.createElement('button');
-        b.type='button'; b.dataset.paperDetail=p.id; b.textContent=p.label+' ('+p.year+')';
-        b.setAttribute('aria-label','View research: '+p.title);li.append(b);list.append(li);
+        b.type='button'; b.dataset.paperDetail=p.id; b.textContent=p.reason+': '+p.label+' ('+p.year+')';
+        li.append(b);list.append(li);
       }
       if(papers.length)glance.append(list);
       const related=data.details[item.theme].related;
@@ -123,7 +125,7 @@
     content.replaceChildren(); content.hidden = !item.theme;
     if (!item.theme) return;
     const detail = data.details[item.theme];
-    section('Selected publications', detail.papers, 'No papers featured here yet.', (li,p) => preview(li,p.id));
+    section('Selected publications', detail.papers, 'No papers featured here yet.', preview);
     section('Research projects', detail.projects, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
     section('Research guides and methods', detail.references, 'Explore the topic page for more information.', (li,p) => addLink(li,p.title,p.href,' — '+p.description,true));
     section('Related research themes', detail.related, 'Explore the other research topics above.', (li,r) => {
@@ -141,7 +143,7 @@
     selectedHint = item.hint; hintText.textContent = selectedHint;
     document.getElementById('leo-details').hidden = !item.theme; // The section already states the central question.
     title.textContent = item.label;
-    text.textContent = item.theme ? `${item.description} Selected papers: ${data.counts[item.theme]} of ${data.publication_total}.` : '';
+    text.textContent = item.theme ? `${item.description} I have ${data.counts[item.theme]} papers on this topic.` : '';
     link.hidden = !item.href;
     if (item.href) { link.href = item.href; link.textContent = 'Explore ' + item.label; }
     else link.removeAttribute('href');

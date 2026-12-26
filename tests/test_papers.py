@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from scripts import build
-from scripts.papers import all_papers, authors_line, listed_row, load_papers, source_line, validate_papers
+from scripts.papers import all_papers, authors_line, constellation, listed_row, load_papers, source_line, validate_papers
 
 class PaperTests(unittest.TestCase):
     def setUp(self):
@@ -52,6 +52,22 @@ class PaperTests(unittest.TestCase):
         for number in numbers: self.assertIn(f'href="https://arxiv.org/abs/{number}"',page)
         self.assertEqual(page.count('>Journal<'),sum('doi' in r for r in rows)+1)  # And the book.
         self.assertNotIn('Publisher',page.split('<main')[1].split('</main>')[0])
+
+    def test_constellation_choice(self):
+        """Most cited, most interesting and newest; a paper with two places keeps both and the next in line fills the free one."""
+        row=lambda i,cited: dict(id=i,themes=['a'],cited=cited); content={'research':[{'id':'a'},{'id':'b','children':['a']}]}
+        def choose(favorite,*rows):
+            with patch('scripts.papers.saved_entry',side_effect=lambda r: {} if r['cited'] is None else {'citations':r['cited']}):
+                return {r['id']:' · '.join(reasons) for r,reasons in constellation(content,[row(i,n) for i,n in rows],{'a':favorite})['a']}
+        five=(('new',0),('second',3),('fav',5),('top',9),('next',7))
+        self.assertEqual(choose('fav',*five),{'top':'Most cited','fav':'Most interesting','new':'Newest'})
+        self.assertEqual(choose('top',*five),{'top':'Most cited · Most interesting','next':'Highly cited','new':'Newest'})
+        self.assertEqual(choose('new',*five),{'top':'Most cited','new':'Most interesting · Newest','second':'Recent'})
+        self.assertEqual(choose('new',('new',9),('second',3),('old',5)),{'new':'Most cited · Most interesting · Newest','old':'Highly cited','second':'Recent'})
+        self.assertEqual(choose('b',('a1',4),('b',4)),{'a1':'Most cited · Newest','b':'Most interesting'})  # Equal counts: the newer one.
+        self.assertEqual(choose('fav',('new',None),('fav',None),('old',None)),{'fav':'Most interesting','new':'Newest'})
+        for favorites in ({},{'a':'missing'},{'a':'new','b':'new'},[]):
+            with self.subTest(favorites=favorites),self.assertRaises(ValueError): constellation(content,[dict(id='new',themes=['a'],doi='10.1/x')],favorites)
 
     def test_metrics_and_cite(self):
         """One line with the paper count, and SciX's counts with their date once it has been read. No count stands beside a paper."""

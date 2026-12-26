@@ -88,6 +88,40 @@ def all_papers(content, papers):
     rows = [study_row(p, content) for p in content['publications']]+[listed_row(p) for p in papers if p['kind'] != 'book']
     return sorted(rows, key=lambda r: (-r['year'], -r.get('month', 13), r['id']))
 
+def constellation(content, rows, favorites):
+    """Up to three papers for each research topic: the most cited, the owner's most interesting and the newest.
+    A paper with two of these places keeps both, and the next most cited or next newest paper fills the free one.
+    rows is all_papers, newest first; favorites is data/constellation.json."""
+    topics = [t['id'] for t in content['research'] if 'children' not in t]
+    check(isinstance(favorites, dict) and set(favorites) == set(topics), 'The constellation needs one favorite paper for each topic')
+    picks = {}
+    for topic in topics:
+        group = [r for r in rows if topic in r['themes']]
+        favorite = next((r for r in group if r['id'] == favorites[topic]), None)
+        check(favorite is not None, f'Constellation: {favorites[topic]} is not a paper on {topic}')
+        # Equal counts: the newer paper first. No place before SciX has been read.
+        cited = sorted((r for r in group if 'citations' in saved_entry(r)), key=lambda r: -saved_entry(r)['citations'])
+        chosen = {}
+        def place(candidates, reason, extra=''):
+            first = next(iter(candidates), None)
+            if first is None: return
+            if first['id'] not in chosen: chosen[first['id']] = (first, [reason]); return
+            chosen[first['id']][1].append(reason)
+            other = next((r for r in candidates if r['id'] not in chosen), None)
+            if other: chosen[other['id']] = (other, [extra])
+        place(cited, 'Most cited')
+        place([favorite, *cited], 'Most interesting', 'Highly cited')
+        place(group, 'Newest', 'Recent')
+        picks[topic] = list(chosen.values())
+    return picks
+
+def paper_card(row, heading=5):
+    """A paper without a story, in the form of a postcard."""
+    name = row['title']
+    links, popup = paper_links(row, 'Paper, media and citation', 'postcard-links postcard-actions')
+    return (f'<article class="scientific-postcard" data-postcard-variant="contextual"><p class="postcard-meta">{row["year"]} · {e(KINDS[row["kind"]] or row["venue"])}</p>'
+            f'<h{heading} class="postcard-title">{e(name)}</h{heading}><p class="postcard-authors">{authors_line(row)}</p>{popup}{links}</article>')
+
 def authors_line(row):
     # Each name stays on one line.
     name = lambda a: e(postcard_authors([a]).replace(' ', '\N{NO-BREAK SPACE}'))
@@ -106,7 +140,7 @@ def source_line(row):
     if KINDS[row['kind']]: parts.append(KINDS[row['kind']])
     return ' · '.join(parts)
 
-def paper_links(row):
+def paper_links(row, group='Paper links', classes='postcard-links paper-links'):
     name = row['title']
     links = [f'<a href="{e(row["study"])}" aria-label="View: {e(name)}">View</a>'] if row.get('study') else []
     for label, href in (('arXiv', 'https://arxiv.org/abs/'+row['arxiv'] if 'arxiv' in row else None),
@@ -116,7 +150,7 @@ def paper_links(row):
     popup = ''
     if row.get('cite', {}).get('bibtex') and scix_url(row['cite']['bibcode']):
         button, popup = postcard_citation(row, row['cite'], name); links.append(button)
-    return '<div class="postcard-links paper-links" role="group" aria-label="Paper links">'+''.join(links)+'</div>', popup
+    return f'<div class="{classes}" role="group" aria-label="{group}">'+''.join(links)+'</div>', popup
 
 def paper_item(row, heading=3):
     led = ' data-led' if surname(row['authors'][0]) == OWNER else ''

@@ -109,6 +109,16 @@ Run selected independent browser suites with two isolated processes sharing the 
 ## Research constellation
 Use right-facing Leo and Regulus as the stable astronomical framework for the evolving research network. Verify coordinates and distinguish astronomical, conceptual and publication-derived relationships. Derive graph data from canonical records, disclose incomplete coverage, prefer local pinned D3 with native JS/SVG fallback and static accessible links. Preserve both themes, reduced motion, privacy and keyboard/touch access. See RESEARCH_CONSTELLATION.md.
 
+### Three papers for each topic (v0.5.03)
+Asked for by the owner on December 25, 2026.
+
+- Each of the six topics shows its most cited paper, the one the owner finds most interesting and the newest, in this order, each with its reason above the card. Stellar binaries is the parent of two topics and has no star.
+- A paper with two of these places keeps both reasons, and the next most cited ("Highly cited") or next newest ("Recent") fills the free place. No reason is ever untrue.
+- The build chooses the most cited paper from the saved SciX counts and the newest from the list, so both may change after a monthly reading. No count of a single paper is shown.
+- Rings and dashed lines cover every paper of the Publications page, not only the three shown. The note below the drawing says so and links to the list.
+- A paper without a story has the same card and popup, without a main finding and a View button.
+- The explorer below keeps to the studies with a story.
+
 ### Heart of the Lion and the research explorer (v0.3.03.21)
 The section shows the constellation, its topic buttons and the selected topic. It no longer switches views. "Research through time" and "Connected research" live in one optional explorer below it, titled "Explore papers by topic and year". This supersedes the three-mode control, the in-place paper details and the "Only show topics with papers" choice.
 

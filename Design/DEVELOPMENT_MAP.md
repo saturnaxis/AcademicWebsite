@@ -218,4 +218,8 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 
 ## v0.5.02 — SciX details and metrics
 
-`scripts/scix_citations.py` reads every listed paper, `scripts/citation.py` holds the saved values and the metrics, and `scripts/papers.py` adds them to the list. Removed: `scripts/scix_sync.py`, `scripts/sync_workflow.py`, `tests/test_scix_sync.py`, `tests/test_sync_workflow.py` and `.github/workflows/sync-publications.yml`. Next: v0.5.03, the constellation.
+`scripts/scix_citations.py` reads every listed paper, `scripts/citation.py` holds the saved values and the metrics, and `scripts/papers.py` adds them to the list. Removed: `scripts/scix_sync.py`, `scripts/sync_workflow.py`, `tests/test_scix_sync.py`, `tests/test_sync_workflow.py` and `.github/workflows/sync-publications.yml`.
+
+## v0.5.03 — The constellation
+
+`constellation` and `paper_card` in `scripts/papers.py` choose and draw the papers, and `leo_graph` in `scripts/build.py` passes them to `js/leo.js`. Next: v0.5.04, About.

@@ -722,3 +722,9 @@ Still required: a hosted run of this version and author visual review.
 - Publications passed at 1440, 768, 390 and 320 CSS pixels in both themes, with the current saved file and with a simulated full reading, and again with the wider DejaVu Sans font. axe-core found no violations. All nine browser suites passed with the current saved file.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
 - Not verified: the real author lists, counts and identifiers, which arrive with the first deployment.
+
+### v0.5.03 — Three papers for each research topic
+- The first deployment of v0.5.02 read all 66 works from SciX on December 25, 2026: 2,996 citations and an h-index of 22, the same h-index as in the owner's CV. K2-18b now has its final volume and page. Three stored author lists disagreed with SciX in their first names or order and were corrected from it.
+- All nine browser suites passed with that file. Every topic was checked for its papers, reasons, order and one-line action bars at 1440, 768, 390 and 320 CSS pixels in both themes. axe-core found no violations in the section at 1440 (light) and 390 (dark).
+- The build also works without any SciX file; a topic then shows two papers.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.

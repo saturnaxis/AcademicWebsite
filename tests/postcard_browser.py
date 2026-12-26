@@ -17,7 +17,7 @@ with sync_playwright() as p:
    choose_theme(page,theme)
    data=page.locator('#leo-data').evaluate('e=>JSON.parse(e.textContent)')
    star=next(s for s in data['stars'] if s['theme']=='exomoons');page.locator('[data-leo-select="'+star['id']+'"]').click()
-   expect(page.locator('#leo-topic-content .scientific-postcard')).to_have_count(sum('exomoons' in p['themes'] for p in PAPERS))
+   expect(page.locator('#leo-topic-content .scientific-postcard')).to_have_count(len(data['details']['exomoons']['papers']))
    opener=page.locator('#leo-topic-content [data-paper-detail]').first
    opener.click();expect(page.locator('#paper-dialog')).to_be_visible();record=next(r for r in PAPERS if r['id']==opener.get_attribute('data-paper-detail'));verify_story_postcard(page.locator('#paper-dialog .scientific-postcard'),record);page.keyboard.press('Escape');expect(opener).to_be_focused();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    print('PASS Leo topic cards',width,theme,flush=True)

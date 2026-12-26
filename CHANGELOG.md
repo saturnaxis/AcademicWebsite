@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.03 — Three papers for each research topic
+- Select a star or topic in the Heart of the Lion to see its most cited, most interesting and newest paper.
+- The rings and dashed lines now count all my papers, so they show how much I work on each topic and which topics share papers.
+- Papers without a story open in the same popup, with their arXiv, Journal, SciX and Cite buttons.
+- Corrected the first authors of three papers and completed their author lists.
+
 ## v0.5.02 — Citations for every paper
 - Copy a BibTeX or AASTeX entry of every paper from its new Cite button.
 - See the number of papers, their total citations and the h-index at the top of Publications, with SciX as the source and the date.

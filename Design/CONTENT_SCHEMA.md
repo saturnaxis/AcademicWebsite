@@ -99,3 +99,7 @@ The build cannot check these against the games. Read each repository's README ag
 - `doi` is required, except for a preprint, which needs `arxiv` instead. When a preprint is published, change its `kind`, add the DOI and keep its `id`. Until then the page shows the journal version that SciX reports.
 
 Since v0.5.02 `data/scix-citations.json` adds to this list without changing the file: the identifier, both citation entries, the rest of a shortened author list, the volume and first page of an article listed without a volume, and the journal version of a preprint. Reviewed values win everywhere else.
+
+## Constellation (v0.5.03)
+
+`data/constellation.json` names one paper for each of the six topics with a star: the one the owner finds most interesting. The paper may be in `data/publications.json` or `data/papers.json` and must have that topic; otherwise the build stops. `constellation` in `scripts/papers.py` finds the most cited and the newest.

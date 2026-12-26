@@ -444,7 +444,7 @@ def check_page(page,base,name,width,theme):
             expect(button).to_have_attribute('aria-pressed','true')
             expect(controls.locator('#leo-detail-title')).to_have_text(record['title'])
             expect(controls.locator('#leo-detail-link')).to_have_attribute('href',t+'/')
-            expect(controls.locator('#leo-detail-text')).to_contain_text('Selected papers: '+str(sum(t in p['themes'] for p in PAPERS)))
+            expect(controls.locator('#leo-detail-text')).to_contain_text(f'I have {sum(t in p["themes"] for p in (*PAPERS,*LISTED_PAPERS))} papers on this topic.')
             detail=controls.locator('#leo-topic-content'); expect(detail).to_be_visible()
             for key,heading in [('projects','Research projects'),('references','Research guides and methods')]:
                 expected=[(PROJECTS[i]['title'],PROJECTS[i]['homepage'] or PROJECTS[i]['repo']) for i in record.get(key,[])]
@@ -459,8 +459,13 @@ def check_page(page,base,name,width,theme):
                     expect(link).to_have_attribute('target','_blank')
                     expect(link).to_have_attribute('rel','noopener noreferrer')
                     expect(link).to_have_accessible_name(title+' (opens in new tab)')
-            expect(detail.locator('.scientific-postcard[data-postcard-variant="contextual"]')).to_have_count(sum(t in p['themes'] for p in PAPERS))
-            verify_action_bar(detail.locator('.scientific-postcard').first)
+            picks=data['details'][t]['papers']; cards=detail.locator('.scientific-postcard[data-postcard-variant="contextual"]')
+            expect(cards).to_have_count(len(picks)); expect(detail.locator('.paper-reason')).to_have_text([p['reason'] for p in picks])
+            for card,pick in zip(cards.all(),picks): expect(card.locator('.postcard-title')).to_have_text(pick['title']); verify_action_bar(card)
+            verify_readable(detail.locator('.paper-reason').first)
+            # The reason stands above its card and both use the full width.
+            for (rx,rb),(cx,cy,cw),lw in detail.locator('li:has(>.paper-reason)').evaluate_all('''es=>es.map(e=>{const [r,c]=['.paper-reason','.scientific-postcard'].map(s=>e.querySelector(s).getBoundingClientRect());return [[r.x,r.bottom],[c.x,c.y,c.width],e.getBoundingClientRect().width]})'''):
+                assert abs(rx-cx)<=1 and rb<=cy and abs(cw-lw)<=1,(t,width,rx,rb,cx,cy,cw,lw)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         controls.locator('[data-leo-select="algieba"]').click()
         related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
@@ -501,12 +506,20 @@ def check_page(page,base,name,width,theme):
             item=next(s for s in data['stars'] if s.get('theme')=='exomoons')
             controls.locator('[data-leo-select="'+item['id']+'"]').click()
             expect(glance.locator('h3')).to_have_text(RESEARCH['exomoons']['title'])
-            expect(glance.locator('[data-paper-detail]')).to_have_count(data['counts']['exomoons'])
-            assert set(glance.locator('[data-paper-detail]').evaluate_all('es=>es.map(e=>e.dataset.paperDetail)'))=={p['id'] for p in data['papers'] if 'exomoons' in p['themes']}
+            expect(glance.locator('[data-paper-detail]')).to_have_count(len(data['details']['exomoons']['papers']))
+            assert set(glance.locator('[data-paper-detail]').evaluate_all('es=>es.map(e=>e.dataset.paperDetail)'))=={p['id'] for p in data['details']['exomoons']['papers']}
             opener=glance.locator('[data-paper-detail]').first
             verify_target(page,opener,width,'contextual rail publication')
             verify_open(page,page.locator('#paper-dialog'),opener,'contextual rail publication')
             page.keyboard.press('Escape');verify_closed(page,page.locator('#paper-dialog'),opener,'contextual rail publication')
+            # A paper without a story opens the same popup, and its Cite button works there.
+            studies={p['id'] for p in PAPERS}
+            theme,other=next(((t,p) for t,d in data['details'].items() for p in d['papers'] if p['id'] not in studies),(None,None))
+            if other:
+                controls.locator('[data-leo-select="'+next(s['id'] for s in data['stars'] if s['theme']==theme)+'"]').click()
+                opener=glance.locator(f'[data-paper-detail="{other["id"]}"]'); dialog=page.locator('#paper-dialog'); verify_open(page,dialog,opener,'listed paper')
+                expect(dialog.locator('.postcard-title')).to_have_text(other['title']); verify_action_bar(dialog.locator('.scientific-postcard'))
+                page.keyboard.press('Escape'); verify_closed(page,dialog,opener,'listed paper')
             controls.locator('[data-leo-select="regulus"]').click()
             expect(glance.locator('[data-paper-detail]')).to_have_count(0)
         else:
