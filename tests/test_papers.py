@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from scripts import build
-from scripts.papers import all_papers, authors_line, constellation, listed_row, load_papers, source_line, validate_papers
+from scripts.papers import all_papers, authors_line, constellation, listed_row, load_papers, load_scholar, source_line, validate_papers, validate_scholar
 
 class PaperTests(unittest.TestCase):
     def setUp(self):
@@ -69,14 +69,21 @@ class PaperTests(unittest.TestCase):
         for favorites in ({},{'a':'missing'},{'a':'new','b':'new'},[]):
             with self.subTest(favorites=favorites),self.assertRaises(ValueError): constellation(content,[dict(id='new',themes=['a'],doi='10.1/x')],favorites)
 
+    def test_google_scholar_numbers(self):
+        found=load_scholar(); self.assertEqual(validate_scholar(dict(found)),found)
+        for change in (dict(retrieved='12/25/2026'),dict(retrieved='2026-13-01'),dict(retrieved=None),dict(citations='4,074'),dict(citations=0),dict(h=True),dict(h=65),dict(i10=46),dict(source='other')):
+            with self.subTest(change=change),self.assertRaises(ValueError): validate_scholar(found|change)
+        for page in ('publications','about/cv'):
+            text=build.render(page); self.assertIn(f'<span>Google Scholar</span> <span><strong>{found["citations"]:,}</strong> citations · h-index <strong>{found["h"]}</strong>',text); self.assertIn('from my profile on ',text)
+
     def test_metrics_and_cite(self):
         """One line with the paper count, and SciX's counts with their date once it has been read. No count stands beside a paper."""
         works=len(self.content['publications'])+len(self.papers); total=works-1
         with patch('scripts.papers.metrics',return_value=None): page=build.render('publications')
-        self.assertIn(f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p>',page); self.assertNotIn('h-index',page)
+        self.assertIn(f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts"><li><span>Google Scholar</span>',page); self.assertNotIn('SciX counted',page); self.assertNotIn('<span>SciX</span>',page)
         for counted,scope in ((works,'all the work listed here'),(works-2,f'{works-2} of the {works} works listed here')):
             with patch('scripts.papers.metrics',return_value=dict(retrieved='2027-01-01',citations=1234,h=22,counted=counted,works=works)): page=build.render('publications')
-            self.assertIn('<strong>1,234</strong> citations · h-index <strong>22</strong>',page); self.assertIn(f'Citations of {scope}, counted by SciX on January 1, 2027.',page)
+            self.assertIn('<li><span>SciX</span> <span><strong>1,234</strong> citations · h-index <strong>22</strong></span></li><li><span>Google Scholar</span>',page); self.assertIn(f'SciX counted the citations of {scope} on January 1, 2027.',page)
         rows=all_papers(self.content,self.papers); cited=sum(bool(r.get('cite',{}).get('bibtex')) for r in rows)
         self.assertGreaterEqual(cited,len(self.content['publications'])); books=sum('cite' in listed_row(p) for p in self.papers if p['kind']=='book')
         self.assertEqual(page.count('<template data-media="citation"'),cited+books)

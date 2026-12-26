@@ -225,6 +225,7 @@ The owner asked on December 24, 2026 for a homepage carousel of articles that me
 ### About and the CV (v0.5.04)
 The owner chose on December 25, 2026 to show service, reviewing and working groups.
 
+- The biography opens with a personal paragraph (owner, December 26, 2026), taken from the owner's own words on the About page of the old website: how the interest began and how it became a career. The paragraphs on research, teaching and earlier experience follow it unchanged.
 - About starts with the biography, "View my CV", "Contact me" and the research profiles, with Education beside them on wide windows. Positions, honors, collaborations, service and reviewing follow in the list of Students, Talks and Grants, and the media carousel closes the page. Student assistantships and short teaching posts are only in the CV.
 - The CV is an ordinary page at `about/cv/`, built from the same records as the other pages, so it needs no upkeep of its own. "Print or save as PDF" opens the print window of the browser; without JavaScript the button is hidden. This replaces a PDF in the repository, which would soon be out of date.
 - On paper the CV has no menu, links or buttons, and dates stay beside their lines.
@@ -306,5 +307,5 @@ Approved with the v0.5.00 plan on December 25, 2026.
 - Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
-- One line above the list gives the number of papers and, after the first full SciX reading, the total citations and h-index, with the source, the date and what an h-index means (owner, December 25, 2026). The counts cover everything on the page, the book included. If SciX has no record of some works, the line says how many it covers.
+- Above the list stand the number of papers and, one line for each source, the total citations and h-index of SciX and of Google Scholar, with their dates, the reason why they differ and what an h-index means (owner, December 25 and 26, 2026). The CV shows the same lines. The SciX line appears after the first full reading. The counts cover everything on the page, the book included. If SciX has no record of some works, the line says how many it covers.
 - Beside a single paper there is no citation count. The site shows no abstract.

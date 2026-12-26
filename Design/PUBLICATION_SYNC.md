@@ -32,6 +32,14 @@ If saving fails, the site is still deployed, the run is marked as failed, and th
 
 **Token.** Only that step receives `SCIX_API_TOKEN`. It is sent only to `api.adsabs.harvard.edu`, which SciX shares with ADS, and redirects are refused. Messages are fixed text without headers, answers or the token.
 
+**Google Scholar through SerpApi (v0.5.05.03).** On December 26, 2026 the owner asked for a monthly update of the Google Scholar numbers and chose SerpApi for it. Google Scholar has no interface of its own and its robots rules disallow automatic visits; the owner was told this before choosing. `scripts/scholar_metrics.py` runs after the SciX step:
+1. It asks SerpApi once while the file says `by hand`, and then only in the scheduled run of a new month. SerpApi's free plan has 250 searches a month and does not count failed ones.
+2. It accepts the total citations and h-index only if the answer is about the profile in `data/profile.json`, has the documented form, and is not more than a fifth below the saved numbers.
+3. Without a key, or after a refusal, an outage or a doubtful answer, the last numbers and their date stay and the run summary says why. The deployment continues.
+4. The `save-citations` job commits the new file together with that of SciX, each only if it changed.
+
+Only this step receives `SERPAPI_KEY`. SerpApi takes the key in the address, so messages never contain an address, and redirects are refused. This is the one exception to SciX being the only outside source.
+
 **Full reading (v0.5.02).** On December 25, 2026 the owner asked for overall metrics on Publications: the number of papers, total citations and h-index. The reading now covers every study and every entry of `data/papers.json`.
 - `due` also reads SciX when the saved file holds no citation counts, so the first deployment of v0.5.02 replaces the file of December 24, 2026 once. After that the monthly rule applies.
 - One reading takes ten requests: a search and two exports for each group of up to 50 DOIs and for the preprints, and one search for new papers.

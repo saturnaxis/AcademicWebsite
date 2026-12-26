@@ -317,14 +317,14 @@ class SciXCitationTests(unittest.TestCase):
     def test_workflow_boundary(self):
         workflows = {p.name: p.read_text() for p in (ROOT/'.github/workflows').glob('*.yml')}
         pages = workflows['pages.yml']
-        self.assertEqual(pages.count('secrets.'), 1)
+        self.assertEqual(pages.count('secrets.'), 2)  # The second one is the SerpApi key of the step after it.
         step = next(s for s in pages.split('\n      - ') if 'secrets.SCIX_API_TOKEN' in s)
         for required in ("if: github.ref == 'refs/heads/main'", 'timeout-minutes: 5', 'id: scix'): self.assertIn(required, step)
         self.assertTrue(step.endswith('run: python -m scripts.scix_citations'))
         self.assertLess(pages.index('scripts.scix_citations'), pages.index('python scripts/build.py'))
         self.assertIn("schedule:\n    - cron: '23 9 1 * *'", pages)
         save = pages.split('\n  save-citations:\n')[1].split('\n  milestone:\n')[0]
-        for required in ("needs.build.outputs.citations == 'true'", 'needs: [build, deploy]', 'contents: write', 'git add data/scix-citations.json\n'): self.assertIn(required, save)
+        for required in ("needs.build.outputs.citations == 'true'", 'needs: [build, deploy]', 'contents: write', 'git add data/scix-citations.json data/scholar-metrics.json\n', 'pattern: saved-*', 'merge-multiple: true'): self.assertIn(required, save)
         self.assertEqual(save.count('git add'), 1); self.assertNotIn('secrets.', save)
         self.assertEqual(pages.count('contents: write'), 2)  # The save and milestone jobs; the build stays read-only.
         for name in ('validate.yml', 'release.yml'): self.assertNotIn('SCIX', workflows[name])

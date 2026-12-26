@@ -19,6 +19,7 @@ OPTIONAL = {'month', 'more_authors', 'volume', 'page', 'doi', 'arxiv', 'bibcode'
 # Topics of the paper list that have no research page: ID and title.
 LIST_TOPICS = (('exoplanet-observations', 'Exoplanet observations'),)
 OWNER = 'Quarles'
+SCHOLAR = ROOT/'data/scholar-metrics.json'
 LISTED = 5  # Authors shown before "et al."
 DIMENSIONS = ('Dimensions', 'https://app.dimensions.ai/discover/publication?or_facet_publication_type=article&and_facet_researcher=ur.014631672246.00&order=times_cited')
 e = lambda v: escape(str(v), quote=True)
@@ -170,14 +171,31 @@ def filters(rows, content):
             '<label class="study-video"><input type="checkbox" id="paper-led"> Papers I led</label>'
             f'<p id="paper-count" role="status">{len(rows)} papers</p><button type="button" id="paper-reset" hidden>Show all</button></div>')
 
+def validate_scholar(found):
+    """Numbers copied from the profile by hand, or read by scripts/scholar_metrics.py."""
+    check(isinstance(found, dict) and set(found) == {'source', 'retrieved', 'citations', 'h'} and found['source'] in ('by hand', 'SerpApi'), 'Invalid Google Scholar numbers')
+    try: day = date.fromisoformat(found['retrieved'])
+    except (TypeError, ValueError): day = None
+    check(day is not None and day.isoformat() == found['retrieved'], 'Google Scholar numbers: the date must be YYYY-MM-DD')
+    check(all(type(found[k]) is int and found[k] > 0 for k in ('citations', 'h')) and found['h']**2 <= found['citations'], 'Google Scholar numbers: invalid counts')
+    return found
+
+def load_scholar(): return validate_scholar(json.loads(SCHOLAR.read_text(encoding='utf-8')))
+
 def metrics_line(content, papers, total):
-    """The number of papers, and SciX's counts once it has been read."""
-    found = metrics([*content['publications'], *papers]); line = f'<strong>{total}</strong> papers and book chapters'
-    if not found: return f'<p class="paper-metrics">{line}</p>'
-    day = date.fromisoformat(found['retrieved']); h = found['h']
-    scope = 'all the work listed here' if found['counted'] == found['works'] else f'{found["counted"]} of the {found["works"]} works listed here'
-    return (f'<p class="paper-metrics">{line} · <strong>{found["citations"]:,}</strong> citations · h-index <strong>{h}</strong></p>'
-            f'<p class="paper-metrics-source">Citations of {scope}, counted by SciX on {day:%B} {day.day}, {day.year}. An h-index of {h} means that {h} of these works have at least {h} citations each.</p>')
+    """The number of papers, then the counts of SciX, once it has been read, and of Google Scholar."""
+    found = metrics([*content['publications'], *papers]); scholar = load_scholar()
+    day = lambda v: f'{(d := date.fromisoformat(v)):%B} {d.day}, {d.year}'
+    count = lambda source, v: f'<li><span>{source}</span> <span><strong>{v["citations"]:,}</strong> citations · h-index <strong>{v["h"]}</strong></span></li>'
+    lines, notes = [], []
+    if found:
+        scope = 'all the work listed here' if found['counted'] == found['works'] else f'{found["counted"]} of the {found["works"]} works listed here'
+        lines.append(count('SciX', found)); notes.append(f'SciX counted the citations of {scope} on {day(found["retrieved"])}.')
+    lines.append(count('Google Scholar', scholar))
+    notes.append(f'The Google Scholar numbers are from my profile on {day(scholar["retrieved"])}'+('. They are higher because Google Scholar also counts citations from sources that SciX does not cover.' if found and scholar['citations'] > found['citations'] else '.'))
+    h = (found or scholar)['h']; notes.append(f'An h-index of {h} means that {h} works have at least {h} citations each.')
+    return (f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts">{"".join(lines)}</ul>'
+            f'<p class="paper-metrics-source">{" ".join(notes)}</p>')
 
 def profile_links(profile):
     links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']),

@@ -357,7 +357,12 @@ def verify_publications(page,width):
     for control in (search,topic,year): verify_target(page,control,width,'paper filter')
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
     from scripts.citation import citation_details
-    expect(main.locator('.paper-metrics')).to_contain_text(f'{total} papers and book chapters')
+    expect(main.locator('.paper-metrics')).to_have_text(f'{total} papers and book chapters')
+    scholar=json.loads((ROOT/'data/scholar-metrics.json').read_text(encoding='utf-8')); counts=main.locator('.paper-counts>li')
+    expect(counts.last).to_have_text(f'Google Scholar {scholar["citations"]:,} citations · h-index {scholar["h"]}'); verify_readable(counts.last)
+    # The numbers of both sources start at the same place and never break: beside the source, or below it on phones.
+    for box in counts.evaluate_all('es=>es.map(e=>{const [s,n]=[...e.children].map(c=>c.getBoundingClientRect());return [Math.round(n.left-e.getBoundingClientRect().left),n.top>=s.bottom-1,n.height<40,n.right<=innerWidth]})'):
+        assert box==[0 if width<=480 else 176,width<=480,True,True],(width,box)
     # Cite opens the same popup as on a study, for a study and for the paper with the longest entry.
     cited=[p for p in LISTED_PAPERS if citation_details(p)['bibtex']]
     expect(main.locator('.paper-list a[data-media-open=citation]')).to_have_count(len(PAPERS)+len(cited))

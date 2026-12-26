@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '23 9 1 * *' # Monthly SciX update.
+    - cron: '23 9 1 * *' # Monthly SciX and Google Scholar update.
   workflow_dispatch:
     inputs:
       full:
@@ -20,6 +20,7 @@ jobs:
     outputs:
       milestone: ${{ steps.classify.outputs.milestone }}
       citations: ${{ steps.scix.outputs.updated }}
+      scholar: ${{ steps.scholar.outputs.updated }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -38,6 +39,13 @@ jobs:
         env:
           SCIX_API_TOKEN: ${{ secrets.SCIX_API_TOKEN }}
         run: python -m scripts.scix_citations
+      - name: Read the Google Scholar numbers through SerpApi, first time and monthly
+        id: scholar
+        if: github.ref == 'refs/heads/main'
+        timeout-minutes: 5
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python -m scripts.scholar_metrics
       - run: |
           node --check js/site.js
           node --check js/leo.js
@@ -89,8 +97,16 @@ jobs:
         if: steps.scix.outputs.updated == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: scix-citations
+          name: saved-scix
           path: data/scix-citations.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Keep the new Google Scholar numbers for the save job
+        if: steps.scholar.outputs.updated == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: saved-scholar
+          path: data/scholar-metrics.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-pages-artifact@v5.0.0
@@ -110,9 +126,10 @@ jobs:
       - uses: actions/deploy-pages@v5.0.1
         id: deployment
   save-citations:
-    # Runs only after a new SciX answer passed every check and was deployed.
+    # Runs only after a new SciX or Google Scholar answer passed every check and was deployed.
+    # Only the updated files are downloaded, so nothing else on main changes.
     # A push made with the workflow token starts no further run.
-    if: github.ref == 'refs/heads/main' && needs.build.outputs.citations == 'true'
+    if: github.ref == 'refs/heads/main' && (needs.build.outputs.citations == 'true' || needs.build.outputs.scholar == 'true')
     needs: [build, deploy]
     permissions:
       contents: write
@@ -124,14 +141,15 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v7
         with:
-          name: scix-citations
+          pattern: saved-*
+          merge-multiple: true
           path: data
-      - name: Save data/scix-citations.json
+      - name: Save the updated numbers
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/scix-citations.json
-          git diff --cached --quiet || git commit -m 'Update SciX citations'
+          git add data/scix-citations.json data/scholar-metrics.json
+          git diff --cached --quiet || git commit -m 'Update citations'
           git push
   milestone:
     needs: [build, deploy]

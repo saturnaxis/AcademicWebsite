@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.05.03 — Monthly Google Scholar numbers (in development)
+- The Google Scholar citations and h-index update once a month, like those of SciX. If an update fails, the last numbers stay with their date.
+
+## v0.5.05.02 — Google Scholar numbers (in development)
+- See the citations and h-index of Google Scholar beside those of SciX, on Publications and the CV.
+
+## v0.5.05.01 — A personal opening for the biography (in development)
+- Read on About how an interest in science fiction became a career in planetary science.
+- The TESS working groups are listed until 2021.
+
 ## v0.5.05 — Final check of Publications and About
 - NASA ADS became SciX in November 2026, so the link to the ADS library now opens the SciX library.
 - Two book chapters show their volume, and the title of the 2022 paper on Milankovitch cycles matches the journal.

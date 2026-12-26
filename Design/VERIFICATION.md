@@ -748,3 +748,17 @@ Still required: a hosted run of this version and author visual review.
 - Not verified: a screen reader used by a person, real phones and printers, and browsers other than Chromium.
 - All nine browser suites passed. The first run of the HTTP suite found that "Contact me" on About still showed without JavaScript; after the correction, which only affects pages without JavaScript, that suite passed at all four sizes and the other eight were not repeated.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
+
+### v0.5.05.01 — A personal opening for the biography
+- Baseline: commit 12c59ee on `main`, which is v0.5.05. The opening paragraph was written from the About page of the owner's old website, read on December 26, 2026. The end of the TESS working groups, 2021, comes from the owner.
+- About and the CV passed at 1440, 768, 390 and 320 in both themes, and preflight passed on clean copies of `main` with these files, with and without the retired files. Only one paragraph and one date changed, so the other browser suites were not repeated.
+
+### v0.5.05.02 — Google Scholar numbers
+- Baseline: commit 12c59ee on `main`, which is v0.5.05; this package includes v0.5.05.01. The numbers, 4,074 citations and an h-index of 26, were read from the owner's public profile on December 25, 2026.
+- Publications, About and the CV passed at 1440, 768, 390 and 320 in both themes. Preflight passed on clean copies of `main` with these files, with and without the retired files. The other browser suites were not repeated, because nothing they cover changed.
+
+### v0.5.05.03 — Monthly Google Scholar numbers
+- Baseline: commit 12c59ee on `main`, which is v0.5.05; this package includes v0.5.05.01 and v0.5.05.02.
+- The reading was tested against a local stand-in with the form of SerpApi's documentation: the first reading, one a month, a missing, refused and unusable key, no searches left, outages, a redirect, and twelve doubtful answers. The key never appears in a message or file.
+- The generated pages are the same as in v0.5.05.02 except for the version, so the browser checks of that version stand. Preflight passed on clean copies of `main` with these files, with and without the retired files.
+- Not verified: a real answer. The first deployment with the key is the first real test; its run summary says what was read.

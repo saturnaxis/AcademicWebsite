@@ -25,6 +25,9 @@ Optional course resource_roles maps every referenced resource ID to primary, rel
 
 There is no field for a student's email address, photograph or grades. Remove a student's record when they ask. Titles of talks, papers and grants stay as printed.
 
+## Google Scholar numbers (v0.5.05.02)
+`data/scholar-metrics.json` holds `source` (`by hand` or `SerpApi`), `retrieved` (`YYYY-MM-DD`), `citations` and `h`, from the "All" column of the owner's Google Scholar profile. Since v0.5.05.03 the monthly run writes it; see "Google Scholar through SerpApi" in PUBLICATION_SYNC.md. To correct it by hand, change the date and both numbers and set `source` to `by hand`; the next deployment then reads the profile again. Leave this file out of changed-files ZIPs once the workflow has updated it.
+
 ## Career (v0.5.04)
 `data/career.json` feeds About and the CV, and `scripts/career.py` validates it. Lists with dates start with the latest.
 
