@@ -735,3 +735,16 @@ Still required: a hosted run of this version and author visual review.
 - A Letter PDF of the CV was made with Chromium and read page by page: dates stay beside their lines, no entry is split between pages, and no menu or button is printed.
 - New checks cover both pages at 1440, 768, 390 and 320 CSS pixels in both themes, the completeness of the CV against every record, and the absence of email and office addresses.
 - All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files.
+
+### v0.5.05 — Final check of Publications and About
+- Baseline: commit a042087 on `main`, which is v0.5.04. Its published CV and Publications pages were read: version, counts and links are right. The Google Scholar profile belongs to the owner.
+- Facts: titles, years, volumes and first pages of all 65 papers were compared with SciX. Two chapters lacked their volume and one title had another spelling; both are corrected.
+- NASA ADS moved to SciX on November 16, 2026 and forwards its addresses. The library link and the source of the light header artwork now point to scixplorer.org. The address of the library follows the route in the source code of SciX (`adsabs/nectar`); SciX could not be opened from here, so the owner should click it once.
+- axe-core found no violations on Publications, its citation popup, Research, About and the CV, at 1440 and 390 in both themes. Each page has one main heading, no skipped level and no repeated identifier.
+- Nothing sticks out at nine widths from 320 to 1920. With the text spacing of WCAG 1.4.12 a heading and a button were too wide at 320; corrected.
+- Keyboard: every stop has a visible outline and comes into view.
+- Speed, on a slow 4G connection with a processor slowed four times: the first large text appears within 0.2 seconds when served locally, and the layout shift is at most 0.03. Publications loads 345 KB, the CV 194 KB and About 148 KB.
+- Without JavaScript the contact buttons on Research, Students and About did nothing; they are now hidden.
+- Not verified: a screen reader used by a person, real phones and printers, and browsers other than Chromium.
+- All nine browser suites passed. The first run of the HTTP suite found that "Contact me" on About still showed without JavaScript; after the correction, which only affects pages without JavaScript, that suite passed at all four sizes and the other eight were not repeated.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.

@@ -9,7 +9,7 @@ class ProfileTests(unittest.TestCase):
   for page in build.PAGES:
    footer=build.render(page).split('<footer>')[1].split('</footer>')[0]
    self.assertIn('https://github.com/saturnaxis',footer)
-   for text in ('linkedin.com','x.com','orcid.org','scixplorer.org','scholar.google.com'):self.assertNotIn(text,footer)
+   for text in ('linkedin.com','x.com','orcid.org','scholar.google.com',*self.profile['scholarly'].values()):self.assertNotIn(text,footer)
    self.assertIn('Image credits',footer)
  def test_validation(self):
   for bad in ('javascript:alert(1)','https://github.com.evil.test/user','https://github.com/user?tracking=1','https://github.com/user#x',123):

@@ -145,7 +145,7 @@ def verify_home_artwork(page, theme, *, embedded=False):
     inactive = panel.locator(f'[data-credit-theme="{"light" if theme == "dark" else "dark"}"]')
     expect(active).to_be_visible()
     expect(inactive).not_to_be_visible()
-    expect(active.locator('a')).to_have_attribute('href', 'https://photojournal.jpl.nasa.gov/catalog/PIA14724' if theme == 'dark' else 'https://ui.adsabs.harvard.edu/abs/2020MNRAS.499.1506Y/abstract')
+    expect(active.locator('a')).to_have_attribute('href', 'https://photojournal.jpl.nasa.gov/catalog/PIA14724' if theme == 'dark' else 'https://scixplorer.org/abs/2020MNRAS.499.1506Y/abstract')
     expect(active.locator('a')).to_be_visible()
     width = page.viewport_size['width']
     verify_target(page, info, width, 'hero information')

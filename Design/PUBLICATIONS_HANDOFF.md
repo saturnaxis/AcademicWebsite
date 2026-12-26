@@ -7,7 +7,7 @@ Baseline: Games v0.4.00, accepted and tagged. DESIGN_PRINCIPLES.md stays the aut
 2. **v0.5.02, details and metrics from SciX.** Built; see "Full reading" in PUBLICATION_SYNC.md. After its first deployment, read the run summary: it names differences and possible new papers.
 3. **v0.5.03, the constellation.** Built for the six topics with a star; see "Three papers for each topic" in DESIGN_PRINCIPLES.md. The entries of `data/constellation.json` are proposals until the owner confirms them.
 4. **v0.5.04, About.** Built; see "About and the CV" in DESIGN_PRINCIPLES.md and "Career" in CONTENT_SCHEMA.md.
-5. **v0.5.05, final check**, then the milestone.
+5. **v0.5.05, final check.** Done; see VERIFICATION.md. The milestone v0.5.00 follows when the owner accepts it. It changes the version and documents only and adds an acceptance record like GAMES_ACCEPTANCE.md.
 
 ## Settled
 - The owner's CV is the complete list, with the 61 Cygni preprint added.

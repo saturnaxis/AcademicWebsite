@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.05 — Final check of Publications and About
+- NASA ADS became SciX in November 2026, so the link to the ADS library now opens the SciX library.
+- Two book chapters show their volume, and the title of the 2022 paper on Milankovitch cycles matches the journal.
+- Headings and media buttons stay inside narrow phones with wide letter spacing.
+- Without JavaScript, the contact buttons on the pages are hidden instead of doing nothing.
+
 ## v0.5.04 — About and CV
 - See positions, honors, research collaborations, service and reviewing on the About page.
 - Read the full CV on its own page, and print it or save it as a PDF. It follows the lists of papers, talks, grants and students.

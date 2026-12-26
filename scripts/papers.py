@@ -20,8 +20,7 @@ OPTIONAL = {'month', 'more_authors', 'volume', 'page', 'doi', 'arxiv', 'bibcode'
 LIST_TOPICS = (('exoplanet-observations', 'Exoplanet observations'),)
 OWNER = 'Quarles'
 LISTED = 5  # Authors shown before "et al."
-PROFILES = (('NASA ADS library', 'https://ui.adsabs.harvard.edu/public-libraries/pCTwi4oETLGtJZyPpo3nMw'),
-            ('Dimensions', 'https://app.dimensions.ai/discover/publication?or_facet_publication_type=article&and_facet_researcher=ur.014631672246.00&order=times_cited'))
+DIMENSIONS = ('Dimensions', 'https://app.dimensions.ai/discover/publication?or_facet_publication_type=article&and_facet_researcher=ur.014631672246.00&order=times_cited')
 e = lambda v: escape(str(v), quote=True)
 
 def surname(name): return name.split(',')[0] if ',' in name else name.split()[-1]
@@ -181,7 +180,8 @@ def metrics_line(content, papers, total):
             f'<p class="paper-metrics-source">Citations of {scope}, counted by SciX on {day:%B} {day.day}, {day.year}. An h-index of {h} means that {h} of these works have at least {h} citations each.</p>')
 
 def profile_links(profile):
-    links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']), *PROFILES]
+    links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']),
+             ('SciX library', profile['scholarly']['scix']), DIMENSIONS]
     return '<div class="paper-profiles" role="group" aria-label="My research profiles">'+''.join(scholarly_anchor(label, href) for label, href in links if href)+'</div>'
 
 def publications_page(content, papers, profile):

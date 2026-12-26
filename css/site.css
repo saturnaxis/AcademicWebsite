@@ -270,7 +270,7 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .game-gallery .carousel-steps p{min-width:0;white-space:nowrap}
 .game-gallery .carousel-steps button{white-space:nowrap;background:var(--games);border-color:#523573}
 /* Details opens a popup, so without JavaScript only Play is offered. */
-@media(scripting:none){.project-card .card-actions button{display:none}}
+@media(scripting:none){.project-card .card-actions button,main [data-contact]{display:none!important}}
 /* Guides below the tiles, for a host. */
 .guide-links ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0 0;padding:0;list-style:none}
 .guide-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:650}
@@ -784,6 +784,9 @@ nav.study-index{display:block}
 .record-papers a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent-text);text-decoration:underline}
 .record-papers li>span{flex:none;color:var(--muted)}
 .record-list .record-actions{margin-top:6px;padding:0;border:0}
+/* Long words and the media buttons stay inside a narrow phone, also with wide letter spacing. */
+@media(max-width:360px){main h1{overflow-wrap:anywhere}main .carousel-steps{gap:6px}main .carousel-steps button{padding-inline:8px}}
+
 /* About and the CV */
 .about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .about-actions .button{display:inline-flex;align-items:center;min-height:44px;margin:0}

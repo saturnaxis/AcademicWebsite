@@ -414,7 +414,7 @@ def verify_about(page,width):
     cv=main.get_by_role('link',name='View my CV',exact=True); assert urljoin(page.url,cv.get_attribute('href')).endswith('/about/cv/')
     contact=main.locator('.about-actions [data-contact]'); dialog=page.locator('#contact-dialog')
     for target in (cv,contact,*main.locator('.paper-profiles a').all()): verify_target(page,target,width,'About link'); verify_readable(target)
-    expect(main.locator('.paper-profiles a')).to_have_text(['ORCID','Google Scholar','NASA ADS library','Dimensions'])
+    expect(main.locator('.paper-profiles a')).to_have_text(['ORCID','Google Scholar','SciX library','Dimensions'])
     verify_open(page,dialog,contact,'about contact'); page.keyboard.press('Escape'); verify_closed(page,dialog,contact,'about contact')
     for sample in ('.record-date','.record-list h3','.record-list div>p'): verify_readable(main.locator(sample).first)
 
@@ -767,6 +767,10 @@ def check_study_links(browser,base,width,height):
         context.unroute_all(); context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
         page.goto(base,wait_until='load'); expect(page.locator('.carousel-steps')).not_to_be_visible()
         final=page.locator('.mention a').last; final.focus(); expect(final).to_be_in_viewport()  # The track scrolls without scripting.
+        # Buttons that need scripting are not offered, and everything else is there.
+        for name,rows in (('about/','#positions .record-list>li'),('about/cv/','#publications .cv-list>li')):
+            page.goto(base+name,wait_until='load'); expect(page.locator('main button:visible')).to_have_count(0); expect(page.locator(rows).last).to_be_visible()
+        page.goto(base,wait_until='load')
         opener=page.locator('[data-paper-detail]').first; ident=opener.get_attribute('data-paper-detail')
         opener.click(); page.wait_for_url('**/research/*/#paper-'+ident); expect(page.locator('#paper-'+ident)).to_be_in_viewport()
     finally: context.close()
