@@ -46,6 +46,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     try:
         for mode in ('normal', 'delayed', 'dropped', 'missing'):
             page = browser.new_page(viewport={'width': 390, 'height': 844}, color_scheme='dark')
+            page.add_init_script("localStorage.setItem('bq-analytics','deny')")  # A check is not a visit.
             page.goto(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/research/')
             tile = page.locator('.project-art img').first
             try:

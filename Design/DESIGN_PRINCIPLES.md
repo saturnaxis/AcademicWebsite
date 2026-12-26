@@ -7,7 +7,7 @@
 5. Support desktop, tablet and mobile without horizontal scrolling; preserve readable text and visible keyboard focus. Use semantic HTML and native controls.
 6. Keep the site static, maintainable and deployment-independent. No backend or third-party JavaScript is required for the prototype. Use relative internal paths.
 7. Do not publish professional email addresses, credentials or private CV data. Contact delivery requires a separately configured external form endpoint. Collect only required contact information; never send contact fields to analytics.
-8. Optional GA4 opt-in only with explicit privacy preferences. No trackers load when configuration is empty or consent is absent. Confirm analytics settings and privacy disclosures before launch.
+8. Google Analytics counts visits by default and can be turned off under Privacy (owner decision, December 26, 2026, replacing the earlier opt-in rule). Advertising features stay off. No tracker loads when the configuration is empty, after a visitor turns it off, or in a browser that asks not to be tracked. Confirm analytics settings and privacy disclosures before launch.
 9. Preserve existing production URLs and keep GitHub project websites independent. Use an independent Pages project repository and add the custom domain only when migration is approved.
 10. Follow the Instant-first development procedure in DEVELOPMENT_WORKFLOW.md. Maintain VERSION, CHANGELOG and Design documentation; keep README user-facing. Obtain explicit permission before any agentic handoff.
 11. Public repository; no private email, secrets, or unpublished personal information in any commit. Review assets and documents before committing.
@@ -246,15 +246,15 @@ The owner asked on December 26, 2026 for the Education box to begin at the biogr
 - On About the title spans the page; the biography and Education start level below it. On phones Education follows the biography.
 - On Publications the box holds the introduction, the counts, their note and the profile links. The title stays above it.
 
-### Visitor counts (v0.6.02)
-The owner chose Google Analytics on December 26, 2026 and kept the rule that it runs only with permission. The measurement ID is in `data/config.json`; without it there is no question and no analytics.
+### Visitor counts (v0.6.02.01)
+The owner chose Google Analytics on December 26, 2026, first with a question to each visitor, and on the same day decided to count visits by default without a banner, as the old site did. The measurement ID is in `data/config.json`; without it there is no analytics.
 
-- The question stands at the bottom of the window until it is answered. Allow and Decline look alike. It covers nothing for good: the page ends above it, and focused controls scroll clear of it. It comes right after the skip link in the reading order.
-- It is asked once. A browser that sends Global Privacy Control or Do Not Track is not asked, and neither is one that cannot keep the answer.
-- Before permission no request reaches Google. Declining later stops the counting and expires Google's cookies.
+- Privacy, at the bottom of each page, says what is counted and holds the choice to turn it off or on. The choice is kept in the browser and reaches other open tabs. Turning it off stops the counting and expires Google's cookies.
+- In the European Economic Area, the United Kingdom and Switzerland, analytics storage is denied by region through Google's consent defaults. Google then sets no cookies but still receives a signal without them. Choosing "Count my visits" allows the cookies there too.
+- A browser that sends Global Privacy Control or Do Not Track is not counted unless its visitor chooses to be. One that cannot keep the choice is never counted.
 - Counted: page addresses without query and fragment, the referring page likewise, and `select_content` events. Their `content_type` is a kind of project, "paper: arXiv", "paper: Journal" or "paper: SciX", and their `content_id` is the record's id. Opening the form and sending a message are counted without any content.
-- Never sent: names, email addresses, messages and search words. Advertising storage, Google signals and personalization are off. Enhanced measurement must be off at Google, because it would record activity in the contact form.
-- Browser checks play a visitor who has declined. `verify_consent` alone tries the question, with a stand-in for Google.
+- Never sent: names, email addresses, messages and search words. Advertising storage, Google signals and personalization are off, so Google reports country, language and device but not age, gender or interests. Enhanced measurement must be off at Google, because it would record activity in the contact form.
+- Browser checks play a visitor who has turned analytics off, so that no check is counted. `verify_analytics` alone tries it, with a stand-in for Google.
 
 ### Contact form (v0.6.01)
 The owner connected the form to Formspree on December 26, 2026. `data/config.json` holds the form's public address. The owner's email address exists only at Formspree.

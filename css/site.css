@@ -645,7 +645,7 @@ main .catalog-group>h2{color:var(--heading-major)}
  .research-contents{position:static;border:0;padding:0;max-height:none;overflow:visible}
  .research-contents.enhanced{position:sticky;top:0;z-index:6;background:var(--surface)}
  .research-contents.enhanced strong{display:none}
- .research-contents.enhanced nav{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 72px - var(--consent-height,0px));overflow:auto;padding:8px;border:1px solid var(--control-border);border-radius:0 0 10px 10px;background:var(--surface);box-shadow:var(--course-shadow)}
+ .research-contents.enhanced nav{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 72px);overflow:auto;padding:8px;border:1px solid var(--control-border);border-radius:0 0 10px 10px;background:var(--surface);box-shadow:var(--course-shadow)}
  html:has(.research-contents.enhanced){scroll-padding-top:calc(44px + 1.5rem)}
 }
 
@@ -889,16 +889,6 @@ nav.study-index{display:block}
 @media(prefers-reduced-motion:no-preference){.carousel-track{scroll-behavior:smooth}}
 @media(forced-colors:active){.mention{border-color:CanvasText}}
 
-/* The question about analytics stays at the bottom of the window until it is answered. Both answers look alike. */
-#consent{position:fixed;inset:auto 0 0;z-index:8;padding:14px 0;background:var(--surface);color:var(--ink);border-top:1px solid var(--control-border);box-shadow:0 -4px 16px #0003}
-.consent-inner{display:flex;align-items:center;justify-content:space-between;gap:12px 28px}
-.consent-inner>p{max-width:72ch}
-.consent-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
-.consent-actions .button{width:7rem}
-.consent-more{min-height:44px;padding:0 8px;border:0;background:none;color:var(--accent-text);font-weight:600;text-decoration:underline}
-.asking{scroll-padding-bottom:calc(var(--consent-height,0px) + 12px)}
-.asking body{padding-bottom:var(--consent-height,0px)}
-@media(max-width:900px){.consent-inner{display:block}.consent-actions{margin-top:10px}}
 
 /* The contact form says what happened below its button. */
 #contact-fields{display:grid;gap:14px}
@@ -910,9 +900,8 @@ nav.study-index{display:block}
 
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
- .asking body{padding-bottom:0}
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
- #consent,.header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
  .contents-layout{display:block}
  .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}

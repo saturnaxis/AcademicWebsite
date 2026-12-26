@@ -9,7 +9,11 @@ let analyticsLoaded = false;
 let analyticsConsent = false;
 const analyticsValid = /^G-[A-Z0-9]+$/.test(config.analyticsMeasurementId || '');
 const endpointValid = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(config.contactEndpoint || '');
-function getConsent(){try{return localStorage.getItem('bq-analytics');}catch{return null;}}
+// Visits are counted unless the visitor, or a browser that asks not to be tracked, says no. A browser that cannot keep the answer is not counted.
+function getConsent(){try{return localStorage.getItem('bq-analytics');}catch{return 'unavailable';}}
+function countsVisits(){const answer=getConsent();return answer===null?!(navigator.globalPrivacyControl||navigator.doNotTrack==='1'):answer==='allow';}
+// The European Economic Area, the United Kingdom and Switzerland, where analytics cookies need the visitor's agreement. Google applies this by the visitor's region.
+const cookieConsentRegions=['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];
 function setConsent(value){try{localStorage.setItem('bq-analytics',value);}catch{}}
 function applyConsent(allowed){
   analyticsConsent=analyticsValid && allowed;
@@ -26,7 +30,9 @@ function enableAnalytics(){
   if(!analyticsValid || !analyticsConsent || analyticsLoaded) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments);};
-  window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  const advertising={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  window.gtag('consent','default',{analytics_storage:'granted',...advertising});
+  if(getConsent()!=='allow')window.gtag('consent','default',{analytics_storage:'denied',...advertising,region:cookieConsentRegions});
   window.gtag('js',new Date());
   window.gtag('config',config.analyticsMeasurementId,{send_page_view:true,page_location:plainAddress(location.href),page_referrer:plainAddress(document.referrer),cookie_expires:31536000,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script'); script.async=true;
@@ -47,36 +53,16 @@ function analyticsStatus(){
   $('#allow-analytics').disabled=!analyticsValid;
   $('#deny-analytics').disabled=!analyticsValid;
 }
-const consentBanner=$('#consent');
-function hideConsentBanner(){
-  if(!consentBanner||consentBanner.hidden)return;
-  const focused=consentBanner.contains(document.activeElement);
-  consentBanner.hidden=true;document.documentElement.classList.remove('asking');
-  if(focused)$('#main').focus({preventScroll:true});
-}
 function chooseAnalytics(allowed){
-  setConsent(allowed?'allow':'deny');applyConsent(allowed);
+  setConsent(allowed?'allow':'deny');
+  if(allowed&&analyticsLoaded)window.gtag('consent','update',{analytics_storage:'granted'});
+  applyConsent(allowed);
   if(!allowed)expireAnalyticsCookies();
-  hideConsentBanner();
-}
-// Ask once, and only when the answer can be kept. A browser that already says "do not track" has answered.
-function askConsent(){
-  if(!consentBanner||!analyticsValid||getConsent()!==null||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
-  try{localStorage.setItem('bq-storage','1');localStorage.removeItem('bq-storage');}catch{return;}
-  consentBanner.hidden=false;document.documentElement.classList.add('asking');
-  // Nothing stays hidden behind the banner: the page ends above it, and focused controls scroll clear of it.
-  new ResizeObserver(()=>document.documentElement.style.setProperty('--consent-height',consentBanner.offsetHeight+'px')).observe(consentBanner);
 }
 $('#allow-analytics').addEventListener('click',()=>{if(analyticsValid)chooseAnalytics(true);});
 $('#deny-analytics').addEventListener('click',()=>chooseAnalytics(false));
-$$('[data-consent]').forEach(b=>b.addEventListener('click',()=>chooseAnalytics(b.dataset.consent==='allow')));
-window.addEventListener('storage',e=>{
-  if(e.key!=='bq-analytics'&&e.key!==null)return;
-  applyConsent(getConsent()==='allow');
-  if(getConsent()!==null)hideConsentBanner();
-});
-applyConsent(getConsent()==='allow');
-askConsent();
+window.addEventListener('storage',e=>{if(e.key==='bq-analytics'||e.key===null)applyConsent(countsVisits());});
+applyConsent(countsVisits());
 
 function filter(category){
   active=(categories.includes(category)||$$('[data-filter]').some(b=>b.dataset.filter===category))?category:'all';
@@ -108,8 +94,7 @@ const aboveOpenDialogs=opener=>$$('dialog[open]').every(dialog=>dialog.contains(
 function restoreDialogFocus(dialog){
   const opener=dialogOpeners.get(dialog);
   dialogOpeners.delete(dialog);
-  // An answer in the privacy window also hides the banner that may have opened it.
-  if(!dialog.open && opener?.isConnected && aboveOpenDialogs(opener))(opener.closest('[hidden]')?$('#main'):opener).focus({preventScroll:true});
+  if(!dialog.open && opener?.isConnected && aboveOpenDialogs(opener))opener.focus({preventScroll:true});
 }
 function closeDialog(dialog){
   if(!dialog.open)return;

@@ -20,8 +20,8 @@ with sync_playwright() as p:
    page.locator('#site-config').evaluate('(e,c)=>e.textContent=JSON.stringify(c)',config)
    page.evaluate("""saved=>{window.mockConsent=saved;window.mockRequests=[];Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:()=>window.mockConsent,setItem:(k,v)=>window.mockConsent=v}});window.fetch=async (url,opts)=>{window.mockRequests.push([url,opts.method]);return {ok:true,status:200,json:async()=>({next:'/thanks'})}};const append=document.head.append.bind(document.head);document.head.append=(node)=>{if(node.tagName==='SCRIPT'&&node.src.includes('googletagmanager')){node.type='application/json';}return append(node)};}""",saved)
    page.add_script_tag(content='(()=>{'+js+';window.testEvent=event;})();')
-  config={'analyticsMeasurementId':'G-MOCK123','contactEndpoint':''};setup(config)
-  assert page.locator('script[src*=googletagmanager]').count()==0;assert page.evaluate("window['ga-disable-G-MOCK123']") is True
+  config={'analyticsMeasurementId':'G-MOCK123','contactEndpoint':''};setup({**config,'analyticsMeasurementId':''});assert page.locator('script[src*=googletagmanager]').count()==0
+  setup(config);assert page.evaluate("window['ga-disable-G-MOCK123']") is False
   page.evaluate("document.querySelector('#allow-analytics').click()")
   page.wait_for_function("document.querySelector('script[src*=googletagmanager]')!==null")
   assert page.evaluate("localStorage.getItem('bq-analytics')")=='allow'
@@ -42,4 +42,4 @@ with sync_playwright() as p:
   finish_trace(page,"privacy-mock",True);raise
  else:
   finish_trace(page,"privacy-mock")
- browser.close();print('PASS: disabled native form, mock preview and POST, opt-in persistence, withdrawal and reload suppression')
+ browser.close();print('PASS: disabled native form, mock preview and POST, a kept choice, withdrawal and reload suppression')

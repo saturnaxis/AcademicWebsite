@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.02.01 — Visitor counts without a banner (in development)
+- The question at the bottom of the page is gone. Google Analytics counts visits, and Privacy lets you turn it off.
+- No analytics cookies in the European Economic Area, the United Kingdom and Switzerland unless you agree to them.
+- Browsers that ask not to be tracked are not counted.
+
 ## v0.6.02 — Visitor counts with permission
 - Choose whether Google Analytics may count a visit. Nothing is sent before you allow it.
 - Change your mind at any time under Privacy at the bottom of each page.

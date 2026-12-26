@@ -804,3 +804,10 @@ Still required: a hosted run of this version and author visual review.
 - Publications also ran with the wider font of the hosted runner. That showed Allow narrower than Decline; both now have one fixed width, and the question passed again at all four widths with both fonts. This width was changed after the suites.
 - The owner's measurement ID was set after the suites; no check sent anything to Google.
 - Not verified: visits arriving at Google Analytics, and the owner's Enhanced measurement setting.
+
+### v0.6.02.01 — Visitor counts without a banner
+- Baseline: commit a7909ee on `main`, which is v0.6.02.
+- Analytics was tried with a stand-in for Google and a made-up measurement ID, at 1440, 768, 390 and 320: counting by default; the regional rule for 32 countries; the page address without query and fragment; the event for an opened paper; no search words; turning it off, which reaches other tabs and expires the cookies; turning it on again; and no request with Global Privacy Control, Do Not Track or blocked storage.
+- All nine browser suites passed. An axe check of the privacy window reported nothing.
+- Google's documentation was read for the regional defaults. How Google decides a visitor's region is its own matter and was not tested.
+- Not verified: visits arriving at Google Analytics, and the owner's Enhanced measurement setting.

@@ -434,73 +434,68 @@ def verify_page_contents(page,width,name):
 
 DECLINED="try{localStorage.getItem('bq-analytics')||localStorage.setItem('bq-analytics','deny')}catch{}"
 def as_answered(browser):
-    """Every check but one plays a visitor who has declined analytics, so the question does not cover the page. Returns the plain way to open a context."""
+    """Every check but one plays a visitor who has turned analytics off, so no check is counted as a visit. Returns the plain way to open a context."""
     context,page=browser.new_context,browser.new_page
     def new_context(**options): c=context(**options); c.add_init_script(DECLINED); return c
     def new_page(**options): p=page(**options); p.add_init_script(DECLINED); return p
     browser.new_context,browser.new_page=new_context,new_page
     return context
 
-def verify_consent(new_context,base,width,height):
-    """The question about analytics: nothing reaches Google before a visitor allows it, or after they change their mind. A stand-in answers for Google."""
+def verify_analytics(new_context,base,width,height):
+    """Visits are counted by default, without cookies where those need agreement, and not after a visitor turns it off. A stand-in answers for Google."""
     ident='G-TESTONLY1'; sent=[]
-    def visitor(**options):
-        context=new_context(viewport={'width':width,'height':height},reduced_motion='reduce',**options)
+    def visitor(script=None):
+        context=new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
+        if script: context.add_init_script(script)
         def route(r):
             if not r.request.url.startswith(base): sent.append(r.request.url); r.fulfill(content_type='text/javascript',body=''); return
             if r.request.resource_type!='document': r.continue_(); return
             answer=r.fetch(); r.fulfill(response=answer,body=re.sub(r'"analyticsMeasurementId": ?"[^"]*"',f'"analyticsMeasurementId":"{ident}"',answer.text()))
         context.route('**/*',route); return context,context.new_page()
     layer=lambda page: page.evaluate("()=>(window.dataLayer||[]).map(a=>JSON.parse(JSON.stringify([...a])))")
-    google='https://www.googletagmanager.com/gtag/js?id='+ident
+    google='https://www.googletagmanager.com/gtag/js?id='+ident; adverts={'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'}
     context,page=visitor()
     try:
+        # Google gets the page, without what followed its address.
         page.goto(base+'publications/?from=private#year-2020',wait_until='load')
-        banner=page.get_by_role('region',name='May I count your visit?'); allow=banner.get_by_role('button',name='Allow',exact=True); deny=banner.get_by_role('button',name='Decline',exact=True)
-        expect(banner).to_be_visible(); verify_readable(banner.locator('p'))
-        for button in (allow,deny,banner.get_by_role('button',name='Privacy details')): verify_target(page,button,width,'analytics answer')
-        looks=[b.evaluate("e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor,s.borderColor,s.fontSize,s.fontWeight,e.offsetWidth,e.offsetHeight]}") for b in (allow,deny)]
-        assert looks[0]==looks[1],looks  # Neither answer is made easier to choose.
-        box=banner.bounding_box(); assert box['height']<=height*.45 and abs(box['y']+box['height']-height)<=1,(box,height)
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        # The question is the first thing after the skip link, and the end of the page stays above it.
-        page.evaluate("()=>{document.activeElement.blur();scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})}")
-        last=page.locator('.footer-meta').bounding_box(); assert last['y']+last['height']<=box['y']+1,(last,box)
-        page.locator('.skip').focus(); page.keyboard.press('Tab'); expect(allow).to_be_focused()
-        assert not sent and layer(page)==[],(sent,layer(page))
-        deny.focus(); page.keyboard.press('Enter'); expect(banner).to_be_hidden(); expect(page.locator('#main')).to_be_focused()
-        assert page.evaluate("getComputedStyle(document.body).paddingBottom")=='0px'
-        page.reload(wait_until='load'); expect(page.locator('#consent')).to_be_hidden(); assert not sent and layer(page)==[],sent
-        # A second visitor allows it. Google gets the page, without what followed its address.
-        page.evaluate("localStorage.removeItem('bq-analytics')"); page.reload(wait_until='load'); allow.click(); expect(banner).to_be_hidden()
         page.wait_for_function('document.querySelector("script[src*=googletagmanager]")!==null'); page.wait_for_timeout(100); assert sent==[google],sent
-        first=layer(page); assert first[0]==['consent','default',{'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'}],first
-        setup=first[2]; assert setup[:2]==['config',ident] and setup[2]['page_location']==base+'publications/' and not setup[2]['allow_google_signals'],setup
-        # Opening a paper names the paper and the button; a search and a message leave no trace.
+        first=layer(page); assert first[0]==['consent','default',{'analytics_storage':'granted',**adverts}],first
+        regional=first[1][2]; regions=regional.pop('region'); assert first[1][:2]==['consent','default'] and regional=={'analytics_storage':'denied',**adverts},first
+        assert len(regions)==len(set(regions))==32 and {'DE','FR','IE','IS','LI','NO','GB','CH'}<=set(regions) and 'US' not in regions,regions
+        setup=first[3]; assert setup[:2]==['config',ident] and setup[2]['page_location']==base+'publications/' and setup[2]['allow_google_signals'] is False and setup[2]['allow_ad_personalization_signals'] is False,setup
+        # Opening a paper names the paper and the button; a search leaves no trace.
         page.get_by_role('searchbox',name='Search titles and authors').fill('TRAPPIST')
         link=page.locator('.paper-list>li:visible .postcard-links a').filter(has_text='arXiv').first; paper=link.evaluate("e=>e.closest('li').id.slice(6)")
         link.evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}")
         assert layer(page)[len(first):]==[['event','select_content',{'content_type':'paper: arXiv','content_id':paper}]],layer(page)
         assert 'TRAPPIST' not in json.dumps(layer(page)) and 'private' not in json.dumps(layer(page))
-        # Declining later stops the counting and expires Google's cookies.
-        page.evaluate("()=>{document.cookie='_ga=1;path=/';document.cookie='_ga_TESTONLY1=1;path=/';document.cookie='other=1;path=/'}")
-        page.locator('footer [data-privacy]').click(); dialog=page.get_by_role('dialog',name='Privacy & analytics'); expect(dialog.locator('#analytics-status')).to_have_text('Your visits are counted.')
-        dialog.get_by_role('button',name='Decline analytics').click(); expect(dialog.locator('#analytics-status')).to_have_text('Your visits are not counted.')
+        # Privacy turns it off, here and in other tabs, and expires Google's cookies.
+        other=context.new_page(); other.goto(base+'about/',wait_until='load'); assert other.evaluate(f"window['ga-disable-{ident}']") is False
+        page.bring_to_front(); page.evaluate("()=>{document.cookie='_ga=1;path=/';document.cookie='_ga_TESTONLY1=1;path=/';document.cookie='other=1;path=/'}")
+        page.locator('footer [data-privacy]').click(); dialog=page.get_by_role('dialog',name='Privacy & analytics'); status=dialog.locator('#analytics-status'); expect(status).to_have_text('Your visits are counted.')
+        on=dialog.get_by_role('button',name='Count my visits',exact=True); off=dialog.get_by_role('button',name='Don’t count my visits',exact=True)
+        for button in (on,off): verify_target(page,button,width,'analytics choice')
+        off.click(); expect(status).to_have_text('Your visits are not counted.')
         assert page.evaluate('document.cookie')=='other=1' and page.evaluate(f"window['ga-disable-{ident}']") is True
+        other.wait_for_function(f"window['ga-disable-{ident}']===true"); other.close()
         page.keyboard.press('Escape'); count=len(layer(page)); link.evaluate('e=>e.click()'); assert len(layer(page))==count
-        sent.clear(); page.reload(wait_until='load'); expect(page.locator('#consent')).to_be_hidden(); assert not sent,sent
-        # An answer given in the privacy window also settles the question on the page, here and in other tabs.
-        page.evaluate("localStorage.removeItem('bq-analytics')"); page.reload(wait_until='load'); other=context.new_page(); other.goto(base+'about/',wait_until='load'); expect(other.locator('#consent')).to_be_visible()
-        banner.get_by_role('button',name='Privacy details').click(); dialog.get_by_role('button',name='Decline analytics').click(); page.keyboard.press('Escape')
-        expect(page.locator('#consent')).to_be_hidden(); expect(page.locator('#main')).to_be_focused(); expect(other.locator('#consent')).to_be_hidden(); assert not sent,sent
+        sent.clear(); page.reload(wait_until='load'); assert not sent and layer(page)==[],sent
+        # Choosing it again counts at once, and agrees to the cookies wherever the visitor is.
+        page.locator('footer [data-privacy]').click(); on.click(); expect(status).to_have_text('Your visits are counted.')
+        assert [x for x in layer(page) if x[0]=='consent']==[['consent','default',{'analytics_storage':'granted',**adverts}]],layer(page)
     finally: context.close()
-    # A browser that asks not to be tracked is not asked again.
+    # A visitor who agrees while already counted without cookies.
     context,page=visitor()
     try:
-        page.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})")
-        page.goto(base,wait_until='load'); expect(page.locator('#consent')).to_be_hidden(); assert not sent and layer(page)==[],sent
+        page.goto(base,wait_until='load'); page.locator('footer [data-privacy]').click(); page.get_by_role('button',name='Count my visits',exact=True).click()
+        assert layer(page)[-1]==['consent','update',{'analytics_storage':'granted'}],layer(page)
     finally: context.close()
-    print('PASS analytics question, with a stand-in for Google',width,flush=True)
+    # A browser that asks not to be tracked, or cannot keep the answer, is not counted.
+    for script in ("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})","Object.defineProperty(navigator,'doNotTrack',{get:()=>'1'})","Object.defineProperty(window,'localStorage',{get:()=>{throw new Error('blocked')}})"):
+        sent.clear(); context,page=visitor(script)
+        try: page.goto(base,wait_until='load'); assert not sent and layer(page)==[],(script,sent)
+        finally: context.close()
+    print('PASS analytics, with a stand-in for Google',width,flush=True)
 
 def verify_contact_delivery(browser,base,width,height):
     """Every answer of the delivery service, from a stand-in: no message ever leaves this computer."""
@@ -865,7 +860,7 @@ def run(base,viewports=VIEWPORTS,focused=None):
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
             if focused in (None,'about/'): verify_contact_delivery(browser,base,width,height)
-            if focused in (None,'publications/'): verify_consent(fresh_context,base,width,height)
+            if focused in (None,'publications/'): verify_analytics(fresh_context,base,width,height)
             if focused in (None,'games/') and width==390: check_games_elsewhere(browser,base)
             if focused in (None,'publications/') and width==390: check_publications_elsewhere(browser,base)
         browser.close()

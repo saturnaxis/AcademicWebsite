@@ -42,7 +42,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.5.01–v0.5.05 | Publications and About | **On `main` December 26, 2026.** The steps are in PUBLICATIONS_HANDOFF.md. |
 | v0.5.00 | Publications and About milestone | **Released December 26, 2026.** Version and documents only. |
 | v0.6.01 | Contact form | **On `main` December 26, 2026.** The first real message is open. |
-| v0.6.02 | Visitor counts with permission | **Built.** |
+| v0.6.02 | Visitor counts with permission | **On `main` December 26, 2026.** |
+| v0.6.02.01 | Visitor counts without a banner | **Built.** |
 
 ### Research landing page
 
