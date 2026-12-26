@@ -29,7 +29,7 @@ Responsive acceptance: check all primary pages at desktop, tablet and narrow pho
 - Research includes Students, Talks, Grants, software and Research Opportunities linking to the exoplanet-binary research book and shared Contact dialog. Confirm student permissions.
 - Teaching opens with three or four configurable active resources and an Open Teaching Dashboard tile. The dedicated dashboard groups all eligible public resources by theme. Below the action bar describe current ETAMU teaching, then VSU, then Nebraska teaching history; verify against CV.
 - Publications contains scholarly records only, with JS search and topic, year and lead-author filters, and citation export; see “Publications list”. On December 25, 2026 the owner asked for overall metrics (paper count, total citations, h-index) from SciX, planned for v0.5.02, which supersedes their exclusion of December 23. ORCID and SciX/ADS metadata synchronization requires manual review before publication. Deduplicate preprints and published versions; preserve curated classifications. Core content remains readable without JS.
-- About contains biography, qualifications, awards, professional experience, service and public-facing CV PDF plus HTML summary; review privacy before publishing.
+- About contains biography, qualifications, awards, professional experience and service, with the CV on a page of its own; see “About and the CV”. Review privacy before publishing.
 - Dark theme uses credited NASA/JPL Kepler-16b artwork; light theme uses a coordinated original cartoon interpretation. Respect system preference, allow persistent explicit selection, and verify contrast in both themes. Keep Contact reserved in top header on mobile; shared footer includes verified X, LinkedIn and GitHub links.
 - Stable identifiers connect research, publications, teaching resources and highlights without duplicating records. Public route names are independent of internal repository classifications; retain education as a stable internal category; publish only the Teaching route. Publications is not a repository category.
 
@@ -221,6 +221,14 @@ The owner asked on December 24, 2026 for a homepage carousel of articles that me
 - Show no photograph or logo of an outlet without its permission, and request nothing from an outlet before the reader opens its article.
 - Three cards are in view on wide windows, two up to 1000px and one up to 640px. "Previous" and "Next" move by the cards in view, with "4–6 of 21" between them; the last cards lead back to the first. The arrow keys do the same on the buttons, and a swipe or trackpad scrolls the cards. Nothing advances by itself, and the movement is instant for readers who prefer reduced motion.
 - Tab reaches only the cards in view. Without JavaScript the buttons are hidden, and every card can be reached by scrolling or with Tab.
+
+### About and the CV (v0.5.04)
+The owner chose on December 25, 2026 to show service, reviewing and working groups.
+
+- About starts with the biography, "View my CV", "Contact me" and the research profiles, with Education beside them on wide windows. Positions, honors, collaborations, service and reviewing follow in the list of Students, Talks and Grants, and the media carousel closes the page. Student assistantships and short teaching posts are only in the CV.
+- The CV is an ordinary page at `about/cv/`, built from the same records as the other pages, so it needs no upkeep of its own. "Print or save as PDF" opens the print window of the browser; without JavaScript the button is hidden. This replaces a PDF in the repository, which would soon be out of date.
+- On paper the CV has no menu, links or buttons, and dates stay beside their lines.
+- Neither page shows an email, office address or telephone number. Contact uses the form. Never copy the owner's own CV into the repository.
 
 ### Game cards and details (v0.4.01)
 The owner approved the Games plan on December 24, 2026. A visitor should be able to learn what a game teaches, whether it runs on their device and how finished it is before opening it.

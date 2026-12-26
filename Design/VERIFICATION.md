@@ -728,3 +728,10 @@ Still required: a hosted run of this version and author visual review.
 - All nine browser suites passed with that file. Every topic was checked for its papers, reasons, order and one-line action bars at 1440, 768, 390 and 320 CSS pixels in both themes. axe-core found no violations in the section at 1440 (light) and 390 (dark).
 - The build also works without any SciX file; a topic then shows two papers.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
+
+### v0.5.04 — About and CV
+- Positions, dates, service, reviewing and working groups were copied from the owner's CV and compared with it. Two names were corrected: "Physics Letters A" and "TESS Guest Investigator Program".
+- axe-core found no violations on About or the CV at 1440 (light) and 390 (dark). The older fault of a skipped heading level on About is gone, and a unit test now guards the levels.
+- A Letter PDF of the CV was made with Chromium and read page by page: dates stay beside their lines, no entry is split between pages, and no menu or button is printed.
+- New checks cover both pages at 1440, 768, 390 and 320 CSS pixels in both themes, the completeness of the CV against every record, and the absence of email and office addresses.
+- All nine browser suites passed. Preflight passed on clean copies of `main` with these files, with and without the retired files.

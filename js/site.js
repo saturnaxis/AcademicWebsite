@@ -270,6 +270,7 @@ document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-launch]');
   if(link){const p=projects.find(x=>x.id===link.dataset.launch);if(p)event('project_click',{project_id:p.id,project_category:p.category});}
 });
+$$('[data-print]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print());});
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));
 $$('[data-privacy]').forEach(b=>b.addEventListener('click',()=>openDialog($('#privacy-dialog'),b)));
 if(endpointValid){$('#contact-note').textContent='A separate service will deliver your message and contact details to me.';$('#send-button').textContent='Send message';}

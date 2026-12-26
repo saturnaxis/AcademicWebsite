@@ -222,4 +222,4 @@ The owner accepted the milestone on December 25, 2026, based on v0.4.04. GAMES_A
 
 ## v0.5.03 — The constellation
 
-`constellation` and `paper_card` in `scripts/papers.py` choose and draw the papers, and `leo_graph` in `scripts/build.py` passes them to `js/leo.js`. Next: v0.5.04, About.
+`constellation` and `paper_card` in `scripts/papers.py` choose and draw the papers, and `leo_graph` in `scripts/build.py` passes them to `js/leo.js`. About and the CV (v0.5.04) come from `scripts/career.py` and `data/career.json`. Next: v0.5.05, the final check.

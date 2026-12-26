@@ -102,4 +102,4 @@ class HTTPSelectors(unittest.TestCase):
                 for name in http.research_cases(width, theme)])
             self.assertEqual(leaf.call_count, 12)
             page.add_script_tag.assert_not_called()
-            self.assertEqual(page.goto.call_count, 54)
+            self.assertEqual(page.goto.call_count, 58)

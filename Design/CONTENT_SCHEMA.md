@@ -25,6 +25,19 @@ Optional course resource_roles maps every referenced resource ID to primary, rel
 
 There is no field for a student's email address, photograph or grades. Remove a student's record when they ask. Titles of talks, papers and grants stay as printed.
 
+## Career (v0.5.04)
+`data/career.json` feeds About and the CV, and `scripts/career.py` validates it. Lists with dates start with the latest.
+
+- `education`: `degree`, `institution`, `place` and `year`. Optional: `dissertation` and `supervisors`.
+- `interests`: a list of texts.
+- `positions`: `id`, `kind` (`faculty`, `research` or `early`), `title`, `organization`, `place`, `start` and `end` as `YYYY-MM`; `end` is `null` for a current position. `early` positions are only in the CV.
+- `honors`: `title` and `organization`. Optional: `year`.
+- `collaborations`: `title`, `start` and `end` as years, and `groups`.
+- `service`: `institution` and `roles`, each with a `level` and `groups`.
+- `reviewing`: `journals` and `programs`.
+
+There is no field for contact details, and any text with an "@" stops the build. The CV takes courses, grants, papers, talks, students and media coverage from their own files. The biography is in `sections/about.html`.
+
 ## Media mentions (v0.3.06)
 `data/media-mentions.json` feeds the carousels on the homepage, which takes the nine newest, and on About, which takes them all, and `scripts/media_mentions.py` validates it. Every entry has exactly `id`, `outlet`, `title`, `date` as `YYYY-MM`, `kind` (`article` or `video`) and `url`, which must use HTTPS. Start with the latest. Keep the headline as printed. Open the address before you add it, and take out an entry when its page is gone.
 

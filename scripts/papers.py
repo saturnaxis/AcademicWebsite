@@ -180,14 +180,16 @@ def metrics_line(content, papers, total):
     return (f'<p class="paper-metrics">{line} · <strong>{found["citations"]:,}</strong> citations · h-index <strong>{h}</strong></p>'
             f'<p class="paper-metrics-source">Citations of {scope}, counted by SciX on {day:%B} {day.day}, {day.year}. An h-index of {h} means that {h} of these works have at least {h} citations each.</p>')
 
+def profile_links(profile):
+    links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']), *PROFILES]
+    return '<div class="paper-profiles" role="group" aria-label="My research profiles">'+''.join(scholarly_anchor(label, href) for label, href in links if href)+'</div>'
+
 def publications_page(content, papers, profile):
     rows = all_papers(content, papers); books = [listed_row(p) for p in papers if p['kind'] == 'book']
     years = {}
     for r in rows: years.setdefault(r['year'], []).append(r)
-    links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']), *PROFILES]
     parts = ['<section id="publications" class="section wrap"><p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
-             f'<p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}'
-             '<div class="paper-profiles" role="group" aria-label="My research profiles">'+''.join(scholarly_anchor(label, href) for label, href in links if href)+'</div>']
+             f'<p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}{profile_links(profile)}']
     if books:
         parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'
                      +''.join(map(paper_item, books))+'</ul></section>')

@@ -397,6 +397,40 @@ def check_publications_elsewhere(browser,base):
     finally: context.close()
     print('PASS publications elsewhere',flush=True)
 
+CAREER=json.loads((ROOT/'data/career.json').read_text(encoding='utf-8'))
+
+def verify_dated_rows(rows,width):
+    """The date is beside its line from 700px wide and above it on phones, and nothing sticks out."""
+    for box in rows.evaluate_all("""es=>es.map(e=>{const [d,t]=[...e.children].map(c=>c.getBoundingClientRect());return [d.right<=t.left,d.bottom<=t.top+1,e.scrollWidth<=e.clientWidth]})"""):
+        assert box==[width>=700,width<700,True],(width,box)
+
+def verify_about(page,width):
+    main=page.locator('main'); expect(main.locator('h1')).to_have_text('Scientist & educator')
+    expect(main.locator('.timeline h2')).to_have_text('Education'); expect(main.locator('.timeline strong')).to_have_text([r['degree'] for r in CAREER['education']])
+    expect(main.locator('h2')).to_have_text(['Education','Positions','Honors','Research collaborations','Service','Reviewing','In the media'])
+    expect(main.locator('#positions .record-list>li')).to_have_count(sum(r['kind']!='early' for r in CAREER['positions']))
+    expect(main.locator('#service h3')).to_have_text([r['institution'] for r in CAREER['service']])
+    verify_dated_rows(main.locator('#positions .record-list>li,#collaborations .record-list>li'),width)
+    cv=main.get_by_role('link',name='View my CV',exact=True); assert urljoin(page.url,cv.get_attribute('href')).endswith('/about/cv/')
+    contact=main.locator('.about-actions [data-contact]'); dialog=page.locator('#contact-dialog')
+    for target in (cv,contact,*main.locator('.paper-profiles a').all()): verify_target(page,target,width,'About link'); verify_readable(target)
+    expect(main.locator('.paper-profiles a')).to_have_text(['ORCID','Google Scholar','NASA ADS library','Dimensions'])
+    verify_open(page,dialog,contact,'about contact'); page.keyboard.press('Escape'); verify_closed(page,dialog,contact,'about contact')
+    for sample in ('.record-date','.record-list h3','.record-list div>p'): verify_readable(main.locator(sample).first)
+
+def verify_cv(page,width):
+    main=page.locator('main'); expect(main.locator('h1')).to_have_text('Curriculum vitae')
+    expect(page.locator('.header nav a[aria-current=page]')).to_have_text('About')
+    for ident,count in (('publications',len(PAPERS)+len(LISTED_PAPERS)),('talks',len(RECORDS['talks'])),('grants',len(RECORDS['grants'])),('students',len(RECORDS['students'])),('media',len(MENTIONS)),('positions',len(CAREER['positions']))):
+        expect(main.locator(f'#{ident} .cv-list>li')).to_have_count(count)
+    verify_dated_rows(main.locator('.cv-list:not(.record-list-undated)>li'),width)
+    index=main.locator('.record-index a'); expect(index).to_have_text(main.locator('h2').all_inner_texts())
+    assert index.evaluate_all("es=>es.every(e=>document.querySelector(e.getAttribute('href')))")
+    button=main.locator('[data-print]'); expect(button).to_have_text('Print or save as PDF')
+    for target in (main.locator('.cv-back a'),button,*index.all()): verify_target(page,target,width,'CV link'); verify_readable(target)
+    for sample in ('.record-date','.cv-list strong','.cv-list a'): verify_readable(main.locator(sample).first)
+    page.evaluate('()=>{window.printed=0;window.print=()=>{window.printed++}}'); button.click(); assert page.evaluate('window.printed')==1
+
 def check_page(page,base,name,width,theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     expect(page.locator('#theme-toggle')).to_have_attribute('data-preference',theme)
@@ -625,7 +659,9 @@ def check_page(page,base,name,width,theme):
         assert urljoin(base,more.get_attribute('href'))==base+'about/#in-the-media'; verify_target(page,more,width,'link to all media coverage')
         verify_home_artwork(page, theme)
     if name=='publications/': verify_publications(page,width)
+    if name=='about/cv/': verify_cv(page,width)
     if name=='about/':
+        verify_about(page,width)
         check_media_carousel(page,width,MENTIONS); expect(page.locator('.carousel-more')).to_have_count(0)
 
 def run(base,viewports=VIEWPORTS,focused=None):
@@ -813,7 +849,7 @@ def check_steady_and_print(browser,base,width,height):
         page.goto(base+'research/',wait_until='load')
         expect(page.locator('#research-links')).to_be_visible(visible=width>900); expect(page.locator('#contents-toggle')).to_be_visible(visible=width<=900)
         page.emulate_media(media='print')
-        for name in ('research/','research/students/','research/exomoons/','games/','teaching/','publications/'):
+        for name in ('research/','research/students/','research/exomoons/','games/','teaching/','publications/','about/','about/cv/'):
             page.goto(base+name,wait_until='load')
             wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
             assert not wrong,(name,wrong[:3])

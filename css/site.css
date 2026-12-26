@@ -784,7 +784,20 @@ nav.study-index{display:block}
 .record-papers a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent-text);text-decoration:underline}
 .record-papers li>span{flex:none;color:var(--muted)}
 .record-list .record-actions{margin-top:6px;padding:0;border:0}
-@media(min-width:700px){.record-list>li{grid-template-columns:12rem minmax(0,1fr)}}
+/* About and the CV */
+.about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.about-actions .button{display:inline-flex;align-items:center;min-height:44px;margin:0}
+.about-section .paper-profiles{margin-top:16px}
+.about-section h1{margin-bottom:12px}
+.about-section .timeline{align-self:start}
+.about-career{padding-bottom:0}
+.cv-page{font-size:1rem}
+.cv-back a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text)}
+.cv-page .record-index{margin-top:16px}
+.cv-page h3{margin:16px 0 6px;font-size:1.125rem}
+.cv-list>li{padding:8px 0}
+.cv-list a{color:var(--accent-text);text-decoration:underline}
+@media(min-width:700px){.record-list>li{grid-template-columns:12rem minmax(0,1fr)}.record-list-undated>li{grid-template-columns:minmax(0,1fr)}}
 #research-constellation{margin-block:28px 36px}#research-resources{margin-top:28px}
 
 /* Research explorer: closed at first, one topic at a time, and every title is a link to its study. */
@@ -847,9 +860,16 @@ nav.study-index{display:block}
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
- .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles{display:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
  .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}
  .carousel-track{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
  h1,h2,h3{break-after:avoid}
+ .cv-page{padding-block:0;font-size:10pt;line-height:1.35}
+ .cv-page :is(p,a,strong){font-size:inherit}
+ .cv-page .record-section{margin:12pt 0}
+ .cv-page h2{font-size:14pt}.cv-page h3{margin:8pt 0 2pt;font-size:11.5pt}
+ .cv-list>li{grid-template-columns:9.5rem minmax(0,1fr);padding:3pt 0}#publications .cv-list>li{grid-template-columns:3rem minmax(0,1fr)}.cv-list.record-list-undated>li{grid-template-columns:minmax(0,1fr)}
+ body:has(.cv-page) .header{display:none}
+ .cv-page a{text-decoration:none}
 }

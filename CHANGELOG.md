@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.04 — About and CV
+- See positions, honors, research collaborations, service and reviewing on the About page.
+- Read the full CV on its own page, and print it or save it as a PDF. It follows the lists of papers, talks, grants and students.
+- Open the Google Scholar profile from About and Publications.
+
 ## v0.5.03 — Three papers for each research topic
 - Select a star or topic in the Heart of the Lion to see its most cited, most interesting and newest paper.
 - The rings and dashed lines now count all my papers, so they show how much I work on each topic and which topics share papers.

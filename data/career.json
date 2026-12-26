@@ -1,0 +1,262 @@
+{
+ "education": [
+  {
+   "degree": "PhD, Physics & Applied Physics",
+   "institution": "University of Texas at Arlington",
+   "place": "Arlington, TX",
+   "year": 2012,
+   "dissertation": "Selected studies of celestial dynamics and habitability of extrasolar planetary systems",
+   "supervisors": [
+    "Zdzislaw Musielak",
+    "Manfred Cuntz"
+   ]
+  },
+  {
+   "degree": "MS, Physics",
+   "institution": "Stephen F. Austin State University",
+   "place": "Nacogdoches, TX",
+   "year": 2008
+  },
+  {
+   "degree": "BS, Physics & Astronomy",
+   "institution": "Texas Christian University",
+   "place": "Fort Worth, TX",
+   "year": 2006
+  }
+ ],
+ "interests": [
+  "Gravitational dynamics",
+  "Planetary spin dynamics",
+  "Planet formation",
+  "Planetary habitability",
+  "Binary stars",
+  "Exoplanets in binary stars",
+  "Multiple planet systems"
+ ],
+ "positions": [
+  {
+   "id": "etamu",
+   "kind": "faculty",
+   "title": "Assistant Professor",
+   "organization": "East Texas A&M University",
+   "place": "Commerce, TX",
+   "start": "2024-08",
+   "end": null
+  },
+  {
+   "id": "vsu",
+   "kind": "faculty",
+   "title": "Assistant Professor",
+   "organization": "Valdosta State University",
+   "place": "Valdosta, GA",
+   "start": "2021-08",
+   "end": "2024-05"
+  },
+  {
+   "id": "georgia-tech",
+   "kind": "research",
+   "title": "Research Scientist",
+   "organization": "Georgia Institute of Technology",
+   "place": "Atlanta, GA",
+   "start": "2018-08",
+   "end": "2021-08"
+  },
+  {
+   "id": "oklahoma",
+   "kind": "research",
+   "title": "Postdoctoral Research Associate",
+   "organization": "University of Oklahoma",
+   "place": "Norman, OK",
+   "start": "2016-08",
+   "end": "2018-08"
+  },
+  {
+   "id": "idaho",
+   "kind": "research",
+   "title": "Postdoctoral Research Associate",
+   "organization": "University of Idaho",
+   "place": "Moscow, ID",
+   "start": "2016-05",
+   "end": "2016-08"
+  },
+  {
+   "id": "san-diego",
+   "kind": "research",
+   "title": "Technical Consultant",
+   "organization": "San Diego State University",
+   "place": "San Diego, CA",
+   "start": "2015-09",
+   "end": "2016-08"
+  },
+  {
+   "id": "nebraska",
+   "kind": "faculty",
+   "title": "Visiting Assistant Professor",
+   "organization": "University of Nebraska at Kearney",
+   "place": "Kearney, NE",
+   "start": "2015-08",
+   "end": "2016-05"
+  },
+  {
+   "id": "nasa-ames",
+   "kind": "research",
+   "title": "Postdoctoral Research Fellow",
+   "organization": "NASA Ames Research Center",
+   "place": "Moffett Field, CA",
+   "start": "2013-01",
+   "end": "2015-08"
+  },
+  {
+   "id": "georgia-tech-guest",
+   "kind": "early",
+   "title": "Guest Lecturer, Mathematical Physics",
+   "organization": "Georgia Institute of Technology",
+   "place": "Atlanta, GA",
+   "start": "2020-08",
+   "end": "2020-08"
+  },
+  {
+   "id": "uta-lab",
+   "kind": "early",
+   "title": "Astronomy Lab Supervisor",
+   "organization": "University of Texas at Arlington",
+   "place": "Arlington, TX",
+   "start": "2012-09",
+   "end": "2012-12"
+  },
+  {
+   "id": "uta-lecturer",
+   "kind": "early",
+   "title": "Astronomy Lecturer",
+   "organization": "University of Texas at Arlington",
+   "place": "Arlington, TX",
+   "start": "2010-08",
+   "end": "2010-12"
+  },
+  {
+   "id": "uta-assistant",
+   "kind": "early",
+   "title": "Graduate Teaching Assistant",
+   "organization": "University of Texas at Arlington",
+   "place": "Arlington, TX",
+   "start": "2009-01",
+   "end": "2012-08"
+  },
+  {
+   "id": "sfa-assistant",
+   "kind": "early",
+   "title": "Graduate Teaching Assistant",
+   "organization": "Stephen F. Austin State University",
+   "place": "Nacogdoches, TX",
+   "start": "2006-08",
+   "end": "2008-05"
+  }
+ ],
+ "honors": [
+  {
+   "title": "Professional Excellence for Fearless Investigation",
+   "organization": "Faculty Advisory Council, East Texas A&M University"
+  }
+ ],
+ "collaborations": [
+  {
+   "title": "TESS working groups",
+   "start": 2016,
+   "end": null,
+   "groups": [
+    "Circumbinary Planets",
+    "Transit Timing Variations & Multiple-Body"
+   ]
+  },
+  {
+   "title": "Kepler working groups",
+   "start": 2013,
+   "end": 2016,
+   "groups": [
+    "Eclipsing Binary",
+    "Transit Timing Variations & Multiple-Body",
+    "Threshold Crossing Event Review Team"
+   ]
+  }
+ ],
+ "service": [
+  {
+   "institution": "East Texas A&M University",
+   "roles": [
+    {
+     "level": "University committees",
+     "groups": [
+      "Honors Research Council",
+      "Undergraduate Research Advisory Board"
+     ]
+    },
+    {
+     "level": "College committee",
+     "groups": [
+      "Generative AI Academic Dishonesty Committee"
+     ]
+    }
+   ]
+  },
+  {
+   "institution": "Valdosta State University",
+   "roles": [
+    {
+     "level": "University committees",
+     "groups": [
+      "Undergraduate Research Council",
+      "Technology",
+      "Student Affairs"
+     ]
+    },
+    {
+     "level": "College committee",
+     "groups": [
+      "Data Science Curriculum"
+     ]
+    },
+    {
+     "level": "Department committees",
+     "groups": [
+      "Physics Departmental Action Team",
+      "Astronomy & Physics Advisors",
+      "Engineering Technology Faculty Search",
+      "Department Head Search"
+     ]
+    }
+   ]
+  },
+  {
+   "institution": "Georgia Institute of Technology",
+   "roles": [
+    {
+     "level": "Organizer, 2018–2021",
+     "groups": [
+      "Cosmic Coffee, the journal club of the Center for Relativistic Astrophysics"
+     ]
+    }
+   ]
+  }
+ ],
+ "reviewing": {
+  "journals": [
+   "Nature Astronomy",
+   "The Astrophysical Journal",
+   "The Astronomical Journal",
+   "Astronomy & Astrophysics",
+   "Icarus",
+   "Monthly Notices of the Royal Astronomical Society",
+   "Advances in Space Research",
+   "Physics Letters A",
+   "Advances in Astronomy"
+  ],
+  "programs": [
+   "National Science Foundation",
+   "NASA Emerging Worlds",
+   "NASA Earth and Space Science Fellowship Program",
+   "NASA Postdoctoral Program",
+   "TESS Guest Investigator Program",
+   "K2 Guest Observer Program"
+  ]
+ }
+}
