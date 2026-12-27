@@ -375,6 +375,8 @@ def verify_action_bar(card):
     """Every action is one kind of button: same fill, edge, shape and type, without an underline.
     From tablets up the whole bar is one line; phones may wrap. The site uses the reader's own
     system font, so the bar must also fit in a wide one, as on the hosted runner."""
+    # The pointer still rests where the last check clicked. A button under it would show its hover color.
+    card.page.mouse.move(0,0)
     styles=card.locator('.postcard-links a').evaluate_all("""links=>links.map(a=>{const s=getComputedStyle(a);
       return [s.backgroundColor,s.color,s.borderTopColor,s.borderTopWidth,s.borderRadius,s.boxShadow,s.fontSize,s.fontWeight,s.textDecorationLine,s.paddingLeft,a.getBoundingClientRect().height].join('|')})""")
     assert styles and len(set(styles))==1, styles

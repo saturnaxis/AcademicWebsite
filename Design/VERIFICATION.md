@@ -829,3 +829,11 @@ Still required: a hosted run of this version and author visual review.
 - A new check measures title sizes, the smallest text and the fill of main buttons on every page, in both themes at 1440, 768, 390 and 320. It fails on the pages of v0.6.00.
 - Not verified: real phones, a screen reader, and browsers other than Chromium.
 - All nine browser suites passed. Two checks needed a correction on the way: one read a button's color while the pointer rested on it, and one still expected arXiv as the first button. Both parts were run again. Home, Teaching, the dashboard and Publications also passed with the wider font of the hosted runner.
+
+### v0.7.02 — Shorter paths
+- Baseline: commit 6d2b993 on `main`, which is v0.7.01.
+- New checks compare the target of every paper title on Publications, the theme pages and the CV with the paper's own arXiv identifier or DOI. Others cover the links in the hero of Home, the place and shape of the portrait on About, and the groups of the footer.
+- All nine browser suites passed. axe found nothing on ten pages, light at 1440 and dark at 390. Home, About, the CV, Publications and Students also passed with the wider font of the hosted runner.
+- The links were checked against the records, not opened one by one.
+- The hosted run of v0.7.01 stopped in the activity suite at 320px, so v0.7.01 was not deployed. The pointer rested on a button after an earlier click, and the check read that button's hover color as a different style. The page was correct. `verify_action_bar` now moves the pointer away first and compares the same properties as before. With the pointer placed on a button, the old check fails and the new one passes.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.

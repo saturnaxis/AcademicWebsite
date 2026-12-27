@@ -8,8 +8,9 @@ class ProfileTests(unittest.TestCase):
   build.validate_profile(self.profile)
   for page in build.PAGES:
    footer=build.render(page).split('<footer>')[1].split('</footer>')[0]
-   self.assertIn('https://github.com/saturnaxis',footer)
-   for text in ('linkedin.com','x.com','orcid.org','scholar.google.com',*self.profile['scholarly'].values()):self.assertNotIn(text,footer)
+   for url in ('https://github.com/saturnaxis',*self.profile['scholarly'].values()):self.assertIn('href="'+build.esc(url)+'"',footer)
+   for text in ('linkedin.com','x.com'):self.assertNotIn(text,footer)
+   self.assertEqual(footer.split('</nav>')[0].count('<a '),6)
    self.assertIn('Image credits',footer)
  def test_validation(self):
   for bad in ('javascript:alert(1)','https://github.com.evil.test/user','https://github.com/user?tracking=1','https://github.com/user#x',123):
@@ -18,4 +19,4 @@ class ProfileTests(unittest.TestCase):
  def test_optional(self):
   profile=copy.deepcopy(self.profile);profile['social'].update(x='https://x.com/example',linkedin='https://www.linkedin.com/in/example/')
   html=build.render_social(profile,'../');self.assertIn('LinkedIn',html);self.assertIn('../assets/icons/x.svg',html)
-  profile['social']=dict.fromkeys(profile['social']);self.assertEqual(build.render_social(profile,''),'')
+  profile['social'],profile['scholarly']=(dict.fromkeys(profile[k]) for k in ('social','scholarly'));self.assertEqual(build.render_social(profile,''),'')

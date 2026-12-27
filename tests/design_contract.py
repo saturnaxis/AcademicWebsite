@@ -1,8 +1,8 @@
 """Approved Research landing constraints; authority: Design/DESIGN_PRINCIPLES.md.
 Do not change values to make an implementation pass without author approval.
 """
-RESEARCH_SECTIONS = ('research-themes', 'featured-research', 'research-opportunities', 'research-constellation', 'research-resources')
-SECTION_LABELS = ('Research themes', 'Featured research', 'Research opportunities',
+RESEARCH_SECTIONS = ('research-themes', 'research-opportunities', 'featured-research', 'research-constellation', 'research-resources')
+SECTION_LABELS = ('Research themes', 'Research opportunities', 'Featured research',
                   'Heart of the Lion', 'Software and resources')
 CONTENTS_BREAKPOINT = 900
 CONTENTS_WIDTH = 180

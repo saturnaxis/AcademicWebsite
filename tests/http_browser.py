@@ -51,7 +51,7 @@ def check_research(page, base, name, theme):
     expect(main.get_by_role('heading',level=2)).to_have_text((['Browse studies'] if papers else [])+[title for key,title in [('projects','Software and projects'),('references','Research guides and methods')] if record.get(key)]+(['Related themes'] if related else []))
     expected=[]
     for p in papers:
-        if scix_url(p.get('bibcode')): expected.append((p['title'],scix_url(p['bibcode'])))
+        expected.append((p['title'],title_target(p)))
         expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
         for label,present in (('Figures' if p.get('gallery') else 'Main figure',p['figure'] and p['figure']['path']),('YouTube','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
@@ -115,6 +115,8 @@ def check_records(page, base, name, width, theme):
         page.wait_for_function('''s=>{const top=document.querySelector(s).getBoundingClientRect().top,page=document.documentElement;
             return !window.scrollMoving&&top>=0&&(top<=41||scrollY+innerHeight>=page.scrollHeight-1)}''',arg=link.get_attribute('href'))
         expect(target.get_by_role('heading',level=2)).to_have_text(link.inner_text())
+    # Papers with a study open it here; the others open on arXiv, or in the journal without an arXiv version.
+    assert all(h.startswith(('https://arxiv.org/abs/','https://doi.org/','../')) for h in main.locator('.record-papers a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))"))
     papers=main.locator('.record-papers a'); expect(papers).to_have_count(sum(len(r.get('papers',[])) for r in rows))
     for link in papers.all(): verify_target(page,link,width,'student paper'); verify_readable(link)
     recorded=[r for r in rows if 'youtube_id' in r]
@@ -200,6 +202,12 @@ def expected_links(papers, topic='all', year='all'):
 def explorer_links(scope):
     return scope.locator('a[data-paper]:visible').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
 
+
+def title_target(paper):
+    """Where a paper's title leads: arXiv, or the journal when there is no arXiv version."""
+    from scripts.citation import citation_details
+    arxiv=citation_details(paper)['arxiv'] if 'links' in paper else paper.get('arxiv')
+    return 'https://arxiv.org/abs/'+arxiv if arxiv else paper['links']['publication'] if 'links' in paper else 'https://doi.org/'+paper['doi']
 
 def verify_control_sizes(page):
     """Every visible control is at least 44px both ways. Links inside a sentence, and boxes inside a large label, are exempt."""
@@ -349,10 +357,12 @@ def verify_publications(page,width):
     expect(rows).to_have_count(total); expect(count).to_have_text(f'{total} papers'); expect(reset).not_to_be_visible()
     assert sorted(rows.locator('h3').all_inner_texts())==sorted(p['title'] for p in (*PAPERS,*listed))
     headings=[int(t) for t in main.locator('#paper-years h2').all_inner_texts()]; assert headings==sorted(set(headings),reverse=True)
-    for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title'],exact=True)).to_be_visible()
+    for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title']+' (opens in new tab)',exact=True)).to_be_visible()
     # Buttons sit beside the text from 1100px and below it on smaller screens, always on one line.
     for box in rows.evaluate_all('''es=>es.map(e=>{const [t,b]=[...e.children].map(c=>c.getBoundingClientRect()),y=[...e.lastElementChild.children].map(a=>a.getBoundingClientRect().top);return [t.right<=b.left,t.bottom<=b.top+1,new Set(y).size===1]})'''):
         assert box==[width>=1100,width<1100,True],(width,box)
+    titles=main.locator('.paper-list h3 a').evaluate_all("es=>Object.fromEntries(es.map(e=>[e.closest('li').id.slice(6),[e.textContent,e.getAttribute('href'),e.target]]))")
+    assert titles=={p['id']:[p['title'],title_target(p),'_blank'] for p in (*PAPERS,*LISTED_PAPERS)},titles
     for link in rows.first.locator('a').all(): verify_target(page,link,width,'paper link'); verify_readable(link)
     for control in (search,topic,year): verify_target(page,control,width,'paper filter')
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
@@ -468,6 +478,8 @@ def verify_analytics(new_context,base,width,height):
         link=page.locator('.paper-list>li:visible .postcard-links a').filter(has_text='arXiv').first; paper=link.evaluate("e=>e.closest('li').id.slice(6)")
         link.evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}")
         assert layer(page)[len(first):]==[['event','select_content',{'content_type':'paper: arXiv','content_id':paper}]],layer(page)
+        # So does its title.
+        page.locator('#paper-'+paper+' h3 a').evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}"); assert layer(page)[-1]==['event','select_content',{'content_type':'paper: arXiv','content_id':paper}],layer(page)
         assert 'TRAPPIST' not in json.dumps(layer(page)) and 'private' not in json.dumps(layer(page))
         # Privacy turns it off, here and in other tabs, and expires Google's cookies.
         other=context.new_page(); other.goto(base+'about/',wait_until='load'); assert other.evaluate(f"window['ga-disable-{ident}']") is False
@@ -554,9 +566,13 @@ def verify_about(page,width):
     expect(main.locator('.timeline h2')).to_have_text('Education'); expect(main.locator('.timeline strong')).to_have_text([r['degree'] for r in CAREER['education']])
     expect(main.locator('h2')).to_have_text(['Education','Positions','Honors','Research collaborations','Service','Reviewing','In the media'])
     # Education starts level with the first line of the biography, beside it, or follows it on phones.
-    biography,box,heading=[main.locator(s).bounding_box() for s in ('.split>div:first-child','.timeline','h1')]
+    biography,box,heading=[main.locator(s).bounding_box() for s in ('.biography','.timeline','h1')]
     if width>600: assert abs(biography['y']-box['y'])<=1 and box['x']>=biography['x']+biography['width'] and heading['y']+heading['height']<=box['y'],(biography,box,heading)
     else: assert box['y']>=biography['y']+biography['height'],(biography,box)
+    portrait=main.locator('.about-portrait img'); verify_image(page,portrait,'about portrait'); face=portrait.bounding_box(); assert abs(face['width']-face['height'])<=1,face
+    # Below Education beside the biography, or at the top right of the biography on phones.
+    if width>600: assert face['y']>=box['y']+box['height'] and abs(face['x']-box['x'])<=1 and face['x']+face['width']<=box['x']+box['width']+1,(face,box)
+    else: assert abs(face['y']-biography['y'])<=8 and face['x']>=width/2 and face['x']+face['width']<=width,(face,biography)
     verify_raised(main.locator('.timeline'))
     expect(main.locator('#positions .record-list>li')).to_have_count(sum(r['kind']!='early' for r in CAREER['positions']))
     expect(main.locator('#service h3')).to_have_text([r['institution'] for r in CAREER['service']])
@@ -574,6 +590,8 @@ def verify_cv(page,width):
     for ident,count in (('publications',len(PAPERS)+len(LISTED_PAPERS)),('talks',len(RECORDS['talks'])),('grants',len(RECORDS['grants'])),('students',len(RECORDS['students'])),('media',len(MENTIONS)),('positions',len(CAREER['positions']))):
         expect(main.locator(f'#{ident} .cv-list>li')).to_have_count(count)
     verify_dated_rows(main.locator('.cv-list:not(.record-list-undated)>li'),width)
+    targets=main.locator('#publications .cv-list a').evaluate_all("es=>es.map(e=>[e.textContent,e.getAttribute('href')])")
+    assert sorted(map(tuple,targets))==sorted((p['title'],title_target(p)) for p in (*PAPERS,*LISTED_PAPERS)),targets
     index=main.locator('.record-index a'); expect(index).to_have_text(main.locator('h2').all_inner_texts())
     assert index.evaluate_all("es=>es.every(e=>document.querySelector(e.getAttribute('href')))")
     button=main.locator('[data-print]'); expect(button).to_have_text('Print or save as PDF')
@@ -809,6 +827,9 @@ def check_page(page,base,name,width,theme):
         ratio=search.evaluate(r'''e=>{const lum=c=>{const v=c.match(/\d+/g).slice(0,3).map(x=>{x=Number(x)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const a=lum(getComputedStyle(e,'::placeholder').color),b=lum(getComputedStyle(e).backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}''')
         assert ratio>=4.5,ratio
     if not name:
+        actions=page.locator('.hero .actions a'); expect(actions).to_have_text(['View my CV','Work with me','GitHub'])
+        assert [urljoin(base,a.get_attribute('href')) for a in actions.all()][:2]==[base+'about/cv/',base+'research/#research-opportunities']
+        for action in actions.all(): verify_target(page,action,width,'hero action'); verify_readable(action)
         portrait=page.locator('.portrait img')
         assert portrait.evaluate('e=>e.naturalWidth===e.naturalHeight && Math.abs(e.clientWidth-e.clientHeight)<=1')
         # The artwork must be a continuous hero background, not a separate panel.

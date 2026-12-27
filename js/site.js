@@ -294,8 +294,9 @@ document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-launch]');
   if(link){const p=projects.find(x=>x.id===link.dataset.launch);if(p)event('select_content',{content_type:p.category,content_id:p.id});}
   // Which paper was opened, and where: arXiv, Journal or SciX.
-  const paper=e.target.closest('.postcard-links a[href^="http"]'), card=paper?.closest('[id^="paper-"]');
-  if(card)event('select_content',{content_type:'paper: '+paper.firstChild.textContent.trim(),content_id:card.id.slice(6)});
+  const paper=e.target.closest('.postcard-links a[href^="http"],.postcard-title a,[id^="paper-"] h3 a'), card=paper?.closest('[id^="paper-"]');
+  const place=paper?.closest('.postcard-links')?paper.firstChild.textContent.trim():paper?.hostname==='arxiv.org'?'arXiv':'Journal';
+  if(card)event('select_content',{content_type:'paper: '+place,content_id:card.id.slice(6)});
 });
 $$('[data-print]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print());});
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{openDialog($('#contact-dialog'),b);event('contact_open');}));

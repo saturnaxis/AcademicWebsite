@@ -18,12 +18,13 @@ with sync_playwright() as p:
     choose_theme(page,theme);expect(page.locator('html')).to_have_attribute('data-theme',theme)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,width,theme)
     footer=page.locator('footer');expect(footer.get_by_role('link',name='GitHub')).to_have_attribute('href','https://github.com/saturnaxis')
-    assert footer.locator('.footer-social a').count()==1
-    if width>900:
-     utilities=footer.locator('.footer-utilities').bounding_box();social=footer.locator('.footer-social').bounding_box();inner=footer.locator('.footer-inner').bounding_box()
-     assert abs(utilities['y']-social['y'])<1 and abs(social['x']+social['width']-inner['x']-inner['width'])<1,(name,width,theme)
-     assert abs(utilities['x']+utilities['width']/2-inner['x']-inner['width']/2)<1,(name,width,theme)
-     assert len({round(t.bounding_box()['y']) for t in footer.locator('.footer-utilities a,.footer-utilities button').all()})==1
+    expect(footer.locator('.footer-social a')).to_have_text(['ORCID','Google Scholar','SciX library','GitHub']); expect(footer.locator('.footer-pages a')).to_have_text(['Teaching','Research','Publications','Games','About','CV'])
+    if width>1000:
+     pages=footer.locator('.footer-pages').bounding_box();utilities=footer.locator('.footer-utilities').bounding_box();social=footer.locator('.footer-social').bounding_box();inner=footer.locator('.footer-inner').bounding_box()
+     # Pages at the left and profiles at the right of one line; the text of the outer links ends with the column.
+     assert abs(pages['y']-social['y'])<1 and abs(social['x']+social['width']-8-inner['x']-inner['width'])<1 and abs(pages['x']+8-inner['x'])<1,(name,width,theme)
+     assert abs(utilities['x']-pages['x'])<1 and utilities['y']>=pages['y']+pages['height'],(name,width,theme)
+     for group in ('.footer-pages a','.footer-social a','.footer-utilities :is(a,button)'): assert len({round(t.bounding_box()['y']) for t in footer.locator(group).all()})==1,(name,width,group)
     for target in footer.locator('a:visible,button:visible').all():
      r=target.bounding_box();assert r['width']>=MIN_TARGET_PX and r['height']>=MIN_TARGET_PX and r['x']>=0 and r['x']+r['width']<=width+.5,(name,width,theme,r)
     credits=footer.locator('#artwork-credits'); summary=credits.locator('summary'); summary.focus(); page.keyboard.press('Enter'); expect(credits).to_have_attribute('open',''); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'); page.keyboard.press('Enter'); assert credits.get_attribute('open') is None

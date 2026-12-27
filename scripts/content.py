@@ -190,9 +190,12 @@ def scholarly_anchor(label, href, name=''):
     spoken=f'{label}: {name}' if name else label
     return f'<a href="{escape(href,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(spoken,quote=True)} (opens in new tab)">{escape(label)}</a>'
 
-def publication_title(record):
-    href=scix_url(record.get('bibcode'))
-    return scholarly_anchor(record['title'],href) if href else escape(record['title'])
+def paper_title(title, arxiv=None, journal=None):
+    """A paper's title opens arXiv, which everyone can read, or the journal when there is no arXiv version."""
+    href='https://arxiv.org/abs/'+arxiv if arxiv else journal
+    return scholarly_anchor(title,href) if href else escape(title)
+
+def publication_title(record): return paper_title(record['title'],citation_details(record)['arxiv'],scholarly_links(record).get('publication'))
 
 def image_size(path):
     """Pixel size from the file header, so the page reserves space before a figure loads."""

@@ -2,7 +2,7 @@ import copy, json, re, sys, unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from scripts import build
-from scripts.publication_merge import scix_url
+from scripts.papers import all_papers, load_papers
 from scripts.records import RECORD_PAGES, load_records, validate_records
 
 class RecordTests(unittest.TestCase):
@@ -48,13 +48,17 @@ class RecordTests(unittest.TestCase):
             self.assertIn(RECORD_PAGES[name][1],page)
 
     def test_students_are_grouped_and_linked(self):
+        content=build.load_content(build.load()[0]); listed={r['bibcode']:r for r in all_papers(content,load_papers(content)) if 'bibcode' in r}
         page=build.render('research/students')
         current=page.split('id="current"')[1].split('</section>')[0]
         self.assertEqual(current.count('– present'),sum(r['end'] is None for r in self.data['students'])); self.assertEqual(page.count('– present'),current.count('– present'))
         for r in self.data['students']:
             for paper in r.get('papers',[]):
                 if isinstance(paper,str): self.assertRegex(page,rf'href="../../research/[a-z-]+/#paper-{paper}"')
-                else: self.assertIn(f'href="{scix_url(paper["bibcode"])}"',page)
+                else:
+                    # The title opens arXiv, or the journal when there is no arXiv version.
+                    row=listed[paper['bibcode']]; target='https://arxiv.org/abs/'+row['arxiv'] if 'arxiv' in row else 'https://doi.org/'+row['doi']
+                    self.assertRegex(page,rf'href="{re.escape(target)}"[^>]*>{re.escape(build.esc(paper["title"]))}')
 
     def test_recordings_wait_for_the_reader(self):
         """No player is live in the page; the link reaches YouTube without scripting."""

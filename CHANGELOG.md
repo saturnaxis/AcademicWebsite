@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.02 — Shorter paths
+- The title of every paper is a link. It opens the paper on arXiv, or in the journal when there is no arXiv version.
+- The home page leads straight to the CV and to research opportunities.
+- Research opportunities come earlier on the Research page.
+- About shows a portrait.
+- The bottom of every page links to all pages, the CV and the research profiles.
+
 ## v0.7.01 — One look
 - Page titles share one size, and so do section titles. Only the name on the home page is larger.
 - Main buttons share one blue. Purple stays for games.

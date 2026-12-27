@@ -41,10 +41,15 @@ def validate_profile(profile):
         for key,value in values.items():
             require(value is None or (isinstance(value,str) and re.fullmatch(patterns[key],value)), 'Invalid profile URL: '+key)
 
+def footer_pages(root):
+    pages=(('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'),('CV','about/cv/'))
+    return '<nav class="footer-pages" aria-label="Site pages">'+''.join(f'<a href="{root}{path}">{label}</a>' for label,path in pages)+'</nav>'
+
 def render_social(profile,root):
     validate_profile(profile)
     labels={'x':'X','linkedin':'LinkedIn','github':'GitHub'}
-    links=[]
+    scholarly=(('ORCID',profile['scholarly']['orcid']),('Google Scholar',profile['scholarly']['googleScholar']),('SciX library',profile['scholarly']['scix']))
+    links=[f'<a href="{esc(url)}" rel="me noreferrer">{label}</a>' for label,url in scholarly if url]
     for key,label in labels.items():
         url=profile['social'][key]
         if url:
@@ -305,7 +310,7 @@ def render(page='home'):
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'FOOTER_PAGES':footer_pages(root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')

@@ -46,14 +46,15 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.6.02.01 | Visitor counts without a banner | **On `main` December 26, 2026.** The owner saw a visit arrive. |
 | v0.6.03 | Final check | **Done December 26, 2026.** Nothing to change, so not released. |
 | v0.6.00 | Contact and analytics milestone | **On `main` December 26, 2026.** Version and documents only. |
-| v0.7.01 | One look | **Built.** |
+| v0.7.01 | One look | **On `main` December 26, 2026.** Not deployed: a browser check failed. v0.7.02 carries it. |
+| v0.7.02 | Shorter paths | **Built.** |
 
 ### Research landing page
 
 1. **Research** — Answer the central question in a few sentences. Pair the introduction with the 220px wizard portrait and center it below the text at up to 180px on phones. Use a sticky section index on the right and a sticky On this page menu at 900px and below. Retain the Tatooine portrait on Circumbinary planets.
 2. **Explore my research** — Use a 3 × 2 desktop grid of direct links to Circumstellar planets, Circumbinary planets, Exomoons and tides, Planetary habitability and climate, Multiplanet and co-orbital dynamics, and Solar System dynamics. Use two columns at 601–900px and one at 600px or below. Keep the sidebar on theme pages.
-3. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
-4. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
+3. **Research opportunities** — Give students an obvious starting point through the binary research book and Contact. Link to research software, Students, Talks and Grants as available. Retain access to the complete software catalog throughout the transition.
+4. **Featured research** — Show three complete postcards selected for complementary stories. Aim for a figure-led result, a simulation and a collaborator explanation. Draw from the same publication records as the theme pages. Home continues to show compact recent activity. Avoid automatically repeating that feed here.
 5. **Heart of the Lion** — Keep Leo right-facing, fixed stellar anchors, Regulus, the ETAMU connection and accessible topic selection. Papers by topic and year, and their connections, are in one optional explorer below the constellation (.21). Retain local D3, native SVG, ordinary links, reduced motion and incomplete-coverage disclosures. On phones offer a readable topic list and a timeline grouped by year.
 6. **Software and resources** — Keep the searchable project catalog directly accessible.
 

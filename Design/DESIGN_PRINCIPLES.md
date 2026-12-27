@@ -45,7 +45,7 @@ System preference is the default; explicit light/dark choices persist locally in
 Header identity and Contact/theme controls occupy a reserved top row, followed by six navigation links. Mobile and tablet use a three-column grid. Visual and keyboard order agree; header controls have 44px minimum targets. Contact is not sticky during scrolling.
 
 
-Professional profile URLs are validated at build time; unconfigured links are omitted. Social icons are local, labeled and do not embed tracking services. Scholarly profiles are reserved for Publications.
+Professional profile URLs are validated at build time; unconfigured links are omitted. Social icons are local, labeled and do not embed tracking services. Scholarly profiles stand on Publications, on About and in the footer; see “Shorter paths”.
 
 ## v0.0.07.06 — Structured content
 
@@ -255,6 +255,16 @@ The owner approved the plan that follows the UI/UX audit on December 26, 2026. T
 - A search box has a visible label above or beside it. A gray hint inside it is not a label.
 - A tile carries one label. A paper's result is always called "Main finding", and the way back from a research page always reads "Research overview".
 - `verify_one_look` in `tests/http_browser.py` measures these on every page; the values are in `tests/design_contract.py`.
+
+### Shorter paths (v0.7.02)
+The owner approved these with the plan of December 26, 2026. They answer what the UI/UX audit found hard to reach.
+
+- The title of a paper is a link on every page. It opens arXiv in a new tab, because everyone can read it there, or the journal when there is no arXiv version. On Students a paper with a study of its own opens that study instead. The underline is thin and the target 44px high in lists and cards.
+- The hero of Home leads to the CV, to Research opportunities ("Work with me") and to GitHub. "Explore projects" is gone: it only moved the page to the tiles below.
+- Research opportunities follow Research themes, before Featured research, on the page and in "On this page".
+- About shows the portrait of Home below Education, no wider than 220px. On phones it stands at the top right of the biography, whose text flows around it.
+- The footer lists the pages and the CV at the left, and ORCID, Google Scholar, the SciX library and GitHub at the right of the same line. Privacy, Contact and Back to top follow below. Up to 1000px wide the groups are centered under each other.
+- Opening a title is counted like the button for the same place, as "paper: arXiv" or "paper: Journal".
 
 ### Visitor counts (v0.6.02.01)
 The owner chose Google Analytics on December 26, 2026, first with a question to each visitor, and on the same day decided to count visits by default without a banner, as the old site did. The measurement ID is in `data/config.json`; without it there is no analytics.

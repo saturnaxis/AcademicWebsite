@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from scripts.content import check, ident, page_contents, scholarly_anchor, text
 from scripts.media_mentions import load_mentions, media_carousel
-from scripts.papers import all_papers, authors_line, listed_row, metrics_line, profile_links, source_line
+from scripts.papers import listed_title, all_papers, authors_line, listed_row, metrics_line, profile_links, source_line
 from scripts.records import LEVELS, ROLES, TALK_KINDS, is_month, is_year, joined, month
 ROOT = Path(__file__).resolve().parents[1]
 CV_TITLE = 'Curriculum vitae'
@@ -99,11 +99,9 @@ def about_page(markup, career, profile):
             +'<div class="about-career">'+''.join(parts)+'</div>'+media_carousel(load_mentions()))+'</div>'
 
 def paper_row(r):
-    href = 'https://doi.org/'+r['doi'] if 'doi' in r else 'https://arxiv.org/abs/'+r['arxiv'] if 'arxiv' in r else None
-    title = scholarly_anchor(r['title'], href) if href else e(r['title'])
     # Initials, "et al." and some titles bring their own punctuation.
     stop = '' if r['title'][-1] in '.?!' else '.'
-    return f'<li><p class="record-date">{r["year"]}</p><p>{authors_line(r)} {title}{stop} {source_line(r)}</p></li>'
+    return f'<li><p class="record-date">{r["year"]}</p><p>{authors_line(r)} {listed_title(r)}{stop} {source_line(r)}</p></li>'
 
 def talk_row(r):
     return row(month(r['date']), e(r['title']), [e(r['venue']), 'With '+e(joined(r['coauthors'])) if 'coauthors' in r else ''])

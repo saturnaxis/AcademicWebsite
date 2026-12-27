@@ -50,7 +50,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_research_opportunities_and_supporting_sections(self):
         html=build.render("research")
-        ids=["featured-research","research-opportunities","research-constellation","research-resources","project-grid"]
+        ids=["research-opportunities","featured-research","research-constellation","research-resources","project-grid"]
         positions=[html.index(f'id="{ident}"') for ident in ids]
         self.assertEqual(positions,sorted(positions))
         self.assertIn('href="https://saturnaxis.github.io/exoplanet-binary/"',html)

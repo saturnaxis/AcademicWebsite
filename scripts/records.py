@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 from scripts.content import (YOUTUBE_ID, check, ident, media_popup, research_navigation, scholarly_anchor,
                              study_href, text, youtube_player)
+from scripts.papers import all_papers, listed_title, load_papers
 from scripts.publication_merge import scix_url
 ROOT = Path(__file__).resolve().parents[1]
 # Route name: title, page description and introduction.
@@ -82,12 +83,12 @@ def entry(when, title, lines, extra='', attrs=''):
             +''.join(f'<p>{line}</p>' for line in lines if line)+extra+'</div></li>')
 
 def student_entry(r, content, root):
-    papers=[]
+    papers=[]; listed={p['bibcode']:p for p in all_papers(content,load_papers(content)) if 'bibcode' in p}
     for paper in r.get('papers',[]):
         if isinstance(paper,str):
             study=next(p for p in content['publications'] if p['id']==paper)
             papers.append((study['year'],f'<a href="{e(study_href(content,study,root))}">{e(study["title"])}</a>'))
-        else: papers.append((paper['year'],scholarly_anchor(paper['title'],scix_url(paper['bibcode']))))
+        else: papers.append((paper['year'],listed_title(paper|{k:listed[paper['bibcode']][k] for k in ('arxiv','doi') if k in listed[paper['bibcode']]})))
     listed=''
     if papers:
         listed=f'<p class="record-papers-label">{"Papers" if len(papers)>1 else "Paper"} together</p><ul class="record-papers">'+''.join(f'<li><span>{year}</span> {link}</li>' for year,link in papers)+'</ul>'
