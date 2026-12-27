@@ -122,7 +122,7 @@ class DesignCompliance(unittest.TestCase):
         self.assertIn('its most cited, most interesting and newest paper',self.html)
         self.assertIn('This form cannot send messages',self.html)
         self.assertIn('Your name, email address, messages and search words are never sent to it',self.html)
-        self.assertIn('wizard-inspired creative artwork',self.html)
+        self.assertIn('Wizard-inspired portrait',self.html)
         for page in ('research','home','teaching','teaching/dashboard','publications','games','about'):
             self.assertEqual(check_copy(render(page)),[],page)
 

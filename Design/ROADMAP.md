@@ -48,8 +48,9 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.6.00 | Contact and analytics milestone | **On `main` December 26, 2026.** Version and documents only. |
 | v0.7.01 | One look | **On `main` December 26, 2026.** Not deployed: a browser check failed. v0.7.02 carries it. |
 | v0.7.02 | Shorter paths | **On `main` December 26, 2026.** |
-| v0.7.02.01 | Paper titles as plain text | **Built.** |
-| v0.7.02.02 | Smaller project tiles with new covers | **Built.** Shortens the Dashboard and Research, which was planned for v0.7.03. |
+| v0.7.02.01 | Paper titles as plain text | **On `main` December 26, 2026.** |
+| v0.7.02.02 | Smaller project tiles with new covers | **On `main` December 26, 2026.** Shortens the Dashboard and Research, which was planned for v0.7.03. |
+| v0.7.02.03 | Logos and pictures on project tiles, shorter image credits | **Built.** |
 
 ### Research landing page
 

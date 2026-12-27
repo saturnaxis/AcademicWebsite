@@ -10,7 +10,7 @@ import time
 from playwright.sync_api import sync_playwright
 from browser_support import chromium_options, verify_image
 ROOT = Path(__file__).resolve().parents[1]
-TILE = 'tile-research-threebody-stability.svg'
+TILE = 'tile-research-threebody-stability.webp'
 mode = 'normal'
 
 

@@ -128,9 +128,9 @@ def verify_home_artwork(page, theme, *, embedded=False):
     page.keyboard.press('Enter')
     expect(credits).to_have_attribute('open', '')
     expect(credits.locator('ul')).to_be_visible()
-    for text in ('NASA/JPL-Caltech (PIA14724)', 'AI-generated hypothetical rocky circumbinary landscape', 'Professional portrait'):
+    for text in ('NASA/JPL-Caltech (PIA14724)', 'AI-generated hypothetical rocky circumbinary landscape'):
         expect(credits).to_contain_text(text)
-    for text in ('wizard-inspired', 'Tatooine-inspired', 'Teaching caricature'):
+    for text in ('wizard-inspired', 'Tatooine-inspired'):
         assert text.lower() not in credits.inner_text().lower()
     expect(credits.locator('a[href="https://photojournal.jpl.nasa.gov/catalog/PIA14724"]')).to_be_visible()
     page.keyboard.press('Enter')

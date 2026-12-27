@@ -77,9 +77,9 @@ def validate_projects(projects):
             require(re.fullmatch(r'https://saturnaxis\.github\.io/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/?',homepage) and all(x not in ('.','..') for x in urlparse(homepage).path.split('/')) and urlparse(homepage).path.split('/')[1].lower()==ident.lower(), f'Invalid homepage: {ident}')
         if 'featured' in p: require(isinstance(p['featured'],bool), f'Invalid featured flag: {ident}')
         if 'artwork' in p:
-            art=p['artwork']; require(isinstance(art,dict) and set(art)=={'path','alt','credit'} and all(isinstance(v,str) for v in art.values()), f'Invalid artwork metadata: {ident}')
+            art=p['artwork']; require(isinstance(art,dict) and {'path','alt','credit'}<=set(art)<={'path','alt','credit','url'} and all(isinstance(v,str) for v in art.values()), f'Invalid artwork metadata: {ident}')
             path=art['path']; asset=(ROOT/path).resolve()
-            require(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+',path) and asset.is_relative_to((ROOT/'assets/images').resolve()) and asset.is_file() and art['credit'].strip(), f'Invalid artwork: {ident}')
+            require(re.fullmatch(r'assets/images/[A-Za-z0-9_.-]+',path) and asset.is_relative_to((ROOT/'assets/images').resolve()) and asset.is_file() and art.get('url','https://').startswith('https://') and ('url' not in art or art['credit'].strip()), f'Invalid artwork: {ident}')
 def load():
     projects=json.loads(read('data/projects.json'));config=json.loads(read('data/config.json'))
     validate_config(config);validate_projects(projects);load_content(projects)
@@ -187,31 +187,33 @@ def leo_preview():
 def research_routes(projects):
     return tuple('research/'+r['id'] for r in load_content(projects)['research'] if 'children' not in r)
 
+def credit_link(record):
+    return f' <a href="{esc(record["url"])}">{esc(record.get("link","Source"))}</a>' if record.get('url') else ''
+
 def artwork_credits(page, body, projects):
     """Scope decorative credits to rendered content, not embedded catalog JSON."""
     records=json.loads(read('data/artwork-credits.json'))
     entries=[]
     for r in records:
         if r.get('page')==page or re.search(r'(?:src|poster)="[^" ]*/'+re.escape(r['path'])+r'"',body):
-            link=f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else ''
-            entries.append(f'<li><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}{link}</li>')
+            entries.append(f'<li><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}{credit_link(r)}</li>')
     for p in projects:
         art=p.get('artwork')
-        if art and re.search(r'src="[^" ]*'+re.escape(art['path'])+r'"',body):
-            entries.append(f'<li><strong>{esc(p["title"])}</strong>: {esc(art["credit"])}</li>')
-    if not entries: entries.append('<li>No decorative artwork credits on this page. Scientific figure credits, where present, appear in their captions.</li>')
+        if art and art['credit'] and re.search(r'src="[^" ]*'+re.escape(art['path'])+r'"',body):
+            entries.append(f'<li><strong>{esc(p["title"])}</strong>: {esc(art["credit"])}{credit_link(art)}</li>')
+    if not entries: entries.append('<li>Figure credits are in the captions.</li>')
     return '<details id="artwork-credits" class="artwork-credits"><summary>Image credits</summary><ul>'+''.join(entries)+'</ul></details>'
 
 def artwork_info(records, hero=False):
     label=' / '.join(r['title'] for r in records)
-    entries=''.join(f'<p'+(f' data-credit-theme="{esc(r["path"].split("-")[-1].split(".")[0])}"' if hero else '')+f'><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}'+(f' <a href="{esc(r["url"])}">Source / context</a>' if r.get('url') else '')+'</p>' for r in records)
+    entries=''.join(f'<p'+(f' data-credit-theme="{esc(r["path"].split("-")[-1].split(".")[0])}"' if hero else '')+f'><strong>{esc(r["title"])}</strong>: {esc(r["credit"])}'+credit_link(r)+'</p>' for r in records)
     return f'<button type="button" class="artwork-info" aria-label="Image credits: {esc(label)}" aria-expanded="false" hidden>ⓘ</button><div class="artwork-overlay" hidden>{entries}<button type="button" class="artwork-dismiss">Close credits</button></div>'
 
 def decorate_artwork(page, body, projects):
     records=json.loads(read('data/artwork-credits.json'))
     # A picture inside a tile that is one link has no room for a second control; its credit is in the footer.
     by_path={r['path']:r for r in records if not r.get('footer_only')}
-    by_path.update({p['artwork']['path'].split('/')[-1]:{'title':p['title'],'credit':p['artwork']['credit']} for p in projects if p.get('artwork')})
+    by_path.update({p['artwork']['path'].split('/')[-1]:{'title':p['title'],**p['artwork']} for p in projects if p.get('artwork') and p['artwork']['credit']})
     # Do not nest interactive controls inside featured project launch links.
     def wrap(m):
         tag=m.group(0); path=re.search(r'src="[^" ]*/([^/" ]+)"',tag)
@@ -225,8 +227,6 @@ def decorate_artwork(page, body, projects):
     body=re.sub(r'<a class="teaching-feature-link"[^>]*>.*?</a>',featured,body,flags=re.S)
     # Skip featured images already handled above.
     body=re.sub(r'<div class="artwork-local featured-credit">.*?</a>.*?</div></div>|<img\b[^>]*>',lambda m:m.group(0) if m.group(0).startswith('<div') else wrap(m),body,flags=re.S)
-    if page=='teaching':
-        body=re.sub(r'(<div class="unk-player">)(.*?</video>)(.*?</div>)',lambda m:m[1].replace('unk-player','unk-player artwork-local')+m[2]+artwork_info([by_path['unk-lab-poster.webp']])+m[3],body,flags=re.S)
     if page=='home':
         body=body.replace('<section id="home" class="hero">','<section id="home" class="hero artwork-local">'+artwork_info([r for r in records if r.get('page')=='home'], hero=True))
     return body

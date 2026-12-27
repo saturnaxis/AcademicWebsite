@@ -77,7 +77,7 @@ class RecordTests(unittest.TestCase):
 
     def test_research_links_to_all_three(self):
         section=build.render('research').split('id="research-opportunities"')[1].split('</section>')[0]
-        self.assertEqual(re.findall(r'<li><img src="../assets/images/tile-record-[a-z]+.svg"[^>]*><div><a href="([a-z]+)/">',section),list(RECORD_PAGES))
+        self.assertEqual(re.findall(r'<li><img src="../assets/images/tile-record-[a-z]+.webp"[^>]*><div><a href="([a-z]+)/">',section),list(RECORD_PAGES))
 
     def test_terminology(self):
         text=json.dumps({k:self.data[k] for k in ('grants','students')},ensure_ascii=False)+' '.join(' '.join(v) for v in RECORD_PAGES.values())

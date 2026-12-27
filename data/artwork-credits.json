@@ -3,57 +3,39 @@
     "path": "kepler16-dark.webp",
     "page": "home",
     "title": "Dark header artwork",
-    "credit": "NASA/JPL-Caltech (PIA14724); US public-domain designation reported by Wikimedia Commons; supplied derivative not independently matched.",
+    "credit": "NASA/JPL-Caltech (PIA14724)",
     "url": "https://photojournal.jpl.nasa.gov/catalog/PIA14724"
   },
   {
     "path": "kepler16-light.webp",
     "page": "home",
     "title": "Light header artwork",
-    "credit": "AI-generated hypothetical rocky circumbinary landscape; not NASA artwork or a scientific simulation.",
-    "url": "https://scixplorer.org/abs/2020MNRAS.499.1506Y/abstract"
-  },
-  {
-    "path": "portrait.jpg",
-    "title": "Professional portrait",
-    "credit": "Owner-supplied; photographer not independently identified."
-  },
-  {
-    "path": "teaching-caricature.webp",
-    "title": "Teaching caricature",
-    "credit": "Owner-supplied creative artwork; creator and license not independently verified."
+    "credit": "AI-generated hypothetical rocky circumbinary landscape",
+    "url": "https://scixplorer.org/abs/2020MNRAS.499.1506Y/abstract",
+    "link": "Related study"
   },
   {
     "path": "wizard-portrait.webp",
     "title": "Research portrait",
-    "credit": "Owner-supplied wizard-inspired creative artwork; creator and license not independently verified."
+    "credit": "Wizard-inspired portrait, AI-generated"
   },
   {
     "path": "research-portrait.webp",
     "title": "Circumbinary planets portrait",
-    "credit": "Owner-supplied Tatooine-inspired creative artwork; not a scientific visualization; creator and license not independently verified."
+    "credit": "Tatooine-inspired portrait, AI-generated"
   },
   {
-    "path": "unk-lab-poster.webp",
-    "title": "Laboratory video poster",
-    "credit": "Frame from owner-supplied laboratory video; publication permission not independently verified."
-  },
-  {
-    "path": "tile-record-students.svg",
+    "path": "tile-record-students.webp",
     "title": "Students",
-    "credit": "Original illustration for this site.",
+    "credit": "NASA, ESA, CSA, and STScI",
+    "url": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
     "footer_only": true
   },
   {
-    "path": "tile-record-talks.svg",
-    "title": "Talks",
-    "credit": "Original illustration for this site.",
-    "footer_only": true
-  },
-  {
-    "path": "tile-record-grants.svg",
+    "path": "tile-record-grants.webp",
     "title": "Grants",
-    "credit": "Original illustration for this site.",
+    "credit": "Beichman et al. (2025), CC BY 4.0, cropped",
+    "url": "https://doi.org/10.3847/2041-8213/adf53f",
     "footer_only": true
   }
 ]

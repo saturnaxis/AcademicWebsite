@@ -100,3 +100,31 @@ The owner stated on December 24, 2026 that the images were generated using ChatG
 
 ## v0.7.02.02 — New covers
 All 19 covers of Teaching and Research projects were redrawn on December 26, 2026 under their old names (`tile-edu-*.svg`, `tile-research-*.svg`), and `tile-record-students.svg`, `tile-record-talks.svg` and `tile-record-grants.svg` are new. They were drawn as vector graphics by Claude for this site, from basic shapes, with no outside pictures, traced material or fonts. They are illustrations: orbits, sizes and curves show an idea, not data. Each is 640 × 360 with everything that matters between x = 140 and x = 500, the middle square that tiles show. The fallbacks `tile-education.svg` and `tile-research.svg` are unchanged. This replaces the rule above that all categories use one 16:9 tile.
+
+## v0.7.02.03 — Logos and pictures
+Made on December 26, 2026 after the owner rejected the drawn covers of v0.7.02.02 and asked for the logos of the JupyterBooks. Each cover is 640 × 360 WebP, resized or cropped, with what matters between x = 140 and x = 500. The logos come from the owner's own repositories, whose books are CC BY 4.0. The six renderings were computed by Claude for this site with NumPy, without outside pictures; sizes and distances in them are not to scale. The drawn covers (`tile-edu-*.svg`, `tile-research-*.svg`, `tile-record-*.svg`) are no longer shown. `tile-education.svg`, `tile-research.svg` and `tile-games.svg` remain as fallbacks. The `credit` of a project cover may be empty, and `url` is an optional link to its source.
+
+| Asset | Use | Source |
+|---|---|---|
+| `tile-edu-introphysics.webp` | IntroPhysics | book logo `IntroPhysics_Icon.png` |
+| `tile-edu-collegephysics.webp` | CollegePhysics | book logo `PHYS1401_logo.png` |
+| `tile-edu-modernphysics.webp` | ModernPhysics | book logo `modern_physics_logo.gif`, first frame |
+| `tile-edu-lifeintheuniverse.webp` | LifeInTheUniverse | book logo `LITU_logo.png` |
+| `tile-edu-calculusguide.webp` | CalculusGuide | book logo `calculus-icon.svg` |
+| `tile-edu-compphysics.webp` | CompPhysics | book logo `Comp_Physics_diagram.png` |
+| `tile-edu-astrobio.webp` | Astrobio | book logo `astrobiology.jpg`; credited to NASA as the owner stated on December 26, 2026 |
+| `tile-edu-introastro.webp` | IntroAstro | book logo `jwst-galaxy-ngc1512.jpg`, Webb and Hubble image of NGC 1512; NASA, ESA, CSA, STScI, PHANGS Team, Janice Lee (STScI), Thomas Williams (Oxford) |
+| `tile-edu-modernastro.webp` | ModernAstro | book logo `Diagram_of_stellar_evolution.jpg`; ESO/S. Steinhöfel, CC BY 4.0, https://eso.org/public/images/eso0948a/ |
+| `tile-edu-cosmology.webp` | Cosmology | the book has no logo; Hubble image of M51 from its Chapter 26; NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA) |
+| `tile-edu-etamu-thesis.webp` | ETAMU-Thesis | two pages of the template itself, arranged on a dark background |
+| `tile-research-exoplanet-binary.webp` | exoplanet-binary | book logo `CBP_logo.png` |
+| `tile-research-spock-tutorial.webp` | spock-tutorial | book logo `logo.png` |
+| `tile-research-cbp-stability.webp` | CBP_stability | painting of Kepler-16b, NASA/JPL-Caltech PIA14724 |
+| `tile-research-threebody-stability.webp` | ThreeBody_Stability | rendering: a planet near one star of a pair |
+| `tile-research-exomoon-in-binaries.webp` | exomoon-in-binaries | rendering: a giant planet with a moon and two stars |
+| `tile-research-exomoons-in-mdwarfs.webp` | exomoons-in-Mdwarfs | rendering: a planet with a moon near a red dwarf |
+| `tile-research-ice-ages-in-alphacen.webp` | Ice-ages-in-AlphaCen | rendering: an icy planet and two stars |
+| `tile-research-trojans-in-alpha-cen.webp` | Trojans-in-Alpha-Cen | rendering: planets sharing one orbit |
+| `tile-record-students.webp` | Students | Webb image of the Cosmic Cliffs in Carina; NASA, ESA, CSA, and STScI |
+| `tile-record-talks.webp` | Talks | rendering: two suns setting over water |
+| `tile-record-grants.webp` | Grants | part of `figure-beichman-2025-worlds-next-door.jpg`, Webb image of Alpha Centauri, CC BY 4.0 |

@@ -251,8 +251,9 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-group').hidden=!p.group||p.category==='games';
   const image=$('#project-image'), fallback=root+'assets/images/tile-'+p.category+'.svg';
   const artButton=image.parentElement.querySelector('.artwork-info');
-  artButton.hidden=!p.artwork;artButton.setAttribute('aria-expanded','false');artButton.nextElementSibling.hidden=true;
+  artButton.hidden=!p.artwork?.credit;artButton.setAttribute('aria-expanded','false');artButton.nextElementSibling.hidden=true;
   $('#project-art-credit').textContent=p.artwork?.credit||'';
+  if(p.artwork?.url){const source=document.createElement('a');source.href=p.artwork.url;source.textContent='Source';$('#project-art-credit').append(' ',source);}
   image.onerror=()=>{image.onerror=null;image.alt='';image.src=fallback;artButton.hidden=true;artButton.nextElementSibling.hidden=true;};
   image.alt=p.artwork?.alt||'';
   image.src=p.artwork?root+p.artwork.path:fallback;

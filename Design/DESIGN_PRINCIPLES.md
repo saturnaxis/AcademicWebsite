@@ -265,13 +265,14 @@ The owner approved these with the plan of December 26, 2026. They answer what th
 - About shows the portrait of Home below Education, no wider than 220px. On phones it stands at the top right of the biography, whose text flows around it.
 - The footer lists the pages and the CV at the left, and ORCID, Google Scholar, the SciX library and GitHub at the right of the same line. Privacy, Contact and Back to top follow below. Up to 1000px wide the groups are centered under each other.
 
-### Project tiles (v0.7.02.02)
+### Project tiles (v0.7.02.02, covers and credits v0.7.02.03)
 The owner asked on December 26, 2026 for better covers on the project tiles of Teaching and Research, for smaller tiles so that the pages are shorter, and for Students, Talks and Grants as tiles.
 
 - A project tile is a row: a square cover, 112px wide or 80px on phones, then the kind, the title, one sentence and the two buttons. On phones the sentence and the buttons stand below the cover and use the whole width. This replaces the 16:9 cover on top. The Teaching Dashboard and the catalog on Research share it; Games keeps its own tiles.
-- Each cover is an original drawing of its own subject, in color, without text. What matters stays in the middle square, because the tile shows only that. The popup and the featured projects show the whole 16:9 picture.
+- A JupyterBook shows its own logo. Any other cover is a photograph, a painting or a realistic rendering. The owner rejected cartoon drawings on December 26, 2026. What matters stays in the middle square, because the tile shows only that. The popup and the featured projects show the whole 16:9 picture.
+- An image credit says who made the picture, with its license and a link to its source where there is one, and nothing else. It does not say what the picture is not, or what is unknown; that belongs in PROJECT_ARTWORK.md. A picture that needs no credit has none, and then no ⓘ button.
 - The credit of a cover opens over the whole tile, because the cover is too small to hold it.
-- Students, Talks and Grants are tiles of the same kind under Research opportunities. The whole tile opens the page, so the credits of these covers stand only under Image credits in the footer.
+- Students, Talks and Grants are tiles of the same kind under Research opportunities. The whole tile opens the page, so any credits of these covers stand only under Image credits in the footer.
 - `verify_project_tiles` in `tests/http_browser.py` measures the covers and heights; the values are in `tests/design_contract.py`.
 
 ### Visitor counts (v0.6.02.01)

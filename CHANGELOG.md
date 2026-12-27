@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.02.03 — Logos and pictures on project tiles (in development)
+- Each online book shows its own logo. The other projects, Students, Talks and Grants show pictures instead of drawings.
+- Image credits are shorter: they name who made a picture, with a link to its source.
+- Teaching starts directly with the courses.
+
 ## v0.7.02.02 — Smaller project tiles (in development)
 - Every teaching and research project has a new cover.
 - Project tiles are about half as high, so the Teaching Dashboard and the Research page are shorter.

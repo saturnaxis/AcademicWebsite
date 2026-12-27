@@ -8,8 +8,18 @@ class ArtworkCreditsTests(unittest.TestCase):
    html=build.render(page); footer=html.split('<footer>')[1].split('</footer>')[0]
    self.assertEqual(html.count('id="artwork-credits"'),1)
    self.assertNotIn('hero-credit',html)
-   for text,expected in [('PIA14724','home'),('Wizard-inspired','research'),('Tatooine-inspired','research/circumbinary-planets'),('Teaching caricature','teaching')]:
+   for text,expected in [('(PIA14724)','home'),('Wizard-inspired','research'),('Tatooine-inspired','research/circumbinary-planets')]:
     self.assertEqual(text.lower() in footer.lower(),page==expected,(page,text))
+ def test_credits_say_only_what_is_needed(self):
+  """A credit names who made a picture; it does not explain what the picture is not, or what is unknown."""
+  for page in (*build.PAGES,*build.research_routes(build.load()[0])):
+   html=build.render(page)
+   for words in ('not a project screenshot','not research data','independently','Owner-supplied','for this site','not NASA','Source / context'):
+    self.assertNotIn(words.lower(),html.lower(),(page,words))
+   self.assertNotRegex(html,r'</strong>: ?(?:<|$)',page)
+ def test_covers_that_need_a_credit_have_one(self):
+  credits={p['id'] for p in build.load()[0] if p.get('artwork',{}).get('credit') and p['category']!='games'}
+  self.assertEqual(credits,{'Astrobio','IntroAstro','ModernAstro','Cosmology','CBP_stability'})
  def test_native_disclosure(self):
   html=build.render('home');self.assertIn('<details id="artwork-credits"',html);self.assertIn('<summary>Image credits</summary>',html);self.assertIn('class="artwork-info"',html);self.assertIn('class="artwork-overlay" hidden',html)
  def test_browser_contract(self):

@@ -11,9 +11,9 @@
     "featured": true,
     "group": "Current course resources",
     "artwork": {
-      "path": "assets/images/tile-edu-introphysics.svg",
+      "path": "assets/images/tile-edu-introphysics.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -28,9 +28,9 @@
     "featured": true,
     "group": "Current course resources",
     "artwork": {
-      "path": "assets/images/tile-edu-modernphysics.svg",
+      "path": "assets/images/tile-edu-modernphysics.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -45,9 +45,9 @@
     "featured": true,
     "group": "Companion references",
     "artwork": {
-      "path": "assets/images/tile-edu-calculusguide.svg",
+      "path": "assets/images/tile-edu-calculusguide.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -62,9 +62,9 @@
     "featured": false,
     "group": "Current course resources",
     "artwork": {
-      "path": "assets/images/tile-edu-collegephysics.svg",
+      "path": "assets/images/tile-edu-collegephysics.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -79,9 +79,9 @@
     "featured": false,
     "group": "Current course resources",
     "artwork": {
-      "path": "assets/images/tile-edu-lifeintheuniverse.svg",
+      "path": "assets/images/tile-edu-lifeintheuniverse.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -96,9 +96,9 @@
     "featured": false,
     "group": "Course archives",
     "artwork": {
-      "path": "assets/images/tile-edu-compphysics.svg",
+      "path": "assets/images/tile-edu-compphysics.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -113,9 +113,9 @@
     "featured": false,
     "group": "Course archives",
     "artwork": {
-      "path": "assets/images/tile-edu-astrobio.svg",
+      "path": "assets/images/tile-edu-astrobio.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": "NASA"
     }
   },
   {
@@ -130,9 +130,10 @@
     "featured": false,
     "group": "Course archives",
     "artwork": {
-      "path": "assets/images/tile-edu-introastro.svg",
+      "path": "assets/images/tile-edu-introastro.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": "NASA, ESA, CSA, STScI, PHANGS Team, Janice Lee (STScI), Thomas Williams (Oxford)",
+      "url": "https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-1512"
     }
   },
   {
@@ -147,9 +148,10 @@
     "featured": false,
     "group": "Course archives",
     "artwork": {
-      "path": "assets/images/tile-edu-modernastro.svg",
+      "path": "assets/images/tile-edu-modernastro.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": "ESO/S. Steinhöfel, CC BY 4.0, cropped",
+      "url": "https://eso.org/public/images/eso0948a/"
     }
   },
   {
@@ -164,9 +166,10 @@
     "featured": false,
     "group": "Course archives",
     "artwork": {
-      "path": "assets/images/tile-edu-cosmology.svg",
+      "path": "assets/images/tile-edu-cosmology.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": "NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA)",
+      "url": "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/"
     }
   },
   {
@@ -181,9 +184,9 @@
     "featured": false,
     "group": "Companion references",
     "artwork": {
-      "path": "assets/images/tile-edu-etamu-thesis.svg",
+      "path": "assets/images/tile-edu-etamu-thesis.webp",
       "alt": "",
-      "credit": "Original schematic illustration for AcademicWebsite; not a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -198,9 +201,9 @@
     "featured": true,
     "group": "Planetary orbital stability",
     "artwork": {
-      "path": "assets/images/tile-research-threebody-stability.svg",
+      "path": "assets/images/tile-research-threebody-stability.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -215,9 +218,10 @@
     "featured": true,
     "group": "Planetary orbital stability",
     "artwork": {
-      "path": "assets/images/tile-research-cbp-stability.svg",
+      "path": "assets/images/tile-research-cbp-stability.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": "NASA/JPL-Caltech",
+      "url": "https://photojournal.jpl.nasa.gov/catalog/PIA14724"
     }
   },
   {
@@ -232,9 +236,9 @@
     "featured": false,
     "group": "Exomoons and tides",
     "artwork": {
-      "path": "assets/images/tile-research-exomoon-in-binaries.svg",
+      "path": "assets/images/tile-research-exomoon-in-binaries.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -249,9 +253,9 @@
     "featured": false,
     "group": "Exomoons and tides",
     "artwork": {
-      "path": "assets/images/tile-research-exomoons-in-mdwarfs.svg",
+      "path": "assets/images/tile-research-exomoons-in-mdwarfs.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -266,9 +270,9 @@
     "featured": false,
     "group": "Climate and habitability",
     "artwork": {
-      "path": "assets/images/tile-research-ice-ages-in-alphacen.svg",
+      "path": "assets/images/tile-research-ice-ages-in-alphacen.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -283,9 +287,9 @@
     "featured": false,
     "group": "Planetary orbital stability",
     "artwork": {
-      "path": "assets/images/tile-research-trojans-in-alpha-cen.svg",
+      "path": "assets/images/tile-research-trojans-in-alpha-cen.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -300,9 +304,9 @@
     "featured": false,
     "group": "Research guides and tutorials",
     "artwork": {
-      "path": "assets/images/tile-research-exoplanet-binary.svg",
+      "path": "assets/images/tile-research-exoplanet-binary.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {
@@ -317,9 +321,9 @@
     "featured": false,
     "group": "Research guides and tutorials",
     "artwork": {
-      "path": "assets/images/tile-research-spock-tutorial.svg",
+      "path": "assets/images/tile-research-spock-tutorial.webp",
       "alt": "",
-      "credit": "Original conceptual schematic for AcademicWebsite; not research data or a project screenshot."
+      "credit": ""
     }
   },
   {

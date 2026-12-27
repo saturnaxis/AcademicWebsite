@@ -850,3 +850,10 @@ Still required: a hosted run of this version and author visual review.
 - Page heights before and after: Teaching Dashboard 3754 to 2425px at 1440 and 7712 to 4628px at 390; Research 6477 to 5973px at 1440 and 11774 to 10324px at 390.
 - All nine browser suites passed. The Dashboard and Research also passed with the wider font of the hosted runner. axe found nothing on ten pages, light at 1440 and dark at 390.
 - Not verified: real phones, a screen reader, and browsers other than Chromium.
+
+### v0.7.02.03 — Logos and pictures on project tiles
+- Baseline: commit be8d464 on `main`, which is v0.7.02.02.
+- New unit checks: no page explains what a picture is not or what is unknown about it, no credit is empty, and exactly the five project covers that need a credit have one. `verify_project_tiles` now opens the credit of the first tile that has one, and `verify_artwork_states` runs on every tile instead of the first only.
+- The logos were taken from the `_config.yml` of each book on December 26, 2026. The sources of the NASA, ESA and ESO pictures were read on their own pages. The owner gave the credit of the Astrobiology logo.
+- All nine browser suites passed. The credit of the Astrobiology cover was added after that run, and the Dashboard then passed again at all four widths. The Dashboard and Research also passed with the wider font of the hosted runner. axe found nothing on ten pages, light at 1440 and dark at 390.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.

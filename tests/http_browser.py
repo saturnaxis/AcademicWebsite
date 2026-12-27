@@ -228,7 +228,7 @@ def verify_landing_tasks(page, width):
     for tile in tiles.all():
         tile.scroll_into_view_if_needed(); verify_image(page,tile.locator('img'),'record tile')
         assert tile.evaluate("e=>{const r=e.getBoundingClientRect();return [[.5,.5],[.9,.9],[.15,.8]].every(([x,y])=>document.elementFromPoint(r.x+r.width*x,r.y+r.height*y)===e.querySelector('a[href$=\"/\"]'))}"),tile.inner_text()
-    for name in ('Students','Talks','Grants'): expect(page.locator('#artwork-credits li strong').filter(has_text=name)).to_have_count(1)
+    for name in ('Students','Grants'): expect(page.locator('#artwork-credits li strong').filter(has_text=name)).to_have_count(1)
     actions=page.locator('.research-opportunity-actions :is(a,button)'); expect(actions).to_have_count(2)
     look=lambda e: e.evaluate("e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderTopColor,s.textDecorationLine,s.fontWeight]}")
     for action in actions.all():
@@ -611,7 +611,8 @@ def verify_project_tiles(page,grid,width):
         tile,cover,body=[x.bounding_box() for x in (card,card.locator('.project-art'),card.locator('h3'))]
         assert abs(cover['width']-side)<1 and abs(cover['height']-side)<1 and body['x']>=cover['x']+cover['width'],(tile,cover,body)
         assert tile['height']<=PROJECT_TILE_HEIGHT[width>600],(tile,card.inner_text())
-    first=cards.first; verify_artwork_states(page,first,width)
+    verify_artwork_states(page,grid,width)
+    first=cards.filter(has=page.locator('.artwork-info')).first; first.scroll_into_view_if_needed()
     info=first.locator('.artwork-info'); info.focus(); info.press('Enter'); tile,panel=first.bounding_box(),first.locator('.artwork-overlay').bounding_box()
     assert panel['width']>=tile['width']-3 and panel['height']>=tile['height']-5,(tile,panel); page.keyboard.press('Escape')
 

@@ -346,7 +346,7 @@ def teaching_portfolio(data, projects):
     """Render institutional course records; resource destinations remain canonical."""
     resources={r['id']:r for r in data['resources']}
     catalog={p['id']:p for p in projects}
-    parts=['<p class="lead">I recommend these resources for extra practice and reference. Materials used in past classes may differ.</p>']
+    parts=[]
     for institution in dict.fromkeys(c['institution'] for c in data['courses']):
         courses=[c for c in data['courses'] if c['institution']==institution]
         section_id=institution_id(courses[0])
