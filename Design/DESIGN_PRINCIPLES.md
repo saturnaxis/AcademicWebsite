@@ -274,6 +274,17 @@ From finding 4, 5 and 13 of the audit, which the owner approved on December 26, 
 - Without JavaScript the menu and every section are open. On paper every section is complete.
 - `open_menu`, `verify_menu` and `open_folds` in `tests/browser_support.py` and `check_folds` in `tests/http_browser.py` test this; the limits are in `tests/design_contract.py`.
 
+### Address, icon and link previews (v0.7.04)
+From finding 6 of the audit, which the owner approved on December 26, 2026.
+
+- `data/site.json` holds the address of the site and whether search engines may list it. Links between pages stay relative. `scripts/addresses.py` makes everything that needs the full address: canonical links, link previews, `sitemap.xml`, `robots.txt` and the page for missing addresses. A move changes this file only.
+- While `searchable` is false, every page says `noindex`. `robots.txt` still allows crawling, because a crawler has to open a page to read that. The page for missing addresses always says `noindex` and has no canonical address.
+- The icon shows two suns above a dark horizon and must be recognizable at 16px. It holds no letters.
+- Every page shares one preview picture: the two-star landscape of the home page with the name and role. The title and description come from the page. The home page is titled with the name.
+- GitHub Pages shows `404.html` for every address that does not exist, at any depth, so it names files and pages from the root of the site. It says that the page is missing, offers the home page and the paper search, and repeats the four tiles of the home page.
+- The posts of the old blog have no new address (decided with the plan). They reach this page, which says that the blog has ended.
+- `tests/test_addresses.py` and `check_missing_page` in `tests/http_browser.py` test this.
+
 ### Project tiles (v0.7.02.02, covers and credits v0.7.02.03)
 The owner asked on December 26, 2026 for better covers on the project tiles of Teaching and Research, for smaller tiles so that the pages are shorter, and for Students, Talks and Grants as tiles.
 

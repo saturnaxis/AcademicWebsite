@@ -16,6 +16,7 @@ from browser_support import open_folds, open_menu, verify_menu, verify_action_ba
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
+from scripts.addresses import site_path
 from preflight_contract import PAGES, RECORD_ROUTES, VIEWPORTS, focused_viewports, focused_routes
 NAV=(('Home','index.html'),('Teaching','teaching/'),('Research','research/'),('Publications','publications/'),('Games','games/'),('About','about/'))
 # Six leaf routes, checked once per theme at complementary viewport sizes.
@@ -130,6 +131,12 @@ def check_records(page, base, name, width, theme):
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+    def send_error(self,code,*args,**options):
+        # GitHub Pages answers a missing address with the site's 404.html.
+        if code!=404: super().send_error(code,*args,**options); return
+        body=(ROOT/'_site/404.html').read_bytes()
+        self.send_response(404); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(body))); self.end_headers()
+        if self.command!='HEAD': self.wfile.write(body)
     def copyfile(self,source,outputfile):
         # Closing a popup stops the simulation download part way; that is the expected behavior.
         try: super().copyfile(source,outputfile)
@@ -523,7 +530,7 @@ def verify_analytics(new_context,base,width,height):
 def verify_contact_delivery(browser,base,width,height):
     """Every answer of the delivery service, from a stand-in: no message ever leaves this computer."""
     endpoint=json.loads((ROOT/'data/config.json').read_text())['contactEndpoint']
-    origin=base.split('AcademicWebsite')[0]
+    origin=urljoin(base,'/')
     context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce'); page=context.new_page()
     sent=[]; answer={}
     def route(r):
@@ -893,6 +900,37 @@ def in_part(part,theme,name):
     """Research and the pages under it are one group, every other page the second. No part means everything."""
     return part is None or part==f"{theme}-{'research' if name.startswith('research/') else 'other'}"
 
+FIRST_THEME="new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});"
+
+def check_missing_page(browser,base,width,height):
+    """An address that does not exist, at any depth, shows a complete page that leads back to the site."""
+    context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark'); context.add_init_script(FIRST_THEME); page=context.new_page(); wrong=[]; external=[]
+    def route(r):
+        if r.request.url.startswith(base): r.continue_()
+        else: external.append(r.request.url); r.abort()
+    context.route('**/*',route)
+    page.on('pageerror',lambda e: wrong.append(str(e)))
+    page.on('response',lambda r: wrong.append(f'{r.status} {r.url}') if r.status>=400 and r.request.resource_type!='document' else None)
+    try:
+        page.goto(base,wait_until='load')
+        for theme,name in zip(THEMES,('blog-1','post/an-old-entry/more/')):
+            choose_theme(page,theme)
+            response=page.goto(base+name,wait_until='load'); assert response.status==404,(name,response.status)
+            expect(page.locator('main h1')).to_have_text('Page not found'); expect(page).to_have_title(re.compile('^Page not found'))
+            verify_one_look(page,name,width,theme); check_page(page,base,name,width,theme); verify_control_sizes(page)
+            actions=page.locator('#not-found a'); expect(actions).to_have_text(['Go to the home page','Search my papers'])
+            for link in actions.all(): verify_target(page,link,width,'missing page'); verify_readable(link)
+            tiles=page.locator('#projects .category'); expect(tiles).to_have_count(4)
+            assert [a.evaluate('a=>a.href') for a in [*actions.all(),*tiles.all()]]==[base+p for p in ('','publications/','teaching/','research/','publications/','games/')]
+            expect(page.locator('main [aria-current],.header [aria-current]')).to_have_count(0)
+            for link,target in ((actions.first,base),(tiles.first,base+'teaching/')):
+                page.goto(base+name,wait_until='load')
+                with page.expect_navigation(url=target) as arrived: link.click()
+                assert arrived.value.ok
+            assert not wrong,wrong; assert not external,external
+        print('PASS missing page',width,flush=True)
+    finally: context.close()
+
 def run(base,viewports=VIEWPORTS,focused=None,part=None):
     """All pages in both themes and then the journeys, or one of these parts."""
     themes=THEMES if part is None else tuple(t for t in THEMES if part.startswith(t+'-')); journeys=part in (None,'journeys')
@@ -902,7 +940,7 @@ def run(base,viewports=VIEWPORTS,focused=None,part=None):
         fresh_context=as_answered(browser)
         for width,height in viewports if themes else ():
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
-            context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
+            context.add_init_script(FIRST_THEME)
             page=context.new_page();failures=[];external=[];label=f'http-{width}-teaching'
             def route(r):
                 if not r.request.url.startswith(base): external.append(r.request.url);r.abort();return
@@ -940,6 +978,7 @@ def run(base,viewports=VIEWPORTS,focused=None,part=None):
             if focused is None: check_study_links(browser,base,width,height)
             if focused is None: check_explorer_journey(browser,base,width,height)
             if focused is None: check_steady_and_print(browser,base,width,height)
+            if focused is None: check_missing_page(browser,base,width,height)
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
             if focused in (None,'teaching/') and width==390: check_folds(browser,base)
@@ -1187,7 +1226,7 @@ def check_player_referrer(browser,base,width,height):
         # One activation opens the popup and requests the player.
         page.locator('#paper-fixture-video-only a[data-media-open=video]').click()
         expect(page.frame_locator('#video-dialog iframe').get_by_text('Fixture player')).to_be_visible()
-        assert external==[(PLAYER,base.split('AcademicWebsite')[0])],external
+        assert external==[(PLAYER,urljoin(base,'/'))],external
         print('PASS video player request and referrer',width,flush=True)
     finally: context.close()
 if __name__=='__main__':
@@ -1198,9 +1237,11 @@ if __name__=='__main__':
         viewports=focused_viewports(args.width)
     started=time.monotonic()
     with TemporaryDirectory() as tmp:
-        (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
-        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+        # The same path as on the real site: a folder now, the root on its own domain.
+        folder=site_path().strip('/')
+        if folder: (Path(tmp)/folder).symlink_to(ROOT/'_site',target_is_directory=True)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp if folder else ROOT/'_site'))
         thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-        try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page,part=args.part)
+        try:run(f'http://127.0.0.1:{server.server_port}{site_path()}',viewports,focused=args.page,part=args.part)
         finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

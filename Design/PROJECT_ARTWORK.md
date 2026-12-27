@@ -128,3 +128,7 @@ Made on December 26, 2026 after the owner rejected the drawn covers of v0.7.02.0
 | `tile-record-students.webp` | Students | Webb image of the Cosmic Cliffs in Carina; NASA, ESA, CSA, and STScI |
 | `tile-record-talks.webp` | Talks | rendering: two suns setting over water |
 | `tile-record-grants.webp` | Grants | part of `figure-beichman-2025-worlds-next-door.jpg`, Webb image of Alpha Centauri, CC BY 4.0 |
+
+## Icon and link preview (v0.7.04)
+- `icon.svg`: original drawing for this site, two suns above a dark horizon, after the landscape of the home page. `icon-48.png` and `icon-180.png` are the same drawing at the sizes that search results and phone home screens use; the largest is a full square, because phones round the corners themselves.
+- `link-preview.jpg`: 1200 × 630, made from `kepler16-light.webp` (AI-generated illustration, see above) with the name and role from the home page.

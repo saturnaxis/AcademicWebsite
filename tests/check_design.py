@@ -283,17 +283,25 @@ def check_copy(source, *, javascript=False):
     text=' '.join(source.lower().split())
     return ['Retired interface wording: '+phrase for phrase in RETIRED_COPY if phrase in text]
 
+def local_target(page, out, path):
+    """The file a local address leads to. The page for missing addresses names everything from the site's root."""
+    from scripts.addresses import site_path
+    from urllib.parse import unquote
+    root=site_path()
+    base=out/path.removeprefix(root) if path.startswith(root) else page.parent/path
+    return Path(os.path.normpath(unquote(str(base))))
+
 def check_assets(out):
     from scripts.build import version_assets
     from urllib.parse import urlsplit
     import hashlib
     errors=[]
-    for path in out.rglob('index.html'):
+    for path in out.rglob('*.html'):
         for tag, attrs, _ in Markup(path.read_text()).nodes:
             url=attrs.get('href' if tag=='link' else 'src','') if tag in ('link','script') else ''
             parsed=urlsplit(url)
             if parsed.scheme or parsed.netloc or not parsed.path.endswith(('.css','.js')): continue
-            asset=(path.parent/parsed.path).resolve()
+            asset=local_target(path,out,parsed.path).resolve()
             if not asset.is_relative_to(out.resolve()) or not asset.is_file() or parsed.query!='v='+hashlib.sha256(asset.read_bytes()).hexdigest():
                 errors.append(f'{path.relative_to(out)}: invalid asset fingerprint {url}')
     return errors
@@ -317,7 +325,7 @@ def image_error(path):
 
 def check_images(out):
     """Every local image, fallback, poster and stylesheet image must exist and be intact."""
-    from urllib.parse import unquote, urlsplit
+    from urllib.parse import urlsplit
     errors=[]
     out=out.resolve()
     # Compare names exactly: the hosted server is case-sensitive even if this disk is not.
@@ -325,7 +333,7 @@ def check_images(out):
     def reference(page, url):
         parsed=urlsplit(url)
         if parsed.scheme or parsed.netloc: return
-        target=Path(os.path.normpath(page.parent/unquote(parsed.path)))
+        target=local_target(page,out,parsed.path)
         if not target.is_relative_to(out) or target.relative_to(out).as_posix() not in names:
             errors.append(f'{page.relative_to(out)}: missing image or media {url!r}')
     for page in sorted(out.rglob('*.html')):

@@ -51,8 +51,9 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.7.02.01 | Paper titles as plain text | **On `main` December 26, 2026.** |
 | v0.7.02.02 | Smaller project tiles with new covers | **On `main` December 26, 2026.** Shortens the Dashboard and Research, which was planned for v0.7.03. |
 | v0.7.02.03 | Logos and pictures on project tiles, shorter image credits | **On `main` December 26, 2026.** |
-| v0.7.03 | Shorter pages on phones | **Built.** |
-| v0.7.03.01 | Faster checks on GitHub | **Built.** Four computers share the browser checks. |
+| v0.7.03 | Shorter pages on phones | **On `main` December 27, 2026.** |
+| v0.7.03.01 | Faster checks on GitHub | **On `main` December 27, 2026.** Four computers share the browser checks. |
+| v0.7.04 | Ready for the domain: icon, link previews, page addresses, site map and a "page not found" page | **Built.** |
 
 ### Research landing page
 

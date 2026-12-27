@@ -46,7 +46,7 @@ class TestBuild(unittest.TestCase):
    for page in build.PAGES:
     count=14 if page=="teaching/dashboard" else 0 if page=="teaching" else sum(p["category"]==build.PAGE_CATEGORIES.get(page) for p in projects)
     path=root/'index.html' if page=='home' else root/page/'index.html';source=path.read_text();p=Parser();p.feed(source)
-    self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertIn('noindex, follow',source);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
+    self.assertEqual(len(p.cards),count);self.assertEqual(p.h1,1);self.assertEqual(len(p.ids),len(set(p.ids)));self.assertEqual('noindex, follow' in source,not build.load_site()['searchable']);self.assertNotIn('mailto:',source);self.assertNotRegex(source,r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}');self.assertNotIn('@@',source)
     if count or page=="teaching":
      alts={x["artwork"]["path"].split('/')[-1]:x["artwork"]["alt"] for x in projects}
      tiles=[a for a in p.images if a.get('src','').split('/')[-1] in alts]

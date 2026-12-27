@@ -83,6 +83,7 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'check_records') as records, \
              patch.object(http, 'check_steady_and_print') as steady, \
              patch.object(http, 'check_talk_player') as talks, \
+             patch.object(http, 'check_missing_page') as missing, \
              patch.object(http, 'check_explorer_journey') as explorer, \
              patch.object(http, 'check_research') as leaf:
             browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
@@ -95,6 +96,7 @@ class HTTPSelectors(unittest.TestCase):
             self.assertEqual(explorer.call_args_list, studies.call_args_list)
             self.assertEqual(talks.call_args_list, studies.call_args_list)
             self.assertEqual(steady.call_args_list, studies.call_args_list)
+            self.assertEqual(missing.call_args_list, studies.call_args_list)
             self.assertEqual(contact.call_args_list, studies.call_args_list)
             player.assert_called_once_with(browser, base, 390, 844)
             folds.assert_called_once_with(browser, base)

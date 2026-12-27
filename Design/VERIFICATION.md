@@ -873,3 +873,10 @@ Still required: a hosted run of this version and author visual review.
 - One of the four shares was run from a packed copy of the built site, unpacked beside the source as in the workflow. All 8 tasks passed in 122 s; all 34 tasks on one computer took 430 s here.
 - Hosted run of v0.7.01, for comparison: 39 s of preparation and 364 s of browser checks. The hosted time of this version is not measured yet. Each browser job also prepares its own browser.
 - Not verified: the workflow itself on GitHub, including the exchange of the built site between jobs.
+
+### v0.7.04 — Icon, link previews and a page for missing addresses
+- Baseline: commit 7a26ed9 on `main`, which is v0.7.03.01. That version is live: its number stands in the footer of the published page.
+- `tests/test_addresses.py` compares the canonical address and the preview of every page with the site map, checks the size of the preview picture and the icons, and builds the site a second time for its own domain, open to search engines.
+- `check_missing_page` opens two addresses that do not exist, one of them three levels deep, from a server that answers like GitHub Pages. It runs the checks of every other page there, in both themes at 1440, 768, 390 and 320, and follows the links back. It also passed with the site at the root of its own domain, in the wider font of the hosted runner.
+- All 34 browser tasks passed. axe found nothing on the new page, Home and the CV, light at 1440 and dark at 390.
+- Not verified: how each messaging or social service draws the preview, the icon in browsers other than Chromium, the answer of GitHub Pages itself to a missing address, real phones, and a screen reader.

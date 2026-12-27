@@ -41,7 +41,7 @@ Edit `data/projects.json` and rebuild. The catalog is curated rather than import
 4. Push to `main` to verify and deploy. Accepted X.Y.00 milestone pushes also publish a GitHub release automatically after successful deployment. Other versions never create tags or releases.
 5. Test the resulting project Pages URL before changing a custom domain.
 
-No domain configuration is included. The prototype intentionally does not migrate or replace the Wix site.
+`data/site.json` holds the address of the site (`address`) and whether search engines may list it (`searchable`). Link previews, the site map and the "page not found" page use this address, so change it together with a custom domain. No other domain configuration is included. The prototype intentionally does not migrate or replace the Wix site.
 
 ## Optional integrations
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.04 — Icon, link previews and a page for missing addresses
+- Browser tabs, bookmarks and phone home screens show an icon with two suns.
+- A link shared in a message or on social media shows a picture, the title of the page and a short description.
+- An address that does not exist shows a page that leads back to the site.
+- Each page names its own address, and a site map lists all pages. The site stays out of search results until it moves to its own domain.
+
 ## v0.7.03.01 — Faster checks (in development)
 - The checks before each update run on four computers at once, so changes reach the site sooner. Nothing on the pages changed.
 

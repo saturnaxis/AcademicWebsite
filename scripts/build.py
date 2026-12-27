@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
 from scripts.content import load as load_content, fold, institution_id, page_contents, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.addresses import MOVED, NOT_FOUND, address_tags, load_site, moved_page, not_found_page, robots, site_map, site_path
 from scripts.career import CV_DESCRIPTION, CV_TITLE, about_page, cv_page, load_career
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
@@ -236,7 +237,7 @@ def binary_guide(projects):
     return guide['homepage'] or guide['repo']
 
 def render(page='home'):
-    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);root='' if page=='home' else '../../' if page in ('teaching/dashboard','about/cv') or page.startswith('research/') else '../';cards=[]
+    projects,config=load();profile=json.loads(read('data/profile.json'));validate_profile(profile);site=load_site();root='' if page=='home' else site_path(site) if page==NOT_FOUND else '../../' if page in ('teaching/dashboard','about/cv') or page.startswith('research/') else '../';cards=[]
     games=load_games()
     category=PAGE_CATEGORIES.get('teaching' if page=='teaching/dashboard' else page)
     selected=[p for p in projects if p['category']==category]
@@ -289,6 +290,7 @@ def render(page='home'):
     elif page=='publications':
         content=load_content(projects); body=publications_page(content,load_papers(content),profile)
     elif page=='about': body=about_page(section(page),load_career(),profile)
+    elif page==NOT_FOUND: body=not_found_page(root,section('projects'))
     else:
         content=load_content(projects); body=cv_page(load_career(),profile,content,load_papers(content),load_records(content['publications']),content['courses'])
     body=body.replace('@@CARDS@@','\n'.join(cards))
@@ -308,11 +310,12 @@ def render(page='home'):
     credits=artwork_credits(page,body,projects)
     body=decorate_artwork(page,body,projects)
     result=read('index.template.html').replace('@@BODY@@',body).replace('@@ARTWORK_CREDITS@@',credits)
-    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Play physics games by Billy Quarles in your browser: a research platformer, a point-and-click mystery and a role-playing adventure.', 'publications':'Search papers by Billy Quarles on exoplanets, exomoons, binary star systems and planetary dynamics.', 'about':'Learn about Billy Quarles’s academic background, positions, service and planetary dynamics research.'}
+    descriptions={'home':'Billy Quarles, planetary dynamicist and physics and astronomy professor. Explore teaching, research and science games.', 'teaching':'Open physics and astronomy course materials, calculus companions and teaching archives by Billy Quarles.', 'research':'Explore planetary dynamics, orbital stability, exomoons, habitability and computational research resources.', 'games':'Play physics games by Billy Quarles in your browser: a research platformer, a point-and-click mystery and a role-playing adventure.', 'publications':'Search papers by Billy Quarles on exoplanets, exomoons, binary star systems and planetary dynamics.', NOT_FOUND:'This address does not lead to a page. Find teaching resources, research, publications and games by Billy Quarles.', 'about':'Learn about Billy Quarles’s academic background, positions, service and planetary dynamics research.'}
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'FOOTER_PAGES':footer_pages(root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'FOOTER_PAGES':footer_pages(root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else 'Page not found' if page==NOT_FOUND else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs['ADDRESS_TAGS']=address_tags(page,html.unescape(subs['PAGE_TITLE']),html.unescape(subs['DESCRIPTION']),site)
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')
@@ -321,13 +324,13 @@ def render(page='home'):
     require('@@' not in result, 'Unresolved template token')
     return result
 def version_assets(markup):
-    """Fingerprint local stylesheet/script references, preserving relative routes."""
+    """Fingerprint local stylesheet/script references, preserving their routes."""
     def fingerprint(match):
-        prefix, relative = match.groups()
-        path = ROOT / relative.lstrip('./')
+        prefix, route, relative = match.groups()
+        path = ROOT / relative
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        return prefix + relative + '?v=' + digest + '"'
-    return re.sub(r'(\b(?:href|src)=")((?:\.\./)*(?:css|js)/[^"?]+\.(?:css|js))"', fingerprint, markup)
+        return prefix + route + relative + '?v=' + digest + '"'
+    return re.sub(r'(\b(?:href|src)=")((?:\.\./)*|/(?:[^"/?]+/)*)((?:css|js)/[^"?]+\.(?:css|js))"', fingerprint, markup)
 
 def build(out):
     out = Path(out)
@@ -343,13 +346,16 @@ def build(out):
     out.mkdir(parents=True,exist_ok=True)
     from scripts.media import verify
     verify(ROOT)
-    projects,_=load()
+    projects,_=load();site=load_site();pages=(*PAGES,*research_routes(projects))
     check_catalog(load_games(),projects)
-    for page in (*PAGES,*research_routes(projects)):
+    for page in pages:
         directory=out if page=='home' else out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(version_assets(render(page)),encoding='utf-8')
+    # GitHub Pages shows this page for every address that does not exist, at any depth.
+    (out/(NOT_FOUND+'.html')).write_text(version_assets(render(NOT_FOUND)),encoding='utf-8')
+    (out/'sitemap.xml').write_text(site_map(pages,site),encoding='utf-8');(out/'robots.txt').write_text(robots(site),encoding='utf-8')
     for directory in ('css','js','assets'):shutil.copytree(ROOT/directory,out/directory,dirs_exist_ok=True)
     (out/'.nojekyll').touch()
-    for page,target in {'latest-research':'../research/','about-me':'../about/','contact-me':'../#contact'}.items():
-        directory=out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>Page moved | Billy Quarles</title><meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Open the new page</a></body></html>')
+    for page,target in MOVED.items():
+        directory=out/page;directory.mkdir(parents=True,exist_ok=True);(directory/'index.html').write_text(moved_page(target,site),encoding='utf-8')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args();build(a.output)
