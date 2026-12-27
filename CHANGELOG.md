@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.05 — The site's own domain
+- The site moves to its own domain. Links to the earlier address lead to the new one.
+- Search engines may list the site from now on.
+
 ## v0.7.04 — Icon, link previews and a page for missing addresses
 - Browser tabs, bookmarks and phone home screens show an icon with two suns.
 - A link shared in a message or on social media shows a picture, the title of the page and a short description.

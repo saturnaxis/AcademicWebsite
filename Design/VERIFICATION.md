@@ -880,3 +880,9 @@ Still required: a hosted run of this version and author visual review.
 - `check_missing_page` opens two addresses that do not exist, one of them three levels deep, from a server that answers like GitHub Pages. It runs the checks of every other page there, in both themes at 1440, 768, 390 and 320, and follows the links back. It also passed with the site at the root of its own domain, in the wider font of the hosted runner.
 - All 34 browser tasks passed. axe found nothing on the new page, Home and the CV, light at 1440 and dark at 390.
 - Not verified: how each messaging or social service draws the preview, the icon in browsers other than Chromium, the answer of GitHub Pages itself to a missing address, real phones, and a screen reader.
+
+### v0.7.05 — The site's own domain
+- Baseline: commit ed15778 on `main`, which is v0.7.04 and is live.
+- The browser checks served the site from the root of its address, as on its own domain. 30 of 34 tasks passed at once. The other four, `responsive_injected.py` at each width, still expected every page to be hidden from search engines. The check now follows `data/site.json`: no such tag when the site is searchable, exactly one when it is not. All four then passed.
+- The instructions of GitHub, Squarespace and Formspree were read on December 27, 2026.
+- Not verified: the domain itself, its certificate, the forwarding from the GitHub address, message delivery under the new domain, and Google's listing. They can be checked only after the settings change.

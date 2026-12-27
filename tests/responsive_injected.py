@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 VIEWPORTS_HERE=chosen_viewports()
 SITE=ROOT/'_site'
 sys.path.insert(0,str(ROOT))
+from scripts.addresses import load_site
 from postcard_fixtures import check_layouts, check_nested_popups, check_popups, check_without_script
 def inline(markup):
  return re.sub(r'(src|href)="\.\./(assets/[^"]+)"',lambda m:m[1]+'="'+uri(ROOT/m[2])+'"',markup)
@@ -35,7 +36,8 @@ with sync_playwright() as p:
     page.route('**/*',lambda route:route.abort());page.set_content(html);page.add_style_tag(content=css);page.add_script_tag(content=(ROOT/'js/site.js').read_text())
     description=page.locator('meta[name=description]').get_attribute('content');assert description
     if width==1440: assert description not in descriptions;descriptions.add(description)
-    assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, follow'
+    # Hidden from search engines exactly while data/site.json says so.
+    assert page.locator('meta[name=robots]').evaluate_all('es=>es.map(e=>e.content)')==([] if load_site()['searchable'] else ['noindex, follow'])
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
     page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
     page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')

@@ -2,7 +2,7 @@
 
 A personal academic portfolio connecting publicly available education resources, research repositories and science games in one place.
 
-Browse Teaching, Research and Games for course materials, scientific software and interactive adventures. Project details include descriptions and links to public repositories. Publications and About provide academic context. This preview is independent of the currently hosted Wix website.
+Browse Teaching, Research and Games for course materials, scientific software and interactive adventures. Project details include descriptions and links to public repositories. Publications and About provide academic context.
 
 ## Preview
 
@@ -41,7 +41,7 @@ Edit `data/projects.json` and rebuild. The catalog is curated rather than import
 4. Push to `main` to verify and deploy. Accepted X.Y.00 milestone pushes also publish a GitHub release automatically after successful deployment. Other versions never create tags or releases.
 5. Test the resulting project Pages URL before changing a custom domain.
 
-`data/site.json` holds the address of the site (`address`) and whether search engines may list it (`searchable`). Link previews, the site map and the "page not found" page use this address, so change it together with a custom domain. No other domain configuration is included. The prototype intentionally does not migrate or replace the Wix site.
+`data/site.json` holds the address of the site (`address`) and whether search engines may list it (`searchable`). Link previews, the site map and the "page not found" page use this address, so change it together with a custom domain. No other domain configuration is included.
 
 ## Optional integrations
 
