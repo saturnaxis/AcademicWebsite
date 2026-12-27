@@ -342,6 +342,11 @@ def recent_activity(data, projects, root=''):
 
 RESOURCE_ROLES = {"primary":"Course materials", "related":"Related resource", "companion":"Companion reference", "computation":"Computational resource", "game":"Educational game"}
 
+def fold(heading, note, content):
+    """A section under its own title. It starts closed on phones, where the note says what is inside, and open elsewhere or without scripting."""
+    return (f'<details class="fold" open><summary>{heading}<span class="fold-note">{escape(note)}</span></summary>{content}</details>'
+            "<script>if(matchMedia('(max-width:600px)').matches)document.currentScript.previousElementSibling.open=false</script>")
+
 def teaching_portfolio(data, projects):
     """Render institutional course records; resource destinations remain canonical."""
     resources={r['id']:r for r in data['resources']}
@@ -350,13 +355,13 @@ def teaching_portfolio(data, projects):
     for institution in dict.fromkeys(c['institution'] for c in data['courses']):
         courses=[c for c in data['courses'] if c['institution']==institution]
         section_id=institution_id(courses[0])
-        parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}"><h2 id="{escape(section_id)}">{escape(institution)}</h2>')
+        page=parts; parts=[]; years=''
         if institution=='East Texas A&M University':
             parts.append('<p class="lead">Assistant Professor · August 2024–present. Courses taught and planned; this is not a current-semester schedule.</p>')
         elif institution=='Valdosta State University':
-            parts.append('<p class="lead">Assistant Professor · August 2021–May 2024. Previously taught courses.</p>')
+            years='2021–2024'; parts.append('<p class="lead">Assistant Professor · August 2021–May 2024. Previously taught courses.</p>')
         elif institution=='University of Nebraska at Kearney':
-            parts.append('<p class="lead">Visiting Assistant Professor · August 2015–May 2016. Previously taught courses.</p>')
+            years='2015–2016'; parts.append('<p class="lead">Visiting Assistant Professor · August 2015–May 2016. Previously taught courses.</p>')
         if institution=='University of Nebraska at Kearney': parts.append('<div class="unk-layout">')
         parts.append('<div class="course-grid">')
         for c in courses:
@@ -380,7 +385,9 @@ def teaching_portfolio(data, projects):
             from scripts.media import render_unk
             parts.append(render_unk(ROOT))
             parts.append('</div>')
-        parts.append('</section>')
+        heading=f'<h2 id="{escape(section_id)}">{escape(institution)}</h2>'; body=''.join(parts); parts=page
+        parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}">'
+                     +(fold(heading,f'{years} · {len(courses)} courses',body) if years else heading+body)+'</section>')
     return ''.join(parts)
 
 

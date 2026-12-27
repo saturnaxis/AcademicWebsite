@@ -857,3 +857,19 @@ Still required: a hosted run of this version and author visual review.
 - The logos were taken from the `_config.yml` of each book on December 26, 2026. The sources of the NASA, ESA and ESO pictures were read on their own pages. The owner gave the credit of the Astrobiology logo.
 - All nine browser suites passed. The credit of the Astrobiology cover was added after that run, and the Dashboard then passed again at all four widths. The Dashboard and Research also passed with the wider font of the hosted runner. axe found nothing on ten pages, light at 1440 and dark at 390.
 - Not verified: real phones, a screen reader, and browsers other than Chromium.
+
+### v0.7.03 — Shorter pages on phones
+- Baseline: commit 17e7896 on `main`, which is v0.7.02.03. The owner had also deleted the unused drawings.
+- Page heights before and after at 390px: Teaching 7407 to 3773px, Research 10324 to 7816px, Publications 17736 to 17524px, and every other page about 100px less. The header fell from 171 to 69px. On Publications the search box starts at 773px, inside the first window of 844px.
+- New checks open and close the menu by keyboard and pointer, compare the closed sections with the width of the window, follow links into closed sections, widen the window, print, and load the page without JavaScript. The search is checked to find and hide the book.
+- `unk_browser.py` now uses reduced motion, as the other suites do, because opening a section by keyboard scrolls the page while it is measured.
+- All browser suites passed. At 320px the first run failed on Publications: the last link of "On this page" was cut by a sixth of a pixel when the keyboard reached it. Links there now keep a small margin when scrolled into view. The whole 320px suite then passed, and Publications, Teaching and About again at other sizes. Teaching, Publications, Research, About and Games also passed on phones with the wider font of the hosted runner, and Teaching and Publications on tablets. axe found nothing on ten pages, light at 1440 and dark at 390.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.
+
+### v0.7.03.01 — Faster checks on GitHub
+- Baseline: commit 17e7896 on `main`, which is v0.7.02.03. The package contains v0.7.03. No page changed.
+- The split run passed all 34 tasks. Its 141 different PASS lines are the same as those of the unsplit suites of v0.7.03, so no check was lost.
+- Unit tests prove that every task of a plan goes to exactly one computer, that an invalid plan stops a job, and that deployment waits for every browser job. actionlint found nothing in the workflow.
+- One of the four shares was run from a packed copy of the built site, unpacked beside the source as in the workflow. All 8 tasks passed in 122 s; all 34 tasks on one computer took 430 s here.
+- Hosted run of v0.7.01, for comparison: 39 s of preparation and 364 s of browser checks. The hosted time of this version is not measured yet. Each browser job also prepares its own browser.
+- Not verified: the workflow itself on GitHub, including the exchange of the built site between jobs.

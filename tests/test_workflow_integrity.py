@@ -17,7 +17,7 @@ class WorkflowIntegrity(unittest.TestCase):
         self.assertIn(('dialog_injected',[]),plan(['data/projects.json']))
         pages=(ROOT/'.github/workflows/pages.yml').read_text()
         release=(ROOT/'.github/workflows/release.yml').read_text()
-        self.assertIn('run: python tests/ci_browser.py',pages)
+        self.assertIn('run: python tests/ci_browser.py --tasks',pages)
         self.assertIn('MILESTONE: ${{ steps.classify.outputs.milestone }}',pages)
         self.assertIn('needs: [build, deploy]',pages)
         self.assertIn('verified_by_pages: true',pages)
@@ -42,48 +42,69 @@ class WorkflowIntegrity(unittest.TestCase):
                 self.assertIn('wall_seconds',output.getvalue())
 
     def test_longest_first_preserves_tasks(self):
-        from ci_browser import schedule, SUITE_SECONDS
-        self.assertEqual(set(SUITE_SECONDS), set(FULL))
-        tasks=plan(None)
-        ordered=schedule(tasks)
-        self.assertCountEqual(ordered,tasks)
-        self.assertEqual([n for n,a in ordered], ['http_browser','footer_browser','responsive_injected','header_browser','theme_browser','activity_browser','dialog_injected','unk_browser','privacy_browser'])
-        self.assertEqual(schedule(list(reversed(tasks))),ordered)
-        for paths in (['VERSION'], ['data/courses.json']):
-            self.assertCountEqual(schedule(plan(paths)),plan(paths))
+        from ci_browser import SECONDS, label, schedule, seconds, split
+        for paths in (None, ['VERSION'], ['data/courses.json']):
+            tasks=split(plan(paths)); ordered=schedule(tasks)
+            self.assertCountEqual(ordered,tasks); self.assertEqual(schedule(list(reversed(tasks))),ordered)
+            self.assertEqual([seconds(t) for t in ordered],sorted(map(seconds,tasks),reverse=True))
+        # Every task of a full run has a measured time, and no time is left over from an earlier plan.
+        self.assertEqual({label(t) for t in split(plan(None))},set(SECONDS)); self.assertTrue(all(v>0 for v in SECONDS.values()))
         self.assertEqual(schedule([('z',[]),('a',[])]), [('a',[]),('z',[])])
 
-    def test_http_split_keeps_every_viewport(self):
-        from ci_browser import split_http
-        from design_contract import VIEWPORTS
-        widths=[str(w) for w,_ in VIEWPORTS]
-        full=split_http(plan(None))
-        self.assertEqual([a for n,a in full if n=='http_browser'],[['--width',w] for w in widths])
-        self.assertEqual([(n,a) for n,a in full if n!='http_browser'],[t for t in plan(None) if t[0]!='http_browser'])
-        self.assertEqual({n for n,_ in full},set(FULL))
-        from ci_browser import schedule
-        self.assertEqual([n for n,_ in schedule(full)][:6],['footer_browser','responsive_injected']+['http_browser']*4)
-        routine=split_http(plan(['VERSION']))
-        self.assertEqual([a for n,a in routine if n=='http_browser'],[['--routine','--width',w] for w in ('1440','390')])
+    def test_split_keeps_every_check(self):
+        from ci_browser import split, BY_WIDTH, HTTP_PARTS
+        from design_contract import THEMES, VIEWPORTS
+        widths=[str(w) for w,_ in VIEWPORTS]; full=split(plan(None))
+        self.assertEqual({n for n,_ in full},set(FULL)); self.assertEqual(HTTP_PARTS,(*(f'{t}-{g}' for t in THEMES for g in ('research','other')),'journeys'))
+        self.assertEqual([a for n,a in full if n=='http_browser'],[['--width',w,'--part',part] for w in widths for part in HTTP_PARTS])
+        for name in BY_WIDTH: self.assertEqual([a for n,a in full if n==name],[['--width',w] for w in widths])
+        whole=('http_browser',*BY_WIDTH)
+        self.assertEqual([t for t in full if t[0] not in whole],[t for t in plan(None) if t[0] not in whole])
+        routine=split(plan(['VERSION']))
+        self.assertEqual([a for n,a in routine if n=='http_browser'],[['--routine','--width',w,'--part',part] for w in ('1440','390') for part in HTTP_PARTS])
+        source=(ROOT/'tests/http_browser.py').read_text(); self.assertIn("PARTS=(*(f'{theme}-{group}' for theme in THEMES for group in ('research','other')),'journeys')",source)
+        for name in BY_WIDTH: self.assertIn('in VIEWPORTS_HERE:',(ROOT/f'tests/{name}.py').read_text())
+
+    def test_every_task_goes_to_exactly_one_computer(self):
+        import json, subprocess, sys
+        from ci_browser import assigned, distribute, seconds, split
+        for paths in (None, ['VERSION'], ['data/courses.json']):
+            for computers in (1,2,4,40):
+                tasks=split(plan(paths)); shares=distribute(tasks,computers)
+                self.assertTrue(0<len(shares)<=computers and all(shares)); self.assertCountEqual([t for share in shares for t in share],tasks)
+        loads=[sum(map(seconds,share)) for share in distribute(split(plan(None)),4)]; self.assertLess(max(loads)-min(loads),30)
+        # The printed plan is one workflow output, and a job accepts it as printed.
+        import os
+        environment={k:v for k,v in os.environ.items() if k not in ('EVENT','BEFORE')}
+        line=subprocess.run([sys.executable,'tests/ci_browser.py','--full','--computers','4'],cwd=ROOT,env=environment,capture_output=True,text=True,check=True).stdout
+        self.assertEqual(line.count('\n'),1); self.assertTrue(line.startswith('browser='))
+        shares=json.loads(line[len('browser='):]); self.assertEqual([s['number'] for s in shares],[1,2,3,4])
+        self.assertCountEqual([t for s in shares for t in assigned(s['tasks'])],split(plan(None)))
+        for wrong in ('[]','','[["unknown",[]]]','[["http_browser",[1]]]','{}'):
+            with self.assertRaises(ValueError): assigned(wrong)
 
     def test_dependency_stages(self):
-        pages=(ROOT/'.github/workflows/pages.yml').read_text()
-        stages=['python -m unittest discover', 'name: Runner diagnostics',
+        pages=(ROOT/'.github/workflows/pages.yml').read_text(); browser=pages.split('\n  browser:\n')[1].split('\n  deploy:\n')[0]
+        stages=['name: github-pages', 'tar -xf', 'name: Runner diagnostics',
                 'python -m pip install -r requirements-browser.txt',
                 'python -m playwright install-deps chromium',
-                'python -m playwright install chromium', 'run: python tests/ci_browser.py']
-        offsets=[pages.index(stage) for stage in stages]
+                'python -m playwright install chromium', 'run: python tests/ci_browser.py --tasks "$TASKS"']
+        offsets=[browser.index(stage) for stage in stages]
         self.assertEqual(offsets,sorted(offsets))
         self.assertNotIn('continue-on-error',pages)
 
     def test_main_checks_everything_before_deployment(self):
         # Uploads go straight to main, so its own job must cover the static preflight.
         pages=(ROOT/'.github/workflows/pages.yml').read_text()
-        build,deploy=pages.split('\n  deploy:\n',1)
+        build,rest=pages.split('\n  browser:\n',1); browser,deploy=rest.split('\n  deploy:\n',1)
         steps=['node --check js/site.js','node --check js/leo.js','python scripts/media.py --required',
                'python scripts/build.py','python tests/check_design.py','python -m unittest discover',
-               'run: python tests/ci_browser.py','upload-pages-artifact']
+               'run: python tests/ci_browser.py --computers 4','upload-pages-artifact']
         offsets=[build.index(step) for step in steps]
         self.assertEqual(offsets,sorted(offsets))
-        self.assertIn("needs: build",deploy.split('  save-citations:')[0])
-        self.assertNotIn('always()',deploy)
+        # Every planned share runs, on the built files, and the site waits for all of them.
+        self.assertIn('browser: ${{ steps.plan.outputs.browser }}',build)
+        for required in ('needs: build\n','fail-fast: false','share: ${{ fromJSON(needs.build.outputs.browser) }}','TASKS: ${{ matrix.share.tasks }}','name: github-pages'): self.assertIn(required,browser)
+        self.assertNotIn('scripts/build.py',browser); self.assertNotIn('secrets.',browser)
+        self.assertIn('needs: [build, browser]',deploy.split('  save-citations:')[0])
+        self.assertNotIn('always()',pages)

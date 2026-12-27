@@ -12,7 +12,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_contents, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
+from browser_support import open_folds, open_menu, verify_menu, verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_contents, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -36,7 +36,7 @@ def check_research(page, base, name, theme):
     ident=name.split('/')[1]; record=RESEARCH[ident]
     expect(page.locator('html')).to_have_attribute('data-theme',theme)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    open_menu(page); nav=page.get_by_role('navigation',name='Main navigation',exact=True)
     expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
     assert urljoin(base+name,nav.get_by_role('link',name='Research',exact=True).get_attribute('href'))==base+'research/'
     verify_research_navigation(page,page.viewport_size['width'],[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
@@ -92,7 +92,7 @@ def check_records(page, base, name, width, theme):
     expect(page.locator('html')).to_have_attribute('data-theme',theme); assert page.evaluate('window.initialTheme')==theme
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     expect(page.locator('footer')).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
-    nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    open_menu(page); nav=page.get_by_role('navigation',name='Main navigation',exact=True)
     expect(nav.get_by_role('link',name='Research',exact=True)).to_have_attribute('aria-current','page')
     verify_research_navigation(page,width,[(i,r['title']) for i,r in RESEARCH.items()],prefix='../')
     expect(page.locator('#research-themes a[aria-current=page]')).to_have_attribute('href','../'+ident+'/')
@@ -373,7 +373,14 @@ def verify_publications(page,width):
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
     from scripts.citation import citation_details
     expect(main.locator('.paper-metrics')).to_have_text(f'{total} papers and book chapters')
-    verify_raised(main.locator('.raised-panel')); expect(main.locator('.raised-panel').locator('.lead,.paper-metrics,.paper-counts,.paper-profiles')).to_have_count(4)
+    verify_raised(main.locator('.raised-panel'))
+    notes=main.locator('.paper-notes'); summary=notes.locator('summary'); expect(notes.locator('p')).not_to_be_visible(); verify_target(page,summary,width,'about the numbers')
+    summary.focus(); page.keyboard.press('Enter'); expect(notes.locator('p')).to_contain_text('h-index'); verify_readable(notes.locator('p')); page.keyboard.press('Enter'); expect(notes.locator('p')).not_to_be_visible()
+    # The search comes first, before the book, and finds or hides the book too.
+    book=main.locator('#books'); assert search.bounding_box()['y']<book.bounding_box()['y']
+    search.fill('three body dynamics exoplanets'); expect(book).to_be_visible(); search.fill('MALIN cygni'); expect(book).not_to_be_visible(); reset.click(); expect(book).to_be_visible()
+    topic.select_option('exomoons'); expect(book).not_to_be_visible(); reset.click(); expect(book).to_be_visible(); page.evaluate('window.scrollTo(0,0)')
+    expect(main.locator('.raised-panel').locator('.lead,.paper-metrics,.paper-counts,.paper-profiles')).to_have_count(4)
     scholar=json.loads((ROOT/'data/scholar-metrics.json').read_text(encoding='utf-8')); counts=main.locator('.paper-counts>li')
     expect(counts.last).to_have_text(f'Google Scholar {scholar["citations"]:,} citations · h-index {scholar["h"]}'); verify_readable(counts.last)
     # The numbers of both sources start at the same place and never break: beside the source, or below it on phones.
@@ -418,6 +425,7 @@ def check_publications_elsewhere(browser,base):
     finally: context.close()
     print('PASS publications elsewhere',flush=True)
 
+COURSES=json.loads((ROOT/'data/courses.json').read_text(encoding='utf-8'))
 CAREER=json.loads((ROOT/'data/career.json').read_text(encoding='utf-8'))
 
 def verify_dated_rows(rows,width):
@@ -433,7 +441,7 @@ def verify_page_contents(page,width,name):
         entries={'teaching-featured-title':'Featured projects',**first}
     elif name=='publications/':
         label='Publications sections'; years=sorted({p['year'] for p in (*PAPERS,*LISTED_PAPERS) if p.get('kind')!='book'},reverse=True)
-        entries={'books':'Book','paper-search':'Search papers',**{f'year-{y}':str(y) for y in years}}
+        entries={'paper-search':'Search papers','books':'Book',**{f'year-{y}':str(y) for y in years}}
     else:
         label='About sections'; entries={'about':'Biography','positions':'Positions','honors':'Honors','collaborations':'Research collaborations','service':'Service','reviewing':'Reviewing','in-the-media':'In the media'}
     # Measure in the same step as the scroll: closing a course popup just before may still be returning the page to its button.
@@ -441,9 +449,9 @@ def verify_page_contents(page,width,name):
     if width>CONTENTS_BREAKPOINT: assert abs(rail['width']-CONTENTS_WIDTH)<=1 and abs(main['width']+20+rail['width']-outer['width'])<=1 and rail['x']>main['x']+main['width'],(outer,main,rail)
     else: assert abs(main['width']-outer['width'])<=1 and rail['y']+rail['height']<=main['y'],(outer,main,rail)
     for chosen in (list(entries)[1],list(entries)[-1]): verify_contents(page,width,label,list(entries),list(entries.values()),chosen)
-    if name=='publications/':  # A search hides the years without a match, and their links.
+    if name=='publications/':  # A search hides the book and the years without a match, and their links.
         page.get_by_role('searchbox',name='Search titles and authors').fill('TRAPPIST'); menu=page.locator('#page-links a:not([hidden])')
-        expect(menu).to_have_text(['Book','Search papers',*page.locator('#paper-years .paper-year:visible h2').all_inner_texts()]); assert menu.count()<len(entries)
+        expect(menu).to_have_text(['Search papers',*page.locator('#paper-years .paper-year:visible h2').all_inner_texts()]); assert menu.count()<len(entries)
         page.get_by_role('button',name='Show all',exact=True).click(); expect(menu).to_have_count(len(entries))
     page.evaluate("()=>{history.replaceState(null,'',location.pathname);document.activeElement.blur();scrollTo({top:0,behavior:'instant'})}")
 
@@ -647,6 +655,7 @@ def check_page(page,base,name,width,theme):
         verify_research_layout(page,width)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     nav=page.get_by_role('navigation',name='Main navigation',exact=True)
+    verify_menu(page,width); phone=open_menu(page)
     expect(nav).to_have_count(1)
     links=nav.get_by_role('link')
     expect(links).to_have_count(6)
@@ -657,7 +666,7 @@ def check_page(page,base,name,width,theme):
     contact=page.locator('.header [data-contact]'); toggle=page.locator('#theme-toggle')
     if width>1100: assert links.last.bounding_box()['x']+links.last.bounding_box()['width']<=contact.bounding_box()['x']<toggle.bounding_box()['x']
     page.locator('.brand').focus()
-    for target in ([*links.all(),contact,toggle] if width>1100 else [contact,toggle,*links.all()]):
+    for target in ([*links.all(),contact,toggle] if width>1100 else [*[page.locator('#menu-toggle')]*phone,contact,toggle,*links.all()]):
         page.keyboard.press('Tab');expect(target).to_be_focused()
     footer=page.locator('footer')
     expect(footer).to_contain_text('v'+(ROOT/'VERSION').read_text().strip())
@@ -673,6 +682,7 @@ def check_page(page,base,name,width,theme):
         expect(opener).to_have_count(1)
         verify_open(page,d,opener,selector);page.keyboard.press('Escape');verify_closed(page,d,opener,selector)
     if name=='research/':
+        assert open_folds(page,width)==1
         verify_research_navigation(page,width,[(ident,r['title']) for ident,r in RESEARCH.items()])
         controls=page.locator('#leo-controls'); expect(controls).to_be_visible()
         expect(controls.locator('#leo-selectors button')).to_have_count(7)
@@ -773,6 +783,7 @@ def check_page(page,base,name,width,theme):
         assert anchors==page.locator('[data-leo-star]').evaluate_all("nodes=>nodes.map(n=>[n.getAttribute('cx'),n.getAttribute('cy')])")
     if name=='teaching/':
         expect(page.locator('.teaching-intro img')).to_be_visible()
+        assert open_folds(page,width)==2  # Every university but the present one.
         media=page.locator('.unk-media')
         expect(media).to_have_count(1)
         if (ROOT/'assets/media/teaching/UNK_lab_video_web.mp4').is_file():
@@ -876,12 +887,20 @@ def check_page(page,base,name,width,theme):
         verify_about(page,width)
         check_media_carousel(page,width,MENTIONS); expect(page.locator('.carousel-more')).to_have_count(0)
 
-def run(base,viewports=VIEWPORTS,focused=None):
+# What one process can check on its own. Together the parts are the whole suite.
+PARTS=(*(f'{theme}-{group}' for theme in THEMES for group in ('research','other')),'journeys')
+def in_part(part,theme,name):
+    """Research and the pages under it are one group, every other page the second. No part means everything."""
+    return part is None or part==f"{theme}-{'research' if name.startswith('research/') else 'other'}"
+
+def run(base,viewports=VIEWPORTS,focused=None,part=None):
+    """All pages in both themes and then the journeys, or one of these parts."""
+    themes=THEMES if part is None else tuple(t for t in THEMES if part.startswith(t+'-')); journeys=part in (None,'journeys')
     with sync_playwright() as p:
         browser=p.chromium.launch(**chromium_options())
         print('Chromium',browser.version,flush=True)
         fresh_context=as_answered(browser)
-        for width,height in viewports:
+        for width,height in viewports if themes else ():
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script("new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});")
             page=context.new_page();failures=[];external=[];label=f'http-{width}-teaching'
@@ -897,9 +916,10 @@ def run(base,viewports=VIEWPORTS,focused=None):
             start_trace(page)
             try:
                 response=page.goto(base+'teaching/');assert response and response.ok;page.wait_for_url(base+'teaching/')
-                for theme in THEMES:
+                for theme in themes:
                     choose_theme(page,theme)
                     for name in (focused_routes(focused, tuple('research/'+i+'/' for i in RESEARCH)) if focused is not None else (*PAGES,*research_cases(width,theme))):
+                        if not in_part(part,theme,name): continue
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
@@ -916,16 +936,40 @@ def run(base,viewports=VIEWPORTS,focused=None):
                 finish_trace(page,label,True);raise
             else:finish_trace(page,label)
             finally:context.close()
+        for width,height in viewports if journeys else ():
             if focused is None: check_study_links(browser,base,width,height)
             if focused is None: check_explorer_journey(browser,base,width,height)
             if focused is None: check_steady_and_print(browser,base,width,height)
             if focused in (None,'research/talks/') and width in (1440,390): check_talk_player(browser,base,width,height)
             if focused is None and width==390: check_player_referrer(browser,base,width,height)
+            if focused in (None,'teaching/') and width==390: check_folds(browser,base)
             if focused in (None,'about/'): verify_contact_delivery(browser,base,width,height)
             if focused in (None,'publications/'): verify_analytics(fresh_context,base,width,height)
             if focused in (None,'games/') and width==390: check_games_elsewhere(browser,base)
             if focused in (None,'publications/') and width==390: check_publications_elsewhere(browser,base)
         browser.close()
+def check_folds(browser,base):
+    """On a phone a link to a closed section opens it, a wider window opens every section, and paper and scripting turned off show them all."""
+    context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); page=context.new_page(); folds=page.locator('details.fold')
+    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    try:
+        page.goto(base+'teaching/',wait_until='load'); expect(folds).to_have_count(2); expect(page.locator('details.fold[open]')).to_have_count(0)
+        page.locator('#contents-toggle').click(); link=page.locator('#page-links a').last; title=page.locator(link.evaluate('a=>a.hash')); link.click()
+        expect(folds.last).to_have_js_property('open',True); expect(folds.first).to_have_js_property('open',False); expect(title).to_be_in_viewport()
+        page.emulate_media(media='print'); expect(page.locator('.course-card').nth(9)).to_be_visible(); page.emulate_media(media='screen'); expect(folds.first).to_have_js_property('open',False)
+        page.set_viewport_size({'width':844,'height':390}); expect(page.locator('details.fold[open]')).to_have_count(2)
+        page.set_viewport_size({'width':390,'height':844}); expect(page.locator('details.fold[open]')).to_have_count(2)  # What is being read does not close.
+        # From another page: the address names the section, or a course inside it.
+        page.goto(base+'research/#research-resources',wait_until='load'); expect(folds).to_have_js_property('open',True); expect(page.locator('#research-resources-title')).to_be_in_viewport()
+        course=[c['id'] for c in COURSES if c['institution']=='Valdosta State University'][-1]
+        page.goto(base+'teaching/#'+course,wait_until='load'); expect(folds.first).to_have_js_property('open',True); expect(page.locator('#'+course)).to_be_in_viewport()
+    finally: context.close()
+    context=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=False); page=context.new_page()
+    try:
+        page.goto(base+'teaching/',wait_until='load'); expect(page.locator('details.fold[open]')).to_have_count(2); expect(page.locator('.header nav a:visible')).to_have_count(6); expect(page.locator('#menu-toggle')).not_to_be_visible()
+    finally: context.close()
+    print('PASS folded sections',flush=True)
+
 def check_study_links(browser,base,width,height):
     """Shared addresses, filters, Back and pages without scripting, using a private long list."""
     from postcard_fixtures import theme_document, study_records
@@ -1076,6 +1120,8 @@ def check_steady_and_print(browser,base,width,height):
             wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
             assert not wrong,(name,wrong[:3])
             expect(page.locator('main h1')).to_be_visible(); expect(page.locator('.header nav')).not_to_be_visible()
+        expect(page.locator('.paper-metrics-source')).to_be_visible()  # On the CV, whose explanation is closed on screen.
+        page.goto(base+'teaching/',wait_until='load')
         # Titles that are also buttons still print.
         for title in page.locator('.course-card [data-course-detail]').all(): expect(title).to_be_visible()
         print('PASS steady menus and print',width,flush=True)
@@ -1145,7 +1191,7 @@ def check_player_referrer(browser,base,width,height):
         print('PASS video player request and referrer',width,flush=True)
     finally: context.close()
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');parser.add_argument('--part',choices=PARTS,help='One part of the suite; ci_browser.py runs them all');args=parser.parse_args()
     viewports=tuple(v for v in VIEWPORTS if (not args.routine or v[0] in (1440,390)) and (args.width is None or v[0]==args.width))
     if args.page is not None:
         if args.routine: parser.error("--page requires real HTTP and full viewport coverage")
@@ -1155,6 +1201,6 @@ if __name__=='__main__':
         (Path(tmp)/'AcademicWebsite').symlink_to(ROOT/'_site',target_is_directory=True)
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
         thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-        try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page)
+        try:run(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/',viewports,focused=args.page,part=args.part)
         finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

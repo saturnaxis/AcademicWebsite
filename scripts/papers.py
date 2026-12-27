@@ -201,7 +201,7 @@ def metrics_line(content, papers, total):
     lines.append(count('Google Scholar', scholar))
     h = (found or scholar)['h']; notes += [f'An h-index of {h} means that {h} publications have each been cited at least {h} times.', f'Last updated in {updated}.']
     return (f'<p class="paper-metrics"><strong>{total}</strong> papers and book chapters</p><ul class="paper-counts">{"".join(lines)}</ul>'
-            f'<p class="paper-metrics-source">{" ".join(notes)}</p>')
+            f'<details class="paper-notes"><summary>About these numbers</summary><p class="paper-metrics-source">{" ".join(notes)}</p></details>')
 
 def profile_links(profile):
     links = [('ORCID', profile['scholarly']['orcid']), ('Google Scholar', profile['scholarly']['googleScholar']),
@@ -212,13 +212,14 @@ def publications_page(content, papers, profile):
     rows = all_papers(content, papers); books = [listed_row(p) for p in papers if p['kind'] == 'book']
     years = {}
     for r in rows: years.setdefault(r['year'], []).append(r)
-    links = [('books', 'Book' if len(books) == 1 else 'Books')]*bool(books)+[('paper-search', 'Search papers')]+[(f'year-{y}', str(y)) for y in years]
+    links = [('paper-search', 'Search papers')]+[('books', 'Book' if len(books) == 1 else 'Books')]*bool(books)+[(f'year-{y}', str(y)) for y in years]
     parts = ['<p class="eyebrow dark">Scholarship</p><h1>Publications</h1>'
              f'<div class="raised-panel"><p class="lead">My papers and book chapters on planets, moons and their orbits, newest first. View opens the story behind a paper.</p>{metrics_line(content, papers, len(rows))}{profile_links(profile)}</div>']
+    parts.append(filters(rows, content))
     if books:
         parts.append(f'<section class="paper-year" aria-labelledby="books"><h2 id="books">{"Books" if len(books) > 1 else "Book"}</h2><ul class="paper-list">'
                      +''.join(map(paper_item, books))+'</ul></section>')
-    parts.append('<h2 id="papers" class="sr-only">Papers by year</h2>'+filters(rows, content)+'<div id="paper-years">')
+    parts.append('<h2 id="papers" class="sr-only">Papers by year</h2><div id="paper-years">')
     for year, group in years.items():
         parts.append(f'<section class="paper-year" aria-labelledby="year-{year}"><h2 id="year-{year}">{year}</h2><ul class="paper-list">'+''.join(map(paper_item, group))+'</ul></section>')
     return '<section id="publications" class="section wrap contents-layout">'+page_contents('Publications sections', links, ''.join(parts)+'</div>', ('paper-search',))+'</section>'

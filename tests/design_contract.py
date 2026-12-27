@@ -29,7 +29,7 @@ THEMES = ('light', 'dark')
 
 # Source-level contracts: exact shared selectors, not a CSS rendering engine.
 GRID_SELECTOR = '.research-landing #research-themes .research-grid'
-TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact',
+TARGET_SELECTORS = ('.button', '.header #theme-toggle', '.header .nav-contact', '.fold>summary',
                     '.postcard-links a', '.research-sidebar nav a',
                     '.research-landing #research-themes h3 a',
                     '.study-index a', '.related-themes a', '#research-explorer>summary', '.explorer-lane a', '#explorer-connected a', '.research-contents a', '.research-contents button', '.research-opportunity-actions a',
@@ -57,6 +57,9 @@ def research_columns(width):
 # Every postcard ends with one action bar. Only available actions appear, always in this order.
 POSTCARD_ACTIONS = ('View', 'arXiv', 'Journal', 'Main figure', 'Figures', 'YouTube', 'Simulation', 'Video', 'SciX', 'GitHub',
                     'Audio overview', 'Cite')
+# Phones (v0.7.03): up to this width the menu is one button, sections under .fold start closed, and the header is no higher.
+MENU_BREAKPOINT = 600
+HEADER_PHONE_PX = 90
 # One look (v0.7.01): title sizes as (least, share of the window, most) in px, the smallest text, and the fill of a main button.
 PAGE_TITLE = (32, .04, 48)
 SECTION_TITLE = (25.6, .026, 32)

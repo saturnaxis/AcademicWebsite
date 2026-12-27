@@ -2,11 +2,20 @@
 import json
 import os
 import re
-from design_contract import MIN_TARGET_PX
+from design_contract import HEADER_PHONE_PX, MENU_BREAKPOINT, MIN_TARGET_PX
 
 def chromium_options():
     path = os.environ.get('CHROMIUM_PATH')
     return {'executable_path': path} if path else {}
+
+
+def chosen_viewports():
+    """Every screen size, or the one named by --width when ci_browser.py runs a suite in parts."""
+    import argparse
+    from design_contract import VIEWPORTS
+    parser = argparse.ArgumentParser(); parser.add_argument('--width', type=int, choices=[w for w, _ in VIEWPORTS])
+    width = parser.parse_args().width
+    return tuple(v for v in VIEWPORTS if width in (None, v[0]))
 
 
 def strip_local_scripts(html):
@@ -167,6 +176,46 @@ def verify_home_artwork(page, theme, *, embedded=False):
     page.locator('.hero-copy h1').click()
     expect(panel).not_to_be_visible()
     expect(credits.locator('ul')).not_to_be_visible()
+
+
+def open_menu(page):
+    """On phones the main menu is behind one button; elsewhere it is always there. Returns whether it had to be opened."""
+    from playwright.sync_api import expect
+    toggle = page.locator('#menu-toggle'); menu = page.locator('.header nav')
+    if page.viewport_size['width'] > MENU_BREAKPOINT:
+        expect(toggle).not_to_be_visible(); expect(menu).to_be_visible()
+        return False
+    if toggle.get_attribute('aria-expanded') == 'false':
+        expect(menu).not_to_be_visible()
+        toggle.focus(); page.keyboard.press('Enter')
+    expect(toggle).to_have_attribute('aria-expanded', 'true'); expect(menu).to_be_visible()
+    return True
+
+
+def verify_menu(page, width):
+    """The menu button opens and closes the same six links by keyboard and pointer, and Escape returns to it."""
+    from playwright.sync_api import expect
+    toggle = page.locator('#menu-toggle'); menu = page.locator('.header nav')
+    if not open_menu(page): return
+    expect(toggle).to_have_accessible_name('Menu'); verify_target(page, toggle, width, 'menu button')
+    expect(menu.get_by_role('link')).to_have_count(6)
+    menu.get_by_role('link').last.focus(); page.keyboard.press('Escape')
+    expect(menu).not_to_be_visible(); expect(toggle).to_be_focused()
+    height = page.locator('.header').bounding_box()['height']; assert height <= HEADER_PHONE_PX, height
+    toggle.click(); expect(menu).to_be_visible(); toggle.click(); expect(menu).not_to_be_visible()
+
+
+def open_folds(page, width):
+    """Sections under their own title start closed on phones only, and open by keyboard."""
+    from playwright.sync_api import expect
+    folds = page.locator('details.fold')
+    for fold in folds.all():
+        summary = fold.locator(':scope > summary'); note = summary.locator('.fold-note')
+        expect(fold).to_have_js_property('open', width > MENU_BREAKPOINT); expect(note).to_be_visible(visible=width <= MENU_BREAKPOINT)
+        verify_target(page, summary, width, 'section title')
+        if width <= MENU_BREAKPOINT:
+            summary.focus(); page.keyboard.press('Enter'); expect(fold).to_have_js_property('open', True); expect(note).not_to_be_visible()
+    return folds.count()
 
 
 def verify_target(page, target, width, state):

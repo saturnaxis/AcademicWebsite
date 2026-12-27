@@ -32,7 +32,7 @@ class PageContentsTests(unittest.TestCase):
         label, links, source = self.page('publications')
         self.assertEqual(label, 'Publications sections')
         # The search needs JavaScript, so its link stays hidden until the script runs.
-        self.assertEqual(links[:2], [('books', False, 'Book'), ('paper-search', True, 'Search papers')])
+        self.assertEqual(links[:2], [('paper-search', True, 'Search papers'), ('books', False, 'Book')])
         self.assertEqual([target for target, _, _ in links[2:]], re.findall(r'id="(year-\d{4})"', source))
         self.assertFalse(any(hidden for _, hidden, _ in links[2:]))
 

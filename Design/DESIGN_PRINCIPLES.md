@@ -42,7 +42,7 @@ System preference is the default; explicit light/dark choices persist locally in
 
 
 ### Responsive header (.04)
-Header identity and Contact/theme controls occupy a reserved top row, followed by six navigation links. Mobile and tablet use a three-column grid. Visual and keyboard order agree; header controls have 44px minimum targets. Contact is not sticky during scrolling.
+Header identity and Contact/theme controls occupy a reserved top row, followed by six navigation links. Tablets show the links in one row and phones behind a Menu button (v0.7.03). Visual and keyboard order agree; header controls have 44px minimum targets. Contact is not sticky during scrolling.
 
 
 Professional profile URLs are validated at build time; unconfigured links are omitted. Social icons are local, labeled and do not embed tracking services. Scholarly profiles stand on Publications, on About and in the footer; see “Shorter paths”.
@@ -234,7 +234,7 @@ The owner chose on December 25, 2026 to show service, reviewing and working grou
 ### On this page on Teaching, Publications and About (v0.5.05.05)
 The owner asked on December 26, 2026 for the "On this page" sidebar on these three pages, to reduce scrolling, and for a hamburger menu on tablets and phones. It is the section index of Research, with the same width, breakpoint, targets, focus and dismissal; see v0.3.03.14.09.
 
-- Teaching lists the featured projects and each institution; Publications the book, the search and every year; About each section. Years stand two in a row, so that the whole list fits a laptop window.
+- Teaching lists the featured projects and each institution; Publications the search, the book and every year; About each section. Years stand two in a row, so that the whole list fits a laptop window.
 - When a search hides a year, its link disappears too. The link to the search is offered only with JavaScript.
 - At the end of a page the chosen section is marked as current, or the last one, because the last sections cannot reach the top of a tall window.
 - The page itself keeps the remaining width: on About the biography no longer has a band across the window, and on Publications the buttons stand below a paper up to 1100px instead of 900px.
@@ -264,6 +264,15 @@ The owner approved these with the plan of December 26, 2026. They answer what th
 - Research opportunities follow Research themes, before Featured research, on the page and in "On this page".
 - About shows the portrait of Home below Education, no wider than 220px. On phones it stands at the top right of the biography, whose text flows around it.
 - The footer lists the pages and the CV at the left, and ORCID, Google Scholar, the SciX library and GitHub at the right of the same line. Privacy, Contact and Back to top follow below. Up to 1000px wide the groups are centered under each other.
+
+### Phones (v0.7.03)
+From finding 4, 5 and 13 of the audit, which the owner approved on December 26, 2026. "Phone" means a window up to 600px wide.
+
+- The header is one line: the name, Menu, Contact and the color theme. Menu opens the same six links in three columns. Escape closes it and returns to the button. Up to 359px the line "Planetary Dynamicist" is left out. From 601 to 900px the six links stand in one row.
+- On Teaching every university but the present one, and on Research the software, stand in a section that starts closed on phones. Its title is the button, and a note says what is inside, such as "2021–2024 · 9 courses". The section is open on wider windows.
+- A link to such a section, or to something inside it, opens it. So does a window that becomes wider than 600px. What is open never closes by itself.
+- Without JavaScript the menu and every section are open. On paper every section is complete.
+- `open_menu`, `verify_menu` and `open_folds` in `tests/browser_support.py` and `check_folds` in `tests/http_browser.py` test this; the limits are in `tests/design_contract.py`.
 
 ### Project tiles (v0.7.02.02, covers and credits v0.7.02.03)
 The owner asked on December 26, 2026 for better covers on the project tiles of Teaching and Research, for smaller tiles so that the pages are shorter, and for Students, Talks and Grants as tiles.
@@ -359,16 +368,18 @@ Supersedes the requirement to validate on a non-deploying branch before promotio
 
 Supersedes the two-worker rule. Use four workers and split a long suite only along independent screen sizes. A split must keep every page, theme, screen size and assertion, with a test that proves the full set is present. Never shorten the gate by dropping coverage.
 
+Since v0.7.03.01 a suite may also be split by theme and by group of pages, and the parts run on several computers. The build job plans once, so the parts always add up to the whole, and deployment waits for all of them.
+
 ## Publications list (v0.5.01)
 
 Approved with the v0.5.00 plan on December 25, 2026.
 
-- The page lists every reviewed paper once: the studies of `data/publications.json` and the other papers of `data/papers.json`. Papers are grouped by year, newest first. The book has its own section above the list.
+- The page lists every reviewed paper once: the studies of `data/publications.json` and the other papers of `data/papers.json`. Papers are grouped by year, newest first. The book has its own section above the list and below the search, which finds or hides it like a paper but does not count it (v0.7.03).
 - Each entry shows the published title, up to five authors with the owner's name in bold, and the journal, volume and first page. "et al., including" names the owner when their name comes later. Chapters, research notes and preprints say so.
 - Buttons use the postcard action style and stay on one line: View, arXiv, Journal, SciX, Cite. Cite opens the same popup as on a study, once SciX has supplied the entry (v0.5.02). Up to 360px the buttons sit closer together. Journal is the label for every published version, also a book or chapter (owner, December 25, 2026). Every paper on arXiv has an arXiv button; an unknown link is omitted. View appears only for a study with a story.
 - Buttons sit beside the text from 1100px (900px before v0.5.05.05) and below it on smaller screens.
 - Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
-- Above the list stand the number of papers and, one line for each source, the total citations and h-index of SciX and of Google Scholar, then a short note for visitors: why the two differ, what an h-index means and the month of the last update (owner, December 25 and 26, 2026). It does not say how the numbers were collected. The CV shows the same lines. The SciX line appears after the first full reading. The counts cover everything on the page, the book included. If SciX has no record of some works, the note says how many it covers.
+- Above the list stand the number of papers and, one line for each source, the total citations and h-index of SciX and of Google Scholar, then a short note for visitors, closed under "About these numbers" since v0.7.03: why the two differ, what an h-index means and the month of the last update (owner, December 25 and 26, 2026). It does not say how the numbers were collected. The CV shows the same lines. The SciX line appears after the first full reading. The counts cover everything on the page, the book included. If SciX has no record of some works, the note says how many it covers.
 - Beside a single paper there is no citation count. The site shows no abstract.

@@ -107,6 +107,17 @@ The owner approved four workers in place of two on December 23, 2026. This super
 
 Use `python tests/ci_browser.py --full --workers 1` when checking whether a failure depends on machine load. Manual historical release verification in `release.yml` remains sequential.
 
+### v0.7.03.01 — Checks on several computers
+
+The owner approved this on December 26, 2026. It supersedes the single runner of .14.12.
+
+- The `build` job runs the static checks, builds the site once, stores it as the Pages artifact, and plans the browser checks: `ci_browser.py --computers 4` selects the suites, splits the long ones and gives each task to exactly one computer.
+- Up to four `browser` jobs unpack that artifact, so they check the very files that deploy, and run their share with four workers each. All of them finish even when one fails, so one run shows every problem.
+- `deploy` needs the build and every browser job. A failure anywhere stops it.
+- A screen size is one process for the responsive and footer suites. The HTTP suite has five per screen size: Research and the other pages in each theme, and the journeys.
+- `SECONDS` in `ci_browser.py` orders and distributes the work. After a large change, take new values from the job summaries. A wrong value costs time, never coverage; `test_workflow_integrity.py` proves that no task is lost or doubled.
+- `python tests/ci_browser.py --full --workers 4` still runs everything on one computer, and `release.yml` and `validate.yml` still do.
+
 ## Release cadence (from v0.3.03.15)
 
 Supersedes earlier nested-subrelease instructions. Each planned version, such as v0.3.03.15, is built, checked, documented and packaged once. Its ZIP contains the files changed since the previous planned version. If hosted checks or owner review find a problem, correct it under a five-component version such as v0.3.03.15.01, so two different uploads never share a version. Planned versions keep the development marker until v0.3.03 consolidates. Milestone rules are unchanged.

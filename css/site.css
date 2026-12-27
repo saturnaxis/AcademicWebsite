@@ -824,6 +824,7 @@ nav.study-index{display:block}
 .contents-main{grid-area:1/1;min-width:0}
 .contents-main .wrap{width:100%}
 .research-contents a[hidden]{display:none}
+.research-contents nav a{scroll-margin-block:6px} /* Scrolled into view by keyboard, a link shows whole, with its outline. */
 /* Years are short, so two share a row and the whole list fits the window. */
 .page-contents nav:has([href^="#year-"]){grid-template-columns:repeat(2,minmax(0,1fr))}
 .page-contents nav:has([href^="#year-"]) a:not([href^="#year-"]){grid-column:1/-1}
@@ -896,7 +897,7 @@ nav.study-index{display:block}
 @media(max-width:480px){.explorer-years>li{grid-template-columns:3em minmax(0,1fr)}#explorer-connected a{padding:6px}}
 @media(forced-colors:active){#explorer-connected line{stroke:CanvasText}#explorer-connected line.is-related{stroke:Highlight}}
 
-#research-resources>p{margin:0 0 14px}
+#research-resources .fold>p{margin:0 0 14px}
 
 /* Media carousel on the homepage and About. The browser scrolls and snaps the track; the buttons move it by the cards in view. */
 .carousel-heading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
@@ -929,12 +930,34 @@ nav.study-index{display:block}
 #form-status.failed{padding-left:10px;border-left:4px solid var(--heading-minor)}
 #send-button[aria-disabled=true]{opacity:.6;cursor:progress}
 
+/* The menu: one row on tablets; on phones a button opens it. Without scripting it stays open. */
+#menu-toggle{display:none}
+@media(min-width:601px) and (max-width:900px){.header nav{grid-template-columns:repeat(6,auto);justify-content:stretch}}
+@media(max-width:600px){
+ .header #menu-toggle:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:5px 7px;border:1px solid #a0b5c9;border-radius:7px;background:transparent;color:#fff;font-size:.875rem}
+ .header #menu-toggle[aria-expanded=true]{background:#ffffff2b}
+ .header.menu-ready:not(.menu-open) nav{display:none}
+}
+@media(max-width:359px){.header .brand span{display:none}.header-inner{column-gap:6px}.header-controls{gap:4px}}
+
+/* A section under its own title, closed at first on phones. */
+.fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;min-height:44px;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary>h2{margin:0;flex:1 1 0;min-width:0}
+.fold>summary::after{content:"";width:10px;height:10px;margin:0 6px 6px;border:solid var(--heading-major);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.fold[open]>summary::after{margin:6px 6px 0;transform:rotate(225deg)}
+.fold-note{order:1;flex-basis:100%;color:var(--muted);font-size:1rem}
+.fold[open]>summary>.fold-note{display:none}
+.fold>summary:focus-visible,.paper-notes>summary:focus-visible{outline:3px solid var(--heading-minor);outline-offset:3px;border-radius:4px}
+.paper-notes>summary{display:list-item;align-content:center;min-height:44px;width:fit-content;cursor:pointer;font-weight:600;color:var(--accent-text)}
+
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
  .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
  .contents-layout{display:block}
+ :is(.fold,.paper-notes)::details-content{content-visibility:visible}.fold-note,.fold>summary::after,.paper-notes>summary{display:none!important}
  .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}
  .carousel-track{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
  h1,h2,h3{break-after:avoid}

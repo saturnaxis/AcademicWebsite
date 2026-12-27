@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.publication_merge import scix_url
-from scripts.content import load as load_content, institution_id, page_contents, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
+from scripts.content import load as load_content, fold, institution_id, page_contents, recent_activity, teaching_portfolio, research_navigation, research_theme_cards, research_theme_page, postcard, featured_research, study_href
 from scripts.career import CV_DESCRIPTION, CV_TITLE, about_page, cv_page, load_career
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
 from scripts.media_mentions import load_mentions, media_carousel
@@ -270,7 +270,8 @@ def render(page='home'):
         if page=='games': guides=load_guides(games);catalog=guide_links(guides)+'<div id="project-grid" class="catalog-groups">@@CARDS@@</div>'+game_guides(guides,projects)
         body=f'<section class="wrap section" id="projects"><p class="eyebrow dark">{("Teaching portfolio" if page=="teaching" else "Research portfolio" if page=="research" else "Games portfolio" if page=="games" else "Project dashboard")}</p><h1>{('Teaching Dashboard' if page=='teaching/dashboard' else page.title())}</h1><p class="lead">{ "Explore course materials, mathematical companions and interactive learning resources." if category=="education" else "Explore my research on planetary systems." if page=="research" else "Learn physics by playing. Each game runs in your browser, with nothing to install and no account."}</p>{(featured_teaching(projects,root)+teaching_portfolio(load_content(projects),projects) if page=='teaching' else '')}{catalog}</section>'
         if page=='research':
-            body=intro.replace('@@RESEARCH_CATALOG@@',catalog)
+            count=sum(p['category']=='research' and p['public'] for p in projects)
+            body=intro.replace('@@RESEARCH_CATALOG@@',fold('<h2 id="research-resources-title">Research software and resources</h2>',f'{count} projects','<p>Find software, tutorials and guides for studying planetary systems.</p>'+catalog))
             body=body.replace('@@RESEARCH_THEMES@@',research_theme_cards(load_content(projects)))
             body=body.replace('@@FEATURED_RESEARCH@@',featured_research(load_content(projects),root))
             body=body.replace('@@BINARY_GUIDE@@',esc(binary_guide(projects)))

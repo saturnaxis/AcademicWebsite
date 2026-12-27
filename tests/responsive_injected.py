@@ -3,8 +3,9 @@ from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES
 from pathlib import Path
 import base64,re,mimetypes,sys
 from playwright.sync_api import sync_playwright, expect
-from browser_support import chromium_options, verify_closed, verify_open, start_trace, finish_trace, strip_local_scripts
+from browser_support import chosen_viewports, open_folds, chromium_options, verify_closed, verify_open, start_trace, finish_trace, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
+VIEWPORTS_HERE=chosen_viewports()
 SITE=ROOT/'_site'
 sys.path.insert(0,str(ROOT))
 from postcard_fixtures import check_layouts, check_nested_popups, check_popups, check_without_script
@@ -27,7 +28,7 @@ with sync_playwright() as p:
   html=strip_local_scripts(path.read_text())
   html=re.sub(r'(src|data-fallback)="([^" ]+\.(?:svg|jpg|png|webp))"',lambda m:m[1]+'="'+uri((path.parent/m[2]).resolve())+'"',html)
   css=re.sub(r'\.\./assets/images/[A-Za-z0-9_.-]+',lambda m:uri(ROOT/m[0][3:]),(ROOT/'css/site.css').read_text())
-  for width,height in DESIGN_VIEWPORTS:
+  for width,height in VIEWPORTS_HERE:
    page=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    start_trace(page)
    try:
@@ -38,6 +39,7 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(name,width,'overflow')
     page.keyboard.press('Tab');assert page.locator('.skip').evaluate('(x)=>x===document.activeElement')
     page.keyboard.press('Enter');assert page.locator('#main').evaluate('(x)=>x===document.activeElement')
+    open_folds(page,width)
     for order in (("[data-contact]",), ("[data-privacy]",), ("[data-project-detail]",), ("[data-course-detail]",), ("[data-contact]","[data-privacy]","[data-project-detail]"), ("[data-project-detail]","[data-privacy]","[data-contact]")):
      for selector in order:
       opener=page.locator(selector).first
@@ -71,5 +73,5 @@ with sync_playwright() as p:
    else:
     finish_trace(page,f"responsive-{name}-{width}-{height}")
    page.close()
-  print('PASS',name,'4 viewports',flush=True)
+  print('PASS',name,*(w for w,_ in VIEWPORTS_HERE),flush=True)
  b.close()

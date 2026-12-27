@@ -6,34 +6,81 @@ import re
 from pathlib import Path
 FULL = ('responsive_injected','unk_browser','theme_browser','header_browser','footer_browser','activity_browser','http_browser','dialog_injected','privacy_browser')
 CORE = ('http_browser','privacy_browser','unk_browser')
+HTTP_PARTS = ('light-research','light-other','dark-research','dark-other','journeys')
+BY_WIDTH = ('responsive_injected','footer_browser')
 
-# Successful hosted run of commit d738913 (v0.3.03.14.10), seconds per full suite.
-SUITE_SECONDS = {'http_browser':214.05, 'footer_browser':126.62,
-                 'responsive_injected':105.43, 'header_browser':42.29,
-                 'theme_browser':40.77, 'activity_browser':13.24,
-                 'dialog_injected':4.30, 'unk_browser':3.73, 'privacy_browser':1.54}
+# Seconds of each task with four workers, measured on December 26, 2026 outside GitHub.
+# They only order and distribute the work.
+SECONDS = {
+    'http_browser --width 1440 --part light-research': 81.5,
+    'http_browser --width 768 --part light-other': 79.7,
+    'http_browser --width 390 --part dark-research': 78.5,
+    'http_browser --width 390 --part light-other': 78.0,
+    'http_browser --width 390 --part dark-other': 77.9,
+    'http_browser --width 320 --part dark-other': 77.7,
+    'http_browser --width 320 --part light-other': 76.3,
+    'http_browser --width 1440 --part light-other': 75.9,
+    'http_browser --width 1440 --part dark-other': 73.6,
+    'responsive_injected --width 1440': 72.9,
+    'http_browser --width 768 --part dark-other': 72.3,
+    'responsive_injected --width 390': 71.7,
+    'responsive_injected --width 320': 68.9,
+    'responsive_injected --width 768': 57.1,
+    'header_browser': 55.8,
+    'http_browser --width 1440 --part dark-research': 52.4,
+    'http_browser --width 390 --part light-research': 52.0,
+    'footer_browser --width 320': 45.8,
+    'footer_browser --width 390': 42.9,
+    'http_browser --width 320 --part dark-research': 40.4,
+    'http_browser --width 320 --part light-research': 38.6,
+    'footer_browser --width 768': 38.5,
+    'footer_browser --width 1440': 37.6,
+    'http_browser --width 768 --part light-research': 37.2,
+    'theme_browser': 35.7,
+    'http_browser --width 768 --part dark-research': 34.8,
+    'activity_browser': 28.9,
+    'http_browser --width 390 --part journeys': 15.7,
+    'http_browser --width 1440 --part journeys': 12.9,
+    'http_browser --width 320 --part journeys': 11.4,
+    'http_browser --width 768 --part journeys': 10.8,
+    'dialog_injected': 7.1,
+    'unk_browser': 7.1,
+    'privacy_browser': 1.6,
+}
+
+def label(task):
+    name, args = task
+    return ' '.join((name, *(a for a in args if a != '--routine')))
+
+def seconds(task):
+    """Unknown tasks count as short, and run anyway."""
+    return SECONDS.get(label(task), 0)
 
 def schedule(tasks):
-    """Longest measured suite first; stable name tie-break, unknowns last."""
-    def order(task):
-        name, args = task
-        seconds = SUITE_SECONDS.get(name, 0)
-        if '--width' in args:
-            seconds /= 4  # One of four viewports, which take similar time.
-        return -seconds, name
-    return sorted(tasks, key=order)
+    """Longest measured task first; stable name tie-break, unknowns last."""
+    return sorted(tasks, key=lambda task: (-seconds(task), label(task)))
 
-def split_http(tasks):
-    """Run the HTTP suite as one process per viewport; together they cover the same checks."""
+def split(tasks):
+    """Run the long suites as one process per screen size, and the HTTP suite also per theme,
+    with Research apart from the other pages, and its journeys. Together they cover the same checks."""
     from preflight_contract import VIEWPORTS
     result = []
     for name, args in tasks:
+        widths = [w for w, _ in VIEWPORTS if '--routine' not in args or w in (1440, 390)]
         if name == 'http_browser':
-            widths = [w for w, _ in VIEWPORTS if '--routine' not in args or w in (1440, 390)]
+            result.extend((name, [*args, '--width', str(w), '--part', part]) for w in widths for part in HTTP_PARTS)
+        elif name in BY_WIDTH:
             result.extend((name, [*args, '--width', str(w)]) for w in widths)
         else:
             result.append((name, args))
     return result
+
+def distribute(tasks, computers):
+    """Give each task, longest first, to the computer with the least work. Every task goes to exactly one."""
+    shares = [[] for _ in range(computers)]
+    for task in schedule(tasks):
+        min(shares, key=lambda share: (sum(map(seconds, share)), len(share))).append(task)
+    return [share for share in shares if share]
 
 def plan(paths, full=False):
     if full or paths is None:
@@ -88,13 +135,30 @@ def execute(tasks, workers=4):
                 out.write(f"| {r['suite']} | {r['seconds']} | {r['exit_code']} |\n")
     return int(any(r['exit_code'] != 0 for r in results))
 
+def assigned(text):
+    """The tasks another job planned. Anything but a non-empty list of known suites stops the job."""
+    import json
+    tasks = [(name, args) for name, args in json.loads(text)]
+    if not tasks or any(name not in FULL or not all(isinstance(a, str) for a in args) for name, args in tasks):
+        raise ValueError('Invalid browser tasks')
+    return tasks
+
 if __name__=='__main__':
     import argparse
+    import json
     parser = argparse.ArgumentParser()
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--workers', type=int, choices=(1,2,3,4), default=4)
+    parser.add_argument('--computers', type=int, help='Only print the plan for this many computers, as a workflow output')
+    parser.add_argument('--tasks', help='Run these tasks of a printed plan')
     args = parser.parse_args()
+    if args.tasks is not None:
+        sys.exit(execute(assigned(args.tasks),args.workers))
     full=args.full or bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
-    tasks=split_http(plan(changed_paths(),full))
+    tasks=split(plan(changed_paths(),full))
+    if args.computers:
+        shares=distribute(tasks,args.computers)
+        print('browser='+json.dumps([dict(number=i,tasks=json.dumps(share)) for i,share in enumerate(shares,1)]))
+        sys.exit()
     print('Browser plan:', schedule(tasks), flush=True)
     sys.exit(execute(tasks,args.workers))

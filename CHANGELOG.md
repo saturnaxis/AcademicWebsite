@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.03.01 — Faster checks (in development)
+- The checks before each update run on four computers at once, so changes reach the site sooner. Nothing on the pages changed.
+
+## v0.7.03 — Shorter pages on phones
+- On phones the menu is one button, so every page starts higher.
+- On phones the courses at earlier universities and the research software start closed. Tap a title to open one.
+- The paper search comes before the book and also finds it. The explanation of the citation numbers opens when needed.
+- On tablets the menu takes one line instead of two.
+
 ## v0.7.02.03 — Logos and pictures on project tiles (in development)
 - Each online book shows its own logo. The other projects, Students, Talks and Grants show pictures instead of drawings.
 - Image credits are shorter: they name who made a picture, with a link to its source.

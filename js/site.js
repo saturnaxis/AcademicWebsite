@@ -371,6 +371,26 @@ $$('img[data-fallback]').forEach(img=>{
  apply();select.hidden=false;
 })();
 
+// Sections that start closed on phones open for a link to them, for print, and when the window becomes wide.
+(() => {
+  const folds = $$('details.fold');
+  const open = hash => {
+    const target = hash.length > 1 && document.getElementById(hash.slice(1));
+    const fold = target && (target.closest('details.fold') || target.querySelector(':scope > details.fold'));
+    if (!fold || fold.open) return null;
+    fold.open = true;
+    return target;
+  };
+  document.addEventListener('click', e => { const link = e.target.closest('a[href^="#"]'); if (link) open(link.hash); }, true);
+  const arrive = () => open(location.hash)?.scrollIntoView();
+  window.addEventListener('hashchange', arrive);
+  arrive();
+  matchMedia('(max-width:600px)').addEventListener('change', e => { if (!e.matches) folds.forEach(fold => { fold.open = true; }); });
+  let closed = [];
+  window.addEventListener('beforeprint', () => { closed = $$('details.fold,details.paper-notes').filter(fold => !fold.open); closed.forEach(fold => { fold.open = true; }); });
+  window.addEventListener('afterprint', () => closed.forEach(fold => { fold.open = false; }));
+})();
+
 // Keep sequential keyboard navigation aligned with the responsive header layout.
 (function(){
  const header=document.querySelector('.header-inner'), nav=header.querySelector('nav'), controls=header.querySelector('.header-controls');
@@ -570,6 +590,8 @@ document.addEventListener('keydown',event=>{
   const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const content = new Map(papers.map(paper => [paper, plain(paper.querySelector('h3').textContent + ' '
     + paper.querySelector('.paper-authors').textContent + ' ' + (paper.dataset.authors || ''))]));
+  // The book is not one of the papers counted here, but the search above it must find or hide it too.
+  const books = document.querySelector('#books')?.closest('section');
   const years = new Map(papers.map(paper => [paper, paper.closest('.paper-year').querySelector('h2').textContent]));
   function apply() {
     const words = plain(search.value).split(/\s+/).filter(Boolean);
@@ -583,6 +605,15 @@ document.addEventListener('keydown',event=>{
       shown += Number(!paper.hidden);
     });
     list.querySelectorAll('.paper-year').forEach(section => { section.hidden = !section.querySelector('.paper-list > li:not([hidden])'); });
+    if (books) {
+      const rows = [...books.querySelectorAll('.paper-list > li')];
+      rows.forEach(book => {
+        const text = plain(book.querySelector('h3').textContent + ' ' + book.querySelector('.paper-authors').textContent);
+        book.hidden = !(words.every(word => text.includes(word)) && topic.value === 'all'
+          && (year.value === 'all' || book.querySelector('.paper-source').textContent.includes(year.value)) && (!led.checked || 'led' in book.dataset));
+      });
+      books.hidden = rows.every(book => book.hidden);
+    }
     $('#paper-count').textContent = shown === papers.length ? papers.length + ' papers'
       : shown ? shown + ' of ' + papers.length + ' papers' : 'No papers match.';
     reset.hidden = shown === papers.length;

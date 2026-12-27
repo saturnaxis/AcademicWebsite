@@ -8,7 +8,7 @@ import socket
 import struct
 import time
 from playwright.sync_api import sync_playwright
-from browser_support import chromium_options, verify_image
+from browser_support import chromium_options, open_folds, verify_image
 ROOT = Path(__file__).resolve().parents[1]
 TILE = 'tile-research-threebody-stability.webp'
 mode = 'normal'
@@ -48,6 +48,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
             page = browser.new_page(viewport={'width': 390, 'height': 844}, color_scheme='dark')
             page.add_init_script("localStorage.setItem('bq-analytics','deny')")  # A check is not a visit.
             page.goto(f'http://127.0.0.1:{server.server_port}/AcademicWebsite/research/')
+            open_folds(page, 390)
             tile = page.locator('.project-art img').first
             try:
                 verify_image(page, tile, mode)

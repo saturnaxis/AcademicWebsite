@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
-from browser_support import chromium_options, verify_closed, start_trace, finish_trace, strip_local_scripts
+from browser_support import open_folds, chromium_options, verify_closed, start_trace, finish_trace, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
@@ -12,6 +12,7 @@ with sync_playwright() as p:
   try:
    page.set_content(strip_local_scripts((ROOT/f'_site/{cat}/index.html').read_text()))
    page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
+   open_folds(page,390)
    for proj in [x for x in json.loads((ROOT/'data/projects.json').read_text()) if x['category'] in (('education','games') if cat=='teaching/dashboard' else (cat,))]:
     opener=page.locator(f'button[data-project-detail="{proj["id"]}"]').first;opener.click()
     assert page.locator('#project-dialog').evaluate('(x)=>x.open'),proj['id']

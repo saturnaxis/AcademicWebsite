@@ -2,14 +2,15 @@
 from design_contract import MIN_TARGET_PX, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-from browser_support import choose_theme, chromium_options, verify_closed, strip_local_scripts
+from browser_support import chosen_viewports, choose_theme, chromium_options, verify_closed, strip_local_scripts
 ROOT=Path(__file__).resolve().parents[1]
+VIEWPORTS_HERE=chosen_viewports()
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
  for name in ('home','teaching','research','games','publications','about','teaching/dashboard'):
   path=ROOT/'_site'/('index.html' if name=='home' else name+'/index.html')
   html=strip_local_scripts(path.read_text())
-  for width,height in DESIGN_VIEWPORTS:
+  for width,height in VIEWPORTS_HERE:
    page=b.new_page(viewport={'width':width,'height':height},color_scheme='dark')
    page.route('**/*',lambda route:route.abort())
    page.set_content(html);page.add_style_tag(content=(ROOT/'css/site.css').read_text());page.add_script_tag(content=(ROOT/'js/site.js').read_text())
@@ -31,5 +32,5 @@ with sync_playwright() as p:
     for key in ('contact','privacy'):
      opener=footer.locator('[data-'+key+']');dialog=page.locator('#'+key+'-dialog');opener.focus();expect(opener).to_be_focused();page.keyboard.press('Enter');expect(dialog).to_be_visible();page.keyboard.press('Escape');verify_closed(page,dialog,opener,name)
    choose_theme(page,'system');page.emulate_media(color_scheme='light');expect(page.locator('html')).to_have_attribute('data-theme','light');page.emulate_media(color_scheme='dark');expect(page.locator('html')).to_have_attribute('data-theme','dark');page.close()
-  print('PASS',name,'both themes, four viewports',flush=True)
+  print('PASS',name,'both themes',*(w for w,_ in VIEWPORTS_HERE),flush=True)
  b.close()

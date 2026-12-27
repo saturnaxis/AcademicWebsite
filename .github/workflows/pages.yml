@@ -21,6 +21,7 @@ jobs:
       milestone: ${{ steps.classify.outputs.milestone }}
       citations: ${{ steps.scix.outputs.updated }}
       scholar: ${{ steps.scholar.outputs.updated }}
+      browser: ${{ steps.plan.outputs.browser }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -62,37 +63,14 @@ jobs:
           if [ -n "$version" ]; then
             python scripts/release_notes.py "$version" "$RUNNER_TEMP/release-notes.md"
           fi
-      - name: Runner diagnostics
-        run: |
-          printf 'Runner image: %s (%s)\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
-          cat /etc/os-release
-          uname -m
-          python --version
-          python -m pip --version
-          df -h "$RUNNER_TEMP"
-      - name: Install Python browser dependencies
-        run: |
-          python -m pip install -r requirements-browser.txt
-          python -m playwright --version
-      - name: Install Ubuntu browser dependencies
-        run: python -m playwright install-deps chromium
-      - name: Install Chromium
-        run: python -m playwright install chromium
-      - name: Browser regression gate
+      - name: Plan the browser checks
+        id: plan
         env:
           MILESTONE: ${{ steps.classify.outputs.milestone }}
           FULL: ${{ inputs.full }}
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
-        run: python tests/ci_browser.py
-      - name: Upload browser failure diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v6
-        with:
-          name: browser-failure-${{ github.job }}
-          path: test-results/
-          if-no-files-found: ignore
-          retention-days: 7
+        run: python tests/ci_browser.py --computers 4 | tee -a "$GITHUB_OUTPUT"
       - name: Keep the new SciX file for the save job
         if: steps.scix.outputs.updated == 'true'
         uses: actions/upload-artifact@v6
@@ -112,9 +90,74 @@ jobs:
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
+  browser:
+    # The build job planned the checks once and gave each task to exactly one of these computers.
+    # They check the very files that deploy, and one failure on any of them stops the deployment.
+    name: Browser checks ${{ matrix.share.number }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.build.outputs.browser) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-browser.txt
+      - name: Take the new numbers, if any
+        if: needs.build.outputs.citations == 'true' || needs.build.outputs.scholar == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          pattern: saved-*
+          merge-multiple: true
+          path: data
+      - name: Take the built site
+        uses: actions/download-artifact@v7
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+      - name: Unpack the built site
+        run: |
+          mkdir _site
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C _site
+          test -f _site/index.html
+      - name: Runner diagnostics
+        run: |
+          printf 'Runner image: %s (%s)\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+          cat /etc/os-release
+          uname -m
+          python --version
+          python -m pip --version
+          df -h "$RUNNER_TEMP"
+      - name: Install Python browser dependencies
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright --version
+      - name: Install Ubuntu browser dependencies
+        run: python -m playwright install-deps chromium
+      - name: Install Chromium
+        run: python -m playwright install chromium
+      - name: Browser regression gate
+        env:
+          TASKS: ${{ matrix.share.tasks }}
+        run: python tests/ci_browser.py --tasks "$TASKS"
+      - name: Upload browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-failure-${{ matrix.share.number }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, browser]
     permissions:
       pages: write
       id-token: write
