@@ -837,3 +837,16 @@ Still required: a hosted run of this version and author visual review.
 - The links were checked against the records, not opened one by one.
 - The hosted run of v0.7.01 stopped in the activity suite at 320px, so v0.7.01 was not deployed. The pointer rested on a button after an earlier click, and the check read that button's hover color as a different style. The page was correct. `verify_action_bar` now moves the pointer away first and compares the same properties as before. With the pointer placed on a button, the old check fails and the new one passes.
 - Not verified: real phones, a screen reader, and browsers other than Chromium.
+
+### v0.7.02.01 — Plain paper titles
+- Baseline: commit 6ce7fd5 on `main`, which is v0.7.02.
+- `verify_plain_titles` checks on every page, in both themes at 1440, 768, 390 and 320, that a title beside its own buttons holds no link, has no underline and has the color of the text. The titles on the CV and on Students are still compared with the paper's arXiv identifier or DOI.
+- All nine browser suites passed.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.
+
+### v0.7.02.02 — Smaller project tiles
+- Baseline: commit 6ce7fd5 on `main`, which is v0.7.02. The package contains v0.7.02.01.
+- `verify_project_tiles` measures every project tile at 1440, 768, 390 and 320: a square cover that loads, the title beside it, a greatest height (330px, or 380px on phones, where the longest text needs 363px at 320 in the wide font of the hosted runner), and a credit that opens over the whole tile. The three tiles under Research opportunities open their page wherever they are pressed.
+- Page heights before and after: Teaching Dashboard 3754 to 2425px at 1440 and 7712 to 4628px at 390; Research 6477 to 5973px at 1440 and 11774 to 10324px at 390.
+- All nine browser suites passed. The Dashboard and Research also passed with the wider font of the hosted runner. axe found nothing on ten pages, light at 1440 and dark at 390.
+- Not verified: real phones, a screen reader, and browsers other than Chromium.

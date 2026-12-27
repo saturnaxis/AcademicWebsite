@@ -443,11 +443,42 @@ footer{padding-block:14px}
 @media(max-width:900px){#leo-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#leo-selectors{grid-template-columns:1fr}}
 
+/* Project tiles: a small square cover beside the text, so that a tile is about half as high as with the cover on top.
+   The covers keep everything that matters in their middle square. */
+.catalog-group:not(.games-catalog) .project-grid{align-items:stretch;gap:12px}
+.catalog-group:not(.games-catalog) .project-card{position:relative;flex-direction:row}
+.catalog-group:not(.games-catalog) .project-art{width:112px;flex:none;align-self:flex-start;margin:12px 0 12px 12px;aspect-ratio:1;border-radius:10px}
+.catalog-group:not(.games-catalog) .project-body{padding:10px 12px 12px}
+.catalog-group:not(.games-catalog) .kind{margin:0}
+.catalog-group:not(.games-catalog) h3{line-height:1.25;margin:0}
+.catalog-group:not(.games-catalog) h3 button{padding-block:5px}
+.catalog-group:not(.games-catalog) .summary{margin:0 0 8px;line-height:1.4}
+.catalog-group:not(.games-catalog) .card-actions{gap:8px;padding-top:0}
+.catalog-group:not(.games-catalog) .card-actions>*{padding-block:4px;font-size:.9rem}
+.record-links>li{position:relative;display:flex;min-width:0;overflow:hidden;border:1px solid var(--line);border-top:3px solid var(--research);border-radius:12px;background:var(--course-surface);box-shadow:var(--course-shadow)}
+.record-links>li:is(:hover,:focus-within){border-color:var(--accent-text);box-shadow:var(--course-hover-shadow)}
+.record-links img{display:block;width:88px;height:88px;margin:12px 0 12px 12px;border-radius:10px;object-fit:cover}
+.record-links>li>div:last-child{flex:1;min-width:0;padding:4px 12px 10px}
+/* The whole tile opens its page. */
+.record-links a::after{content:"";position:absolute;inset:0}
+/* The credit of a narrow cover opens over the whole tile. */
+.catalog-group:not(.games-catalog) .project-art>.artwork-local{position:static}
+.catalog-group:not(.games-catalog) .artwork-info{left:12px;right:auto;top:12px}
+.catalog-group:not(.games-catalog) .artwork-overlay{border-radius:9px;padding:8px 12px}
+/* On phones the cover stands beside the kind and title only, and the sentence uses the whole width. */
+@media(max-width:600px){
+ .catalog-group:not(.games-catalog) .project-card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:12px;padding:12px}
+ .catalog-group:not(.games-catalog) .project-card[hidden]{display:none}
+ .catalog-group:not(.games-catalog) .project-art{width:80px;margin:0 0 8px;grid-row:1/3}
+ .catalog-group:not(.games-catalog) .project-body{display:contents}
+ .catalog-group:not(.games-catalog) :is(.summary,.card-actions){grid-column:1/-1}
+}
+
 /* Theme-aware content hierarchy; component titles retain their own styling. */
 :root{--heading-major:#174b88;--heading-minor:#89600c}
 :root[data-theme=dark]{--heading-major:#91bfff;--heading-minor:#edc66d}
 main h2:not(:is(article *,dialog *,nav *,.hero *)){color:var(--heading-major)}
-main h3:not(:is(article *,dialog *,nav *,.hero *,.timeline *)){color:var(--heading-minor)}
+main h3:not(:is(article *,dialog *,nav *,.hero *,.timeline *,.paper-list *)){color:var(--heading-minor)}
 main .catalog-group>h2{color:var(--heading-major)}
 
 /* Contextual decorative artwork attribution. */
@@ -487,10 +518,8 @@ main .catalog-group>h2{color:var(--heading-major)}
 .scientific-postcard h3 a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 
 /* Shared scientific postcard presentation variants. */
-.scientific-postcard .postcard-title{color:var(--heading-major);font-size:1.12rem;line-height:1.35;margin:0}
-/* A paper's title is a link: a fine underline, and 44px of height that does not move the text around it. */
-:is(.postcard-title,.paper-list h3) a{display:inline-block;padding-block:12px;margin-block:-12px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
-:is(.postcard-title,.paper-list h3) a:hover{text-decoration-thickness:2px}
+/* A paper's title is plain text beside its buttons, so it has no color that links or headings use. */
+.scientific-postcard .postcard-title{color:var(--pc-ink);font-size:1.12rem;line-height:1.35;margin:0}
 .scientific-postcard[data-postcard-variant="contextual"]{--pc-pad:14px;margin-block:10px;gap:8px}
 .scientific-postcard[data-postcard-variant="condensed"] img,.scientific-postcard[data-postcard-variant="contextual"] img{max-height:180px}
 .theme-postcards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-block:16px}
@@ -613,15 +642,9 @@ main .catalog-group>h2{color:var(--heading-major)}
 #leo-selectors button[aria-pressed=true]{box-shadow:inset 3px 0 var(--heading-minor)}
 
 /* .12.03 — Stable catalog card widths and two-column scholarly exhibits. */
-.research-layout .project-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:stretch}
-.research-layout .project-card{width:100%;max-width:360px;background:var(--course-surface);box-shadow:var(--course-shadow)}
-.research-layout .project-card .project-body{padding:12px 14px 14px}
-.research-layout .project-card .kind{margin:0 0 3px}
-.research-layout .project-card h3{font-size:1.2rem;line-height:1.3;margin:0 0 6px}
-.research-layout .project-card h3 button{min-height:44px}
-.research-layout .project-card .summary{margin:0 0 12px;line-height:1.45}
-.research-layout .project-card .card-actions{gap:6px}
-.research-layout .project-card .card-actions>*{font-size:.9rem}
+.research-layout .project-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.research-layout .project-card{background:var(--course-surface);box-shadow:var(--course-shadow)}
+.research-layout .project-card h3{font-size:1.2rem}
 .research-layout .catalog-groups{gap:18px}
 #leo-topic-content ul:has(.scientific-postcard){grid-template-columns:minmax(0,1fr);align-items:stretch;gap:16px}
 #leo-topic-content li:has(.scientific-postcard){display:grid;grid-template:auto 1fr/minmax(0,1fr)}
@@ -668,7 +691,7 @@ main .catalog-group>h2{color:var(--heading-major)}
    so it also fits the details dialog and the narrower theme pages. */
 .scientific-postcard[data-postcard-story]{container:postcard/inline-size;gap:8px;--pc-pad:clamp(16px,2.6vw,30px);padding:var(--pc-pad);line-height:1.6}
 .scientific-postcard .postcard-headline{color:var(--heading-major);font-size:clamp(1.375rem,2.4vw,1.7rem);line-height:1.25;margin:0}
-.scientific-postcard[data-postcard-story] .postcard-title{color:var(--pc-ink);font-size:1.125rem;font-weight:600;font-style:italic;line-height:1.4}
+.scientific-postcard[data-postcard-story] .postcard-title{font-size:1.125rem;font-weight:600;font-style:italic;line-height:1.4}
 .postcard-story{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-block:8px;align-items:start}
 .scientific-postcard .postcard-overview,.postcard-story .postcard-result p{font-size:1.125rem}
 .postcard-story .postcard-result{padding:14px 18px;border-radius:0 8px 8px 0;background:var(--pc-panel)}
@@ -715,7 +738,7 @@ nav.study-index{display:block}
 .paper-list>li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;scroll-margin-top:16px}
 .paper-list>li:target{outline:3px solid var(--heading-minor);outline-offset:4px;border-radius:4px}
 .paper-list>li:focus:not(:target){outline:none}
-.paper-list h3{margin:0 0 4px;font-size:1.125rem;line-height:1.35;color:var(--heading-minor)}
+.paper-list h3{margin:0 0 4px;font-size:1.125rem;line-height:1.35;color:var(--ink)}
 .paper-list p{margin:0;font-size:1rem}
 .paper-source{color:var(--muted)}
 .paper-list .paper-links{margin:0;padding:0;border:0}
@@ -772,8 +795,10 @@ nav.study-index{display:block}
 .research-opportunity-actions :is(a,button){padding:8px 14px;font-size:1rem;font-weight:600;color:var(--pc-action-ink);background:var(--pc-action);border:1px solid var(--pc-action-edge);border-radius:6px;box-shadow:0 1px 2px #0005;text-decoration:none}
 .research-opportunity-actions :is(a,button):hover{background:var(--pc-action-hover);box-shadow:0 2px 5px #0006}
 .research-opportunity-actions :is(a,button):active{background:var(--pc-action-hover);box-shadow:inset 0 2px 3px #0006}
-.record-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 24px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none}
-.record-links a,.record-index a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--accent-text);text-decoration:underline}
+.record-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.record-links a{display:flex;align-items:center;min-height:44px;min-width:44px;font-size:1.2rem;font-weight:700;color:var(--heading-major);text-decoration:none}
+.record-links a:hover{text-decoration:underline}
+.record-index a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--accent-text);text-decoration:underline}
 .record-index a{font-size:1rem}
 .record-links p{margin:0;font-size:1rem}
 /* Students, talks and grants share one list: when at the left, what at the right, stacked on phones. */

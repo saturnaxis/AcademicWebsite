@@ -43,6 +43,9 @@ GAME_FACTS = ('Explore', 'Play on', 'Ready now')
 GAME_POPUP = (601, .92, 1120)
 GAME_TEXT_PX = 18
 # Game tiles on the Games page: narrowest width with the picture on top, gap, and the greatest height on (phones, wider windows) with one sentence.
+# Project tiles: the side of the square cover up to 600px wide and above it, and the greatest height of a tile, also in a wide system font.
+PROJECT_COVER = (80, 112)
+PROJECT_TILE_HEIGHT = (380, 330)
 GAME_TILE = (230, 14)
 GAME_TILE_HEIGHT = (400, 530)
 MEDIA_IN_VIEW = ((640, 1), (1000, 2), (None, 3))

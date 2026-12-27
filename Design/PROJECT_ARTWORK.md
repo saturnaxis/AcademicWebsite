@@ -97,3 +97,6 @@ Taken on December 24, 2026 in Chromium from local builds of the owner's reposito
 | `game-rpg-nacre.webp` | Nacre Landing |
 
 The owner stated on December 24, 2026 that the images were generated using ChatGPT 6.2 Sol, and the credits say so. The Lost Laboratory's development narrative mentions AI image generation without naming a tool; the other two repositories do not mention it. The Lost Laboratory's code has an MIT license; the other two repositories have none.
+
+## v0.7.02.02 — New covers
+All 19 covers of Teaching and Research projects were redrawn on December 26, 2026 under their old names (`tile-edu-*.svg`, `tile-research-*.svg`), and `tile-record-students.svg`, `tile-record-talks.svg` and `tile-record-grants.svg` are new. They were drawn as vector graphics by Claude for this site, from basic shapes, with no outside pictures, traced material or fonts. They are illustrations: orbits, sizes and curves show an idea, not data. Each is 640 × 360 with everything that matters between x = 140 and x = 500, the middle square that tiles show. The fallbacks `tile-education.svg` and `tile-research.svg` are unchanged. This replaces the rule above that all categories use one 16:9 tile.

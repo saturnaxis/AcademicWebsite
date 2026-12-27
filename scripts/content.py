@@ -190,13 +190,6 @@ def scholarly_anchor(label, href, name=''):
     spoken=f'{label}: {name}' if name else label
     return f'<a href="{escape(href,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(spoken,quote=True)} (opens in new tab)">{escape(label)}</a>'
 
-def paper_title(title, arxiv=None, journal=None):
-    """A paper's title opens arXiv, which everyone can read, or the journal when there is no arXiv version."""
-    href='https://arxiv.org/abs/'+arxiv if arxiv else journal
-    return scholarly_anchor(title,href) if href else escape(title)
-
-def publication_title(record): return paper_title(record['title'],citation_details(record)['arxiv'],scholarly_links(record).get('publication'))
-
 def image_size(path):
     """Pixel size from the file header, so the page reserves space before a figure loads."""
     data=path.read_bytes()
@@ -304,10 +297,10 @@ def postcard(record, root='', compact=False, *, variant=None, heading=3, anchor=
     authors=f'<p class="postcard-authors">{e(postcard_authors(r["authors"]))}</p>'
     name=story['headline'] if story else r['title']
     if story:
-        parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{publication_title(r)}</p>{meta}{authors}'
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="full" data-postcard-story{ident_attr}><h{heading} class="postcard-headline">{e(story["headline"])}</h{heading}><p class="postcard-title">{e(r["title"])}</p>{meta}{authors}'
                f'<div class="postcard-story"><p class="postcard-overview">{e(story["overview"])}</p><div class="postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(story["finding"])}</p></div></div>']
     else:
-        parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{publication_title(r)}</h{heading}>{authors}']
+        parts=[f'<article class="scientific-postcard" data-postcard-variant="{variant}"{ident_attr}>{meta}<h{heading} class="postcard-title">{e(r["title"])}</h{heading}>{authors}']
         if variant=='full':
             for key,label in [('about','What is this about?'),('importance','Why is it important in astronomy?'),('relevance','Why do I care?')]: parts.append(f'<div class="postcard-question"><h{heading+1}>{label}</h{heading+1}><p>{e(s[key])}</p></div>')
         parts.append(f'<div class="postcard-question postcard-result"><h{heading+1}>Main finding</h{heading+1}><p>{e(r["result"])}</p></div>')

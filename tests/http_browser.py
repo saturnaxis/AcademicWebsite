@@ -51,7 +51,6 @@ def check_research(page, base, name, theme):
     expect(main.get_by_role('heading',level=2)).to_have_text((['Browse studies'] if papers else [])+[title for key,title in [('projects','Software and projects'),('references','Research guides and methods')] if record.get(key)]+(['Related themes'] if related else []))
     expected=[]
     for p in papers:
-        expected.append((p['title'],title_target(p)))
         expected.extend((('arXiv','https://arxiv.org/abs/'+citation_details(p)['arxiv']),('Journal',p['links']['publication'])))
         for label,present in (('Figures' if p.get('gallery') else 'Main figure',p['figure'] and p['figure']['path']),('YouTube','video' in p and 'https://www.youtube.com/watch?v='+p['video']['youtube_id']),('Simulation','simulation' in p and p['simulation']['path'])):
             if present: expected.append((label,present if present.startswith('https:') else '../../'+present))
@@ -204,7 +203,7 @@ def explorer_links(scope):
 
 
 def title_target(paper):
-    """Where a paper's title leads: arXiv, or the journal when there is no arXiv version."""
+    """Where a paper's title leads on the CV and Students, which have no buttons beside it: arXiv, or the journal when there is no arXiv version."""
     from scripts.citation import citation_details
     arxiv=citation_details(paper)['arxiv'] if 'links' in paper else paper.get('arxiv')
     return 'https://arxiv.org/abs/'+arxiv if arxiv else paper['links']['publication'] if 'links' in paper else 'https://doi.org/'+paper['doi']
@@ -224,6 +223,12 @@ def verify_landing_tasks(page, width):
     records=page.locator('#research-opportunities .record-links a'); expect(records).to_have_text(['Students','Talks','Grants'])
     for link,route in zip(records.all(),RECORD_ROUTES):
         assert urljoin(page.url,link.get_attribute('href')).endswith('/'+route); verify_target(page,link,width,'research record page'); verify_readable(link)
+    # Each is a tile with its own cover, and all of it opens the page.
+    tiles=page.locator('#research-opportunities .record-links>li'); expect(tiles).to_have_count(3)
+    for tile in tiles.all():
+        tile.scroll_into_view_if_needed(); verify_image(page,tile.locator('img'),'record tile')
+        assert tile.evaluate("e=>{const r=e.getBoundingClientRect();return [[.5,.5],[.9,.9],[.15,.8]].every(([x,y])=>document.elementFromPoint(r.x+r.width*x,r.y+r.height*y)===e.querySelector('a[href$=\"/\"]'))}"),tile.inner_text()
+    for name in ('Students','Talks','Grants'): expect(page.locator('#artwork-credits li strong').filter(has_text=name)).to_have_count(1)
     actions=page.locator('.research-opportunity-actions :is(a,button)'); expect(actions).to_have_count(2)
     look=lambda e: e.evaluate("e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderTopColor,s.textDecorationLine,s.fontWeight]}")
     for action in actions.all():
@@ -357,12 +362,12 @@ def verify_publications(page,width):
     expect(rows).to_have_count(total); expect(count).to_have_text(f'{total} papers'); expect(reset).not_to_be_visible()
     assert sorted(rows.locator('h3').all_inner_texts())==sorted(p['title'] for p in (*PAPERS,*listed))
     headings=[int(t) for t in main.locator('#paper-years h2').all_inner_texts()]; assert headings==sorted(set(headings),reverse=True)
-    for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title']+' (opens in new tab)',exact=True)).to_be_visible()
+    for book in (p for p in LISTED_PAPERS if p['kind']=='book'): expect(main.locator('#paper-'+book['id']).get_by_role('heading',name=book['title'],exact=True)).to_be_visible()
     # Buttons sit beside the text from 1100px and below it on smaller screens, always on one line.
     for box in rows.evaluate_all('''es=>es.map(e=>{const [t,b]=[...e.children].map(c=>c.getBoundingClientRect()),y=[...e.lastElementChild.children].map(a=>a.getBoundingClientRect().top);return [t.right<=b.left,t.bottom<=b.top+1,new Set(y).size===1]})'''):
         assert box==[width>=1100,width<1100,True],(width,box)
-    titles=main.locator('.paper-list h3 a').evaluate_all("es=>Object.fromEntries(es.map(e=>[e.closest('li').id.slice(6),[e.textContent,e.getAttribute('href'),e.target]]))")
-    assert titles=={p['id']:[p['title'],title_target(p),'_blank'] for p in (*PAPERS,*LISTED_PAPERS)},titles
+    titles=main.locator('.paper-list h3').evaluate_all("es=>Object.fromEntries(es.map(e=>[e.closest('li').id.slice(6),e.textContent]))")
+    assert titles=={p['id']:p['title'] for p in (*PAPERS,*LISTED_PAPERS)},titles
     for link in rows.first.locator('a').all(): verify_target(page,link,width,'paper link'); verify_readable(link)
     for control in (search,topic,year): verify_target(page,control,width,'paper filter')
     for sample in ('.paper-list h3','.paper-authors','.paper-source','#paper-count','.paper-metrics'): verify_readable(main.locator(sample).first)
@@ -478,8 +483,6 @@ def verify_analytics(new_context,base,width,height):
         link=page.locator('.paper-list>li:visible .postcard-links a').filter(has_text='arXiv').first; paper=link.evaluate("e=>e.closest('li').id.slice(6)")
         link.evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}")
         assert layer(page)[len(first):]==[['event','select_content',{'content_type':'paper: arXiv','content_id':paper}]],layer(page)
-        # So does its title.
-        page.locator('#paper-'+paper+' h3 a').evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}"); assert layer(page)[-1]==['event','select_content',{'content_type':'paper: arXiv','content_id':paper}],layer(page)
         assert 'TRAPPIST' not in json.dumps(layer(page)) and 'private' not in json.dumps(layer(page))
         # Privacy turns it off, here and in other tabs, and expires Google's cookies.
         other=context.new_page(); other.goto(base+'about/',wait_until='load'); assert other.evaluate(f"window['ga-disable-{ident}']") is False
@@ -599,8 +602,28 @@ def verify_cv(page,width):
     for sample in ('.record-date','.cv-list strong','.cv-list a'): verify_readable(main.locator(sample).first)
     page.evaluate('()=>{window.printed=0;window.print=()=>{window.printed++}}'); button.click(); assert page.evaluate('window.printed')==1
 
+def verify_project_tiles(page,grid,width):
+    """A project tile is a row: a small square cover, then its text. The credit of a cover opens over the whole tile."""
+    from design_contract import PROJECT_COVER, PROJECT_TILE_HEIGHT
+    cards=grid.locator('.project-card'); side=PROJECT_COVER[width>600]
+    for card in cards.all():
+        card.scroll_into_view_if_needed(); verify_image(page,card.locator('.project-art img'),'project cover')
+        tile,cover,body=[x.bounding_box() for x in (card,card.locator('.project-art'),card.locator('h3'))]
+        assert abs(cover['width']-side)<1 and abs(cover['height']-side)<1 and body['x']>=cover['x']+cover['width'],(tile,cover,body)
+        assert tile['height']<=PROJECT_TILE_HEIGHT[width>600],(tile,card.inner_text())
+    first=cards.first; verify_artwork_states(page,first,width)
+    info=first.locator('.artwork-info'); info.focus(); info.press('Enter'); tile,panel=first.bounding_box(),first.locator('.artwork-overlay').bounding_box()
+    assert panel['width']>=tile['width']-3 and panel['height']>=tile['height']-5,(tile,panel); page.keyboard.press('Escape')
+
+def verify_plain_titles(page):
+    """A paper's title beside its own buttons is no link and does not look like one: no underline, and the color of the text."""
+    looks=page.locator('main :is(.postcard-title,.paper-list h3)').evaluate_all("""es=>es.filter(e=>e.checkVisibility()).map(e=>{const s=getComputedStyle(e), body=getComputedStyle(e.closest('.scientific-postcard')||document.body);
+      return [e.textContent,!e.querySelector('a')&&!e.closest('a'),s.textDecorationLine==='none',s.color===body.color]})""")
+    assert all(all(look[1:]) for look in looks),[l for l in looks if not all(l[1:])][:3]
+
 def verify_one_look(page,name,width,theme):
     """Every page shares its title sizes, its smallest text and the fill of its main buttons."""
+    verify_plain_titles(page)
     page.mouse.move(0,0)  # The pointer may still rest on a button from the page before, which would show its hover color.
     title,section=[min(most,max(least,share*page.evaluate('innerWidth'))) for least,share,most in (PAGE_TITLE,SECTION_TITLE)]
     found=page.evaluate("""()=>{const shown=e=>e.checkVisibility()&&!e.closest('.sr-only'), size=e=>parseFloat(getComputedStyle(e).fontSize), text=e=>e.textContent.trim().slice(0,40);
@@ -708,7 +731,7 @@ def check_page(page,base,name,width,theme):
         assert {a.get_attribute('data-launch'):a.get_attribute('href') for a in actions.all()}=={i:p['homepage'] or p['repo'] for i,p in catalog.items()}
         for card in page.locator('.project-card[data-category=research]').all():
             expect(card).to_be_visible()
-            assert card.bounding_box()['width']<=361, card.bounding_box()
+        verify_project_tiles(page,page.locator('#project-grid'),width)
         from design_contract import RESEARCH_SECTIONS
         positions=[page.locator('#'+ident).evaluate('e=>e.getBoundingClientRect().top+scrollY') for ident in RESEARCH_SECTIONS]
         assert all(a<b for a,b in zip(positions,positions[1:])), positions
@@ -804,7 +827,7 @@ def check_page(page,base,name,width,theme):
             expect(page.locator('#result-count')).to_have_text(f'{count} project'+('' if count==1 else 's'))
             expect(button).to_have_attribute('aria-pressed','true')
             r=button.bounding_box();assert r and r['height']>=MIN_TARGET_PX and r['width']>=MIN_TARGET_PX
-        filters.first.click();search=page.locator('#search');search.fill('zz-no-results');expect(page.locator('#empty')).to_be_visible();search.fill('');expect(page.locator('.project-card:visible')).to_have_count(14)
+        filters.first.click();verify_project_tiles(page,page.locator('#project-grid'),width);search=page.locator('#search');search.fill('zz-no-results');expect(page.locator('#empty')).to_be_visible();search.fill('');expect(page.locator('.project-card:visible')).to_have_count(14)
         opener=cards.last.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'cross-listed game');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'cross-listed game')
     if name=='games/':
         grid=page.locator('.games-catalog .project-grid')

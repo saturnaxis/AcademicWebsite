@@ -10,7 +10,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from scripts.citation import ARXIV, MONTHS, citation_details, first_page, metrics, plain_field, saved_entry
-from scripts.content import paper_title, check, ident, page_contents, postcard_authors, postcard_citation, scholarly_anchor, study_href, text
+from scripts.content import check, ident, page_contents, postcard_authors, postcard_citation, scholarly_anchor, study_href, text
 from scripts.publication_merge import doi, scix_url
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = {'article': '', 'chapter': 'Book chapter', 'note': 'Research note', 'preprint': 'arXiv preprint', 'book': 'Book'}
@@ -115,14 +115,17 @@ def constellation(content, rows, favorites):
         picks[topic] = list(chosen.values())
     return picks
 
-def listed_title(row): return paper_title(row['title'], row.get('arxiv'), 'https://doi.org/'+row['doi'] if 'doi' in row else None)
+def listed_title(row):
+    """A title without buttons beside it opens arXiv, which everyone can read, or the journal when there is no arXiv version."""
+    href = 'https://arxiv.org/abs/'+row['arxiv'] if 'arxiv' in row else 'https://doi.org/'+row['doi'] if 'doi' in row else None
+    return scholarly_anchor(row['title'], href) if href else e(row['title'])
 
 def paper_card(row, heading=5):
     """A paper without a story, in the form of a postcard."""
     name = row['title']
     links, popup = paper_links(row, 'Paper, media and citation', 'postcard-links postcard-actions')
     return (f'<article class="scientific-postcard" data-postcard-variant="contextual"><p class="postcard-meta">{row["year"]} · {e(KINDS[row["kind"]] or row["venue"])}</p>'
-            f'<h{heading} class="postcard-title">{listed_title(row)}</h{heading}><p class="postcard-authors">{authors_line(row)}</p>{popup}{links}</article>')
+            f'<h{heading} class="postcard-title">{e(row["title"])}</h{heading}><p class="postcard-authors">{authors_line(row)}</p>{popup}{links}</article>')
 
 def authors_line(row):
     # Each name stays on one line.
@@ -160,7 +163,7 @@ def paper_item(row, heading=3):
     hidden = [postcard_authors([a]) for a in row['authors'][LISTED:]]
     more = f' data-authors="{e(", ".join(hidden))}"' if hidden else ''
     links, popup = paper_links(row)
-    return (f'<li id="paper-{e(row["id"])}" data-media-card data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{listed_title(row)}</h{heading}>'
+    return (f'<li id="paper-{e(row["id"])}" data-media-card data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
             f'<p class="paper-authors">{authors_line(row)}</p><p class="paper-source">{source_line(row)}</p>{popup}</div>{links}</li>')
 
 def filters(rows, content):

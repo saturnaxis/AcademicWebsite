@@ -17,7 +17,7 @@
 14. Keep the changelog concise and cumulative at parent-release level; the newest heading must match VERSION exactly, including any subrelease suffix. Detailed subrelease decisions belong in the development narrative.
 15. Prioritize a compact academic homepage, readable affiliation, and prominent category entry points. Preserve original imagery and avoid unnecessary decorative dependencies.
 
-16. Use shared 16:9 project artwork, local category fallbacks, readable HTML titles and aligned launch/details actions; follow PROJECT_ARTWORK.md.
+16. Use shared 16:9 project artwork, cropped to its middle square on project tiles (see “Project tiles”), local category fallbacks, readable HTML titles and aligned launch/details actions; follow PROJECT_ARTWORK.md.
 
 Project dialogs reuse catalog artwork and metadata, distinguish website launches from repository-only projects, and restore focus to their opener. Category navigation uses real links and current-page semantics.
 
@@ -259,12 +259,20 @@ The owner approved the plan that follows the UI/UX audit on December 26, 2026. T
 ### Shorter paths (v0.7.02)
 The owner approved these with the plan of December 26, 2026. They answer what the UI/UX audit found hard to reach.
 
-- The title of a paper is a link on every page. It opens arXiv in a new tab, because everyone can read it there, or the journal when there is no arXiv version. On Students a paper with a study of its own opens that study instead. The underline is thin and the target 44px high in lists and cards.
+- The title of a paper is plain text wherever the paper has its own buttons: on study cards, in popups and in the list of Publications. The owner decided this on December 26, 2026, after v0.7.02 had made every title a link, because the arXiv button already leads there. The title has the color of the text, without an underline, so that it does not look like a link. On the CV and on Students a paper has no buttons, so its title stays a link: to arXiv in a new tab, or to the journal when there is no arXiv version. On Students a paper with a study of its own opens that study.
 - The hero of Home leads to the CV, to Research opportunities ("Work with me") and to GitHub. "Explore projects" is gone: it only moved the page to the tiles below.
 - Research opportunities follow Research themes, before Featured research, on the page and in "On this page".
 - About shows the portrait of Home below Education, no wider than 220px. On phones it stands at the top right of the biography, whose text flows around it.
 - The footer lists the pages and the CV at the left, and ORCID, Google Scholar, the SciX library and GitHub at the right of the same line. Privacy, Contact and Back to top follow below. Up to 1000px wide the groups are centered under each other.
-- Opening a title is counted like the button for the same place, as "paper: arXiv" or "paper: Journal".
+
+### Project tiles (v0.7.02.02)
+The owner asked on December 26, 2026 for better covers on the project tiles of Teaching and Research, for smaller tiles so that the pages are shorter, and for Students, Talks and Grants as tiles.
+
+- A project tile is a row: a square cover, 112px wide or 80px on phones, then the kind, the title, one sentence and the two buttons. On phones the sentence and the buttons stand below the cover and use the whole width. This replaces the 16:9 cover on top. The Teaching Dashboard and the catalog on Research share it; Games keeps its own tiles.
+- Each cover is an original drawing of its own subject, in color, without text. What matters stays in the middle square, because the tile shows only that. The popup and the featured projects show the whole 16:9 picture.
+- The credit of a cover opens over the whole tile, because the cover is too small to hold it.
+- Students, Talks and Grants are tiles of the same kind under Research opportunities. The whole tile opens the page, so the credits of these covers stand only under Image credits in the footer.
+- `verify_project_tiles` in `tests/http_browser.py` measures the covers and heights; the values are in `tests/design_contract.py`.
 
 ### Visitor counts (v0.6.02.01)
 The owner chose Google Analytics on December 26, 2026, first with a question to each visitor, and on the same day decided to count visits by default without a banner, as the old site did. The measurement ID is in `data/config.json`; without it there is no analytics.

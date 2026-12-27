@@ -209,7 +209,8 @@ def artwork_info(records, hero=False):
 
 def decorate_artwork(page, body, projects):
     records=json.loads(read('data/artwork-credits.json'))
-    by_path={r['path']:r for r in records}
+    # A picture inside a tile that is one link has no room for a second control; its credit is in the footer.
+    by_path={r['path']:r for r in records if not r.get('footer_only')}
     by_path.update({p['artwork']['path'].split('/')[-1]:{'title':p['title'],'credit':p['artwork']['credit']} for p in projects if p.get('artwork')})
     # Do not nest interactive controls inside featured project launch links.
     def wrap(m):

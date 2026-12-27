@@ -56,6 +56,7 @@ def check_css(css):
     exact('.research-layout', 'font-size', f'{RESEARCH_BODY_PX/16:g}rem')
     exact('.research-layout .lead', 'font-size', f'{RESEARCH_BODY_PX/16:g}rem')
     exact('.research-layout .project-card .summary', 'font-size', f'{RESEARCH_BODY_PX/16:g}rem')
+    exact('.catalog-group:not(.games-catalog) .project-card', 'flex-direction', 'row')
     for selector in (*TARGET_SELECTORS, *SHARED_TARGETS):
         found = declarations(selector, 'min-height')
         if not found or not any(not ctx for ctx, _ in found) or any(not re.fullmatch(r'\d+(?:\.\d+)?px', v) or float(v[:-2]) < MIN_TARGET_PX for _, v in found):

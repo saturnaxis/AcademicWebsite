@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.02.02 — Smaller project tiles (in development)
+- Every teaching and research project has a new cover.
+- Project tiles are about half as high, so the Teaching Dashboard and the Research page are shorter.
+- Students, Talks and Grants are tiles on the Research page.
+
+## v0.7.02.01 — Plain paper titles (in development)
+- Paper titles on Publications and on study cards are plain text again. The buttons beside them open the paper.
+
 ## v0.7.02 — Shorter paths
 - The title of every paper is a link. It opens the paper on arXiv, or in the journal when there is no arXiv version.
 - The home page leads straight to the CV and to research opportunities.
