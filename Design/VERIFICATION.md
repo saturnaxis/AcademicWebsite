@@ -886,3 +886,11 @@ Still required: a hosted run of this version and author visual review.
 - The browser checks served the site from the root of its address, as on its own domain. 30 of 34 tasks passed at once. The other four, `responsive_injected.py` at each width, still expected every page to be hidden from search engines. The check now follows `data/site.json`: no such tag when the site is searchable, exactly one when it is not. All four then passed.
 - The instructions of GitHub, Squarespace and Formspree were read on December 27, 2026.
 - Not verified: the domain itself, its certificate, the forwarding from the GitHub address, message delivery under the new domain, and Google's listing. They can be checked only after the settings change.
+
+## v0.7.00 — Audit and domain milestone
+- Baseline: commit f1a4662 on `main`, which is v0.7.05 and is live at the new address.
+- The milestone changes the version and the documents. The generated site was compared file by file with the one that passed all browser checks: only the version number in the footer and the made-up measurement ID of the test copy differ. The browser checks were not repeated.
+- The version is recognized as a milestone, and the release notes are taken from the changelog.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.
+- The new address was read from outside on December 28, 2026; AUDIT_ACCEPTANCE.md lists what was seen.
+- Not verified: the hosted run, the published release, and what only the owner can see in the settings of GitHub, Formspree and Google.

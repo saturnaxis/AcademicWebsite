@@ -54,7 +54,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.7.03 | Shorter pages on phones | **On `main` December 27, 2026.** |
 | v0.7.03.01 | Faster checks on GitHub | **On `main` December 27, 2026.** Four computers share the browser checks. |
 | v0.7.04 | Ready for the domain: icon, link previews, page addresses, site map and a "page not found" page | **On `main` December 27, 2026.** |
-| v0.7.05 | The move to www.billyquarles.com | **Built.** The owner changes the settings at GitHub, Squarespace and Formspree. The milestone v0.7.00 follows once the domain works. |
+| v0.7.05 | The move to www.billyquarles.com | **On `main` December 27, 2026.** The owner changed the settings at GitHub and Squarespace, and the site answers at its own domain since December 28. |
+| v0.7.00 | Audit and domain milestone | **Built.** Version and documents only. Its deployment publishes the official GitHub release. |
 
 ### Research landing page
 
@@ -165,7 +166,7 @@ System preference is the default; explicit light/dark choices persist locally in
 Validated content collections and reusable static Scientific Postcards established; see [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md). Actual research records and homepage activity remain deferred to v0.0.07.07. Public CV requires explicit privacy review before publication.
 
 ## Current milestone status
-Publications and About v0.5.00 accepted by owner December 26, 2026; and tagged. Contact and analytics v0.6.00 is built; see CONTACT_ACCEPTANCE.md. Next milestone v0.7.00, which opens with the UI/UX audit. Games v0.4.00 was accepted by owner December 25, 2026 and tagged. Research v0.3.00 was accepted by owner December 24, 2026 and tagged. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. Keep the original Wix site and domain unchanged until later approved migration.
+Publications and About v0.5.00 accepted by owner December 26, 2026; and tagged. Contact and analytics v0.6.00 was accepted by owner December 26, 2026 and tagged. Audit and domain v0.7.00 is built; see AUDIT_ACCEPTANCE.md. Games v0.4.00 was accepted by owner December 25, 2026 and tagged. Research v0.3.00 was accepted by owner December 24, 2026 and tagged. Teaching v0.2.00 was accepted by owner December 21, 2026 and tagged. Begin with a scoped Instant-first subrelease plan after hosted confirmation. The site moved to its own domain in v0.7.05; the Wix plan stays until the new address has worked for a while.
 
 Research development initiated at v0.3.01.01; see RESEARCH_PLAN.md for scoped subreleases.
 

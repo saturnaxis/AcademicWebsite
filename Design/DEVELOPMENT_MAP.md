@@ -239,3 +239,7 @@ The owner accepted the milestone on December 26, 2026, based on v0.5.05.06. PUBL
 ## v0.6.00 — Contact and analytics milestone
 
 Built on December 26, 2026, from v0.6.02.01, after the owner tried the form and the analytics on the live site. CONTACT_ACCEPTANCE.md lists what was accepted and what is still open. Next: v0.7.00, which opens with the UI/UX audit of the whole site.
+
+## v0.7.00 — Audit and domain milestone
+
+Built on December 28, 2026, from v0.7.05, after the owner moved the site to its own domain. AUDIT_ACCEPTANCE.md lists what was accepted and what is still open. The move was planned for v0.8.00–v1.0.00 and is done; what remains there is the end of the Wix plan and the launch checks.

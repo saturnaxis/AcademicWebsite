@@ -1,4 +1,6 @@
 # Migration checklist
+Done on December 27 and 28, 2026. AUDIT_ACCEPTANCE.md lists what is still open.
+
 The move to www.billyquarles.com follows the UI/UX audit of v0.7.00 and its corrections (decided by the owner on December 26, 2026).
 
 - Keep Squarespace registration and Wix production unchanged during development.

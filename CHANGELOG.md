@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.00 — A clearer site at its own address
+- The site has its own domain, and search engines may list it. Links to the earlier address lead to the new one.
+- The home page leads straight to the CV and to research opportunities, and the bottom of every page links to all pages and research profiles.
+- Pages are shorter on phones, the menu is one button, and the paper search comes before the book.
+- Titles, buttons and names are the same on every page. Project tiles show each book's own logo or a picture.
+- Browser tabs show an icon, shared links show a picture, and an address that does not exist leads back to the site.
+
 ## v0.7.05 — The site's own domain
 - The site moves to its own domain. Links to the earlier address lead to the new one.
 - Search engines may list the site from now on.

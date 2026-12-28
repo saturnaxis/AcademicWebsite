@@ -682,3 +682,9 @@ The owner's review changed the tone more than the content: a biography that open
 
 Until this milestone the site sent nothing anywhere. Now it has two connections, and most of the work went into their edges: what a visitor reads when a message fails, and what never leaves the browser.
 Analytics changed direction within a day. It began with a question to every visitor. The owner saw it in place, compared it with the old site, and chose to count visits by default with a way to turn it off. The regional rule keeps cookies away where they need agreement.
+
+## v0.7.00 — Audit and domain milestone (December 28, 2026)
+
+The audit found nothing broken. It found that visitors had to scroll or guess to reach what was already there, so most corrections move, shorten or rename things instead of adding them.
+The owner's review changed two answers. Paper titles became links and then plain text again, because the button beside them already did the work. The drawings on the project tiles gave way to the logos of the books and to real pictures.
+The move itself was one setting in the source. The waiting was for the rest of the internet: the old name servers were remembered for a day after they were no longer in use.
