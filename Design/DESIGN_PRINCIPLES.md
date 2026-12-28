@@ -411,6 +411,15 @@ Approved by the owner on December 28, 2026.
 - A topic has two plain sentences: what it is, and what the owner studies. They explain or avoid technical terms.
 - The technical terms stand in one muted line, "Keywords:", below the description on the topic's own page and nowhere else. They are never hidden: search engines ignore the keywords tag and ask that labels name only what readers can see.
 
+## Bands on long pages (v0.8.03)
+
+Chosen by the owner on December 28, 2026, from a comparison on the Research page.
+
+- Research and Teaching have a tint behind every other section: `#e9f0f7` in the light theme and `#2b425c` in the dark one. On Research these are the themes, the featured research and the software; on Teaching the first and the last university. Short pages and Publications stay plain.
+- A band (`.band`) spans the window, never makes the page wider, and the last one ends at the footer. Tiles inside take the color of the page, so that they stand out. "On this page" stays above the bands, and on phones its bar keeps the color of the page across the window.
+- Text on the tint has a contrast of at least 4.5:1. Bands do not print and give way to the reader's own high-contrast colors.
+- The colors and the sections are in `BAND` and `BANDS` of `tests/design_contract.py`.
+
 ## Links to other websites (v0.8.01)
 
 - A link that has moved gets its new address. When a page is gone, link to another page about the same story and keep the original title and outlet; without one, remove the link.

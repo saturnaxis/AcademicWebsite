@@ -595,10 +595,11 @@ def verify_citation_popup(page, card, record):
     page.keyboard.press('Escape'); verify_closed(page,dialog,opener,context)
 
 def verify_readable(locator, minimum=4.5):
-    """Text contrast against the nearest painted background."""
+    """Text contrast against the nearest painted background, which can be the tint of a band."""
     ratio=locator.evaluate("""e=>{const rgb=c=>c.match(/[\\d.]+/g).map(Number),lum=c=>{const v=c.slice(0,3).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
-        let p=e;while(p&&rgb(getComputedStyle(p).backgroundColor)[3]===0)p=p.parentElement;
-        const a=lum(rgb(getComputedStyle(e).color)),b=p?lum(rgb(getComputedStyle(p).backgroundColor)):1;return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
+        const paint=p=>getComputedStyle(p).borderImageSource.match(/rgb\\([^)]*\\)/)?.[0]??getComputedStyle(p).backgroundColor;
+        let p=e;while(p&&rgb(paint(p))[3]===0)p=p.parentElement;
+        const a=lum(rgb(getComputedStyle(e).color)),b=p?lum(rgb(paint(p))):1;return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}""")
     assert ratio>=minimum,(locator.inner_text(),ratio)
 
 def verify_study_index(page, papers):

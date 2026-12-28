@@ -355,7 +355,7 @@ def teaching_portfolio(data, projects):
     resources={r['id']:r for r in data['resources']}
     catalog={p['id']:p for p in projects}
     parts=[]
-    for institution in dict.fromkeys(c['institution'] for c in data['courses']):
+    for number,institution in enumerate(dict.fromkeys(c['institution'] for c in data['courses'])):
         courses=[c for c in data['courses'] if c['institution']==institution]
         section_id=institution_id(courses[0])
         page=parts; parts=[]; years=''
@@ -389,7 +389,7 @@ def teaching_portfolio(data, projects):
             parts.append(render_unk(ROOT))
             parts.append('</div>')
         heading=f'<h2 id="{escape(section_id)}">{escape(institution)}</h2>'; body=''.join(parts); parts=page
-        parts.append(f'<section class="teaching-institution" aria-labelledby="{escape(section_id)}">'
+        parts.append(f'<section class="teaching-institution{" band" if number%2==0 else ""}" aria-labelledby="{escape(section_id)}">'
                      +(fold(heading,f'{years} · {len(courses)} courses',body) if years else heading+body)+'</section>')
     return ''.join(parts)
 
@@ -420,7 +420,7 @@ def featured_research(data, root='../', selection=None):
     check(all(i in records and leaves.intersection(records[i]['themes']) for i in selection),'Featured study must reference a canonical themed publication')
     check(all('story' in records[i] for i in selection),'Featured study requires a reviewed story')
     cards=''.join(postcard(records[i],root) for i in selection)
-    return '<section id="featured-research" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
+    return '<section id="featured-research" class="band" aria-labelledby="featured-research-title"><h2 id="featured-research-title">Featured research</h2><p>Selected studies on planetary systems and their evolution.</p><div class="featured-research-studies">'+cards+'</div></section>'
 
 
 def research_navigation(data, current=None):

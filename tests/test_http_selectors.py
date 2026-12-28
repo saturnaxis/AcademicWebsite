@@ -77,6 +77,7 @@ class HTTPSelectors(unittest.TestCase):
              patch.object(http, 'verify_contact_delivery') as contact, \
              patch.object(http, 'verify_analytics') as analytics, \
              patch.object(http, 'verify_one_look') as look, \
+             patch.object(http, 'verify_bands') as bands, \
              patch.object(http, 'check_games_elsewhere') as games, \
              patch.object(http, 'check_publications_elsewhere') as publications, \
              patch.object(http, 'check_study_links') as studies, \
@@ -115,5 +116,6 @@ class HTTPSelectors(unittest.TestCase):
             # Every page is measured, whichever check follows.
             self.assertEqual(look.call_args_list, [call(page, name, width, theme) for width in (1440, 390) for theme in ('light', 'dark')
                 for name in (*http.PAGES, *http.research_cases(width, theme))])
+            self.assertEqual(bands.call_count, look.call_count)
             page.add_script_tag.assert_not_called()
             self.assertEqual(page.goto.call_count, 58)

@@ -1,5 +1,5 @@
 """Real HTTP regression checks using shared assertions."""
-from design_contract import CONTENTS_BREAKPOINT, CONTENTS_WIDTH, GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, GROUP_TITLE_PX, HOME_SECTIONS, LEAST_TEXT_PX, MAIN_BUTTON, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, PAGE_TITLE, SECTION_TITLE, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
+from design_contract import BAND, BANDS, CONTENTS_BREAKPOINT, CONTENTS_WIDTH, GAME_FACTS, GAME_TILE, GAME_TILE_HEIGHT, GAME_POPUP, GAME_TEXT_PX, GROUP_TITLE_PX, HOME_SECTIONS, LEAST_TEXT_PX, MAIN_BUTTON, MEDIA_IN_VIEW, NEWEST_MEDIA, MIN_TARGET_PX, PAGE_TITLE, SECTION_TITLE, STUDY_FILTER_MIN, VIEWPORTS as DESIGN_VIEWPORTS, THEMES, RESEARCH_BODY_PX, research_columns
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -736,6 +736,9 @@ def check_page(page,base,name,width,theme):
             for (rx,rb),(cx,cy,cw),lw in detail.locator('li:has(>.paper-reason)').evaluate_all('''es=>es.map(e=>{const [r,c]=['.paper-reason','.scientific-postcard'].map(s=>e.querySelector(s).getBoundingClientRect());return [[r.x,r.bottom],[c.x,c.y,c.width],e.getBoundingClientRect().width]})'''):
                 assert abs(rx-cx)<=1 and rb<=cy and abs(cw-lw)<=1,(t,width,rx,rb,cx,cy,cw,lw)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        # Playwright scrolls each button into view, smoothly, and under load WebKit still moved when the click came. A person
+        # clicks what stands still, so these clicks go without the animation.
+        page.emulate_media(reduced_motion='reduce')
         controls.locator('[data-leo-select="algieba"]').click()
         related=controls.locator('#leo-topic-content').get_by_role('button',name=RESEARCH['circumbinary-planets']['title'],exact=True)
         related.click(); expect(controls.locator('[data-leo-select="adhafera"]')).to_be_focused()
@@ -745,7 +748,7 @@ def check_page(page,base,name,width,theme):
         expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(sum('habitability-climate' in (e['source'],e['target']) for e in data['shared']))
         controls.locator('[data-leo-select="regulus"]').click()
         verify_leo_selection(controls,"regulus",data)
-        expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(0)
+        expect(page.locator('.leo-shared[visibility=visible]')).to_have_count(0); page.emulate_media(reduced_motion='no-preference')
         expect(controls.locator('#leo-topic-content')).not_to_be_visible()
         verify_leo_transitions(controls,data)
         # The sidebar remains ordinary navigation; the adjacent glance panel is a
@@ -912,6 +915,19 @@ def in_part(part,theme,name):
 
 FIRST_THEME="new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});"
 
+def verify_bands(page,name,theme):
+    """The two long pages have a tint behind every other section, across the window and down to the footer; the other pages have none."""
+    bands=page.locator('main .band'); expect(bands).to_have_count(len(BANDS.get(name,())))
+    if name not in BANDS: return
+    assert [b.locator('h2').first.inner_text() for b in bands.all()]==list(BANDS[name])
+    for state in bands.evaluate_all("""es=>es.map(e=>{const s=getComputedStyle(e),card=e.querySelector('article'),c=getComputedStyle(card).backgroundColor;
+        return {tint:s.borderImageSource,out:parseFloat(s.borderImageOutset.split(' ').at(-1)),plain:!e.previousElementSibling?.matches('.band')&&!e.nextElementSibling?.matches('.band'),blends:s.borderImageSource.includes(c)||c==='rgba(0, 0, 0, 0)'}})"""):
+        assert BAND[theme] in state['tint'] and state['out']>0 and state['plain'] and not state['blends'],(name,theme,state)
+    end=page.evaluate("()=>document.querySelector('footer').getBoundingClientRect().top-[...document.querySelectorAll('.band')].at(-1).getBoundingClientRect().bottom")
+    assert abs(end)<=1,(name,theme,'the last band ends at the footer',end)
+    for text in bands.locator('h2,.catalog-group>h3,.lead,.section-heading p,:scope>p').all():
+        if text.is_visible(): verify_readable(text)
+
 def verify_printed(target):
     """Text inside a closed section that only the print styles show. Playwright calls it hidden in WebKit, so the page itself is asked."""
     assert target.evaluate('e=>e.checkVisibility()&&e.getBoundingClientRect().height>0'),target
@@ -975,7 +991,7 @@ def run(base,viewports=VIEWPORTS,focused=None,part=None,engine='chromium'):
                         label=f'http-{width}x{height}-{theme}-{name or "home"}'
                         response=page.goto(base+name,wait_until='load')
                         assert response and response.ok
-                        verify_one_look(page,name,width,theme)
+                        verify_one_look(page,name,width,theme); verify_bands(page,name,theme)
                         if name in RECORD_ROUTES: check_records(page,base,name,width,theme)
                         elif name.startswith("research/") and name!="research/":
                             check_research(page,base,name,theme)

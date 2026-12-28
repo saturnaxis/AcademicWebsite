@@ -39,7 +39,9 @@ Owner accepted the architecture after the v0.0.11 hosted audit. Packaging local;
 
 The owner approved the plan for v0.8.00 on December 28, 2026: v0.8.01, links and browsers; v0.8.02, plainer descriptions of the research topics and a tidier repository; then the milestone, once the first monthly update has worked and the owner's checks are done. v1.0.00 follows when the old site ends.
 
-Files to delete from `main` with v0.8.02, because a ZIP cannot remove them. No page, check or workflow that stays uses them:
+The owner added v0.8.03 on December 28, 2026: a tint behind every other section of Research and Teaching.
+
+The owner deleted these files from `main` with v0.8.02. No page, check or workflow used them:
 
 - `assets/images/`: `tile-edu-calculusguide.svg`, `tile-edu-modernphysics.svg`, `tile-game-lab.svg`, `tile-game-rpg.svg`, `tile-game-run.svg`, `tile-record-grants.svg`, `tile-record-students.svg`, `tile-record-talks.svg`
 - `tests/`: `browser.cjs`, `browser.py`, `research_acceptance_browser.py`, `research_credit_browser.py`, `research_layout_browser.py`, `research_projects_browser.py`, `research_routes_browser.py`, `research_visual_browser.py`, `test_scix_sync.py`, `test_sync_workflow.py`

@@ -111,7 +111,7 @@ Made on December 26, 2026 after the owner rejected the drawn covers of v0.7.02.0
 - `link-preview.jpg`: 1200 × 630, made from `kepler16-light.webp` (AI-generated illustration, see above) with the name and role from the home page.
 
 ## v0.8.02 — Retired drawings
-These drawings were made for this site and are no longer used. They can be deleted from `main`:
+These drawings were made for this site, are no longer used and left the repository:
 
 - `tile-edu-calculusguide.svg`, `tile-edu-modernphysics.svg`: first covers of two online books
 - `tile-game-lab.svg`, `tile-game-rpg.svg`, `tile-game-run.svg`: first covers of the games

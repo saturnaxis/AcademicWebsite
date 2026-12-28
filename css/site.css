@@ -954,10 +954,26 @@ nav.study-index{display:block}
 .paper-notes>summary{display:list-item;align-content:center;min-height:44px;width:fit-content;cursor:pointer;font-weight:600;color:var(--accent-text)}
 
 /* On paper: black text in either theme, without menus, search or buttons. Paper keeps no backgrounds. */
+/* Bands (v0.8.03): on the two long pages every other section has a soft tint across the whole window. The last one ends at the footer.
+   The tint is a border image, which is drawn outside the column without making the page wider. */
+:root{--band:#e9f0f7}
+:root[data-theme=dark]{--band:#2b425c}
+.band{border-image:linear-gradient(var(--band),var(--band)) fill 0/0/0 100vw;--course-surface:var(--surface)} /* Cards take the page color, or they would blend in. */
+.research-landing :is(#research-themes,#featured-research,#research-constellation,#research-resources),.teaching-institution{margin-block:0;padding-block:36px;border-top:0}
+.research-landing .research-overview>.research-intro{margin-bottom:36px}
+.research-landing #research-opportunities{margin-block:36px}
+.teaching-featured{margin-bottom:36px}
+.band :is(.research-grid,.featured-research-studies),.band>:last-child{margin-bottom:0}
+#projects:has(.band){padding-bottom:0}
+.research-contents{z-index:6} /* Beside the bands, or on phones above them. */
+@media(max-width:900px){.contents-layout:has(.band) .research-contents.enhanced,.research-landing .research-contents.enhanced{border-image:linear-gradient(var(--surface),var(--surface)) fill 0/0/0 100vw}}
+@media(forced-colors:active){.band{border-image:none}}
+
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
  .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
+ .band{border-image:none}
  .contents-layout{display:block}
  :is(.fold,.paper-notes)::details-content{content-visibility:visible}.fold-note,.fold>summary::after,.paper-notes>summary{display:none!important}
  .record-list>li,.scientific-postcard,.course-card,.project-card,.mention,.game-guide,.paper-list>li{break-inside:avoid}

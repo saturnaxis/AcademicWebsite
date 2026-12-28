@@ -910,3 +910,11 @@ Still required: a hosted run of this version and author visual review.
 - All 34 Chromium tasks passed, on a copy without the retired drawings. Research also passed in Firefox at 390 dark and in WebKit at 1440 light. The checks now compare the description and the keywords of every topic page with the data.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
 - Not verified: the hosted run, and how Google reads the keywords.
+
+### v0.8.03 — Bands on long pages
+- Baseline: commit 775fb8f on `main`, which is v0.8.02 and is live, with the retired files deleted.
+- `verify_bands` runs on every page in both themes and at every size: which sections have the tint, its color, that no two of them touch, that tiles do not blend into it, that the last one ends at the footer, and the contrast of the titles and texts that stand on it. `verify_readable` now knows the tint as a background. The lowest contrast found by hand was 5.45:1 in the dark theme and 4.79:1 in the light one, there on a card.
+- 33 of 34 Chromium tasks passed at once. `unk_browser.py` still expected the former color of the tiles; it now expects the color of the page, as approved, and passed.
+- Firefox and WebKit passed all ten parts of the hosted checks. In an earlier run WebKit lost one click on the constellation: the page was still moving after the test had scrolled it. These clicks now go without the animation; a loop of 48 such clicks with the animation on found no fault in the page.
+- Preflight passed on a clean copy of `main` with these files.
+- Not verified: the hosted run, Safari itself, and real phones.

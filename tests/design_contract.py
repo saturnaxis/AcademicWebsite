@@ -66,3 +66,7 @@ SECTION_TITLE = (25.6, .026, 32)
 GROUP_TITLE_PX = 22.4
 LEAST_TEXT_PX = 14
 MAIN_BUTTON = {'light': 'rgb(23, 75, 136)', 'dark': 'rgb(47, 86, 136)'}
+# Bands (v0.8.03): the tint behind every other section of the two long pages, by the title of the section. No other page has any.
+BAND = {'light': 'rgb(233, 240, 247)', 'dark': 'rgb(43, 66, 92)'}
+BANDS = {'research/': ('Explore my research', 'Featured research', 'Research software and resources'),
+         'teaching/': ('East Texas A&M University', 'University of Nebraska at Kearney')}
