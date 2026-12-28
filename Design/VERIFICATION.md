@@ -904,3 +904,9 @@ Still required: a hosted run of this version and author visual review.
 - `tests/test_labels.py` compares the labels for search engines with the pages and the data, and finds no email address or telephone number in them.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
 - Not verified: the hosted run with six computers, the X and LinkedIn pages, the New Scientist article, Safari itself on a Mac or a phone, and how Google reads the labels.
+
+### v0.8.02 — Research topics in plain words
+- Baseline: commit 6c49353 on `main`, which is v0.8.01 and is live, so its hosted checks passed on six computers, Firefox and WebKit included. The owner opened the X, LinkedIn and New Scientist links and all three work.
+- All 34 Chromium tasks passed, on a copy without the retired drawings. Research also passed in Firefox at 390 dark and in WebKit at 1440 light. The checks now compare the description and the keywords of every topic page with the data.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.
+- Not verified: the hosted run, and how Google reads the keywords.

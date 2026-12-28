@@ -319,7 +319,7 @@ def render(page='home'):
     if page=='publications':
         content=load_content(projects); listed=load_papers(content)
         papers=[*all_papers(content,listed),*(p for p in listed if p['kind']=='book')]
-    if labels:=page_labels(page,site,profile,load_career(),papers): subs['ADDRESS_TAGS']+='\n<script type="application/ld+json">'+safe_json(labels)+'</script>'
+    if labels:=page_labels(page,site,profile,load_career(),papers,theme): subs['ADDRESS_TAGS']+='\n<script type="application/ld+json">'+safe_json(labels)+'</script>'
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')

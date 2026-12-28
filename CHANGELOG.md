@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.02 — Research topics in plain words
+- Each research topic is described in two plain sentences. The technical terms stand in a line of keywords on the page of the topic, where search engines read them too.
+- Drawings and scripts that nothing uses any more are gone.
+
 ## v0.8.01 — Links and browsers
 - Every link to another website was checked. Five articles and the source of the dark header picture had moved, and one article is no longer online: its card leads to a university page about the same story.
 - Once a month all these links are opened again, and a broken one is reported.

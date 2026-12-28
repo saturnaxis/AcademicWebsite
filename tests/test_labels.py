@@ -22,11 +22,20 @@ class LabelTests(unittest.TestCase):
         cls.address = load_site()['address']
         cls.profile = json.loads(build.read('data/profile.json')); cls.career = build.load_career()
 
-    def test_only_three_pages(self):
+    def test_pages_with_labels(self):
         for page in (*build.PAGES, build.NOT_FOUND):
             found = labels(page)
             self.assertEqual(len(found), page in ('home', 'about', 'publications'), page)
             for data in found: self.assertEqual(data['@context'], 'https://schema.org')
+
+    def test_topics(self):
+        """Each topic page shows its keywords, and its labels name the same ones."""
+        topics = [r for r in build.load_content(build.load()[0])['research'] if 'children' not in r]
+        self.assertEqual({'research/'+r['id'] for r in topics}, set(build.research_routes(build.load()[0])))
+        for topic in topics:
+            page = 'research/'+topic['id']; found, = labels(page)[0]['@graph']; main = build.render(page).split('<main')[1].split('</main>')[0]
+            self.assertEqual((found['url'], found['name'], found['description'], found['keywords']), (f'{self.address}{page}/', topic['title'], topic['overview'], topic['keywords']))
+            self.assertIn(f'<b>Keywords:</b> {html.escape(", ".join(topic["keywords"]))}</p>', main); self.assertIn(html.escape(topic['overview']), main)
 
     def test_person(self):
         site, person = labels('home')[0]['@graph']; about, = labels('about')[0]['@graph']

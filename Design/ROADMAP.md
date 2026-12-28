@@ -56,8 +56,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.7.04 | Ready for the domain: icon, link previews, page addresses, site map and a "page not found" page | **On `main` December 27, 2026.** |
 | v0.7.05 | The move to www.billyquarles.com | **On `main` December 27, 2026.** The owner changed the settings at GitHub and Squarespace, and the site answers at its own domain since December 28. |
 | v0.7.00 | Audit and domain milestone | **On `main` December 28, 2026.** Version and documents only. |
-| v0.8.01 | Links and browsers: outside links checked monthly, labels for search engines, X and LinkedIn, checks in Firefox and WebKit | **Built.** |
-| v0.8.02 | Plainer descriptions of the research topics, after the owner's review; retired files and unused drawings leave the repository | Planned. |
+| v0.8.01 | Links and browsers: outside links checked monthly, labels for search engines, X and LinkedIn, checks in Firefox and WebKit | **On `main` December 28, 2026.** |
+| v0.8.02 | Plainer descriptions of the research topics, reviewed by the owner; keywords on the topic pages; retired files and unused drawings leave the repository | **Built.** |
 | v0.8.00 | Launch checks milestone | Planned, after the first monthly update on January 1, 2027. |
 
 ### Research landing page

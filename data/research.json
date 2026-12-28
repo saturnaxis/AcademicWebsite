@@ -2,7 +2,7 @@
   {
     "id": "stellar-binaries",
     "title": "Planets in stellar binaries",
-    "overview": "Planetary architectures and stability in multiple-star systems.",
+    "overview": "Nearly half of Sun-like stars have a companion star. I study where planets can survive around such pairs.",
     "children": [
       "circumstellar-planets",
       "circumbinary-planets"
@@ -17,7 +17,13 @@
   {
     "id": "circumstellar-planets",
     "title": "Circumstellar planets",
-    "overview": "Planet formation, orbital stability and evolution around individual stars in binary systems.",
+    "overview": "These planets circle one star of a pair while the second star pulls on them from farther away. I map which orbits can last, including those around Alpha Centauri, our nearest star system.",
+    "keywords": [
+      "planet formation",
+      "orbital stability",
+      "orbital evolution",
+      "binary star systems"
+    ],
     "projects": [
       "ThreeBody_Stability",
       "Ice-ages-in-AlphaCen",
@@ -31,7 +37,13 @@
   {
     "id": "circumbinary-planets",
     "title": "Circumbinary planets",
-    "overview": "Stability limits, planetary architectures and characterization of planets orbiting stellar pairs.",
+    "overview": "These planets circle two stars at once, so their skies have two suns. I map how close to the pair a planet can orbit and look for signs of hidden neighbors.",
+    "keywords": [
+      "stability limits",
+      "planetary architectures",
+      "planet characterization",
+      "binary star systems"
+    ],
     "projects": [
       "CBP_stability"
     ],
@@ -42,7 +54,13 @@
   {
     "id": "exomoons",
     "title": "Exomoons and tides",
-    "overview": "Satellite stability, tidal evolution, moon packing and detection beyond the Solar System.",
+    "overview": "Exomoons are moons of planets beyond our Solar System. I study how many moons a planet can keep, how tides move them over time and how we might find them.",
+    "keywords": [
+      "satellite stability",
+      "tidal evolution",
+      "moon packing",
+      "exomoon detection"
+    ],
     "projects": [
       "exomoon-in-binaries",
       "exomoons-in-Mdwarfs"
@@ -52,7 +70,14 @@
   {
     "id": "habitability-climate",
     "title": "Planetary habitability and climate",
-    "overview": "Planetary spin and obliquity, orbital forcing, stellar irradiation and potentially habitable environments.",
+    "overview": "A planet’s tilt, its orbit and the light of its star shape its climate. I study what keeps the tilt steady, because large swings can bring severe changes in climate.",
+    "keywords": [
+      "planetary spin",
+      "obliquity",
+      "orbital forcing",
+      "stellar irradiation",
+      "habitable environments"
+    ],
     "projects": [
       "Ice-ages-in-AlphaCen"
     ],
@@ -61,7 +86,13 @@
   {
     "id": "multiplanet-dynamics",
     "title": "Multiplanet and co-orbital dynamics",
-    "overview": "Planetary packing, Trojan configurations, resonances and dynamical interactions in multiple-planet systems.",
+    "overview": "Planets that share a star pull on one another. I study how closely they can be packed and when two of them could share the same orbit.",
+    "keywords": [
+      "planetary packing",
+      "Trojan configurations",
+      "orbital resonances",
+      "dynamical interactions"
+    ],
     "projects": [
       "Trojans-in-Alpha-Cen"
     ],
@@ -72,7 +103,13 @@
   {
     "id": "solar-system-dynamics",
     "title": "Solar System dynamics",
-    "overview": "Planet formation, early dynamical instabilities, planetesimal disks and small-body populations.",
+    "overview": "Our Solar System went through an early upheaval. I study how the young giant planets and a disk of small icy bodies moved one another toward the orbits we see today.",
+    "keywords": [
+      "planet formation",
+      "dynamical instabilities",
+      "planetesimal disks",
+      "small-body populations"
+    ],
     "projects": [],
     "references": []
   }

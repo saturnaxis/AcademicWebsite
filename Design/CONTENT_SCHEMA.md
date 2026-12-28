@@ -2,7 +2,7 @@
 
 Five JSON arrays in data/ are validated on every build by scripts/content.py. Production arrays contain curated records; test fixtures are isolated in tests/test_content.py. IDs are lowercase hyphenated stable identifiers, unique within each collection. Unknown fields and dangling references fail validation.
 
-- research: id, title, overview; optional children (nonempty unique leaf theme IDs). Umbrellas preserve broad publication references and are not rendered as leaf cards. No nested umbrellas or multiple parents. Existing publication associations are not automatically expanded.
+- research: id, title, overview; optional keywords (a list of terms shown on the topic's page, for leaf themes only) and children (nonempty unique leaf theme IDs). Umbrellas preserve broad publication references and are not rendered as leaf cards. No nested umbrellas or multiple parents. Existing publication associations are not automatically expanded.
 - publications: id, title, authors (array), year (integer), type, themes (research IDs), summary (about, importance, relevance), result, figure (null or strict provenance object; see below), links (optional publication/software/audio/video HTTPS URLs), projects (existing project IDs).
 - courses: id, title, institution, resources (resource IDs).
 - resources: id, project (existing education project ID), group.

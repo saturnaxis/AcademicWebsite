@@ -52,8 +52,9 @@ def paper(row, owner):
         url=addresses[0] if addresses else None, sameAs=addresses[1:], **found_in)
 
 
-def page_labels(page, site, profile, career, papers=()):
-    """The labels of one page, or None. Home describes the site, About the person and Publications the papers."""
+def page_labels(page, site, profile, career, papers=(), topic=None):
+    """The labels of one page, or None. Home describes the site, About the person, Publications the papers
+    and a research topic its subject. Search engines ask that labels only name what readers can see too."""
     owner = person(profile, career, site)
     if page == 'home':
         graph = [{'@type': 'WebSite', '@id': site['address'] + '#website', 'url': site['address'], 'name': SITE_NAME,
@@ -64,5 +65,9 @@ def page_labels(page, site, profile, career, papers=()):
         graph = [{'@type': 'CollectionPage', 'url': page_address(page, site), 'about': {'@id': owner['@id']},
                   'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(papers), 'itemListElement': [
                       {'@type': 'ListItem', 'position': i, 'item': paper(row, owner)} for i, row in enumerate(papers, 1)]}}]
+    elif topic:
+        graph = [{'@type': 'CollectionPage', 'url': page_address(page, site)} | filled(
+            name=topic['title'], description=topic['overview'], keywords=topic.get('keywords'), inLanguage='en',
+            author={'@type': 'Person', '@id': owner['@id'], 'name': owner['name'], 'url': owner['url']})]
     else: return None
     return {'@context': 'https://schema.org', '@graph': graph}

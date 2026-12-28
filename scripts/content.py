@@ -99,7 +99,7 @@ def validate(data, projects, root=ROOT):
     for group, fields in FIELDS.items():
         rows=data[group]; check(isinstance(rows,list),group+' must be a list'); ids[group]=set()
         for r in rows:
-            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references'} if group=='research' else {'bibcode','story','gallery','video','simulation','arxiv','citation'} if group=='publications' else set()),group+' invalid fields')
+            check(isinstance(r,dict) and set(fields)<=set(r)<=set(fields)|({'code','description','methods','status','resource_roles','summary'} if group=='courses' else {'children','projects','references','keywords'} if group=='research' else {'bibcode','story','gallery','video','simulation','arxiv','citation'} if group=='publications' else set()),group+' invalid fields')
             check(ident(r['id']) and r['id'] not in ids[group],group+' invalid or duplicate ID'); ids[group].add(r['id'])
     project_ids={p['id'] for p in projects}
     def refs(values, allowed, context):
@@ -116,6 +116,9 @@ def validate(data, projects, root=ROOT):
         refs(r.get('projects',[]),eligible_research-reference_ids,f"Research theme {r['id']} projects")
         refs(r.get('references',[]),reference_ids,f"Research theme {r['id']} references")
         check(text(r['title']) and text(r['overview']),'Invalid research theme')
+        # Only a topic with a page of its own has keywords, because they stand on that page.
+        words=r.get('keywords')
+        check(words is None if 'children' in r else words is None or isinstance(words,list) and bool(words) and all(map(text,words)) and len({w.casefold() for w in words})==len(words),f"Research theme {r['id']}: invalid keywords")
         if 'children' in r:
             refs(r['children'],ids['research'],f"Research theme {r['id']} children")
             check(bool(r['children']) and all('children' not in x for x in data['research'] if x['id'] in r['children']), 'Research umbrella must reference leaf themes only')
@@ -461,7 +464,7 @@ def research_theme_page(data, projects, theme_id):
     r=next(x for x in data['research'] if x['id']==theme_id and 'children' not in x)
     e=lambda v:escape(str(v),quote=True)
     catalog={p['id']:p for p in projects}
-    parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← Research overview</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>']
+    parts=['<section class="wrap section research-theme-page research-layout">'+research_navigation(data,theme_id)+'<div class="research-main"><p><a href="../">← Research overview</a></p>',f'<h1>{e(r["title"])}</h1><p class="lead">{e(r["overview"])}</p>'+(f'<p class="topic-keywords"><b>Keywords:</b> {e(", ".join(r["keywords"]))}</p>' if r.get('keywords') else '')]
     if theme_id == 'circumbinary-planets':
         parts[1] = '<div class="research-intro"><div>'+parts[1]+'</div><figure><img src="../../assets/images/research-portrait.webp" width="480" height="480" alt="Creative portrait of Billy Quarles looking toward two setting suns" decoding="async"></figure></div>'
     papers=[p for p in data['publications'] if theme_id in p['themes']]

@@ -705,6 +705,7 @@ nav.study-index{display:block}
 .study-index a,.related-themes a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:1rem;font-weight:600;color:var(--accent-text);text-decoration:underline}
 .study-index span{color:var(--muted);font-size:1rem}
 @media(max-width:600px){.study-index li{flex-wrap:nowrap;justify-content:space-between}}
+.topic-keywords{max-width:730px;margin:0 0 16px;color:var(--muted);font-size:1rem}
 .research-theme-page .research-main>p:has(>a:only-child){margin:0}
 .research-theme-page .research-main>p>a{display:inline-flex;align-items:center;min-height:44px}
 .research-theme-page .research-main>h2:not(#studies){margin-top:28px}

@@ -401,7 +401,15 @@ Approved with the v0.5.00 plan on December 25, 2026.
 Approved by the owner on December 28, 2026.
 
 - Home, About and Publications carry labels in the schema.org vocabulary that readers do not see (`scripts/labels.py`). Home names the site and the person, About describes the person, and Publications lists every paper and the book with authors, journal, date and addresses.
+- Each research topic page names its title, description and keywords (v0.8.02).
 - They only repeat what the page or the CV already shows, from the same data. They never contain an email address, a telephone number, a citation count or an abstract.
+
+## Descriptions of research topics (v0.8.02)
+
+Approved by the owner on December 28, 2026.
+
+- A topic has two plain sentences: what it is, and what the owner studies. They explain or avoid technical terms.
+- The technical terms stand in one muted line, "Keywords:", below the description on the topic's own page and nowhere else. They are never hidden: search engines ignore the keywords tag and ask that labels name only what readers can see.
 
 ## Links to other websites (v0.8.01)
 

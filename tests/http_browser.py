@@ -78,6 +78,8 @@ def check_research(page, base, name, theme):
             card=main.locator('#paper-'+paper['id'])
             assert abs(card.bounding_box()['width']-grid.bounding_box()['width'])<=1,(ident,paper['id'],'full width')
             verify_story_postcard(card,paper); verify_media_popups(page,card,paper); verify_citation_popup(page,card,paper)
+    topic=next(r for r in json.loads((ROOT/'data/research.json').read_text(encoding='utf-8')) if r['id']==ident)
+    expect(main.locator('.lead').first).to_have_text(topic['overview']); keywords=main.locator('.topic-keywords'); expect(keywords).to_have_text('Keywords: '+', '.join(topic['keywords'])); verify_readable(keywords)
     expect(main.get_by_text('No dedicated resources in the current catalog.',exact=True)).to_have_count(0)
     expect(main.get_by_text('For more work on this topic, browse my publications.',exact=True)).to_have_count(int(not papers))
     for label,target in [('← Research overview','research/'),('View publications','publications/')]:
