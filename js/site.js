@@ -452,6 +452,7 @@ document.addEventListener('keydown',event=>{
   if (!contents) return;
   const toggle = contents.querySelector('#contents-toggle');
   const nav = contents.querySelector('nav');
+  const label = toggle.querySelector('.contents-label'), place = toggle.querySelector('.contents-place');
   const narrow = matchMedia('(max-width:900px)');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -509,6 +510,10 @@ document.addEventListener('keydown',event=>{
       if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    // The menu button names the section in view; above the first one it says what it opens.
+    const name = current < 0 ? '' : links[current].dataset.place || links[current].textContent;
+    if (place.textContent !== name) place.textContent = name;
+    label.classList.toggle('sr-only', Boolean(name));
   }
   let pending = false;
   function schedule() {
@@ -587,7 +592,7 @@ document.addEventListener('keydown',event=>{
   const list = document.querySelector('#paper-years');
   if (!list) return;
   const papers = [...list.querySelectorAll('.paper-list > li')];
-  const search = $('#paper-search'), topic = $('#paper-topic'), year = $('#paper-year'), led = $('#paper-led'), reset = $('#paper-reset');
+  const search = $('#paper-search'), topic = $('#paper-topic'), year = $('#paper-year'), led = $('#paper-led'), story = $('#paper-story'), reset = $('#paper-reset');
   const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const content = new Map(papers.map(paper => [paper, plain(paper.querySelector('h3').textContent + ' '
     + paper.querySelector('.paper-authors').textContent + ' ' + (paper.dataset.authors || ''))]));
@@ -602,7 +607,7 @@ document.addEventListener('keydown',event=>{
       paper.hidden = !(words.every(word => content.get(paper).includes(word))
         && (topic.value === 'all' || topics.includes(topic.value))
         && (year.value === 'all' || years.get(paper) === year.value)
-        && (!led.checked || 'led' in paper.dataset));
+        && (!led.checked || 'led' in paper.dataset) && (!story.checked || 'story' in paper.dataset));
       shown += Number(!paper.hidden);
     });
     list.querySelectorAll('.paper-year').forEach(section => { section.hidden = !section.querySelector('.paper-list > li:not([hidden])'); });
@@ -611,7 +616,8 @@ document.addEventListener('keydown',event=>{
       rows.forEach(book => {
         const text = plain(book.querySelector('h3').textContent + ' ' + book.querySelector('.paper-authors').textContent);
         book.hidden = !(words.every(word => text.includes(word)) && topic.value === 'all'
-          && (year.value === 'all' || book.querySelector('.paper-source').textContent.includes(year.value)) && (!led.checked || 'led' in book.dataset));
+          && (year.value === 'all' || book.querySelector('.paper-source').textContent.includes(year.value)) && (!led.checked || 'led' in book.dataset)
+          && (!story.checked || 'story' in book.dataset));
       });
       books.hidden = rows.every(book => book.hidden);
     }
@@ -619,7 +625,7 @@ document.addEventListener('keydown',event=>{
       : shown ? shown + ' of ' + papers.length + ' papers' : 'No papers match.';
     reset.hidden = shown === papers.length;
   }
-  function clear() { search.value = ''; topic.value = 'all'; year.value = 'all'; led.checked = false; apply(); }
+  function clear() { search.value = ''; topic.value = 'all'; year.value = 'all'; led.checked = false; story.checked = false; apply(); }
   function reveal() {
     const paper = document.getElementById(location.hash.slice(1));
     if (!paper?.matches('.paper-list > li')) return;
@@ -630,7 +636,7 @@ document.addEventListener('keydown',event=>{
   }
   document.querySelector('.paper-filter').hidden = false;
   search.addEventListener('input', apply);
-  [topic, year, led].forEach(control => control.addEventListener('change', apply));
+  [topic, year, led, story].forEach(control => control.addEventListener('change', apply));
   reset.addEventListener('click', () => { clear(); search.focus(); });
   apply();
   window.addEventListener('hashchange', reveal);

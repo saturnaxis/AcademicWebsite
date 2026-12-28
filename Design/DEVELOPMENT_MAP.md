@@ -41,6 +41,8 @@ The owner approved the plan for v0.8.00 on December 28, 2026: v0.8.01, links and
 
 The owner added v0.8.03 on December 28, 2026: a tint behind every other section of Research and Teaching.
 
+The owner approved v0.8.04 on December 28, 2026, from a review of an outside refinement plan against the live site: textbook links on the course tiles, the section in view on the phone menu button, and a filter for papers with a research story. Not taken from that plan: a list of the current semester's courses, a longer label for "View", another order of the home page, and a rewrite of the style sheet, which visitors would not see.
+
 The owner deleted these files from `main` with v0.8.02. No page, check or workflow used them:
 
 - `assets/images/`: `tile-edu-calculusguide.svg`, `tile-edu-modernphysics.svg`, `tile-game-lab.svg`, `tile-game-rpg.svg`, `tile-game-run.svg`, `tile-record-grants.svg`, `tile-record-students.svg`, `tile-record-talks.svg`

@@ -327,6 +327,12 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 .course-card .course-status{font-size:.9rem;font-weight:650}
 .course-resource{display:flex;align-items:center;min-height:44px;min-width:44px;width:fit-content;max-width:100%;margin-top:8px;color:var(--accent-text);font-weight:650}
 @media(max-width:600px){.course-grid{grid-template-columns:1fr}}
+/* The book stands above the button that covers the tile, at the bottom of every tile in a row. */
+.course-card{display:flex;flex-direction:column}
+.course-card .course-book{margin-top:auto;padding-top:12px}
+.course-book a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--action-edge);border-radius:6px;background:var(--action);color:var(--action-ink);font-size:.9rem;font-weight:650;text-decoration:none}
+.course-book a:hover{background:var(--action-hover)}
+.course-book a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 .course-resources{display:grid;gap:2px;margin-top:8px}
 .course-resources .course-resource{margin-top:0;padding:4px 0}
@@ -659,6 +665,8 @@ main .catalog-group>h2{color:var(--heading-major)}
 .research-contents a,.research-contents button{display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px;width:100%;padding:8px;color:var(--accent-text);font-size:1rem;line-height:1.35;overflow-wrap:anywhere;border-radius:7px}
 .research-contents a:hover,.research-contents a:focus-visible,.research-contents a[aria-current=location]{background:var(--course-surface);text-decoration:underline;text-underline-offset:3px}
 .research-contents a[aria-current=location]{box-shadow:inset 3px 0 var(--heading-minor)}
+.contents-place{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contents-place:empty{display:none}
 .research-contents button{cursor:pointer;background:var(--surface);font-weight:700;border:1px solid var(--control-border)}
 .research-contents :focus-visible,.research-landing section[tabindex]:focus-visible > h2{outline:3px solid var(--heading-major);outline-offset:-3px}
 .research-landing :is(#research-themes,#featured-research,#research-opportunities,#research-constellation,#research-resources){scroll-margin-top:0}
@@ -732,6 +740,9 @@ nav.study-index{display:block}
 .paper-filter :is(select,button){min-height:44px;max-width:100%;padding:8px 12px;font-size:1rem;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink)}
 /* The count and the reset button share one line of a fixed height, so the list does not move when a choice is made. */
 .paper-filter p{flex:1 0 calc(100% - 8rem);display:flex;align-items:center;min-height:44px;white-space:nowrap}
+/* On wide windows the two choices stand beside the count, below that among the other fields. */
+.paper-choices{display:contents}
+@media(min-width:1100px){.paper-choices{display:flex;gap:18px}.paper-filter p{flex:1 0 12rem;justify-content:flex-end}}
 /* As tall as the window: a short result does not pull the page, and the search with it, to another place. */
 @media screen{#paper-years{min-height:100svh}}
 .paper-year{margin-top:28px}
@@ -971,7 +982,7 @@ nav.study-index{display:block}
 
 @media print{
  *{color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
- .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.cv-back{display:none!important}
+ .header nav,.header button,footer,.research-sidebar,.research-contents,.record-index,.study-filter,.carousel-steps,.guide-links,.artwork-info,.toolbar,.result-count,main button:not(:is(h2,h3,h4) *),.postcard-links,.research-opportunity-actions,.paper-profiles,.about-actions,.course-book,.cv-back{display:none!important}
  .research-layout>.research-main{grid-column:1/-1!important}
  .band{border-image:none}
  .contents-layout{display:block}

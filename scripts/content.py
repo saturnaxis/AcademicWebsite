@@ -350,6 +350,14 @@ def fold(heading, note, content):
     return (f'<details class="fold" open><summary>{heading}<span class="fold-note">{escape(note)}</span></summary>{content}</details>'
             "<script>if(matchMedia('(max-width:600px)').matches)document.currentScript.previousElementSibling.open=false</script>")
 
+def textbook_link(course, resources, catalog):
+    """The book of a course, straight from its tile. Related and companion resources stay in the details."""
+    book=next((r for r in course['resources'] if course.get('resource_roles',{}).get(r)=='primary'),None)
+    if book is None: return ''
+    p=catalog[resources[book]['project']]
+    return (f'<p class="course-book"><a href="{escape(p["homepage"] or p["repo"],quote=True)}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="Open textbook: {escape(p["title"],quote=True)} (opens in new tab)">Open textbook ↗</a></p>')
+
 def teaching_portfolio(data, projects):
     """Render institutional course records; resource destinations remain canonical."""
     resources={r['id']:r for r in data['resources']}
@@ -370,10 +378,10 @@ def teaching_portfolio(data, projects):
         for c in courses:
             heading = (c["code"] + " · " if c.get("code") else "") + c["title"]
             parts.append(f'<article class="course-card" id="{escape(c["id"])}"><h3><button type="button" class="course-detail" data-course-detail="{escape(c["id"])}" aria-haspopup="dialog">{escape(heading)} <span aria-hidden="true">›</span></button></h3>')
-            if c.get('status')=='planned': parts.append('<p class="course-status">Planned offering · Spring 2027</p>')
-            parts.append(f'<p class="course-summary">{escape(c.get("summary",c.get("description",heading)))}</p></article>')
+            if c.get('status')=='planned': parts.append('<p class="course-status">Offered Spring 2027</p>')
+            parts.append(f'<p class="course-summary">{escape(c.get("summary",c.get("description",heading)))}</p>'+textbook_link(c,resources,catalog)+'</article>')
             parts.append(f'<template id="course-detail-{escape(c["id"])}"><p class="eyebrow dark">{escape(institution)}</p><h2 data-course-title>{escape(heading)}</h2>')
-            if c.get('status')=='planned': parts.append('<p>Planned for Spring 2027</p>')
+            if c.get('status')=='planned': parts.append('<p>Offered Spring 2027</p>')
             for key in ('description','methods'):
                 if c.get(key): parts.append(f'<h3>{"Course description" if key=="description" else "Instructional approach"}</h3><p>{escape(c[key])}</p>')
             if c['resources']: parts.append('<div class="course-resources">')
@@ -396,9 +404,11 @@ def teaching_portfolio(data, projects):
 
 def page_contents(label, links, main, scripted=()):
     """"On this page", as on Research, beside the content. Links to targets that need scripting stay hidden without it."""
-    items=''.join(f'<a href="#{escape(target)}"{" hidden" if target in scripted else ""}>{escape(title)}</a>' for target,title in links)
+    # On phones the menu button names the section in view. A bare year or "Search papers" would not read as a place there.
+    place=lambda target: f' data-place="Papers from {target[5:]}"' if target.startswith('year-') else ' data-place="Paper search"' if target=='paper-search' else ''
+    items=''.join(f'<a href="#{escape(target)}"{place(target)}{" hidden" if target in scripted else ""}>{escape(title)}</a>' for target,title in links)
     return ('<aside class="research-contents page-contents" aria-label="On this page"><strong>On this page</strong>'
-            '<button type="button" id="contents-toggle" hidden aria-expanded="false" aria-controls="page-links"><span aria-hidden="true">☰</span> On this page</button>'
+            '<button type="button" id="contents-toggle" hidden aria-expanded="false" aria-controls="page-links"><span aria-hidden="true">☰</span> <span class="contents-label">On this page</span> <span class="contents-place"></span></button>'
             f'<nav id="page-links" aria-label="{escape(label)}">{items}</nav>'
             "<script>if(matchMedia('(max-width:900px)').matches){document.querySelector('.research-contents').classList.add('enhanced');document.getElementById('contents-toggle').hidden=false;document.getElementById('page-links').hidden=true}</script></aside>"
             f'<div class="contents-main">{main}</div>')

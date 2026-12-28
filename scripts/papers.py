@@ -159,11 +159,12 @@ def paper_links(row, group='Paper links', classes='postcard-links paper-links'):
 
 def paper_item(row, heading=3):
     led = ' data-led' if surname(row['authors'][0]) == OWNER else ''
+    story = ' data-story' if row.get('study') else ''
     # Every listed author can be searched, also those behind "et al."
     hidden = [postcard_authors([a]) for a in row['authors'][LISTED:]]
     more = f' data-authors="{e(", ".join(hidden))}"' if hidden else ''
     links, popup = paper_links(row)
-    return (f'<li id="paper-{e(row["id"])}" data-media-card data-topics="{e(" ".join(row["themes"]))}"{led}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
+    return (f'<li id="paper-{e(row["id"])}" data-media-card data-topics="{e(" ".join(row["themes"]))}"{led}{story}{more}><div><h{heading}>{e(row["title"])}</h{heading}>'
             f'<p class="paper-authors">{authors_line(row)}</p><p class="paper-source">{source_line(row)}</p>{popup}</div>{links}</li>')
 
 def filters(rows, content):
@@ -173,7 +174,8 @@ def filters(rows, content):
     years = option('all', 'All years')+''.join(option(y, y) for y in dict.fromkeys(r['year'] for r in rows))
     return ('<div class="study-filter paper-filter" role="search" aria-label="Papers" hidden><label class="paper-search">Search titles and authors <input type="search" id="paper-search"></label>'
             f'<label>Topic <select id="paper-topic">{topics}</select></label><label>Year <select id="paper-year">{years}</select></label>'
-            '<label class="study-video"><input type="checkbox" id="paper-led"> Papers I led</label>'
+            '<div class="paper-choices"><label class="study-video"><input type="checkbox" id="paper-led"> Papers I led</label>'
+            '<label class="study-video"><input type="checkbox" id="paper-story"> Has a research story</label></div>'
             f'<p id="paper-count" role="status">{len(rows)} papers</p><button type="button" id="paper-reset" hidden>Show all</button></div>')
 
 def validate_scholar(found):

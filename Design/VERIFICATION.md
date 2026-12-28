@@ -918,3 +918,11 @@ Still required: a hosted run of this version and author visual review.
 - Firefox and WebKit passed all ten parts of the hosted checks. In an earlier run WebKit lost one click on the constellation: the page was still moving after the test had scrolled it. These clicks now go without the animation; a loop of 48 such clicks with the animation on found no fault in the page.
 - Preflight passed on a clean copy of `main` with these files.
 - Not verified: the hosted run, Safari itself, and real phones.
+
+### v0.8.04 — Shorter ways to books, sections and stories
+- Baseline: commit f77a3c7 on `main`, which is v0.8.03 and is live.
+- New checks: the four textbook buttons, their names, fill and contrast, and that the rest of a tile still opens the details; the section named by the menu button after a choice, with its height; the filter for papers with a story against the data. `tests/test_teaching_portfolio.py` allows the button only for a course with a book of its own.
+- 30 of 34 Chromium tasks and 9 of 10 parts in Firefox and WebKit passed at once. The other five stopped in the new check of the textbook buttons, which measured tiles that were partly outside the window or under the menu button. It now brings the tile to the middle of the window first, and all five passed. Nothing on the site changed in between.
+- "University of Nebraska at Kearney" is shortened with "…" on the menu button at 320px, and fits from 390px.
+- Preflight passed on a clean copy of `main` with these files.
+- Not verified: the hosted run, Safari itself, and real phones.

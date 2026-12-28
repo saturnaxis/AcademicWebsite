@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.04 — Shorter ways to books, sections and stories
+- On Teaching, four courses open their textbook straight from their tile.
+- On phones and tablets the menu button at the top of a long page names the section in view.
+- Publications can show only the papers with a research story.
+- Modern Physics names its semester in words that stay true after it starts.
+
 ## v0.8.03 — Clearer sections on long pages
 - On Research and Teaching every other section has a soft tint across the whole window, so it is easier to see where one ends and the next begins.
 

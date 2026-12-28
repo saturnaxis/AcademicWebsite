@@ -58,7 +58,8 @@ The numbers below are proposed work packages. Complete each in order with a revi
 | v0.7.00 | Audit and domain milestone | **On `main` December 28, 2026.** Version and documents only. |
 | v0.8.01 | Links and browsers: outside links checked monthly, labels for search engines, X and LinkedIn, checks in Firefox and WebKit | **On `main` December 28, 2026.** |
 | v0.8.02 | Plainer descriptions of the research topics, reviewed by the owner; keywords on the topic pages; retired files and unused drawings leave the repository | **On `main` December 28, 2026.** The owner deleted the retired files. |
-| v0.8.03 | A tint behind every other section of Research and Teaching | **Built.** |
+| v0.8.03 | A tint behind every other section of Research and Teaching | **On `main` December 28, 2026.** |
+| v0.8.04 | Textbook links on course tiles, the section in view on the phone menu button, a filter for papers with a story | **Built.** |
 | v0.8.00 | Launch checks milestone | Planned, after the first monthly update on January 1, 2027. |
 
 ### Research landing page

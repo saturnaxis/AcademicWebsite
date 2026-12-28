@@ -347,6 +347,11 @@ def verify_contents(page, width, name, sections, labels, chosen):
     target=page.locator('#'+chosen)
     expect(target).to_be_focused()
     if mobile:
+        # The button now names the section in view, on one line and without growing.
+        place=dict(zip(sections,labels))[chosen]; place=f'Papers from {place}' if chosen.startswith('year-') else place
+        expect(toggle).to_have_accessible_name('On this page '+place)
+        expect(toggle.locator('.contents-place')).to_have_text(place); expect(toggle.locator('.contents-place')).to_be_visible()
+        assert abs(toggle.bounding_box()['height']-44)<=1, toggle.bounding_box()
         expect(toggle).to_have_attribute('aria-expanded','false')
         expect(nav).to_have_count(0)
     page.wait_for_function("""id => location.hash === '#'+id &&

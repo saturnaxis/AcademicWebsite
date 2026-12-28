@@ -390,7 +390,7 @@ Approved with the v0.5.00 plan on December 25, 2026.
 - Buttons use the postcard action style and stay on one line: View, arXiv, Journal, SciX, Cite. Cite opens the same popup as on a study, once SciX has supplied the entry (v0.5.02). Up to 360px the buttons sit closer together. Journal is the label for every published version, also a book or chapter (owner, December 25, 2026). Every paper on arXiv has an arXiv button; an unknown link is omitted. View appears only for a study with a story.
 - Buttons sit beside the text from 1100px (900px before v0.5.05.05) and below it on smaller screens.
 - The list is at least as tall as the window, so the search stays in its place when few or no papers match (v0.8.01).
-- Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
+- Search covers titles and all stored authors and ignores accents and capitals. Topic, year, "Papers I led" and "Has a research story" (v0.8.04) combine with it. The last one leaves the papers with a View button. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
 - Above the list stand the number of papers and, one line for each source, the total citations and h-index of SciX and of Google Scholar, then a short note for visitors, closed under "About these numbers" since v0.7.03: why the two differ, what an h-index means and the month of the last update (owner, December 25 and 26, 2026). It does not say how the numbers were collected. The CV shows the same lines. The SciX line appears after the first full reading. The counts cover everything on the page, the book included. If SciX has no record of some works, the note says how many it covers.
@@ -410,6 +410,15 @@ Approved by the owner on December 28, 2026.
 
 - A topic has two plain sentences: what it is, and what the owner studies. They explain or avoid technical terms.
 - The technical terms stand in one muted line, "Keywords:", below the description on the topic's own page and nowhere else. They are never hidden: search engines ignore the keywords tag and ask that labels name only what readers can see.
+
+## Shorter ways (v0.8.04)
+
+Approved by the owner on December 28, 2026, after a review of the live site.
+
+- A course with a book of its own, the resource with the role "primary", has the button "Open textbook" at the bottom of its tile. Related and companion resources stay in the details, because a link on the tile would imply that the course uses them. The rest of the tile still opens the details. There is no list of the current semester's courses, which would need care every term.
+- A course note must stay true when the semester starts and ends: "Offered Spring 2027", not "Planned offering".
+- On phones and tablets the button "On this page" shows the name of the section in view, on one line and without changing its height. Above the first section it says "On this page", and screen readers always hear those words first. A year reads "Papers from 2021" there. A name too long for the narrowest phones ends in "…".
+- "View" keeps its short label, chosen by the owner on December 23, 2026.
 
 ## Bands on long pages (v0.8.03)
 

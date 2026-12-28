@@ -9,7 +9,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         self.assertTrue(all(c['status']=='taught' for k,c in courses.items() if k!='PHYS 321'))
         html=build.render('teaching')
         for c in courses.values(): self.assertIn('id="'+c['id']+'"',html)
-        self.assertIn('Planned offering · Spring 2027',html)
+        self.assertIn('Offered Spring 2027',html)
         self.assertNotIn('class="course-grid"',build.render('teaching/dashboard'))
         self.assertEqual(html.count('class="course-resource"'),10)
         self.assertEqual(sum(len(c['resources']) for c in courses.values()),10)
@@ -35,7 +35,7 @@ class TeachingPortfolioTests(unittest.TestCase):
         self.assertIn('class="unk-layout"',html)
         self.assertIn('Assistant Professor · August 2021–May 2024',html)
         self.assertIn('Visiting Assistant Professor · August 2015–May 2016',html)
-        self.assertEqual(html.count('Planned offering · Spring 2027'),1)
+        self.assertEqual(html.count('class="course-status">Offered Spring 2027<'),1)
         self.assertNotIn('<h3> · ',html)
         for c in vsu+unk: self.assertIn('id="'+c['id']+'"',html)
 
@@ -50,6 +50,19 @@ class TeachingPortfolioTests(unittest.TestCase):
         for roles in ({'college-physics':'unknown','lost-laboratory':'game'}, {'college-physics':'primary'}, {'college-physics':'game','lost-laboratory':'game'}):
             data['courses'][0].update(resources=['college-physics','lost-laboratory'],resource_roles=roles)
             with self.assertRaises(ValueError): content.validate(data,projects)
+
+    def test_textbook_links(self):
+        """A tile leads straight to the book of its course, and only to a book that the course is listed with as its own."""
+        projects,_=build.load(); data=content.load(projects); html=build.render('teaching')
+        catalog={p['id']:p for p in projects}; resources={r['id']:r for r in data['resources']}
+        books={c['code']:catalog[resources[r]['project']] for c in data['courses'] for r,role in c.get('resource_roles',{}).items() if role=='primary'}
+        self.assertEqual(set(books),{'PHYS 1401','PHYS 2425','PHYS 321','ASTR 120'})
+        self.assertEqual(html.count('class="course-book"'),len(books))
+        for course in data['courses']:
+            tile=html.split(f'<article class="course-card" id="{course["id"]}">')[1].split('</article>')[0]
+            book=books.get(course.get('code'))
+            self.assertEqual('Open textbook' in tile,book is not None,course['id'])
+            if book: self.assertIn(f'href="{book["homepage"]}" target="_blank" rel="noopener noreferrer" aria-label="Open textbook: {book["title"]} (opens in new tab)"',tile)
 
     def test_reference_diagnostics(self):
         projects,_=build.load()

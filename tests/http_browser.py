@@ -371,7 +371,7 @@ def verify_publications(page,width):
     """Every paper once, newest first, with working filters and one line of buttons."""
     main=page.locator('main'); rows=main.locator('#paper-years .paper-list>li'); shown=main.locator('#paper-years .paper-list>li:visible')
     count=page.locator('#paper-count'); search=page.get_by_role('searchbox',name='Search titles and authors'); reset=page.get_by_role('button',name='Show all',exact=True)
-    topic=page.get_by_role('combobox',name='Topic',exact=True); year=page.get_by_role('combobox',name='Year',exact=True); led=page.get_by_role('checkbox',name='Papers I led')
+    topic=page.get_by_role('combobox',name='Topic',exact=True); year=page.get_by_role('combobox',name='Year',exact=True); led=page.get_by_role('checkbox',name='Papers I led'); story=page.get_by_role('checkbox',name='Has a research story')
     listed=[p for p in LISTED_PAPERS if p['kind']!='book']; total=len(PAPERS)+len(listed)
     expect(rows).to_have_count(total); expect(count).to_have_text(f'{total} papers'); expect(reset).not_to_be_visible()
     assert sorted(rows.locator('h3').all_inner_texts())==sorted(p['title'] for p in (*PAPERS,*listed))
@@ -415,9 +415,13 @@ def verify_publications(page,width):
     reset.click(); expect(shown).to_have_count(total); expect(search).to_be_focused(); expect(search).to_have_value('')
     leads=lambda p: p['authors'][0].split()[-1]=='Quarles'; everything=[*PAPERS,*listed]
     topic.select_option('exomoons'); expect(shown).to_have_count(sum('exomoons' in p['themes'] for p in everything))
+    story.check(); expect(shown).to_have_count(sum('exomoons' in p['themes'] for p in PAPERS)); story.uncheck()
     led.check(); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) for p in everything))
     year.select_option('2021'); expect(shown).to_have_count(sum('exomoons' in p['themes'] and leads(p) and p['year']==2021 for p in everything))
     reset.click(); topic.select_option(label='Exoplanet observations'); expect(shown).to_have_count(sum('exoplanet-observations' in p['themes'] for p in everything)); reset.click()
+    # Every paper with a story, and no other, has a View button; the book has none.
+    story.check(); expect(shown).to_have_count(len(PAPERS)); expect(shown.get_by_role('link',name=re.compile('^View: '))).to_have_count(len(PAPERS)); expect(count).to_have_text(f'{len(PAPERS)} of {total} papers'); expect(book).not_to_be_visible()
+    assert abs(main.locator('.paper-filter').bounding_box()['height']-height)<=1; reset.click(); expect(story).not_to_be_checked(); expect(shown).to_have_count(total)
     verify_control_sizes(page); assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 def check_publications_elsewhere(browser,base):
@@ -657,7 +661,7 @@ def verify_one_look(page,name,width,theme):
         h2:[...document.querySelectorAll('main h2:not(.research-intro h2)')].filter(e=>shown(e)&&!e.matches('.research-layout .catalog-group>h2,.paper-year h2')).map(e=>[text(e),size(e)]),
         group:[...document.querySelectorAll('main .research-layout .catalog-group>h2,main .paper-year h2')].filter(shown).map(e=>[text(e),size(e)]),
         small:[...document.querySelectorAll('body *')].filter(e=>shown(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>size(e)<LEAST).map(e=>[text(e),size(e)]),
-        fills:[...document.querySelectorAll('main .postcard-links a,main .dark-primary,main .project-card[data-category]:not([data-category=games]) .card-actions a,main .carousel-steps button,main .research-opportunity-actions>*')].filter(e=>shown(e)&&!e.closest('.game-guide')).map(e=>getComputedStyle(e).backgroundColor)}}""".replace('LEAST',str(LEAST_TEXT_PX)))
+        fills:[...document.querySelectorAll('main .postcard-links a,main .dark-primary,main .project-card[data-category]:not([data-category=games]) .card-actions a,main .carousel-steps button,main .research-opportunity-actions>*,main .course-book a')].filter(e=>shown(e)&&!e.closest('.game-guide')).map(e=>getComputedStyle(e).backgroundColor)}}""".replace('LEAST',str(LEAST_TEXT_PX)))
     assert all(abs(v-title)<.1 for v in found['h1']),(name,width,title,found['h1'])
     assert all(abs(v-section)<.1 for _,v in found['h2']),(name,width,section,found['h2'])
     assert all(abs(v-GROUP_TITLE_PX)<.1 for _,v in found['group']),(name,width,found['group'])
@@ -844,7 +848,13 @@ def check_page(page,base,name,width,theme):
             if institution!='East Texas A&M University': expect(dialog.locator('.course-resource')).to_have_count(0)
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,institution)
         expect(courses.locator('.course-resource')).to_have_count(0)
-        expect(courses.locator('.course-status')).to_have_text('Planned offering · Spring 2027')
+        expect(courses.locator('.course-status')).to_have_text('Offered Spring 2027')
+        # A tile leads straight to its textbook; everywhere else it still opens the details.
+        books=[c['id'] for c in COURSES if 'primary' in c.get('resource_roles',{}).values()]; links=courses.locator('.course-book a')
+        assert links.evaluate_all("es=>es.map(e=>e.closest('.course-card').id)")==books and len(books)==4,books
+        for link in links.all():
+            expect(link).to_have_accessible_name(re.compile(r'^Open textbook: .+ \(opens in new tab\)$')); verify_readable(link)
+            assert link.evaluate("""e=>{e.closest('.course-card').scrollIntoView({block:'center',behavior:'instant'});const at=(r,x,y)=>document.elementFromPoint(r.left+x*r.width,r.top+y*r.height),b=e.getBoundingClientRect(),c=e.closest('.course-card').getBoundingClientRect();return [at(b,.5,.5)===e,!!at(c,.95,.5)?.closest('.course-detail'),getComputedStyle(e).backgroundColor]}""")==[True,True,MAIN_BUTTON[page.locator('html').get_attribute('data-theme')]]
         for target in courses.locator('a').all():
             verify_target(page,target,width,'visible navigation or course control')
 
