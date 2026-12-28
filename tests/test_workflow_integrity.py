@@ -67,7 +67,7 @@ class WorkflowIntegrity(unittest.TestCase):
 
     def test_every_task_goes_to_exactly_one_computer(self):
         import json, subprocess, sys
-        from ci_browser import assigned, distribute, seconds, split
+        from ci_browser import assigned, distribute, engine_tasks, seconds, split
         for paths in (None, ['VERSION'], ['data/courses.json']):
             for computers in (1,2,4,40):
                 tasks=split(plan(paths)); shares=distribute(tasks,computers)
@@ -78,17 +78,31 @@ class WorkflowIntegrity(unittest.TestCase):
         environment={k:v for k,v in os.environ.items() if k not in ('EVENT','BEFORE')}
         line=subprocess.run([sys.executable,'tests/ci_browser.py','--full','--computers','4'],cwd=ROOT,env=environment,capture_output=True,text=True,check=True).stdout
         self.assertEqual(line.count('\n'),1); self.assertTrue(line.startswith('browser='))
-        shares=json.loads(line[len('browser='):]); self.assertEqual([s['number'] for s in shares],[1,2,3,4])
-        self.assertCountEqual([t for s in shares for t in assigned(s['tasks'])],split(plan(None)))
+        shares=json.loads(line[len('browser='):]); self.assertEqual([(s['number'],s['engine']) for s in shares],[(1,'chromium'),(2,'chromium'),(3,'chromium'),(4,'chromium'),(5,'firefox'),(6,'webkit')])
+        self.assertCountEqual([t for s in shares[:4] for t in assigned(s['tasks'])],split(plan(None)))
+        for share in shares[4:]: self.assertEqual(assigned(share['tasks']),engine_tasks(split(plan(None)),share['engine']))
         for wrong in ('[]','','[["unknown",[]]]','[["http_browser",[1]]]','{}'):
             with self.assertRaises(ValueError): assigned(wrong)
+
+    def test_other_browsers(self):
+        """Firefox and WebKit open every page and make every journey, except after changes that only need the routine checks."""
+        from ci_browser import ENGINES, HTTP_PARTS, engine_tasks, split
+        self.assertEqual(ENGINES,('firefox','webkit'))
+        for engine in ENGINES:
+            for paths in (None,['css/site.css'],['data/courses.json']):
+                tasks=engine_tasks(split(plan(paths)),engine)
+                self.assertTrue(all(n=='http_browser' and a[:2]==['--engine',engine] for n,a in tasks))
+                self.assertEqual({a[-1].split('-')[-1] for _,a in tasks},{p.split('-')[-1] for p in HTTP_PARTS})
+                self.assertEqual({(a[3],a[5]) for _,a in tasks if a[5]=='journeys'},{('1440','journeys'),('390','journeys')})
+            self.assertEqual(engine_tasks(split(plan(['VERSION'])),engine),[])
+        source=(ROOT/'tests/http_browser.py').read_text(); self.assertIn("choices=('chromium','firefox','webkit'),default='chromium'",source)
 
     def test_dependency_stages(self):
         pages=(ROOT/'.github/workflows/pages.yml').read_text(); browser=pages.split('\n  browser:\n')[1].split('\n  deploy:\n')[0]
         stages=['name: github-pages', 'tar -xf', 'name: Runner diagnostics',
                 'python -m pip install -r requirements-browser.txt',
-                'python -m playwright install-deps chromium',
-                'python -m playwright install chromium', 'run: python tests/ci_browser.py --tasks "$TASKS"']
+                'python -m playwright install-deps ${{ matrix.share.engine }}',
+                'python -m playwright install ${{ matrix.share.engine }}', 'run: python tests/ci_browser.py --tasks "$TASKS"']
         offsets=[browser.index(stage) for stage in stages]
         self.assertEqual(offsets,sorted(offsets))
         self.assertNotIn('continue-on-error',pages)

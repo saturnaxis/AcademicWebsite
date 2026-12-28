@@ -11,6 +11,7 @@ from scripts.content import load as load_content, fold, institution_id, page_con
 from scripts.addresses import MOVED, NOT_FOUND, address_tags, load_site, moved_page, not_found_page, robots, site_map, site_path
 from scripts.career import CV_DESCRIPTION, CV_TITLE, about_page, cv_page, load_career
 from scripts.games import check_catalog, game_details, game_guides, guide_links, load_games, load_guides
+from scripts.labels import page_labels
 from scripts.media_mentions import load_mentions, media_carousel
 from scripts.papers import all_papers, constellation, load_papers, paper_card, publications_page
 from scripts.records import RECORD_PAGES, load_records, record_page
@@ -48,14 +49,12 @@ def footer_pages(root):
 
 def render_social(profile,root):
     validate_profile(profile)
-    labels={'x':'X','linkedin':'LinkedIn','github':'GitHub'}
+    labels={'github':'GitHub','x':'X','linkedin':'LinkedIn'}
     scholarly=(('ORCID',profile['scholarly']['orcid']),('Google Scholar',profile['scholarly']['googleScholar']),('SciX library',profile['scholarly']['scix']))
-    links=[f'<a href="{esc(url)}" rel="me noreferrer">{label}</a>' for label,url in scholarly if url]
-    for key,label in labels.items():
-        url=profile['social'][key]
-        if url:
-            links.append(f'<a href="{esc(url)}" rel="me noreferrer"><img src="{root}assets/icons/{key}.svg" alt="" width="24" height="24">{label}</a>')
-    return '<div class="footer-social" role="group" aria-label="Professional profiles">'+''.join(links)+'</div>' if links else ''
+    papers=[f'<a href="{esc(url)}" rel="me noreferrer">{label}</a>' for label,url in scholarly if url]
+    links=[f'<a href="{esc(profile["social"][key])}" rel="me noreferrer"><img src="{root}assets/icons/{key}.svg" alt="" width="24" height="24">{label}</a>' for key,label in labels.items() if profile['social'][key]]
+    group=lambda name,label,links: f'<div class="{name}" role="group" aria-label="{label}">'+''.join(links)+'</div>' if links else ''
+    return group('footer-scholarly','Research profiles',papers),group('footer-social','Other profiles',links)
 
 def validate_projects(projects):
     require(isinstance(projects,list), 'Projects must be a list')
@@ -314,8 +313,13 @@ def render(page='home'):
     theme=next((r for r in load_content(projects)['research'] if page=='research/'+r['id']),None) if page.startswith('research/') else None
     record=RECORD_PAGES.get(page.split('/')[1]) if page in RECORD_ROUTES else None
     has_video=any('video' in p for p in load_content(projects)['publications'])
-    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '','SOCIAL':render_social(profile,root),'FOOTER_PAGES':footer_pages(root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else 'Page not found' if page==NOT_FOUND else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
+    subs={'CONTACT_PRIVACY':CONTACT_PRIVACY if config['contactEndpoint'] else '','VIDEO_PRIVACY':'<p class="muted">YouTube receives data about your visit, and may use cookies, only when you open one of its videos.</p>' if has_video else '',**dict(zip(('SCHOLARLY','SOCIAL'),render_social(profile,root))),'FOOTER_PAGES':footer_pages(root),'YEAR':str(datetime.now(timezone.utc).year),'DESCRIPTION':esc(('Browse physics, astronomy and mathematics resources by topic.' if page=='teaching/dashboard' else theme['overview'] if theme else record[1] if record else CV_DESCRIPTION if page=='about/cv' else descriptions[page])),'ROOT':root,'PAGE_TITLE': 'Physics & Astronomy' if page=='home' else 'Teaching Dashboard' if page=='teaching/dashboard' else theme['title'] if theme else record[0] if record else CV_TITLE if page=='about/cv' else 'Page not found' if page==NOT_FOUND else page.title(),'CARDS':'\n'.join(cards),'JSON':safe_json(projects),'CONFIG':safe_json(config),'CATEGORY_ROUTES':safe_json(CATEGORY_PAGES),'VERSION':read('VERSION').strip(),'TOTAL_COUNT':str(len(selected))}
     subs['ADDRESS_TAGS']=address_tags(page,html.unescape(subs['PAGE_TITLE']),html.unescape(subs['DESCRIPTION']),site)
+    papers=[]
+    if page=='publications':
+        content=load_content(projects); listed=load_papers(content)
+        papers=[*all_papers(content,listed),*(p for p in listed if p['kind']=='book')]
+    if labels:=page_labels(page,site,profile,load_career(),papers): subs['ADDRESS_TAGS']+='\n<script type="application/ld+json">'+safe_json(labels)+'</script>'
     for cat in ('education','research','games'):subs[cat.upper()+'_COUNT']=str(sum(p['category']==cat for p in projects))
     for key,value in subs.items():result=result.replace('@@'+key+'@@',value)
     result=result.replace('href="css/','href="'+root+'css/').replace('src="js/','src="'+root+'js/')

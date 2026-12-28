@@ -9,7 +9,9 @@ class ProfileTests(unittest.TestCase):
   for page in build.PAGES:
    footer=build.render(page).split('<footer>')[1].split('</footer>')[0]
    for url in ('https://github.com/saturnaxis',*self.profile['scholarly'].values()):self.assertIn('href="'+build.esc(url)+'"',footer)
-   for text in ('linkedin.com','x.com'):self.assertNotIn(text,footer)
+   for key,label in (('x','X'),('linkedin','LinkedIn')): # A profile without a confirmed address is left out.
+    url=self.profile['social'][key];self.assertIn(f'>{label}</a>',footer) if url else self.assertNotIn(f'>{label}</a>',footer)
+    if url:self.assertIn('href="'+build.esc(url)+'"',footer)
    self.assertEqual(footer.split('</nav>')[0].count('<a '),6)
    self.assertIn('Image credits',footer)
  def test_validation(self):
@@ -18,5 +20,6 @@ class ProfileTests(unittest.TestCase):
    with self.assertRaises(ValueError):build.validate_profile(profile)
  def test_optional(self):
   profile=copy.deepcopy(self.profile);profile['social'].update(x='https://x.com/example',linkedin='https://www.linkedin.com/in/example/')
-  html=build.render_social(profile,'../');self.assertIn('LinkedIn',html);self.assertIn('../assets/icons/x.svg',html)
-  profile['social'],profile['scholarly']=(dict.fromkeys(profile[k]) for k in ('social','scholarly'));self.assertEqual(build.render_social(profile,''),'')
+  papers,others=build.render_social(profile,'../');self.assertEqual([others.index(f'>{n}</a>') for n in ('GitHub','X','LinkedIn')],sorted(others.index(f'>{n}</a>') for n in ('GitHub','X','LinkedIn')))
+  self.assertIn('../assets/icons/x.svg',others);self.assertIn('ORCID',papers);self.assertNotIn('GitHub',papers)
+  profile['social'],profile['scholarly']=(dict.fromkeys(profile[k]) for k in ('social','scholarly'));self.assertEqual(build.render_social(profile,''),('',''))

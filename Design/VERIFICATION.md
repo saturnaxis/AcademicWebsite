@@ -894,3 +894,13 @@ Still required: a hosted run of this version and author visual review.
 - Preflight passed on clean copies of `main` with these files, with and without the retired files.
 - The new address was read from outside on December 28, 2026; AUDIT_ACCEPTANCE.md lists what was seen.
 - Not verified: the hosted run, the published release, and what only the owner can see in the settings of GitHub, Formspree and Google.
+
+### v0.8.01 — Links and browsers
+- Baseline: commit 95ab4bd on `main`, which is v0.7.00 and is live.
+- `scripts/check_links.py` opened 199 addresses on December 28, 2026: 176 answered and none was broken. The other 23 refuse automatic visits or could not be reached from here. Most of these pages were seen to exist in another way.
+- `http_browser.py` ran in Firefox 144.0.2 and in WebKit 26.0, each in the five parts that the hosted checks use, and Firefox also on Research at 1440 light. Before the last corrections the parts found two faults of the site, both corrected: the gallery of a second game kept the position of the first in Firefox, and the paper search moved when the list became short. After them all parts passed.
+- Four checks had measured Chromium instead of the page and were made exact for all browsers: sizes are rounded to a thousandth of a pixel, `blob:` addresses of the site count as its own, the background repeat may be written once or twice, and text shown only on paper is asked for from the page itself. No requirement changed.
+- All 34 Chromium tasks passed. axe found nothing on Home, Publications and About, light at 1440 and dark at 390.
+- `tests/test_labels.py` compares the labels for search engines with the pages and the data, and finds no email address or telephone number in them.
+- Preflight passed on clean copies of `main` with these files, with and without the retired files.
+- Not verified: the hosted run with six computers, the X and LinkedIn pages, the New Scientist article, Safari itself on a Mac or a phone, and how Google reads the labels.

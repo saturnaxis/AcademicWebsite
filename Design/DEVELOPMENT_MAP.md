@@ -36,6 +36,9 @@ Owner accepted the architecture after the v0.0.11 hosted audit. Packaging local;
 - Move the site to its own domain, www.billyquarles.com, once the UI/UX audit and its corrections are done (decided by the owner on December 26, 2026). Until then it stays at its current address. MIGRATION_CHECKLIST.md has the steps.
 
 ## v0.8.00–v1.0.00 — pre-launch and transition
+
+The owner approved the plan for v0.8.00 on December 28, 2026: v0.8.01, links and browsers; v0.8.02, plainer descriptions of the research topics and a tidier repository; then the milestone, once the first monthly update has worked and the owner's checks are done. v1.0.00 follows when the old site ends.
+
 Target May 15, 2027; Wix Light plan expires June 20, 2027.
 - Existing domain registered via Squarespace, DNS currently served by Wix (owner reported).
 - Keep Wix and Squarespace live during test. Review existing DNS and export/record all records, including verification, email and DNSSEC.

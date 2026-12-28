@@ -288,7 +288,8 @@ $$('[data-project-detail]').forEach(b=>b.addEventListener('click',()=>{
   $('#project-repo').setAttribute('aria-label','GitHub repository: '+p.title+' (opens in new tab)');
   $('#project-repo').dataset.launch=p.id;
   openDialog($('#project-dialog'),b);
-  if(gallery)carousel(gallery);
+  // Firefox hands a new gallery the scroll position of the one shown before it.
+  if(gallery){gallery.querySelector('.carousel-track').scrollTo({left:0,behavior:'instant'});carousel(gallery);}
   event('select_content',{content_type:p.category+' details',content_id:p.id});
 }));
 document.addEventListener('click',e=>{

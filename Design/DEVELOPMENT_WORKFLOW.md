@@ -118,6 +118,13 @@ The owner approved this on December 26, 2026. It supersedes the single runner of
 - `SECONDS` in `ci_browser.py` orders and distributes the work. After a large change, take new values from the job summaries. A wrong value costs time, never coverage; `test_workflow_integrity.py` proves that no task is lost or doubled.
 - `python tests/ci_browser.py --full --workers 4` still runs everything on one computer, and `release.yml` and `validate.yml` still do.
 
+### v0.8.01 — Firefox and WebKit
+
+- `ci_browser.py --computers 4` adds one computer for Firefox and one for WebKit to the plan, unless the change only needs the routine checks. Each installs only its own browser.
+- They run `http_browser.py --engine firefox|webkit`: the other pages at 1440 light and 390 dark, Research at 390 dark, and the journeys at both widths. The injected suites and the remaining sizes stay with Chromium.
+- Here, `python tests/ci_browser.py --engine firefox` runs the same share. `--full` without `--engine` is Chromium only.
+- `links.yml` is separate from `pages.yml`: it runs on the first of each month or by hand, reads only, and fails when a link is broken.
+
 ## Release cadence (from v0.3.03.15)
 
 Supersedes earlier nested-subrelease instructions. Each planned version, such as v0.3.03.15, is built, checked, documented and packaged once. Its ZIP contains the files changed since the previous planned version. If hosted checks or owner review find a problem, correct it under a five-component version such as v0.3.03.15.01, so two different uploads never share a version. Planned versions keep the development marker until v0.3.03 consolidates. Milestone rules are unchanged.

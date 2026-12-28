@@ -8,6 +8,10 @@ FULL = ('responsive_injected','unk_browser','theme_browser','header_browser','fo
 CORE = ('http_browser','privacy_browser','unk_browser')
 HTTP_PARTS = ('light-research','light-other','dark-research','dark-other','journeys')
 BY_WIDTH = ('responsive_injected','footer_browser')
+# Chromium runs everything. Firefox and WebKit, the engine of Safari, open every page once and make every journey
+# on a wide window and on a phone, each browser on a computer of its own.
+ENGINES = ('firefox','webkit')
+ENGINE_PARTS = (('1440','light-other'),('390','dark-other'),('390','dark-research'),('1440','journeys'),('390','journeys'))
 
 # Seconds of each task with four workers, measured on December 26, 2026 outside GitHub.
 # They only order and distribute the work.
@@ -74,6 +78,11 @@ def split(tasks):
         else:
             result.append((name, args))
     return result
+
+def engine_tasks(tasks, engine):
+    """What another browser repeats of a plan: nothing when the plan is only the routine one."""
+    complete = any(name == 'http_browser' and '--routine' not in args for name, args in tasks)
+    return [('http_browser', ['--engine', engine, '--width', w, '--part', part]) for w, part in ENGINE_PARTS] if complete else []
 
 def distribute(tasks, computers):
     """Give each task, longest first, to the computer with the least work. Every task goes to exactly one."""
@@ -151,14 +160,17 @@ if __name__=='__main__':
     parser.add_argument('--workers', type=int, choices=(1,2,3,4), default=4)
     parser.add_argument('--computers', type=int, help='Only print the plan for this many computers, as a workflow output')
     parser.add_argument('--tasks', help='Run these tasks of a printed plan')
+    parser.add_argument('--engine', choices=ENGINES, help='Run the checks of this browser instead of those of Chromium')
     args = parser.parse_args()
     if args.tasks is not None:
         sys.exit(execute(assigned(args.tasks),args.workers))
     full=args.full or bool(os.environ.get('MILESTONE')) or os.environ.get('FULL','').lower()=='true'
     tasks=split(plan(changed_paths(),full))
     if args.computers:
-        shares=distribute(tasks,args.computers)
-        print('browser='+json.dumps([dict(number=i,tasks=json.dumps(share)) for i,share in enumerate(shares,1)]))
+        shares=[('chromium',share) for share in distribute(tasks,args.computers)]
+        shares+=[(engine,share) for engine in ENGINES if (share:=engine_tasks(tasks,engine))]
+        print('browser='+json.dumps([dict(number=i,engine=engine,tasks=json.dumps(share)) for i,(engine,share) in enumerate(shares,1)]))
         sys.exit()
+    if args.engine: tasks=engine_tasks(split(plan(None)),args.engine)
     print('Browser plan:', schedule(tasks), flush=True)
     sys.exit(execute(tasks,args.workers))

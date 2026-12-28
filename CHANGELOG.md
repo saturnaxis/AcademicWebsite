@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.01 — Links and browsers
+- Every link to another website was checked. Five articles and the source of the dark header picture had moved, and one article is no longer online: its card leads to a university page about the same story.
+- Once a month all these links are opened again, and a broken one is reported.
+- The footer has a second row of profiles: GitHub, X and LinkedIn.
+- Search engines can read who the site is about and which papers it lists.
+- The pictures of a game start with the first one in Firefox too, and the paper search stays in its place when few or no papers match.
+- Every update is also checked in Firefox and in the engine of Safari.
+
 ## v0.7.00 — A clearer site at its own address
 - The site has its own domain, and search engines may list it. Links to the earlier address lead to the new one.
 - The home page leads straight to the CV and to research opportunities, and the bottom of every page links to all pages and research profiles.

@@ -60,12 +60,14 @@ node --check js/site.js
 
 See `Design/VERIFICATION.md` for test scope.
 
-For browser checks, install `requirements-browser.txt` with pip and run `python -m playwright install chromium`. After building, run `python tests/responsive_injected.py`, `python tests/dialog_injected.py` and `python tests/privacy_browser.py`. Set `CHROMIUM_PATH` only to use an existing Chromium executable. CI uses Ubuntu 24.04; browser failure screenshots and traces are available in the workflow artifacts for seven days.
+For browser checks, install `requirements-browser.txt` with pip and run `python -m playwright install chromium`. `python -m playwright install firefox webkit` and `python tests/ci_browser.py --engine firefox` (or `webkit`) add the other browsers. After building, run `python tests/responsive_injected.py`, `python tests/dialog_injected.py` and `python tests/privacy_browser.py`. Set `CHROMIUM_PATH` only to use an existing Chromium executable. CI uses Ubuntu 24.04; browser failure screenshots and traces are available in the workflow artifacts for seven days.
 
 ## Assets
 
 The dark header uses NASA/JPL-Caltech Kepler-16 artwork; the light header illustrates a hypothetical rocky circumbinary planet. The current professional portrait was supplied by Billy Quarles, who confirmed ownership; the photographer has not been independently identified. Scientific figures appear with their credit, source and license; `Design/PROJECT_ARTWORK.md` records every image.
 
-The professional footer displays configured public profiles only. To enable X or LinkedIn, set the corresponding URL in `data/profile.json`.
+The professional footer displays configured public profiles only. To change or remove one, edit its URL in `data/profile.json`; `null` removes it.
+
+Once a month GitHub opens every link to another website. The run "Check links to other websites" fails when one is broken, so GitHub sends an email, and its summary names the pages that use the link. It also lists links to websites that refuse automatic visits; open those yourself from time to time. The run never stops an update of the site. To check at any time, run it by hand under Actions, or run `python scripts/check_links.py` after building.
 
 Course tiles provide concise summaries; select a tile for the full course description, teaching methods and available ETAMU resources.

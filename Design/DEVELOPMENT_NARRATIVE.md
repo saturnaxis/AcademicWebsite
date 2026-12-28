@@ -688,3 +688,5 @@ Analytics changed direction within a day. It began with a question to every visi
 The audit found nothing broken. It found that visitors had to scroll or guess to reach what was already there, so most corrections move, shorten or rename things instead of adding them.
 The owner's review changed two answers. Paper titles became links and then plain text again, because the button beside them already did the work. The drawings on the project tiles gave way to the logos of the books and to real pictures.
 The move itself was one setting in the source. The waiting was for the rest of the internet: the old name servers were remembered for a day after they were no longer in use.
+
+Two other browsers found what Chromium had hidden. Firefox gives a new picture gallery the scroll position of the one before it, so a second game opened on a later picture. In WebKit the page became shorter than its scroll position when no paper matched, and the button moved away under the finger. The first got one line of code; the second a list that is never shorter than the window.

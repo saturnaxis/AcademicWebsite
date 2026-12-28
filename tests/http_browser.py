@@ -12,7 +12,7 @@ import time
 import json
 from playwright.sync_api import sync_playwright, expect
 from course_contract import course_groups, course_columns
-from browser_support import open_folds, open_menu, verify_menu, verify_action_bar, choose_theme, chromium_options, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_contents, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
+from browser_support import open_folds, open_menu, verify_menu, verify_action_bar, choose_theme, launch, verify_open, verify_closed, start_trace, finish_trace, verify_home_artwork, verify_target, verify_artwork_states, verify_research_navigation, verify_contents, verify_research_layout, verify_image, verify_story_postcard, verify_media_popups, verify_citation_popup, verify_study_index, verify_readable
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT))
@@ -106,7 +106,8 @@ def check_records(page, base, name, width, theme):
         assert box==[width>=700,width<700,True],(ident,width,box)
     for sample in ('.record-date','.record-list h3','.record-list p:not(.record-date)'): verify_readable(main.locator(sample).first)
     index=main.locator('.record-index a'); expect(index).to_have_count({'students':3,'talks':2,'grants':0}[ident])
-    page.evaluate("()=>{addEventListener('scroll',()=>{window.scrollMoving=true});addEventListener('scrollend',()=>{window.scrollMoving=false})}")
+    # Firefox sometimes reports the last position once more after the end of a scroll.
+    page.evaluate("()=>{addEventListener('scroll',()=>{if(scrollY!==window.scrollRest)window.scrollMoving=true});addEventListener('scrollend',()=>{window.scrollMoving=false;window.scrollRest=scrollY})}")
     for link in index.all():
         # The reader sees the link before using it; a scroll still on its way to the link would replace the jump.
         target=main.locator(link.get_attribute('href')); link.evaluate("e=>{e.scrollIntoView({behavior:'instant'});e.focus({preventScroll:true})}"); page.keyboard.press('Enter')
@@ -296,6 +297,10 @@ def verify_explorer(page, width, data):
     for text in (link,summary,status): verify_readable(text)
 
 
+def of_site(address,base):
+    """Whether an address belongs to the site. WebKit draws the icons of its video controls from blob: addresses of the page."""
+    return address.startswith((base,'blob:'+base))
+
 def verify_game_gallery(page,gallery,shots,width):
     """One screenshot in view with its caption; the buttons and arrow keys go through all of them and around the end."""
     expect(gallery.locator('img')).to_have_count(len(shots)); expect(page.locator('#project-dialog .dialog-art')).to_be_hidden()
@@ -398,10 +403,13 @@ def verify_publications(page,width):
     expect(main.locator('.paper-list a[data-media-open=citation]')).to_have_count(len(PAPERS)+len(cited))
     for record in (PAPERS[0],*sorted(cited,key=lambda p:-len(citation_details(p)['bibtex']))[:1]): verify_citation_popup(page,main.locator('#paper-'+record['id']),record)
     # Choices combine, and an author behind "et al." is found without accents or capitals.
-    height=main.locator('.paper-filter').bounding_box()['height']
+    search.scroll_into_view_if_needed(); box=main.locator('.paper-filter').bounding_box(); height=box['height']
     search.fill('MALIN cygni'); expect(shown).to_have_count(1); expect(count).to_have_text(f'1 of {total} papers'); expect(reset).to_be_visible(); verify_target(page,reset,width,'show all papers')
     assert abs(main.locator('.paper-filter').bounding_box()['height']-height)<=1  # The list stays in place.
-    search.fill('zz-no-match'); expect(shown).to_have_count(0); expect(count).to_have_text('No papers match.'); expect(main.locator('#paper-years h2:visible')).to_have_count(0)
+    search.fill('zz-no-match'); expect(shown).to_have_count(0); expect(count).to_have_text('No papers match.')
+    # Nor does the page become so short that the search moves while someone types or presses a button in it.
+    assert abs(main.locator('.paper-filter').bounding_box()['y']-box['y'])<=1,(width,'the search moved')
+    expect(main.locator('#paper-years h2:visible')).to_have_count(0)
     reset.click(); expect(shown).to_have_count(total); expect(search).to_be_focused(); expect(search).to_have_value('')
     leads=lambda p: p['authors'][0].split()[-1]=='Quarles'; everything=[*PAPERS,*listed]
     topic.select_option('exomoons'); expect(shown).to_have_count(sum('exomoons' in p['themes'] for p in everything))
@@ -414,7 +422,7 @@ def check_publications_elsewhere(browser,base):
     """A shared address reveals its paper, Back keeps the choices, and the list is complete without scripting."""
     address=base+'publications/'; last=LISTED_PAPERS[-2]; total=len(PAPERS)+sum(p['kind']!='book' for p in LISTED_PAPERS)
     context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); page=context.new_page()
-    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    context.route('**/*',lambda r:r.continue_() if of_site(r.request.url,base) else r.abort())
     shown=page.locator('#paper-years .paper-list>li:visible')
     try:
         page.goto(address+'#paper-'+last['id'],wait_until='load'); row=page.locator('#paper-'+last['id'])
@@ -478,7 +486,7 @@ def verify_analytics(new_context,base,width,height):
         context=new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
         if script: context.add_init_script(script)
         def route(r):
-            if not r.request.url.startswith(base): sent.append(r.request.url); r.fulfill(content_type='text/javascript',body=''); return
+            if not of_site(r.request.url,base): sent.append(r.request.url); r.fulfill(content_type='text/javascript',body=''); return
             if r.request.resource_type!='document': r.continue_(); return
             answer=r.fetch(); r.fulfill(response=answer,body=re.sub(r'"analyticsMeasurementId": ?"[^"]*"',f'"analyticsMeasurementId":"{ident}"',answer.text()))
         context.route('**/*',route); return context,context.new_page()
@@ -534,7 +542,7 @@ def verify_contact_delivery(browser,base,width,height):
     context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce'); page=context.new_page()
     sent=[]; answer={}
     def route(r):
-        if r.request.url.startswith(base): r.continue_(); return
+        if of_site(r.request.url,base): r.continue_(); return
         sent.append((r.request.method,r.request.url,r.request.all_headers().get('referer'),r.request.post_data or ''))
         if answer.get('drop'): r.abort(); return
         r.fulfill(status=answer['status'],headers={'Access-Control-Allow-Origin':'*'},content_type='application/json',body=json.dumps(answer['body']))
@@ -827,7 +835,7 @@ def check_page(page,base,name,width,theme):
             opener=grid.locator('[data-course-detail]').first
             dialog=page.locator('#course-dialog')
             verify_open(page,dialog,opener,institution)
-            expect(dialog.locator('#course-detail-title')).to_have_text(opener.inner_text().rstrip(' ›'))
+            expect(dialog.locator('#course-detail-title')).to_have_text(opener.inner_text().split('›')[0].strip())
             if institution!='East Texas A&M University': expect(dialog.locator('.course-resource')).to_have_count(0)
             page.keyboard.press('Escape');verify_closed(page,dialog,opener,institution)
         expect(courses.locator('.course-resource')).to_have_count(0)
@@ -845,7 +853,7 @@ def check_page(page,base,name,width,theme):
             expect(page.locator('.project-card:visible')).to_have_count(count)
             expect(page.locator('#result-count')).to_have_text(f'{count} project'+('' if count==1 else 's'))
             expect(button).to_have_attribute('aria-pressed','true')
-            r=button.bounding_box();assert r and r['height']>=MIN_TARGET_PX and r['width']>=MIN_TARGET_PX
+            verify_target(page,button,width,'dashboard filter')
         filters.first.click();verify_project_tiles(page,page.locator('#project-grid'),width);search=page.locator('#search');search.fill('zz-no-results');expect(page.locator('#empty')).to_be_visible();search.fill('');expect(page.locator('.project-card:visible')).to_have_count(14)
         opener=cards.last.locator('[data-project-detail]').first;dialog=page.locator('#project-dialog');verify_open(page,dialog,opener,'cross-listed game');page.keyboard.press('Escape');verify_closed(page,dialog,opener,'cross-listed game')
     if name=='games/':
@@ -875,7 +883,7 @@ def check_page(page,base,name,width,theme):
         portrait=page.locator('.portrait img')
         assert portrait.evaluate('e=>e.naturalWidth===e.naturalHeight && Math.abs(e.clientWidth-e.clientHeight)<=1')
         # The artwork must be a continuous hero background, not a separate panel.
-        assert page.locator('.hero').evaluate("e=>{const s=getComputedStyle(e);return s.backgroundImage.includes('linear-gradient') && s.backgroundImage.includes('url(') && s.backgroundRepeat==='no-repeat, no-repeat'}")
+        assert page.locator('.hero').evaluate("e=>{const s=getComputedStyle(e);return s.backgroundImage.includes('linear-gradient') && s.backgroundImage.includes('url(') && s.backgroundRepeat.split(', ').every(r=>r==='no-repeat')}")
         assert page.locator('.hero-inner').evaluate("e=>getComputedStyle(e,'::before').backgroundImage==='none'")
         if width>900:
             assert page.locator('.portrait').evaluate("e=>getComputedStyle(e).alignSelf==='center'")
@@ -902,11 +910,15 @@ def in_part(part,theme,name):
 
 FIRST_THEME="new MutationObserver(()=>{if(document.documentElement?.dataset.theme && !window.initialTheme) window.initialTheme=document.documentElement.dataset.theme}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-theme']});"
 
+def verify_printed(target):
+    """Text inside a closed section that only the print styles show. Playwright calls it hidden in WebKit, so the page itself is asked."""
+    assert target.evaluate('e=>e.checkVisibility()&&e.getBoundingClientRect().height>0'),target
+
 def check_missing_page(browser,base,width,height):
     """An address that does not exist, at any depth, shows a complete page that leads back to the site."""
     context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark'); context.add_init_script(FIRST_THEME); page=context.new_page(); wrong=[]; external=[]
     def route(r):
-        if r.request.url.startswith(base): r.continue_()
+        if of_site(r.request.url,base): r.continue_()
         else: external.append(r.request.url); r.abort()
     context.route('**/*',route)
     page.on('pageerror',lambda e: wrong.append(str(e)))
@@ -931,19 +943,19 @@ def check_missing_page(browser,base,width,height):
         print('PASS missing page',width,flush=True)
     finally: context.close()
 
-def run(base,viewports=VIEWPORTS,focused=None,part=None):
+def run(base,viewports=VIEWPORTS,focused=None,part=None,engine='chromium'):
     """All pages in both themes and then the journeys, or one of these parts."""
     themes=THEMES if part is None else tuple(t for t in THEMES if part.startswith(t+'-')); journeys=part in (None,'journeys')
     with sync_playwright() as p:
-        browser=p.chromium.launch(**chromium_options())
-        print('Chromium',browser.version,flush=True)
+        browser=launch(p,engine)
+        print(engine,browser.version,flush=True)
         fresh_context=as_answered(browser)
         for width,height in viewports if themes else ():
             context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark')
             context.add_init_script(FIRST_THEME)
             page=context.new_page();failures=[];external=[];label=f'http-{width}-teaching'
             def route(r):
-                if not r.request.url.startswith(base): external.append(r.request.url);r.abort();return
+                if not of_site(r.request.url,base): external.append(r.request.url);r.abort();return
                 r.continue_()
             context.route('**/*',route)
             page.on('pageerror',lambda e: failures.append(str(e)))
@@ -990,12 +1002,12 @@ def run(base,viewports=VIEWPORTS,focused=None,part=None):
 def check_folds(browser,base):
     """On a phone a link to a closed section opens it, a wider window opens every section, and paper and scripting turned off show them all."""
     context=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); page=context.new_page(); folds=page.locator('details.fold')
-    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    context.route('**/*',lambda r:r.continue_() if of_site(r.request.url,base) else r.abort())
     try:
         page.goto(base+'teaching/',wait_until='load'); expect(folds).to_have_count(2); expect(page.locator('details.fold[open]')).to_have_count(0)
         page.locator('#contents-toggle').click(); link=page.locator('#page-links a').last; title=page.locator(link.evaluate('a=>a.hash')); link.click()
         expect(folds.last).to_have_js_property('open',True); expect(folds.first).to_have_js_property('open',False); expect(title).to_be_in_viewport()
-        page.emulate_media(media='print'); expect(page.locator('.course-card').nth(9)).to_be_visible(); page.emulate_media(media='screen'); expect(folds.first).to_have_js_property('open',False)
+        page.emulate_media(media='print'); verify_printed(page.locator('.course-card').nth(9)); page.emulate_media(media='screen'); expect(folds.first).to_have_js_property('open',False)
         page.set_viewport_size({'width':844,'height':390}); expect(page.locator('details.fold[open]')).to_have_count(2)
         page.set_viewport_size({'width':390,'height':844}); expect(page.locator('details.fold[open]')).to_have_count(2)  # What is being read does not close.
         # From another page: the address names the section, or a course inside it.
@@ -1017,7 +1029,7 @@ def check_study_links(browser,base,width,height):
     def serve(context):
         def route(r):
             if r.request.url.split('#')[0]==address: r.fulfill(content_type='text/html',body=theme_document())
-            elif r.request.url.startswith(base): r.continue_()
+            elif of_site(r.request.url,base): r.continue_()
             else: r.abort()
         context.route('**/*',route)
     def in_view(page,record):
@@ -1063,7 +1075,7 @@ def check_study_links(browser,base,width,height):
         expect(page.locator('.study-filter')).not_to_be_visible()
         expect(page.locator('.theme-postcards > article:visible')).to_have_count(len(records))
         page.locator('.study-index a').nth(4).click(); expect(page).to_have_url(address+selector(records[4]))
-        context.unroute_all(); context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        context.unroute_all(); context.route('**/*',lambda r:r.continue_() if of_site(r.request.url,base) else r.abort())
         page.goto(base,wait_until='load'); expect(page.locator('.carousel-steps')).not_to_be_visible()
         final=page.locator('.mention a').last; final.focus(); expect(final).to_be_in_viewport()  # The track scrolls without scripting.
         # Buttons that need scripting are not offered, and everything else is there.
@@ -1103,7 +1115,7 @@ def check_explorer_journey(browser,base,width,height):
     address=base+'research/'
     def opened(**options):
         context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',**options)
-        context.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        context.route('**/*',lambda r: r.continue_() if of_site(r.request.url,base) else r.abort())
         page=context.new_page(); page.goto(address,wait_until='load'); return page
     page=opened()
     try:
@@ -1146,7 +1158,7 @@ def check_explorer_journey(browser,base,width,height):
 def check_steady_and_print(browser,base,width,height):
     """Menus take their final size before site.js arrives, so nothing jumps; on paper every page is black on white."""
     context=browser.new_context(viewport={'width':width,'height':height},color_scheme='dark'); page=context.new_page()
-    context.route('**/*',lambda r: r.continue_() if r.request.url.startswith(base) and '/js/site.js' not in r.request.url else r.abort())
+    context.route('**/*',lambda r: r.continue_() if of_site(r.request.url,base) and '/js/site.js' not in r.request.url else r.abort())
     try:
         for name in ('research/exomoons/','research/talks/'):
             page.goto(base+name,wait_until='load')
@@ -1159,10 +1171,10 @@ def check_steady_and_print(browser,base,width,height):
             wrong=page.evaluate('''()=>[...document.querySelectorAll('header *,main *')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).filter(e=>getComputedStyle(e).color!=='rgb(0, 0, 0)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)').map(e=>e.outerHTML.slice(0,120))''')
             assert not wrong,(name,wrong[:3])
             expect(page.locator('main h1')).to_be_visible(); expect(page.locator('.header nav')).not_to_be_visible()
-        expect(page.locator('.paper-metrics-source')).to_be_visible()  # On the CV, whose explanation is closed on screen.
+        verify_printed(page.locator('.paper-metrics-source'))  # On the CV, whose explanation is closed on screen.
         page.goto(base+'teaching/',wait_until='load')
         # Titles that are also buttons still print.
-        for title in page.locator('.course-card [data-course-detail]').all(): expect(title).to_be_visible()
+        for title in page.locator('.course-card [data-course-detail]').all(): verify_printed(title)
         print('PASS steady menus and print',width,flush=True)
     finally: context.close()
 
@@ -1191,7 +1203,7 @@ def check_talk_player(browser,base,width,height):
     """One activation opens a talk's player, closing it stops the request, and without scripting the link reaches YouTube."""
     context=browser.new_context(viewport={'width':width,'height':height}); page=context.new_page(); external=[]
     def route(r):
-        if r.request.url.startswith(base): r.continue_();return
+        if of_site(r.request.url,base): r.continue_();return
         external.append(r.request.url); r.fulfill(content_type='text/html',body='<p>Fixture player</p>')
     context.route('**/*',route)
     try:
@@ -1214,7 +1226,7 @@ def check_player_referrer(browser,base,width,height):
     context=browser.new_context(viewport={'width':width,'height':height})
     page=context.new_page();external=[]
     def route(r):
-        if r.request.url.startswith(base): r.continue_();return
+        if of_site(r.request.url,base): r.continue_();return
         external.append((r.request.url,r.request.all_headers().get('referer')))
         r.fulfill(content_type='text/html',body='<p>Fixture player</p>')
     context.route('**/*',route)
@@ -1230,7 +1242,7 @@ def check_player_referrer(browser,base,width,height):
         print('PASS video player request and referrer',width,flush=True)
     finally: context.close()
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');parser.add_argument('--part',choices=PARTS,help='One part of the suite; ci_browser.py runs them all');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--routine',action='store_true');parser.add_argument('--width',type=int,choices=[w for w,h in VIEWPORTS]);parser.add_argument('--engine',choices=('chromium','firefox','webkit'),default='chromium');parser.add_argument('--page', choices=PAGES, help='Focused preflight only; never substitutes for full gate');parser.add_argument('--part',choices=PARTS,help='One part of the suite; ci_browser.py runs them all');args=parser.parse_args()
     viewports=tuple(v for v in VIEWPORTS if (not args.routine or v[0] in (1440,390)) and (args.width is None or v[0]==args.width))
     if args.page is not None:
         if args.routine: parser.error("--page requires real HTTP and full viewport coverage")
@@ -1242,6 +1254,6 @@ if __name__=='__main__':
         if folder: (Path(tmp)/folder).symlink_to(ROOT/'_site',target_is_directory=True)
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp if folder else ROOT/'_site'))
         thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-        try:run(f'http://127.0.0.1:{server.server_port}{site_path()}',viewports,focused=args.page,part=args.part)
+        try:run(f'http://127.0.0.1:{server.server_port}{site_path()}',viewports,focused=args.page,part=args.part,engine=args.engine)
         finally:server.shutdown();server.server_close();thread.join()
     print(f'Suite: {time.monotonic()-started:.1f}s')

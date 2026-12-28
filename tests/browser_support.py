@@ -9,6 +9,11 @@ def chromium_options():
     return {'executable_path': path} if path else {}
 
 
+def launch(playwright, engine='chromium'):
+    """Chromium runs every suite. Firefox and WebKit, the engine of Safari, run some of them again."""
+    return getattr(playwright, engine).launch(**chromium_options() if engine == 'chromium' else {})
+
+
 def chosen_viewports():
     """Every screen size, or the one named by --width when ci_browser.py runs a suite in parts."""
     import argparse
@@ -141,7 +146,7 @@ def verify_home_artwork(page, theme, *, embedded=False):
         expect(credits).to_contain_text(text)
     for text in ('wizard-inspired', 'Tatooine-inspired'):
         assert text.lower() not in credits.inner_text().lower()
-    expect(credits.locator('a[href="https://photojournal.jpl.nasa.gov/catalog/PIA14724"]')).to_be_visible()
+    expect(credits.locator('a[href="https://science.nasa.gov/photojournal/where-the-sun-sets-twice-artist-concept/"]')).to_be_visible()
     page.keyboard.press('Enter')
     expect(credits.locator('ul')).not_to_be_visible()
     info = page.locator('.hero > .artwork-info')
@@ -154,7 +159,7 @@ def verify_home_artwork(page, theme, *, embedded=False):
     inactive = panel.locator(f'[data-credit-theme="{"light" if theme == "dark" else "dark"}"]')
     expect(active).to_be_visible()
     expect(inactive).not_to_be_visible()
-    expect(active.locator('a')).to_have_attribute('href', 'https://photojournal.jpl.nasa.gov/catalog/PIA14724' if theme == 'dark' else 'https://scixplorer.org/abs/2020MNRAS.499.1506Y/abstract')
+    expect(active.locator('a')).to_have_attribute('href', 'https://science.nasa.gov/photojournal/where-the-sun-sets-twice-artist-concept/' if theme == 'dark' else 'https://scixplorer.org/abs/2020MNRAS.499.1506Y/abstract')
     expect(active.locator('a')).to_be_visible()
     width = page.viewport_size['width']
     verify_target(page, info, width, 'hero information')
@@ -221,6 +226,8 @@ def open_folds(page, width):
 def verify_target(page, target, width, state):
     """Measure a control only in its intended active state, with useful diagnostics."""
     rect = target.bounding_box()
+    # Firefox reports 44px as 43.99999809: its positions are stored as binary fractions.
+    rect = rect and {side: round(value, 3) for side, value in rect.items()}
     assert rect and rect['width'] >= MIN_TARGET_PX and rect['height'] >= MIN_TARGET_PX and rect['x'] >= 0 and rect['x'] + rect['width'] <= width + .5, (
         f'{state}: viewport={page.viewport_size}; selector={target}; visible={target.is_visible()}; '
         f'box={rect}; element={target.evaluate("e=>e.outerHTML.slice(0,500)")}')

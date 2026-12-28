@@ -163,12 +163,12 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 
 /* Shared professional footer: local icons and explicit utility groups. */
 .footer-inner{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.footer-inner :is(.footer-pages,.footer-social,.footer-utilities){display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
+.footer-inner :is(.footer-pages,.footer-scholarly,.footer-social,.footer-utilities){display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
 .footer-inner .footer-meta{display:block;margin:0;border-top:1px solid #52677e;padding-top:12px;width:100%}
 .footer-inner a,.footer-inner button{justify-content:center;gap:8px;padding:6px 8px;min-width:44px;min-height:44px}
 .footer-social img{width:24px;height:24px;flex:none}
-.footer-inner :is(.footer-pages,.footer-social) a{text-decoration:none}
-.footer-inner :is(.footer-pages,.footer-social) a:hover{text-decoration:underline}
+.footer-inner :is(.footer-pages,.footer-scholarly,.footer-social) a{text-decoration:none}
+.footer-inner :is(.footer-pages,.footer-scholarly,.footer-social) a:hover{text-decoration:underline}
 
 /* Scientific exhibits: independent identity even without a figure. */
 .scientific-postcard,.activity-resource{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;--pc-pad:clamp(16px,2.2vw,26px);padding:var(--pc-pad);border-radius:10px}
@@ -384,12 +384,11 @@ body,dialog,.project-card,.research-grid article,.timeline,.filters button,.sear
 /* Research milestone: compact shared footer; DOM and keyboard order match. */
 footer{padding-block:14px}
 .footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center}
-/* Pages at the left and profiles at the right; the links of the text columns above start and end the lines. */
+/* Pages above utilities at the left, research profiles above other profiles at the right; the links of the text columns above start and end the lines. */
 .footer-inner :is(.footer-pages,.footer-utilities){justify-content:flex-start;margin:0 -8px}
-.footer-inner .footer-social{justify-self:end;justify-content:flex-end;margin-right:-8px}
-.footer-inner .footer-utilities{grid-column:1/-1}
+.footer-inner :is(.footer-scholarly,.footer-social){grid-column:2;justify-self:end;justify-content:flex-end;margin-right:-8px}
 .footer-inner .footer-meta{grid-column:1/-1;text-align:left}
-@media(max-width:1000px){.footer-inner{grid-template-columns:1fr}.footer-inner :is(.footer-pages,.footer-utilities,.footer-social){grid-column:1;justify-self:center;justify-content:center;margin:0;gap:4px 12px}.footer-inner .footer-meta{grid-column:1}}
+@media(max-width:1000px){.footer-inner{grid-template-columns:1fr}.footer-inner :is(.footer-pages,.footer-scholarly,.footer-utilities,.footer-social){grid-column:1;justify-self:center;justify-content:center;margin:0;gap:4px 12px}.footer-inner .footer-meta{grid-column:1}}
 
 /* Research introduction and static Leo framework; no runtime library. */
 .research-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;align-items:center;margin:24px 0}
@@ -732,6 +731,8 @@ nav.study-index{display:block}
 .paper-filter :is(select,button){min-height:44px;max-width:100%;padding:8px 12px;font-size:1rem;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--ink)}
 /* The count and the reset button share one line of a fixed height, so the list does not move when a choice is made. */
 .paper-filter p{flex:1 0 calc(100% - 8rem);display:flex;align-items:center;min-height:44px;white-space:nowrap}
+/* As tall as the window: a short result does not pull the page, and the search with it, to another place. */
+@media screen{#paper-years{min-height:100svh}}
 .paper-year{margin-top:28px}
 .paper-year h2{margin:0 0 6px;font-size:var(--group-title);color:var(--heading-major)}
 .paper-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}

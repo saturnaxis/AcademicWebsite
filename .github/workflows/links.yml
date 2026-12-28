@@ -1,0 +1,27 @@
+name: Check links to other websites
+# Apart from the deployment on purpose: another website that is down never stops an update of this one.
+# When a link is broken this run fails, and GitHub writes to the owner. The summary of the run lists every link to look at.
+on:
+  schedule:
+    - cron: '41 9 1 * *' # The day of the monthly update.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/media.py --required
+      - run: python scripts/build.py
+      - name: Open every link
+        run: python scripts/check_links.py --report "$GITHUB_STEP_SUMMARY"

@@ -93,7 +93,7 @@ jobs:
   browser:
     # The build job planned the checks once and gave each task to exactly one of these computers.
     # They check the very files that deploy, and one failure on any of them stops the deployment.
-    name: Browser checks ${{ matrix.share.number }}
+    name: Browser checks ${{ matrix.share.number }} (${{ matrix.share.engine }})
     needs: build
     strategy:
       fail-fast: false
@@ -140,9 +140,9 @@ jobs:
           python -m pip install -r requirements-browser.txt
           python -m playwright --version
       - name: Install Ubuntu browser dependencies
-        run: python -m playwright install-deps chromium
-      - name: Install Chromium
-        run: python -m playwright install chromium
+        run: python -m playwright install-deps ${{ matrix.share.engine }}
+      - name: Install the browser
+        run: python -m playwright install ${{ matrix.share.engine }}
       - name: Browser regression gate
         env:
           TASKS: ${{ matrix.share.tasks }}

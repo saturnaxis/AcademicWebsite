@@ -30,7 +30,7 @@ Responsive acceptance: check all primary pages at desktop, tablet and narrow pho
 - Teaching opens with three or four configurable active resources and an Open Teaching Dashboard tile. The dedicated dashboard groups all eligible public resources by theme. Below the action bar describe current ETAMU teaching, then VSU, then Nebraska teaching history; verify against CV.
 - Publications contains scholarly records only, with JS search and topic, year and lead-author filters, and citation export; see “Publications list”. On December 25, 2026 the owner asked for overall metrics (paper count, total citations, h-index) from SciX, planned for v0.5.02, which supersedes their exclusion of December 23. ORCID and SciX/ADS metadata synchronization requires manual review before publication. Deduplicate preprints and published versions; preserve curated classifications. Core content remains readable without JS.
 - About contains biography, qualifications, awards, professional experience and service, with the CV on a page of its own; see “About and the CV”. Review privacy before publishing.
-- Dark theme uses credited NASA/JPL Kepler-16b artwork; light theme uses a coordinated original cartoon interpretation. Respect system preference, allow persistent explicit selection, and verify contrast in both themes. Keep Contact reserved in top header on mobile; shared footer includes verified X, LinkedIn and GitHub links.
+- Dark theme uses credited NASA/JPL Kepler-16b artwork; light theme uses a coordinated original cartoon interpretation. Respect system preference, allow persistent explicit selection, and verify contrast in both themes. Keep Contact reserved in top header on mobile; shared footer includes verified GitHub, X and LinkedIn links.
 - Stable identifiers connect research, publications, teaching resources and highlights without duplicating records. Public route names are independent of internal repository classifications; retain education as a stable internal category; publish only the Teaching route. Publications is not a repository category.
 
 ### Coordinated astronomical artwork
@@ -263,7 +263,7 @@ The owner approved these with the plan of December 26, 2026. They answer what th
 - The hero of Home leads to the CV, to Research opportunities ("Work with me") and to GitHub. "Explore projects" is gone: it only moved the page to the tiles below.
 - Research opportunities follow Research themes, before Featured research, on the page and in "On this page".
 - About shows the portrait of Home below Education, no wider than 220px. On phones it stands at the top right of the biography, whose text flows around it.
-- The footer lists the pages and the CV at the left, and ORCID, Google Scholar, the SciX library and GitHub at the right of the same line. Privacy, Contact and Back to top follow below. Up to 1000px wide the groups are centered under each other.
+- The footer has two rows. The first lists the pages and the CV at the left, and ORCID, Google Scholar and the SciX library at the right. The second has Privacy, Contact and Back to top at the left, and GitHub, X and LinkedIn at the right. Up to 1000px wide the groups are centered under each other.
 
 ### Phones (v0.7.03)
 From finding 4, 5 and 13 of the audit, which the owner approved on December 26, 2026. "Phone" means a window up to 600px wide.
@@ -389,8 +389,25 @@ Approved with the v0.5.00 plan on December 25, 2026.
 - Each entry shows the published title, up to five authors with the owner's name in bold, and the journal, volume and first page. "et al., including" names the owner when their name comes later. Chapters, research notes and preprints say so.
 - Buttons use the postcard action style and stay on one line: View, arXiv, Journal, SciX, Cite. Cite opens the same popup as on a study, once SciX has supplied the entry (v0.5.02). Up to 360px the buttons sit closer together. Journal is the label for every published version, also a book or chapter (owner, December 25, 2026). Every paper on arXiv has an arXiv button; an unknown link is omitted. View appears only for a study with a story.
 - Buttons sit beside the text from 1100px (900px before v0.5.05.05) and below it on smaller screens.
+- The list is at least as tall as the window, so the search stays in its place when few or no papers match (v0.8.01).
 - Search covers titles and all stored authors and ignores accents and capitals. Topic, year and "Papers I led" combine with it. The count is announced, and "Show all" resets every choice. "Exoplanet observations" is a topic of this list only, without a research page; the owner added it on December 25, 2026 for catalogs, surveys and discoveries of circumbinary planets.
 - Controls appear only with JavaScript. Without it, and on paper, the whole list is there.
 - `#paper-<ID>` is the address of an entry. It reveals the paper even when a filter hides it.
 - Above the list stand the number of papers and, one line for each source, the total citations and h-index of SciX and of Google Scholar, then a short note for visitors, closed under "About these numbers" since v0.7.03: why the two differ, what an h-index means and the month of the last update (owner, December 25 and 26, 2026). It does not say how the numbers were collected. The CV shows the same lines. The SciX line appears after the first full reading. The counts cover everything on the page, the book included. If SciX has no record of some works, the note says how many it covers.
 - Beside a single paper there is no citation count. The site shows no abstract.
+
+## Labels for search engines (v0.8.01)
+
+Approved by the owner on December 28, 2026.
+
+- Home, About and Publications carry labels in the schema.org vocabulary that readers do not see (`scripts/labels.py`). Home names the site and the person, About describes the person, and Publications lists every paper and the book with authors, journal, date and addresses.
+- They only repeat what the page or the CV already shows, from the same data. They never contain an email address, a telephone number, a citation count or an abstract.
+
+## Links to other websites (v0.8.01)
+
+- A link that has moved gets its new address. When a page is gone, link to another page about the same story and keep the original title and outlet; without one, remove the link.
+- `scripts/check_links.py` opens all of them once a month, apart from the deployment: a website elsewhere never stops an update of this one.
+
+## Browsers (v0.8.01)
+
+- The site must work in current versions of Chrome, Edge, Firefox and Safari. Chromium runs every browser check. Firefox and WebKit, the engine of Safari, open every page and make every journey on a wide window and on a phone, before each deployment that is not limited to documents.
