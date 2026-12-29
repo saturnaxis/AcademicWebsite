@@ -926,3 +926,12 @@ Still required: a hosted run of this version and author visual review.
 - "University of Nebraska at Kearney" is shortened with "…" on the menu button at 320px, and fits from 390px.
 - Preflight passed on a clean copy of `main` with these files.
 - Not verified: the hosted run, Safari itself, and real phones.
+
+### v0.8.04.01 — A steadier check of the textbook buttons
+- Baseline: commit 023128e on `main`, which is v0.8.04. Its hosted run stopped in one of 44 tasks, Teaching at 1440 light in Chromium, so v0.8.03 stayed live.
+- Cause: the new check of the textbook buttons read their color while the pointer still rested where an earlier check had left it. Measured here, that place was an eighth of a pixel inside the edge of the second button, so a small difference in layout decides whether the button shows its hover color. With the pointer moved fully onto the button, the old check failed here in the same line, and the corrected one passed.
+- Correction: the pointer leaves the page before the colors are read. The required color did not change, and neither did the pages.
+- That task had passed locally only with the first form of the check, and was not repeated after the check changed.
+- With the correction all 12 tasks that open Teaching passed: Chromium at every size and theme, Firefox and WebKit at the sizes of the hosted checks. The other 32 tasks passed in the hosted run of v0.8.04 and were not repeated.
+- Preflight passed on a clean copy of `main` with these files.
+- Not verified: the hosted run of this version.

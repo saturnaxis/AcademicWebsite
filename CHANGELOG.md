@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.8.04.01 — A steadier check of the textbook buttons (in development)
+- An automatic check could mistake the hover color of a textbook button for its normal color and stop the update. The pages are the same as in v0.8.04.
+
 ## v0.8.04 — Shorter ways to books, sections and stories
 - On Teaching, four courses open their textbook straight from their tile.
 - On phones and tablets the menu button at the top of a long page names the section in view.

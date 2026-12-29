@@ -852,9 +852,11 @@ def check_page(page,base,name,width,theme):
         # A tile leads straight to its textbook; everywhere else it still opens the details.
         books=[c['id'] for c in COURSES if 'primary' in c.get('resource_roles',{}).values()]; links=courses.locator('.course-book a')
         assert links.evaluate_all("es=>es.map(e=>e.closest('.course-card').id)")==books and len(books)==4,books
+        page.mouse.move(0,0)  # The pointer still rests where it touched a cover, and a button may come to lie under it and show its hover color.
         for link in links.all():
             expect(link).to_have_accessible_name(re.compile(r'^Open textbook: .+ \(opens in new tab\)$')); verify_readable(link)
-            assert link.evaluate("""e=>{e.closest('.course-card').scrollIntoView({block:'center',behavior:'instant'});const at=(r,x,y)=>document.elementFromPoint(r.left+x*r.width,r.top+y*r.height),b=e.getBoundingClientRect(),c=e.closest('.course-card').getBoundingClientRect();return [at(b,.5,.5)===e,!!at(c,.95,.5)?.closest('.course-detail'),getComputedStyle(e).backgroundColor]}""")==[True,True,MAIN_BUTTON[page.locator('html').get_attribute('data-theme')]]
+            assert link.evaluate("""e=>{e.closest('.course-card').scrollIntoView({block:'center',behavior:'instant'});const at=(r,x,y)=>document.elementFromPoint(r.left+x*r.width,r.top+y*r.height),b=e.getBoundingClientRect(),c=e.closest('.course-card').getBoundingClientRect();return [at(b,.5,.5)===e,!!at(c,.95,.5)?.closest('.course-detail')]}""")==[True,True],link.get_attribute('href')
+            expect(link).to_have_css('background-color',MAIN_BUTTON[theme])
         for target in courses.locator('a').all():
             verify_target(page,target,width,'visible navigation or course control')
 
